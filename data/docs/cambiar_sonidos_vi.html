@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Vị trí của các thư mục</h2>
 <ul>
 <li><code>data\sonidos</code>: Tất cả các hiệu ứng âm thanh, được phân bổ vào các thư mục con.</li>
-<li><code>data\sonidos\por_defecto</code>: Các âm thanh mặc định nguyên bản, mỗi âm thanh là một tệp. Bao gồm 350 tệp. Nếu thiếu hoặc bị xóa, trò chơi sẽ tự động tái tạo lại.</li>
+<li><code>data\sonidos\por_defecto</code>: Các âm thanh mặc định nguyên bản, mỗi âm thanh là một tệp. Bao gồm 364 tệp. Nếu thiếu hoặc bị xóa, trò chơi sẽ tự động tái tạo lại.</li>
 <li><code>data\radio</code>: Nhạc của các đài phát thanh, mỗi đài là một tệp.</li>
 <li><code>data\radio\mi_musica</code>: Đài phát thanh của riêng bạn. Hãy sao chép những bài hát bạn yêu thích vào đây.</li>
 <li><code>data\musica</code>: Nhạc nền môi trường, mỗi tình huống có một thư mục riêng với nhiều bản nhạc bên trong.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Mỗi bản ghi âm có thể có mức âm lượng khác nhau. Để điều đó không phá vỡ sự cân bằng của trò chơi, khi tải một âm thanh do bạn thay thế, trò chơi sẽ tự động đưa nó về cùng mức âm lượng với âm thanh gốc: hệ thống đo đoạn âm thanh lớn nhất trong tệp của bạn, so sánh với âm thanh gốc và tự động tăng hoặc giảm âm lượng cho phù hợp mà không gây vỡ tiếng (clipping). Nhờ vậy, tiếng bước chân không bao giờ bị kêu to hơn tiếng súng, và âm định vị không bao giờ bị chìm nghỉm. Bạn có thể tắt tính năng này trong Tùy chọn, Âm thanh và âm nhạc, Cân bằng âm lượng các âm thanh tùy chỉnh.</p>
 <p>Nếu bạn vẫn thấy một âm thanh cụ thể kêu quá to hoặc quá nhỏ, hãy vào Tùy chọn, Âm thanh và âm nhạc, Điều chỉnh âm lượng từng âm thanh. Tất cả các âm thanh đều có ở đây, chia theo các nhóm giống hệt danh sách ở cuối tài liệu này: nhấn Enter để nghe thử và dùng phím Mũi tên trái / phải để giảm hoặc tăng từ 30% đến 200%. Mục Tìm kiếm âm thanh cho phép tìm nhanh theo từ khóa trong tên mà không cần biết nó thuộc nhóm nào. Menu sẽ hiển thị bạn đã thay đổi bao nhiêu âm thanh (tổng số và trong từng nhóm), cho phép đặt lại âm lượng mặc định cho một âm thanh, cả nhóm hoặc tất cả. Thiết lập này được lưu trong tùy chọn của bạn theo tên tệp nên sẽ không bị mất khi cập nhật game.</p>
 <h3>Nghe thử bất kỳ âm thanh nào ngay trong trò chơi</h3>
-<p>Tại menu chính và menu tạm dừng, mục Học các âm thanh chứa toàn bộ 350 âm thanh của trò chơi: đầu tiên là nhóm Các âm thanh quan trọng nhất, tiếp theo là Tìm kiếm âm thanh và sau đó là toàn bộ các âm thanh, chia theo các nhóm và thứ tự giống hệt danh sách ở cuối tài liệu này. Hãy vào một nhóm và nhấn Enter trên một âm thanh: trò chơi sẽ đọc tên và ý nghĩa của âm thanh đó, đồng thời phát thử riêng âm thanh đó với gói âm thanh bạn đang dùng. Với Tìm kiếm âm thanh, bạn chỉ cần gõ một từ (ví dụ: còi xe), trò chơi sẽ liệt kê tất cả các âm thanh có từ đó trong tên hoặc mô tả, không phân biệt dấu. Tính năng này giúp bạn kiểm tra ngay bản thu âm của mình mà không cần phải vào game tạo tình huống.</p>
+<p>Tại menu chính và menu tạm dừng, mục Học các âm thanh chứa toàn bộ 364 âm thanh của trò chơi: đầu tiên là nhóm Các âm thanh quan trọng nhất, tiếp theo là Tìm kiếm âm thanh và sau đó là toàn bộ các âm thanh, chia theo các nhóm và thứ tự giống hệt danh sách ở cuối tài liệu này. Hãy vào một nhóm và nhấn Enter trên một âm thanh: trò chơi sẽ đọc tên và ý nghĩa của âm thanh đó, đồng thời phát thử riêng âm thanh đó với gói âm thanh bạn đang dùng. Với Tìm kiếm âm thanh, bạn chỉ cần gõ một từ (ví dụ: còi xe), trò chơi sẽ liệt kê tất cả các âm thanh có từ đó trong tên hoặc mô tả, không phân biệt dấu. Tính năng này giúp bạn kiểm tra ngay bản thu âm của mình mà không cần phải vào game tạo tình huống.</p>
 
 <h2>3. Các gói âm thanh (Sound packs)</h2>
 <p>Một gói âm thanh là một thư mục chứa các tệp có tên giống hệt các âm thanh của trò chơi. Các gói nằm bên trong <code>data\sonidos</code>, mỗi gói nằm trong một thư mục con riêng bên cạnh thư mục <code>por_defecto</code>, và có thể chuyển đổi trong trò chơi tại mục Tùy chọn, Âm thanh và âm nhạc, Gói âm thanh bằng các phím Mũi tên trái và phải. Sự thay đổi có hiệu lực ngay lập tức và không đụng chạm đến các tệp trong <code>data\sonidos\por_defecto</code>: để quay lại, chỉ cần chọn «Mặc định».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>Âm lượng của từng âm thanh trong gói sẽ được tự động cân bằng theo âm thanh gốc như đã giải thích ở trên.</li>
 <li>Các gói âm thanh đi kèm trò chơi có đầy đủ chính xác các tệp giống như <code>por_defecto</code>, trùng khớp từng tên gọi: không thừa, không thiếu một tệp nào. Các bản thu âm này đều thuộc phạm vi công cộng (giấy phép CC0) và được tổng hợp từ kenney.nl, opengameart.org, freesound.org và bigsoundbank.com.</li>
 <li>Các âm báo của các kênh roleplay (<code>chat_personaje</code>, <code>chat_fuera</code> và <code>chat_accion</code>) cũng như âm báo chờ máy chủ (<code>espera_servidor</code>) trong mọi gói âm thanh đều được giữ nguyên mặc định: đây là quy ước âm thanh chuẩn và cần phải luôn đồng nhất.</li>
-<li>Trò chơi đi kèm sẵn các gói âm thanh «Thay thế», với 350 âm thanh, «Âm thanh vòm», với 350 âm thanh, «Chân thực», với 350 âm thanh, «Retro», với 350 âm thanh. Mỗi gói đều có đầy đủ toàn bộ âm thanh của trò chơi: thay thế bằng các bản thu âm phạm vi công cộng cho mọi âm thanh ngoại trừ âm định hướng, và giữ nguyên âm thanh gốc cho các âm định hướng: âm định vị, tín hiệu âm thanh, đèn giao thông, radar, định vị vị trí và âm thanh các địa điểm. Tệp <code>CREDITOS.txt</code> trong mỗi gói nêu rõ nguồn gốc của từng âm thanh và âm thanh nào là nguyên bản.</li>
+<li>Trò chơi đi kèm sẵn các gói âm thanh «Thay thế», với 364 âm thanh, «Âm thanh vòm», với 364 âm thanh, «Chân thực», với 364 âm thanh, «Retro», với 364 âm thanh. Mỗi gói đều có đầy đủ toàn bộ âm thanh của trò chơi: thay thế bằng các bản thu âm phạm vi công cộng cho mọi âm thanh ngoại trừ âm định hướng, và giữ nguyên âm thanh gốc cho các âm định hướng: âm định vị, tín hiệu âm thanh, đèn giao thông, radar, định vị vị trí và âm thanh các địa điểm. Tệp <code>CREDITOS.txt</code> trong mỗi gói nêu rõ nguồn gốc của từng âm thanh và âm thanh nào là nguyên bản.</li>
 </ul>
 <h3>Tự tạo gói âm thanh của riêng bạn</h3>
 <ol>
@@ -132,15 +132,15 @@ li { margin-bottom: .3em; }
 <ol>
 <li>Định hướng và GPS: 19 âm thanh.</li>
 <li>Âm thanh các địa điểm: 37 âm thanh.</li>
-<li>Di chuyển đi bộ và bơi lội: 20 âm thanh.</li>
-<li>Phương tiện và lái xe: 20 âm thanh.</li>
+<li>Di chuyển đi bộ và bơi lội: 23 âm thanh.</li>
+<li>Phương tiện và lái xe: 24 âm thanh.</li>
 <li>Hỏng hóc, xưởng sửa chữa, xăng xe và cướp trộm phương tiện: 10 âm thanh.</li>
 <li>Thuyền bè, trực thăng, tàu hỏa, tàu điện và máy bay: 24 âm thanh.</li>
 <li>Độ xe, nhảy dốc, nhảy dù và lặn: 21 âm thanh.</li>
 <li>Vũ khí, tiếng nổ của từng loại: 14 âm thanh.</li>
 <li>Giao chiến, ngắm bắn và vết thương: 20 âm thanh.</li>
 <li>Cảnh sát và cấp cứu khẩn cấp: 16 âm thanh.</li>
-<li>Người đi đường và động vật: 10 âm thanh.</li>
+<li>Người đi đường và động vật: 11 âm thanh.</li>
 <li>Nhà cửa, nấu nướng và ăn uống: 8 âm thanh.</li>
 <li>Cửa hàng, tiền bạc và vật phẩm: 10 âm thanh.</li>
 <li>Menu, điện thoại và thông báo trong game: 17 âm thanh.</li>
@@ -148,7 +148,7 @@ li { margin-bottom: .3em; }
 <li>Địa bàn và băng đảng: 5 âm thanh.</li>
 <li>Chơi trực tuyến và nhập vai: 7 âm thanh.</li>
 <li>Câu cá, sòng bạc và trò chơi: 34 âm thanh.</li>
-<li>Môi trường và thời tiết: 20 âm thanh.</li>
+<li>Môi trường và thời tiết: 26 âm thanh.</li>
 <li>Quan hệ lãng mạn, chỉ có ở nội dung người lớn: 9 âm thanh.</li>
 <li>Chất kích thích và buôn hàng cấm, chỉ có ở nội dung người lớn: 13 âm thanh.</li>
 </ol>
@@ -217,7 +217,7 @@ li { margin-bottom: .3em; }
 <li><code>lugar_comisaria</code>: Đồn cảnh sát. Bạn đang ở cạnh đồn cảnh sát: tiếng bộ đàm cảnh sát rè rè. Phát lặp lại liên tục. Thời lượng 3.00 giây.</li>
 </ul>
 <h3>Di chuyển đi bộ và bơi lội</h3>
-<p>20 âm thanh. Có hai biến thể tiếng bước chân cho mỗi bề mặt địa hình, luân phiên chân trái và chân phải. Độ dài phải dưới 1/4 giây.</p>
+<p>23 âm thanh. Có hai biến thể tiếng bước chân cho mỗi bề mặt địa hình, luân phiên chân trái và chân phải. Độ dài phải dưới 1/4 giây.</p>
 <ul>
 <li><code>paso_calzada1</code>: Bước chân dưới lòng đường, chân phải. Bạn đang đi bộ dưới lòng đường nhựa, nơi xe cộ qua lại. Thời lượng 0.10 giây.</li>
 <li><code>paso_calzada0</code>: Bước chân dưới lòng đường, chân trái. Bạn đang đi bộ dưới lòng đường nhựa: hãy cẩn thận xe cộ. Thời lượng 0.10 giây.</li>
@@ -238,19 +238,26 @@ li { margin-bottom: .3em; }
 <li><code>brazada</code>: Sải tay bơi. Âm thanh phát ra theo từng sải tay bạn bơi. Thời lượng 0.45 giây.</li>
 <li><code>salpicadura</code>: Tiếng tõm rơi xuống nước. Ai đó hoặc thứ gì đó rơi xuống nước: bạn, xe cộ hoặc thứ bạn vứt xuống biển. Thời lượng 0.90 giây.</li>
 <li><code>choque_pared</code>: Va chạm vào tường. Bạn đã va đầu vào tường khi cố bước tiếp. Thời lượng 0.12 giây.</li>
+<li><code>suela_dura</code>: Đế cứng. Đi kèm bước chân khi bạn mang giày tây, giày lười, giày cao gót, bốt cổ ngắn hoặc guốc: tiếng gót lách cách khô gọn. Thời lượng 0.03 giây.</li>
+<li><code>suela_blanda</code>: Đế mềm. Đi kèm bước chân khi bạn mang giày thể thao, xăng-đan hoặc dép tông: tiếng cao su sột soạt nhẹ. Thời lượng 0.09 giây.</li>
+<li><code>suela_bota</code>: Đế ủng. Đi kèm bước chân khi bạn mang ủng hoặc bốt: một tiếng thịch trầm và nặng. Thời lượng 0.07 giây.</li>
 <li><code>levantarse</code>: Đứng dậy. Bạn đứng dậy sau khi ngồi xổm. Thời lượng 0.25 giây.</li>
 </ul>
 <h3>Phương tiện và lái xe</h3>
-<p>20 âm thanh. Âm thanh động cơ được phát lặp lại liên tục và trò chơi sẽ tăng cao độ theo tốc độ di chuyển. Thu âm tiếng nổ cầm chừng của động cơ ở vòng tua ổn định.</p>
+<p>24 âm thanh. Âm thanh động cơ được phát lặp lại liên tục và trò chơi sẽ tăng cao độ theo tốc độ di chuyển. Thu âm tiếng nổ cầm chừng của động cơ ở vòng tua ổn định.</p>
 <ul>
 <li><code>claxon_bici</code>: Chuông xe đạp. Tiếng chuông xe đạp. Thời lượng 0.54 giây.</li>
 <li><code>claxon</code>: Còi xe hơi. Bạn bấm còi xe, hoặc tài xế khác bấm còi với bạn. Tài xế riêng của bạn sẽ bấm hai tiếng khi đến nơi, và thợ sửa xe bấm khi giao xe cho bạn. Thời lượng 0.45 giây.</li>
 <li><code>claxon_camion</code>: Còi xe tải. Còi hơi của xe tải hoặc xe buýt. Thời lượng 0.70 giây.</li>
 <li><code>puerta_coche</code>: Cửa xe. Bạn bước lên xe hoặc xuống xe. Thời lượng 0.18 giây.</li>
+<li><code>suspension</code>: Giảm xóc. Khi chạy nhanh, bánh xe đi từ mặt đường này sang mặt đường khác và hệ thống giảm xóc rung lên. Đây không phải gờ vỉa hè: âm đó báo bạn đang ra khỏi lòng đường. Thời lượng 0.34 giây.</li>
 <li><code>arranque</code>: Khởi động động cơ. Bạn nổ máy khởi động xe. Thời lượng 0.90 giây.</li>
 <li><code>rodadura</code>: Lốp xe miết trên đường nhựa. Tiếng lốp xe của bạn. Bạn chạy càng nhanh thì tiếng càng to. Phát lặp lại liên tục. Thời lượng 1.44 giây.</li>
 <li><code>claxon_helados</code>: Nhạc hiệu xe bán kem. Chiếc xe bán kem phát điệu nhạc vui nhộn đặc trưng thay vì bấm còi xe. Thời lượng 1.47 giây.</li>
+<li><code>marcha</code>: Sang số. Xe của bạn sang số khi tăng tốc hoặc giảm tốc: tiếng cần số khựng lại. Thời lượng 0.26 giây.</li>
 <li><code>motor_apagar</code>: Tắt máy. Bạn vặn chìa khóa và động cơ giảm vòng tua cho đến khi dừng: bạn đã tắt máy bằng Shift E. Phát lặp lại liên tục. Thời lượng 1.29 giây.</li>
+<li><code>cinturon_quitar</code>: Tháo dây an toàn. Người đi cùng tháo dây an toàn trước khi xuống xe: nút bấm, tiếng tách và dây cuộn lại. Thời lượng 0.85 giây.</li>
+<li><code>cinturon_abrochar</code>: Thắt dây an toàn. Người đi cùng lên xe với bạn và thắt dây an toàn: tiếng dây kéo và tiếng tách của khóa, từ ghế của người đó. Thời lượng 0.55 giây.</li>
 <li><code>frenazo</code>: Tiếng phanh gấp. Một chiếc xe phanh gấp hoặc rê bánh trượt dài. Thời lượng 0.90 giây.</li>
 <li><code>motor_tractor</code>: Tiếng động cơ máy kéo. Tiếng động cơ máy kéo, chậm chạp và phì phò từng nhịp. Phát lặp lại liên tục. Thời lượng 1.00 giây.</li>
 <li><code>motor_coche</code>: Tiếng động cơ ô tô. Tiếng động cơ ô tô. Cao độ tăng dần theo tốc độ xe. Phát lặp lại liên tục. Thời lượng 1.00 giây.</li>
@@ -394,7 +401,7 @@ li { margin-bottom: .3em; }
 <li><code>redada</code>: Đột kích. Cảnh sát đã ập vào một trong những phi vụ làm ăn phạm pháp của bạn: tiếng búa phá cửa và tiếng còi hú. Thời lượng 1.90 giây.</li>
 </ul>
 <h3>Người đi đường và động vật</h3>
-<p>10 âm thanh. Tiếng thì thầm không rõ lời, tiếng bước chân người qua lại và tiếng chó.</p>
+<p>11 âm thanh. Tiếng thì thầm không rõ lời, tiếng bước chân người qua lại và tiếng chó.</p>
 <ul>
 <li><code>evento</code>: Biến cố đường phố. Có chuyện gì đó đang xảy ra gần đây: một vụ cướp, đám côn đồ lảng vảng hoặc một chiếc cặp bị rơi. Giúp hay không là tùy bạn. Thời lượng 0.74 giây.</li>
 <li><code>paso_npc</code>: Bước chân của người khác. Có người đang đi bộ gần bạn. Thời lượng 0.08 giây.</li>
@@ -402,6 +409,7 @@ li { margin-bottom: .3em; }
 <li><code>mordisco</code>: Cú cắn của chó nghiệp vụ. Một con chó nghiệp vụ đuổi kịp bạn: một tiếng gầm gừ và một cú cắn. Nó làm bạn chậm lại, hoặc vật bạn xuống đất trong giây lát. Thời lượng 0.70 giây.</li>
 <li><code>panico</code>: Hoảng loạn trên phố. Nhiều người la hét và bỏ chạy cùng lúc: một vụ đấu súng, một vụ nổ hoặc một vụ đâm xe đã gây hoảng loạn quanh bạn. Thời lượng 2.20 giây.</li>
 <li><code>ladrido</code>: Tiếng chó sủa. Tiếng chó sủa. Nếu là chó của bạn, nó đang cảnh báo kẻ địch ở gần hoặc vừa đánh hơi thấy thứ gì đó. Thời lượng 1.00 giây.</li>
+<li><code>risa</code>: Tiếng cười. Có người cười trong đám đông gần bạn. Thời lượng 0.85 giây.</li>
 <li><code>grito</code>: Tiếng hét. Một tiếng hét: của bạn để dọa đuổi đám đông, hoặc của kẻ địch phát hiện ra bạn và báo động cho đồng bọn. Thời lượng 0.75 giây.</li>
 <li><code>grito_mujer</code>: Tiếng hét hoảng sợ của một người phụ nữ. Một người phụ nữ hét lên kinh hãi rồi cắm đầu bỏ chạy. Thời lượng 0.72 giây.</li>
 <li><code>grito_hombre</code>: Tiếng hét hoảng sợ của một người đàn ông. Một người đàn ông thét lên kinh hãi rồi cắm đầu bỏ chạy. Thời lượng 0.63 giây.</li>
@@ -533,7 +541,7 @@ li { margin-bottom: .3em; }
 <li><code>punteria_centro</code>: Độ chính xác, khi ngắm chuẩn. Tiếng gõ kép: bạn đang ngắm đúng, hoặc thanh lực quét qua đúng điểm. Nhấn Enter. Thời lượng 0.14 giây.</li>
 </ul>
 <h3>Môi trường và thời tiết</h3>
-<p>20 âm thanh. Các đoạn âm thanh lặp nền dài phát ở từng khu phố, khi trời mưa và ban đêm, cùng các âm thanh riêng lẻ thỉnh thoảng vang lên xung quanh.</p>
+<p>26 âm thanh. Các đoạn âm thanh lặp nền dài phát ở từng khu phố, khi trời mưa và ban đêm, cùng các âm thanh riêng lẻ thỉnh thoảng vang lên xung quanh.</p>
 <ul>
 <li><code>amb_playa</code>: Âm thanh môi trường bãi biển. Bạn đang ở bãi biển: tiếng sóng vỗ rì rào. Phát lặp lại liên tục. Thời lượng 8.70 giây.</li>
 <li><code>amb_noche</code>: Âm thanh môi trường ban đêm. Trời về đêm: tiếng dế kêu rả rích. Phát lặp lại liên tục. Thời lượng 5.80 giây.</li>
@@ -550,10 +558,16 @@ li { margin-bottom: .3em; }
 <li><code>amb_pabellon</code>: Không khí nhà thi đấu. Bạn đang ở nhà thi đấu của phòng tập: khán giả rì rầm dưới mái nhà cao và thỉnh thoảng hò reo. Phát lặp lại liên tục. Thời lượng 7.60 giây.</li>
 <li><code>gaviota</code>: Mòng biển. Tiếng mòng biển, trên bãi biển và ngoài bến cảng. Thời lượng 2.00 giây.</li>
 <li><code>lluvia</code>: Mưa. Trời đang mưa: mặt đường trơn trượt hơn và thính giác bị giảm sút. Phát lặp lại liên tục. Thời lượng 4.70 giây.</li>
+<li><code>lluvia_charco</code>: Mưa rơi xuống vũng nước. Một lớp âm nhỏ trên tiếng mưa: mưa rơi trên đất, cỏ hoặc cát và đọng thành vũng. Phát lặp lại liên tục. Thời lượng 3.70 giây.</li>
+<li><code>lluvia_chapa</code>: Mưa trên mái nhà. Bạn đang ở trong một quán và bên ngoài trời mưa: những giọt mưa gõ lên mái nhà. Phát lặp lại liên tục. Thời lượng 3.70 giây.</li>
+<li><code>lluvia_suelo</code>: Mưa trên mặt đường nhựa. Một lớp âm nhỏ trên tiếng mưa: mưa rơi trên lòng đường, vỉa hè hoặc quảng trường. Phát lặp lại liên tục. Thời lượng 3.70 giây.</li>
+<li><code>lluvia_cabina</code>: Mưa trên nóc xe. Bạn đang ở trong một chiếc xe kín và trời mưa: những giọt mưa gõ dồn trên nóc xe. Phát lặp lại liên tục. Thời lượng 3.70 giây.</li>
+<li><code>musica_local</code>: Nhạc từ một quán. Bạn đi ngang cửa một vũ trường hoặc câu lạc bộ đang mở: nghe thấy tiếng nhạc, càng đến gần càng rõ. Đây không phải tín hiệu của địa điểm. Phát lặp lại liên tục. Thời lượng 4.94 giây.</li>
 <li><code>trueno</code>: Sấm sét. Tiếng sấm sét khi trời mưa. Thời lượng 3.50 giây.</li>
 <li><code>martillo</code>: Tiếng búa đập tại công trường. Công trường thi công từ đằng xa, ở bến cảng và trong các khu công nghiệp. Thời lượng 1.20 giây.</li>
 <li><code>sirena_lejana</code>: Tiếng còi hú từ xa. Tiếng còi hú xa xăm làm nền: họ không nhắm vào bạn đâu. Thời lượng 2.00 giây.</li>
 <li><code>claxon_lejano</code>: Tiếng còi xe từ xa. Tiếng còi xe xa xa của môi trường xung quanh: không phải bấm vào bạn. Thời lượng 0.45 giây.</li>
+<li><code>charla</code>: Tiếng trò chuyện trong quán. Bạn đi ngang cửa một quán bar, nhà hàng hoặc sòng bạc đang mở: nghe thấy tiếng người bên trong. Phát lặp lại liên tục. Thời lượng 5.80 giây.</li>
 <li><code>multitud</code>: Tiếng đám đông xì xào náo nhiệt. Có rất đông người xung quanh. Phát lặp lại liên tục. Thời lượng 5.70 giây.</li>
 </ul>
 <h3>Quan hệ lãng mạn, chỉ có ở nội dung người lớn</h3>

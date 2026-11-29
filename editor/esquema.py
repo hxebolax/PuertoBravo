@@ -443,6 +443,8 @@ ESQUEMAS = {
         c("precio", tr("Precio"), "entero", req=True, minimo=0),
         c("estilo", tr("Estilo"), "texto", tr("El identificador de uno de los estilos de El vestuario. Si es el mismo que el de la ropa que llevas, vas conjuntado, y en una cita se nota algo más.")),
         c("animo", tr("Ánimo que da estrenarlo"), "entero", minimo=0, maximo=30, defecto=1),
+        c("suela", tr("Suela"), "opcion", tr("Cómo suena al andar: una capa que acompaña a cada paso. Sin valor, blanda."),
+          ops=(("blanda", tr("Blanda, de goma")), ("dura", tr("Dura, de tacón o de cuero")), ("bota", tr("De bota, grave y pesada")))),
         c("desc", tr("Descripción"), "largo", tr("La dice F1 en la tienda."))]},
     "ajuste_vestuario": {"titulo": tr("El vestuario: estilo y citas"), "resumen": lambda d: tr('Ir con su estilo a una cita: {get} de afinidad más').format(get=(d.get('cita_estilo_afinidad', 2))), "campos": [
         c("id", tr("Identificador"), req=True, defecto="general", ayuda=tr("Déjalo en general: solo se usa el primero.")),

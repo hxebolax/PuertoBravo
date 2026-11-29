@@ -57,6 +57,25 @@ def test_varias_misiones_en_un_sitio_se_elige_cual_y_la_marcada_empieza_sola(rob
 
 
 # ============================================================ el paseo con tu acompañante (issue 29)
+def test_pasos_del_acompanante_siguen_su_posicion_y_su_ritmo(robot, monkeypatch):
+    p, _, a = _paseo(robot)
+    x, y = p.pos()
+    pasos = []
+    monkeypatch.setattr(p, "son", lambda sonido, **kw: pasos.append((sonido, kw["xy"], kw["tono"])))
+    a["x"] = x + 20
+    sistemas.paso_acompanante(p, .03)
+    rapido = a["t_paso"]
+    # un solo sonido por paso, el de los demás, desde donde está: nunca dos pasos a la vez ni los tuyos
+    assert pasos == [("paso_npc", (a["x"], a["y"]), pasos[0][2])]
+    a.update(x=x + 5, t_paso=0)
+    sistemas.paso_acompanante(p, .03)
+    assert pasos[1][:2] == ("paso_npc", (a["x"], a["y"])) and pasos[1][2] == pasos[0][2]     # su tono es siempre el suyo
+    assert a["t_paso"] > rapido                                                                # cerca, el paso se calma
+    a.update(x=x, y=y, t_paso=0)
+    sistemas.paso_acompanante(p, .03)
+    assert len(pasos) == 2                                                                     # quieto, no suena
+
+
 def test_el_acompanante_no_se_baja_del_coche_en_marcha(robot):
     p, pers, a = _paseo(robot)
     x, y = p.pos()
@@ -70,6 +89,46 @@ def test_el_acompanante_no_se_baja_del_coche_en_marcha(robot):
     v.vel = 0.0
     sistemas.paso_acompanante(p, 0.03)
     assert p.acompanante is None and "Se ha hecho tarde" in robot.dicho()
+
+
+def test_el_acompanante_sube_por_su_puerta_y_se_abrocha(robot, monkeypatch):
+    import math
+    p, _, a = _paseo(robot)
+    x, y = p.pos()
+    oidos = []
+    monkeypatch.setattr(p, "son_puerta", lambda v, xy=None: oidos.append(("puerta", xy)))
+    monkeypatch.setattr(p, "son", lambda sonido, xy=None, **kw: oidos.append((sonido, xy)))
+    coche = next(m for m in p.datos["vehiculos"] if not m.get("barco") and not m.get("vuela")
+                 and m.get("motor") not in ("motor_moto", "motor_bici"))
+    v = p.crear_vehiculo(coche["id"], x, y, 0, None)
+    v.rumbo = 0.0
+    p.j.veh = v
+
+    def avanzar(segundos):
+        for _ in range(int(segundos / .05)):
+            p.t += .05
+            sistemas.paso_acompanante(p, .05)
+
+    sistemas.paso_acompanante(p, .05)
+    assert oidos == []                                          # su puerta, un poco después de la tuya
+    avanzar(2.0)
+    assert [o[0] for o in oidos] == ["puerta", "cinturon_abrochar"]
+    lado = oidos[0][1]
+    assert lado[0] > v.x and math.isclose(lado[1], v.y, abs_tol=1e-6)   # rumbo norte: a tu derecha
+    assert oidos[1][1] == lado
+    oidos.clear()
+    p.j.veh = None
+    avanzar(1.0)
+    assert [o[0] for o in oidos] == ["cinturon_quitar", "puerta"]
+    # en moto no hay cinturón: solo su lado al subir y al bajar
+    moto = next((m for m in p.datos["vehiculos"] if m.get("motor") == "motor_moto"), None)
+    if moto:
+        oidos.clear()
+        p.j.veh = p.crear_vehiculo(moto["id"], x, y, 0, None)
+        avanzar(2.0)
+        p.j.veh = None
+        avanzar(1.0)
+        assert [o[0] for o in oidos] == ["puerta", "puerta"]
 
 
 @pytest.mark.parametrize("tipo,empieza,clave", [("bar", "Invitar a", "invitado"), ("loteria", "Regalarle un décimo", "decimo")])

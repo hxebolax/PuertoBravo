@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Onde está tudo</h2>
 <ul>
 <li><code>data\sonidos</code>: todos os efeitos sonoros, espalhados em subpastas.</li>
-<li><code>data\sonidos\por_defecto</code>: os sons padrão, um arquivo por som. Existem arquivos 350. Se algum estiver faltando ou você o excluir, o jogo o criará novamente.</li>
+<li><code>data\sonidos\por_defecto</code>: os sons padrão, um arquivo por som. Existem arquivos 364. Se algum estiver faltando ou você o excluir, o jogo o criará novamente.</li>
 <li><code>data\radio</code>: a música das estações de rádio, um arquivo por estação.</li>
 <li><code>data\radio\mi_musica</code>: sua própria estação. Copie aqui as músicas que você deseja.</li>
 <li><code>data\musica</code>: a música ambiente, com uma pasta por situação e diversas peças em cada.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Cada gravação tem um volume diferente. Para que isso não prejudique o equilíbrio do jogo, ao carregar um som que você alterou o jogo o coloca no mesmo nível que o original tinha: mede o trecho mais alto do seu arquivo, compara-o com o som original e aumenta ou diminui conforme necessário, sem deixá-lo cortar. Dessa forma, alguns passos não podem ser mais altos que um tiro ou um sinal sonoro inaudível. Você pode desligar isso em Opções, Som e música, equilibrando o volume dos sons alterados.</p>
 <p>Se um som específico ainda parecer alto ou baixo para você, vá para Opções, Som e música, Ajuste o volume de cada som. Eles estão todos lá, nos mesmos grupos da lista no final deste documento: Enter reproduz e as setas esquerda e direita diminuem ou aumentam, de 30 a 200 por cento. A busca por um som o encontra por uma palavra de seu nome, sem precisar saber em qual grupo ele está. O menu diz quantos sons você alterou, no total e em cada grupo, e permite retornar um único, um grupo inteiro ou todos eles ao volume padrão. A configuração é salva com suas opções e atende pelo nome do arquivo, para que não seja perdida quando você atualizar o jogo.</p>
 <h3>Ouvir qualquer som dentro do jogo</h3>
-<p>No menu principal e no menu de pausa, Aprender os sons tem os sons 350 do jogo: primeiro o grupo O mais importante, depois Procurar um som e depois todos eles, nos mesmos grupos da lista no final deste documento e na mesma ordem. Entre em um grupo e pressione Enter em um som: o jogo diz como se chama e o que significa, e joga sozinho, com o pack que você escolheu. Com Procurar um som você digita uma palavra, por exemplo sirene, e obtém todas as que a possuem no nome ou na explicação. É útil verificar como ficou uma de suas gravações sem precisar acionar o som durante a reprodução.</p>
+<p>No menu principal e no menu de pausa, Aprender os sons tem os sons 364 do jogo: primeiro o grupo O mais importante, depois Procurar um som e depois todos eles, nos mesmos grupos da lista no final deste documento e na mesma ordem. Entre em um grupo e pressione Enter em um som: o jogo diz como se chama e o que significa, e joga sozinho, com o pack que você escolheu. Com Procurar um som você digita uma palavra, por exemplo sirene, e obtém todas as que a possuem no nome ou na explicação. É útil verificar como ficou uma de suas gravações sem precisar acionar o som durante a reprodução.</p>
 
 <h2>3. Pacotes de som</h2>
 <p>Um pacote é uma pasta com arquivos com o mesmo nome dos sons do jogo. Os pacotes vão dentro de <code>data\sonidos</code>, cada um em sua subpasta, ao lado de <code>por_defecto</code>, e você os escolhe dentro do jogo em Opções, Som e música, Pacote de sons, com as setas esquerda e direita. A mudança é ouvida imediatamente e não afeta seus arquivos em <code>data\sonidos\por_defecto</code>: para voltar, escolha «default».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>O volume de cada som do pacote é igual ao original, conforme explicado acima.</li>
 <li>Os pacotes que acompanham o jogo trazem exatamente os mesmos arquivos do <code>por_defecto</code>, com os mesmos nomes: nem um a mais e nem um a menos. Suas gravações são de domínio público (licença CC0) e vêm de kenney.nl, opengameart.org, freesound.org e bigsoundbank.com.</li>
 <li>Os tons dos canais interpretação de personagem (<code>chat_personaje</code>, <code>chat_fuera</code> e <code>chat_accion</code>) e o de espera pelo servidor (<code>espera_servidor</code>) são os padrões em cada pack, propositalmente: são um código de tons e isso ajuda se eles soarem sempre iguais.</li>
-<li>Os pacotes instalados como padrão são «Alternativo», com sons 350, «Envolvente», com sons 350, «Realista», com sons 350, «Retrô», com sons 350. Cada um traz todos os sons do jogo: substituem por gravações de domínio público tudo o que não é orientação, e mantêm o original para os sons de orientação: balizas, tons, semáforos, radar, localizadores e sons de lugares. O arquivo <code>CREDITOS.txt</code> de cada pacote diz de onde vem cada som e quais são originais.</li>
+<li>Os pacotes instalados como padrão são «Alternativo», com sons 364, «Envolvente», com sons 364, «Realista», com sons 364, «Retrô», com sons 364. Cada um traz todos os sons do jogo: substituem por gravações de domínio público tudo o que não é orientação, e mantêm o original para os sons de orientação: balizas, tons, semáforos, radar, localizadores e sons de lugares. O arquivo <code>CREDITOS.txt</code> de cada pacote diz de onde vem cada som e quais são originais.</li>
 </ul>
 <h3>Fazendo seu próprio pacote</h3>
 <ol>
@@ -132,15 +132,15 @@ li { margin-bottom: .3em; }
 <ol>
 <li>Orientação e GPS: 19 sons.</li>
 <li>Sons de lugares: 37 sons.</li>
-<li>Movendo-se a pé e nadando: 20 sons.</li>
-<li>Veículos e condução: 20 sons.</li>
+<li>Movendo-se a pé e nadando: 23 sons.</li>
+<li>Veículos e condução: 24 sons.</li>
 <li>Avarias, oficina, gás e roubo de veículos: 10 sons.</li>
 <li>Barcos, helicópteros, trem, bonde e avião: 24 sons.</li>
 <li>Tunagem, saltos, paraquedas e mergulho: 21 sons.</li>
 <li>Armas, o tiro de cada uma: 14 sons.</li>
 <li>Combate, mira e ferimentos: 20 sons.</li>
 <li>Polícia e serviços de emergência: 16 sons.</li>
-<li>Pessoas na rua e animais: 10 sons.</li>
+<li>Pessoas na rua e animais: 11 sons.</li>
 <li>Casa, cozinha e comida: 8 sons.</li>
 <li>Lojas, dinheiro e itens: 10 sons.</li>
 <li>Menus, telefone e alertas de jogos: 17 sons.</li>
@@ -148,7 +148,7 @@ li { margin-bottom: .3em; }
 <li>Territórios e gangues: 5 sons.</li>
 <li>Jogo on-line e interpretação de personagem: 7 sons.</li>
 <li>Pesca, cassino e jogos: 34 sons.</li>
-<li>Ambiente e clima: 20 sons.</li>
+<li>Ambiente e clima: 26 sons.</li>
 <li>Relacionamentos, apenas com conteúdo adulto: 9 sons.</li>
 <li>Substâncias e tráfico, apenas com conteúdo adulto: 13 sons.</li>
 </ol>
@@ -217,7 +217,7 @@ li { margin-bottom: .3em; }
 <li><code>lugar_salida</code>: Saída da estrada. Você está próximo a uma saída da cidade: carros passando rapidamente. Este é o caminho para outra cidade. Ele toca em loop. Dura 3.00 segundos.</li>
 </ul>
 <h3>Movendo-se a pé e nadando</h3>
-<p>20 sons. Existem duas variantes de passos para cada superfície, alternando pé esquerdo e pé direito. Eles devem durar menos de um quarto de segundo.</p>
+<p>23 sons. Existem duas variantes de passos para cada superfície, alternando pé esquerdo e pé direito. Eles devem durar menos de um quarto de segundo.</p>
 <ul>
 <li><code>agacharse</code>: Agachar. Você se agacha: faz menos barulho e é mais difícil de ver. Dura 0.25 segundos.</li>
 <li><code>choque_pared</code>: Bater em uma parede. Você tentou bater em uma parede. Dura 0.12 segundos.</li>
@@ -238,13 +238,17 @@ li { margin-bottom: .3em; }
 <li><code>paso_via1</code>: Passos nos trilhos, pé direito. Você ainda está nos trilhos do bonde ou do trem: saia deles. Dura 0.20 segundos.</li>
 <li><code>paso_via0</code>: Passos nos trilhos, pé esquerdo. Você está no meio dos trilhos do bonde ou do trem: um tilintar metálico vindo do trilho, com cascalho embaixo. Dura 0.20 segundos.</li>
 <li><code>salpicadura</code>: Respingo. Alguém ou alguma coisa cai na água: você, um veículo ou o que você joga no mar. Dura 0.90 segundos.</li>
+<li><code>suela_bota</code>: Sola de bota. Acompanha seus passos quando você usa botas: um baque grave e pesado. Dura 0.07 segundos.</li>
+<li><code>suela_dura</code>: Sola dura. Acompanha seus passos quando você usa sapatos sociais, mocassins, salto alto, botinas ou tamancos: um toque seco de salto. Dura 0.03 segundos.</li>
+<li><code>suela_blanda</code>: Sola macia. Acompanha seus passos quando você usa tênis, sandálias ou chinelos: um roçar suave de borracha. Dura 0.09 segundos.</li>
 <li><code>bajo_agua</code>: Subaquático. Você está mergulhando: um estrondo abafado com bolhas. Ele toca em loop. Dura 3.00 segundos.</li>
 </ul>
 <h3>Veículos e condução</h3>
-<p>20 sons. Os motores funcionam em loop e o jogo aumenta o tom com velocidade. Registre o motor em marcha lenta, em rpm constante.</p>
+<p>24 sons. Os motores funcionam em loop e o jogo aumenta o tom com velocidade. Registre o motor em marcha lenta, em rpm constante.</p>
 <ul>
 <li><code>choque</code>: Acidente grave. Uma pancada forte com o veículo: ele sofre danos. Dura 0.60 segundos.</li>
 <li><code>choque_leve</code>: Acidente leve. Um arranhão ou um leve impacto no veículo. Dura 0.30 segundos.</li>
+<li><code>cinturon_abrochar</code>: Afivelar o cinto. Quem está com você entra no carro e afivela o cinto: a fita e o clique da fivela, do assento dessa pessoa. Dura 0.55 segundos.</li>
 <li><code>motor_bici</code>: Bicicleta. Você está andando de bicicleta: o clique da corrente. Ele toca em loop. Dura 1.00 segundos.</li>
 <li><code>claxon_camion</code>: Caminhão buzina. O buzina de um caminhão ou ônibus. Dura 0.70 segundos.</li>
 <li><code>claxon_bici</code>: Campainha de bicicleta. Uma campainha de bicicleta. Dura 0.54 segundos.</li>
@@ -263,6 +267,9 @@ li { margin-bottom: .3em; }
 <li><code>rodadura</code>: Pneus no asfalto. O barulho dos pneus do seu veículo. Quanto mais rápido você vai, mais alto fica. Ele toca em loop. Dura 1.44 segundos.</li>
 <li><code>puerta_coche</code>: Porta do veículo. Você entra ou sai de um veículo. Dura 0.18 segundos.</li>
 <li><code>intermitente</code>: Seta do veículo. Você pediu para virar no próximo cruzamento. Soa até você virar. Ele toca em loop. Dura 0.80 segundos.</li>
+<li><code>cinturon_quitar</code>: Soltar o cinto. Quem está com você solta o cinto antes de descer: o botão, o clique e a fita que se recolhe. Dura 0.85 segundos.</li>
+<li><code>suspension</code>: Suspensão. Em boa velocidade, as rodas passam de um piso para outro e as molas sentem. Não é o meio-fio: esse avisa que você está saindo da pista. Dura 0.34 segundos.</li>
+<li><code>marcha</code>: Troca de marcha. Seu veículo troca de marcha ao acelerar ou frear: o estalo da alavanca. Dura 0.26 segundos.</li>
 </ul>
 <h3>Avarias, oficina, gás e roubo de veículos</h3>
 <p>10 sons. O que acontece com um veículo quando você simplesmente não o está dirigindo.</p>
@@ -337,8 +344,8 @@ li { margin-bottom: .3em; }
 <li><code>lanzar</code>: Lançamento. Alguém atira uma granada ou um coquetel molotov, ou dispara uma besta. Dura 0.30 segundos.</li>
 <li><code>disparo_escopeta</code>: Tiro de espingarda. Alguém dispara uma espingarda: um grande estrondo. Dura 0.70 segundos.</li>
 <li><code>disparo_corredera</code>: Tiro de espingarda com ação de bombeamento. Um estrondo profundo e, logo atrás, o deslizamento. Dura 1.10 segundos.</li>
-<li><code>disparo_pistola</code>: Tiro de pistola. Alguém dispara uma pistola. Dura 0.35 segundos.</li>
 <li><code>disparo_rafaga</code>: Tiro de pistola. Um tiro seco, muito curto, com repetição muito rápida. Dura 0.16 segundos.</li>
+<li><code>disparo_pistola</code>: Tiro de pistola. Alguém dispara uma pistola. Dura 0.35 segundos.</li>
 <li><code>disparo_silenciado</code>: Tiro de pistola silenciado. Um tiro abafado: quase ninguém ao redor ouve. Dura 0.12 segundos.</li>
 <li><code>disparo_revolver</code>: Tiro de revólver. Alguém dispara um revólver: mais profundo e mais forte que a pistola. Dura 0.50 segundos.</li>
 <li><code>disparo_rifle</code>: Tiro de rifle. Alguém dispara um rifle de precisão ou uma carabina: seco e com eco. Dura 0.80 segundos.</li>
@@ -394,7 +401,7 @@ li { margin-bottom: .3em; }
 <li><code>sirena</code>: Sirene de polícia. Um carro patrulha vindo atrás de você ou um caminhão de bombeiros. Ele toca em loop. Dura 2.00 segundos.</li>
 </ul>
 <h3>Pessoas na rua e animais</h3>
-<p>10 sons. Vozes sem palavras, passos alheios e o cachorro.</p>
+<p>11 sons. Vozes sem palavras, passos alheios e o cachorro.</p>
 <ul>
 <li><code>evento</code>: Evento de rua. Algo está acontecendo nas proximidades: um assalto, alguns membros da gangue ou uma pasta perdida. Ajudar é opcional. Dura 0.74 segundos.</li>
 <li><code>grito</code>: Grito. Um grito: o seu para assustar as pessoas ou um inimigo que o viu e alertou seus amigos. Dura 0.75 segundos.</li>
@@ -406,6 +413,7 @@ li { margin-bottom: .3em; }
 <li><code>perro_olfatea</code>: O cachorro fareja. Seu cachorro fareja o item mais próximo. Dura 0.36 segundos.</li>
 <li><code>paso_npc</code>: Os passos de outra pessoa. Alguém está andando perto de você. Dura 0.08 segundos.</li>
 <li><code>panico</code>: Pânico na rua. Muita gente grita e foge ao mesmo tempo: um tiroteio, uma explosão ou um atropelamento espalhou o pânico ao seu redor. Dura 2.20 segundos.</li>
+<li><code>risa</code>: Risada. Alguém ri entre as pessoas perto de você. Dura 0.85 segundos.</li>
 </ul>
 <h3>Casa, cozinha e comida</h3>
 <p>8 sons. Comer, beber, cozinhar em casa e alguém bater à porta.</p>
@@ -533,7 +541,7 @@ li { margin-bottom: .3em; }
 <li><code>tenis_bote</code>: Tênis, quique. A bola quica no seu lado da quadra, pelo lado por onde chega: rebata logo depois. Dura 0.12 segundos.</li>
 </ul>
 <h3>Ambiente e clima</h3>
-<p>20 sons. Longos loops que tocam ao fundo em cada bairro, com chuva e à noite, e sons únicos que aparecem de vez em quando ao seu redor.</p>
+<p>26 sons. Longos loops que tocam ao fundo em cada bairro, com chuva e à noite, e sons únicos que aparecem de vez em quando ao seu redor.</p>
 <ul>
 <li><code>amb_campo</code>: Ambiente campestre. Você está no campo: pássaros e sinos. Ele toca em loop. Dura 9.70 segundos.</li>
 <li><code>amb_mar</code>: Ambiente de mar aberto. Você está no mar, longe da costa. Ele toca em loop. Dura 9.70 segundos.</li>
@@ -548,9 +556,15 @@ li { margin-bottom: .3em; }
 <li><code>amb_ciudad</code>: Ambiente urbano. Você está no centro da cidade: trânsito distante. Ele toca em loop. Dura 7.70 segundos.</li>
 <li><code>claxon_lejano</code>: Buzina distante. Uma buzina de carro distante, como ambiente: não é para você. Dura 0.45 segundos.</li>
 <li><code>lluvia</code>: Chuva. Está chovendo: o chão está mais escorregadio e você ouve menos. Ele toca em loop. Dura 4.70 segundos.</li>
+<li><code>lluvia_charco</code>: Chuva nas poças. Uma camada suave sobre a chuva: chove na terra, na grama ou na areia e se formam poças. Ele toca em loop. Dura 3.70 segundos.</li>
+<li><code>lluvia_suelo</code>: Chuva no asfalto. Uma camada suave sobre a chuva: chove na pista, na calçada ou numa praça. Ele toca em loop. Dura 3.70 segundos.</li>
+<li><code>lluvia_chapa</code>: Chuva no telhado. Você está dentro de um estabelecimento e lá fora chove: as gotas batem no telhado. Ele toca em loop. Dura 3.70 segundos.</li>
+<li><code>lluvia_cabina</code>: Chuva no teto do carro. Você está num veículo fechado e chove: as gotas tamborilam no teto. Ele toca em loop. Dura 3.70 segundos.</li>
+<li><code>charla</code>: Conversa de um estabelecimento. Você passa pela porta de um bar, restaurante ou cassino aberto: dá para ouvir as pessoas lá dentro. Ele toca em loop. Dura 5.80 segundos.</li>
 <li><code>gaviota</code>: Gaivotas. Gaivotas, na praia e no porto. Dura 2.00 segundos.</li>
 <li><code>martillo</code>: Martelamento de construção. Obras de construção à distância, no porto e nos parques industriais. Dura 1.20 segundos.</li>
 <li><code>multitud</code>: Murmúrio de uma multidão. Há muitas pessoas ao redor. Ele toca em loop. Dura 5.70 segundos.</li>
+<li><code>musica_local</code>: Música de um estabelecimento. Você passa pela porta de uma boate ou clube aberto: dá para ouvir a música, mais clara quanto mais você se aproxima. Não é o sinal do lugar. Ele toca em loop. Dura 4.94 segundos.</li>
 <li><code>pajaro</code>: Pássaro. Um pássaro, em parques e bairros tranquilos. Dura 0.90 segundos.</li>
 <li><code>sirena_lejana</code>: Sirene distante. Uma sirene distante, como ambiente: eles não estão vindo atrás de você. Dura 2.00 segundos.</li>
 <li><code>trueno</code>: Trovão. Trovão, quando chove. Dura 3.50 segundos.</li>

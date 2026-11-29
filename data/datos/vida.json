@@ -39,17 +39,17 @@
     {"id": "zap_calle", "nombre": "Zapatillas de calle", "precio": 45, "estilo": "calle", "animo": 1, "desc": "Las de todos los días."},
     {"id": "zap_marca", "nombre": "Zapatillas de marca", "precio": 180, "estilo": "calle", "animo": 3, "desc": "Blancas, impecables y caras."},
     {"id": "zap_correr", "nombre": "Zapatillas de correr", "precio": 120, "estilo": "deporte", "animo": 2, "desc": "Ligeras, con buena suela."},
-    {"id": "botas_montana", "nombre": "Botas de montaña", "precio": 140, "estilo": "abrigo", "animo": 2, "desc": "Impermeables y con agarre. Para la sierra."},
-    {"id": "botas_agua", "nombre": "Botas de agua", "precio": 30, "estilo": "abrigo", "animo": 1, "desc": "De goma. Los charcos ya no son problema."},
-    {"id": "botas_trabajo", "nombre": "Botas de trabajo con puntera", "precio": 90, "estilo": "trabajo", "animo": 1, "desc": "Puntera de acero. Pesan, pero protegen."},
-    {"id": "zuecos", "nombre": "Zuecos de trabajo", "precio": 40, "estilo": "trabajo", "animo": 1, "desc": "Los de la cocina y el hospital."},
-    {"id": "zapatos_vestir", "nombre": "Zapatos de vestir", "precio": 160, "estilo": "elegante", "animo": 3, "desc": "Negros, de cordones, bien lustrados."},
-    {"id": "mocasines", "nombre": "Mocasines de piel", "precio": 210, "estilo": "elegante", "animo": 3, "desc": "Sin cordones, suaves y caros."},
-    {"id": "tacones", "nombre": "Zapatos de tacón", "precio": 150, "estilo": "fiesta", "animo": 3, "desc": "Altos. Suenan al andar."},
-    {"id": "botines", "nombre": "Botines de cuero", "precio": 190, "estilo": "fiesta", "animo": 3, "desc": "Negros, con un poco de tacón."},
+    {"id": "botas_montana", "nombre": "Botas de montaña", "precio": 140, "estilo": "abrigo", "animo": 2, "suela": "bota", "desc": "Impermeables y con agarre. Para la sierra."},
+    {"id": "botas_agua", "nombre": "Botas de agua", "precio": 30, "estilo": "abrigo", "animo": 1, "suela": "bota", "desc": "De goma. Los charcos ya no son problema."},
+    {"id": "botas_trabajo", "nombre": "Botas de trabajo con puntera", "precio": 90, "estilo": "trabajo", "animo": 1, "suela": "bota", "desc": "Puntera de acero. Pesan, pero protegen."},
+    {"id": "zuecos", "nombre": "Zuecos de trabajo", "precio": 40, "estilo": "trabajo", "animo": 1, "suela": "dura", "desc": "Los de la cocina y el hospital."},
+    {"id": "zapatos_vestir", "nombre": "Zapatos de vestir", "precio": 160, "estilo": "elegante", "animo": 3, "suela": "dura", "desc": "Negros, de cordones, bien lustrados."},
+    {"id": "mocasines", "nombre": "Mocasines de piel", "precio": 210, "estilo": "elegante", "animo": 3, "suela": "dura", "desc": "Sin cordones, suaves y caros."},
+    {"id": "tacones", "nombre": "Zapatos de tacón", "precio": 150, "estilo": "fiesta", "animo": 3, "suela": "dura", "desc": "Altos. Suenan al andar."},
+    {"id": "botines", "nombre": "Botines de cuero", "precio": 190, "estilo": "fiesta", "animo": 3, "suela": "dura", "desc": "Negros, con un poco de tacón."},
     {"id": "sandalias", "nombre": "Sandalias", "precio": 35, "estilo": "playa", "animo": 1, "desc": "Para el paseo marítimo."},
     {"id": "chanclas", "nombre": "Chanclas", "precio": 12, "estilo": "playa", "animo": 1, "desc": "De la playa al chiringuito y vuelta."},
-    {"id": "botas_militares", "nombre": "Botas militares", "precio": 130, "estilo": "tactica", "animo": 2, "desc": "Caña alta y cordones hasta arriba."}
+    {"id": "botas_militares", "nombre": "Botas militares", "precio": 130, "estilo": "tactica", "animo": 2, "suela": "bota", "desc": "Caña alta y cordones hasta arriba."}
   ],
   "vestuario": [
     {"id": "general", "estilos": ["calle=de calle", "deporte=deportivo", "elegante=elegante", "trabajo=de trabajo", "fiesta=de fiesta", "playa=de playa", "abrigo=abrigado", "tactica=táctico"], "cita_estilo_afinidad": 2, "conjunto_afinidad": 1, "vendedor_elegante": 10, "estilo_se_sabe_citas": 2, "frases_estilo_gusta": ["{n} se fija en cómo vas y sonríe: es justo su estilo.", "«Qué bien te queda eso», te dice {n}. Has acertado con la ropa."], "frases_conjunto": ["Y el calzado, a juego: se nota que te has arreglado.", "Todo conjuntado, hasta los zapatos."]}

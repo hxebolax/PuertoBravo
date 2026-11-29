@@ -87,6 +87,10 @@ POR_DEFECTO = {
     "salida_sonido": "",           # por dónde suena el juego: vacío = la salida de Windows, siguiéndola si cambia; o el nombre de una
     "salida_extra": "",            # una segunda salida con lo mismo, para grabar o retransmitir (solo con el motor clásico)
     "eco_lugares": True,           # con el motor envolvente, cada sitio tiene su eco: calle, nave, interior, campo     # clasico | envolvente (binaural con OpenAL Soft; se aplica al abrir el juego)
+    "tinnitus": False,
+    "vol_vehiculos": 1.0,
+    "vol_combate": 1.0,
+    "vol_dialogo": 1.0,
     "sonido_mono": False,          # los dos oídos oyen lo mismo
     "sonido_holgado": False,       # con el motor clásico, un búfer de sonido más grande: quita chasquidos y cortes en equipos justos
     "atenuar_al_hablar": True,     # bajar ambiente y música mientras habla la voz

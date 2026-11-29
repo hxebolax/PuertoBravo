@@ -718,6 +718,10 @@ def opciones(app):
         def aj(d):
             cfg[clave] = round(max(0.0, min(1.0, cfg[clave] + 0.1 * d)), 1)
             app.aplicar_volumenes()
+            muestras = {"vol_vehiculos": "claxon", "vol_dialogo": "dialogo", "vol_combate": "disparo_pistola"}
+            if clave in muestras:
+                app.mez.sonar(muestras[clave], vol=.45)
+                return
             app.mez.sonar("baliza" if clave not in ("vol_musica", "vol_ambiente_musical") else "menu_ok", cat=canal.get(clave, "interfaz"))
         return Opcion(lambda: tr('{nombre}: {int} por ciento').format(nombre=(nombre), int=(int(cfg[clave] * 100))), ajuste=aj, ayuda=ayuda_)
 
@@ -866,6 +870,12 @@ def opciones(app):
             si_no("pasos_alternos", tr("Tus pasos, uno a cada lado"),
                   tr("Con sí, que es como viene, tus pasos suenan uno un poco a la izquierda y el siguiente un poco a la derecha, como los dos pies. "
                   "Con no, todos suenan al centro, delante de ti. Vale con los dos motores de sonido.")),
+            vol("vol_dialogo", tr("Volumen de diálogo grabado")),
+            vol("vol_vehiculos", tr("Volumen de vehículos")),
+            vol("vol_combate", tr("Volumen de combate")),
+            si_no("tinnitus", tr("Oído amortiguado tras disparos y explosiones"),
+                  tr("Los impactos cercanos apagan brevemente los sonidos del mundo. Las voces y las señales de orientación siguen claras."),
+                  al_cambiar=app.aplicar_volumenes),
             si_no("sonido_mono", tr("Sonido mono, lo mismo por los dos oídos"),
                   tr("Para quien oye por un solo oído o usa un solo auricular. Se pierde la sensación de izquierda y derecha: oriéntate con el radar, el escáner y el GPS hablado."),
                   al_cambiar=app.aplicar_volumenes),

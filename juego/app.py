@@ -140,6 +140,11 @@ class App:
         for k in ("maestro", "efectos", "ambiente", "musica", "interfaz", "senales"):
             self.mez.vols[k] = self.cfg["vol_" + k]
         self.voz.ajustar_sapi(self.cfg["voz_velocidad"], self.cfg["voz_tono"], self.cfg["voz_volumen"])
+        self.mez.tinnitus = self.cfg["tinnitus"]
+        if not self.mez.tinnitus:
+            self.mez.oido_hasta = 0.
+        for grupo in ("vehiculos", "combate", "dialogo"):
+            self.mez.vol_grupos[grupo] = self.cfg["vol_" + grupo]
         self.mez.mono = bool(self.cfg["sonido_mono"])
         self.mez.atenuar = bool(self.cfg["atenuar_al_hablar"])
         self.mez.eco_activo = bool(self.cfg["eco_lugares"])

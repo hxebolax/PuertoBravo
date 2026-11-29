@@ -1,0 +1,33 @@
+{
+  "protegidos": ["intermitente", "bordillo", "cursor_mapa", "cruce", "radar", "sonar"],
+  "grupos": {
+    "combate": ["disparo_", "bala_", "explosion", "cohete", "golpe", "lanzagranadas"],
+    "vehiculos": ["motor_", "sirena", "tren", "tranvia", "rodadura", "claxon", "helicoptero", "avion", "frenazo", "marcha", "suspension"],
+    "dialogo": ["_voz_", "voz", "dialogo", "conversacion", "megafono"]
+  },
+  "ecos": {
+    "callejon": [0.080, 0.29],
+    "nave": [0.125, 0.34],
+    "industrial": [0.105, 0.22],
+    "interior": [0.042, 0.16],
+    "calle": [0.075, 0.11],
+    "montana": [0.24, 0.15]
+  },
+  "lluvia": {
+    "cabina": "lluvia_cabina",
+    "suelo_duro": "lluvia_suelo",
+    "suelo_blando": "lluvia_charco",
+    "bajo_techo": "lluvia_chapa",
+    "suelos_duros": ["calzada", "acera", "plaza"]
+  },
+  "suelas": {"bota": "suela_bota", "dura": "suela_dura", "blanda": "suela_blanda"},
+  "fuga_locales": {
+    "musica": ["club"],
+    "lugares_con_musica": ["club_neon"],
+    "charla": ["bar", "comida", "casino", "pizzeria"],
+    "musica_sonido": "musica_local",
+    "charla_sonido": "charla",
+    "distancia": 24
+  },
+  "multitud": {"murmullo": "murmullo", "huida": "grito", "risa": "risa", "prob_risa": 0.2}
+}

@@ -10,7 +10,7 @@ import os
 import numpy as np
 
 SR = 44100
-VERSION_CACHE = 28
+VERSION_CACHE = 30
 PI2 = 2 * np.pi
 
 
@@ -1399,12 +1399,118 @@ def _ocio():
     _poner(ll, _filtro(rl.standard_normal(int(SR * 0.05)), 300, 2500) * _decae(0.05, 0.012), 0.66, 0.9)
     _poner(ll, _filtro(rl.standard_normal(int(SR * 0.04)), 500, 3000) * _decae(0.04, 0.01), 0.78, 0.8)
     S["llaves_local"] = _norm(ll, 0.5)
+    _sonidos_acustica(S)
+    # ----------------------------------------------- el cinturón de tu acompañante, cada uno con su propia semilla
+    rc = np.random.default_rng(6101)                             # abrocharse: la cinta que se estira, la lengüeta que entra y el clic del cierre
+    ca = np.zeros(int(SR * 0.55))
+    tc = _t(0.3)
+    _poner(ca, _filtro(rc.standard_normal(len(tc)), 900, 5000) * np.sin(np.pi * tc / 0.3) ** 2 * 0.25, 0.0)
+    _poner(ca, _filtro(rc.standard_normal(int(SR * 0.03)), 1500, 6000) * _decae(0.03, 0.006, 0.0005), 0.3, 0.5)
+    _poner(ca, (_seno(3400, 0.05) + 0.5 * _seno(5150, 0.05)) * _decae(0.05, 0.007, 0.0003), 0.335, 0.9)
+    _poner(ca, _filtro(rc.standard_normal(int(SR * 0.04)), 2500, 8000) * _decae(0.04, 0.005, 0.0003), 0.335, 0.6)
+    S["cinturon_abrochar"] = _norm(ca, 0.5)
+    rq = np.random.default_rng(6102)                             # quitárselo: el botón que suelta, el metal que salta y la cinta que se recoge
+    cq = np.zeros(int(SR * 0.85))
+    _poner(cq, (_seno(2900, 0.04) + 0.4 * _seno(4600, 0.04)) * _decae(0.04, 0.006, 0.0003), 0.0, 0.8)
+    _poner(cq, _filtro(rq.standard_normal(int(SR * 0.03)), 2000, 7000) * _decae(0.03, 0.005, 0.0003), 0.0, 0.5)
+    _poner(cq, (_seno(2300, 0.06) + 0.3 * _seno(3900, 0.06)) * _decae(0.06, 0.012, 0.0005), 0.09, 0.45)
+    tr3 = _t(0.6)
+    _poner(cq, _filtro(rq.standard_normal(len(tr3)), 700, 4000) * np.exp(-tr3 / 0.22) * np.minimum(1.0, tr3 / 0.03) * 0.3, 0.14)
+    _poner(cq, _filtro(rq.standard_normal(int(SR * 0.04)), 300, 2500) * _decae(0.04, 0.01), 0.7, 0.35)
+    S["cinturon_quitar"] = _norm(cq, 0.5)
     return S
+
+
+def _sonidos_acustica(S):
+    """Las capas del sonido del mundo (1.7.8): cambio de marcha, suspensión, suelas, lluvia según dónde caiga,
+    la música y la charla que salen por la puerta de un local y una risa. Con su propia semilla, para no cambiar
+    ningún otro sonido, y sin parecerse a ninguna señal de orientación (bordillo, intermitente, lugar_club)."""
+    rng = np.random.default_rng(1708)
+
+    def ruido(d):
+        return rng.standard_normal(int(SR * d))
+
+    # cambio de marcha: el golpe seco de la palanca y el tirón grave de la transmisión, sin tono que recuerde a un aviso
+    ma = np.zeros(int(SR * 0.26))
+    _poner(ma, _filtro(ruido(0.03), 1200, 4500) * _decae(0.03, 0.006), 0.0, 0.35)
+    _poner(ma, _filtro(ruido(0.2), 40, 260) * _decae(0.2, 0.06, 0.01), 0.02, 1.0)
+    S["marcha"] = _norm(ma, 0.35)
+    # suspensión: un golpe sordo de ruido grave y el traqueteo corto de los muelles (el bordillo es un tono cuadrado de 85 Hz)
+    su = np.zeros(int(SR * 0.34))
+    _poner(su, _filtro(ruido(0.22), 30, 180) * _decae(0.22, 0.07, 0.004), 0.0, 1.0)
+    for k in range(3):
+        _poner(su, _filtro(ruido(0.025), 1500, 3800) * _decae(0.025, 0.007), 0.05 + 0.045 * k, 0.18 / (k + 1))
+    S["suspension"] = _norm(su, 0.45)
+    # suelas: una capa breve que acompaña al paso del jugador, nunca un segundo paso
+    S["suela_bota"] = _norm(_filtro(ruido(0.07), 70, 420) * _decae(0.07, 0.018, 0.001), 0.3)
+    sd = _filtro(ruido(0.035), 2500, 7000) * _decae(0.035, 0.005, 0.0005) + 0.4 * _seno(950, 0.035) * _decae(0.035, 0.008, 0.0005)
+    S["suela_dura"] = _norm(sd, 0.25)
+    S["suela_blanda"] = _norm(_filtro(ruido(0.09), 300, 1400) * np.sin(np.pi * _t(0.09) / 0.09) ** 2, 0.15)
+
+    def gotas(d, n, lo, hi, dur, tau, g):
+        x = np.zeros(int(SR * d))
+        for t0 in rng.uniform(0, d - dur, n):
+            _poner(x, _filtro(ruido(dur), lo, hi) * _decae(dur, tau, 0.0005), t0, g * rng.uniform(0.4, 1.0))
+        return x
+
+    # lluvia sobre el asfalto: un siseo denso y brillante, con gotas finas
+    ls = _filtro(ruido(4.0), 2000, 10000) * 0.6 + gotas(4.0, 500, 2500, 9000, 0.012, 0.003, 0.9)
+    S["lluvia_suelo"] = _norm(_bucle(ls, 300), 0.4)
+    # lluvia en los charcos: gotas que caen en agua, con un pequeño «plic» de tono
+    lc = _filtro(ruido(4.0), 600, 4000) * 0.35
+    for t0 in rng.uniform(0, 3.9, 140):
+        f0 = rng.uniform(650, 1500)
+        _poner(lc, _barrido(f0, f0 * 1.6, 0.03) * _decae(0.03, 0.01, 0.001), t0, rng.uniform(0.2, 0.5))
+    S["lluvia_charco"] = _norm(_bucle(lc, 300), 0.4)
+    # lluvia sobre el techo del coche: un tamborileo apagado, más grave
+    lv = _filtro(gotas(4.0, 900, 150, 2200, 0.02, 0.006, 1.0) + 0.3 * _filtro(ruido(4.0), 80, 600), hi=2500)
+    S["lluvia_cabina"] = _norm(_bucle(lv, 300), 0.4)
+    # lluvia sobre un tejado de chapa, oída desde dentro: golpecitos metálicos que resuenan
+    lt = 0.25 * _filtro(ruido(4.0), 200, 1200)
+    for t0 in rng.uniform(0, 3.85, 260):
+        f0 = rng.uniform(1600, 4200)
+        _poner(lt, _seno(f0, 0.05) * _decae(0.05, 0.012, 0.0005), t0, rng.uniform(0.08, 0.25))
+    S["lluvia_chapa"] = _norm(_bucle(lt, 300), 0.35)
+
+    # música de un local, oída desde la calle: un bajo con melodía y acordes a 96 por minuto, apagados por la pared.
+    # Tiene notas y no lleva el bombo a negras ni las copas de lugar_club, la señal del club, para no confundirse con ella.
+    pulso = 60.0 / 96
+    ml = np.zeros(int(SR * pulso * 8))
+    bajo = (110.0, 110.0, 130.8, 98.0, 87.3, 87.3, 98.0, 130.8)       # la, do, sol, fa
+    for k, f0 in enumerate(bajo):
+        _poner(ml, _nota(f0, pulso * 0.9, 0.2, (1, 0.5, 0.2)), k * pulso, 0.9)
+        if k % 2 == 1:                                                     # acorde a contratiempo
+            acorde = sum(_nota(f0 * m, pulso * 0.4, 0.08, (1, 0.3)) for m in (2.0, 2.52, 3.0))
+            _poner(ml, acorde, k * pulso + pulso * 0.5, 0.35)
+        if k % 4 == 0:
+            _poner(ml, _barrido(80, 50, 0.15) * _decae(0.15, 0.05), k * pulso, 0.6)
+    S["musica_local"] = _norm(_bucle(_filtro(ml, hi=900), 60), 0.4)
+
+    def vocal(f0, f1, d, formantes, tau):
+        x = _barrido(f0, f1, d, "sierra")
+        return sum(_filtro(x, fo * 0.8, fo * 1.25, 6) for fo in formantes) * _decae(d, tau, 0.02)
+
+    # charla dentro de un local: varias voces a la vez, más cerca y más claras que el murmullo de la calle, y alguna taza
+    ch = np.zeros(int(SR * 6.0))
+    for t0 in np.arange(0.0, 5.6, 0.22):
+        f0 = rng.uniform(105, 240)
+        d = rng.uniform(0.18, 0.4)
+        _poner(ch, vocal(f0, f0 * rng.uniform(0.8, 1.15), d, (rng.uniform(450, 750), rng.uniform(1200, 1900)), d * 0.6),
+               t0 + rng.uniform(0, 0.15), rng.uniform(0.3, 0.7))
+    for t0 in (1.7, 4.3):
+        _poner(ch, _nota(3100, 0.2, 0.04, (1, 0.5)), t0, 0.15)
+    S["charla"] = _norm(_bucle(_filtro(ch, 150, 3500), 200), 0.3)
+    # risa: cinco «ja» que bajan de tono
+    ri = np.zeros(int(SR * 0.85))
+    for k in range(5):
+        f0 = 260 - 18 * k
+        _poner(ri, vocal(f0, f0 * 0.92, 0.11, (800, 1300), 0.05), 0.14 * k, 1.0 - 0.12 * k)
+    S["risa"] = _norm(ri, 0.45)
 
 
 # Sonidos que el juego reproduce en bucle: si los sustituyes, el final debe empalmar con el principio.
 PREFIJOS_BUCLE = ("amb_", "motor_", "lugar_", "loc_")
-BUCLES = {"amb_pabellon", "control_policia", "avion", "tren", "tranvia", "bajo_agua", "rodadura", "alarma", "sirena", "sirena_ambulancia", "fuego", "ganzua", "intermitente", "lluvia", "latido", "multitud", "helicoptero_policia", "guardacostas", "freno_tren", "paso_nivel", "caballos_galope", "viento_caida", "paracaidas_planeo", "propulsor"}
+BUCLES = {"amb_pabellon", "control_policia", "avion", "tren", "tranvia", "bajo_agua", "rodadura", "alarma", "sirena", "sirena_ambulancia", "fuego", "ganzua", "intermitente", "lluvia", "latido", "multitud", "helicoptero_policia", "guardacostas", "freno_tren", "paso_nivel", "caballos_galope", "viento_caida", "paracaidas_planeo", "propulsor", "lluvia_suelo", "lluvia_charco", "lluvia_cabina", "lluvia_chapa", "musica_local", "charla"}
 
 
 def es_bucle(nombre):
