@@ -2,7 +2,7 @@
 
 Otra selección de grabaciones para los mismos sonidos, con otras armas y con clics reales en los menús.
 
-Trae los 282 sonidos del juego: 216 son grabaciones reales descargadas y 66 son el sonido
+Trae los 350 sonidos del juego: 255 son grabaciones reales descargadas y 95 son el sonido
 original del juego, para los que no hay una grabación libre que encaje o que conviene no tocar
 (balizas, tonos, semáforos, radar y firmas de los lugares: de ellos depende orientarse sin ver).
 Todos proceden de colecciones con licencia CC0 (dominio público): se pueden usar, modificar y
@@ -83,6 +83,22 @@ COLECCIONES USADAS
   Wind: https://opengameart.org/content/wind
   BigSoundBank.com, grabaciones CC0 bajadas para la versión 1.7.1: https://bigsoundbank.com
   crowd shoutingspeaking ambience: https://opengameart.org/content/crowd-shoutingspeaking-ambience
+  horse trotting: https://opengameart.org/content/horse-trotting
+  20 rustles dry leaves: https://opengameart.org/content/20-rustles-dry-leaves
+  various sound effects: https://opengameart.org/content/various-sound-effects
+  beep tone sound sfx: https://opengameart.org/content/beep-tone-sound-sfx
+  win jingle: https://opengameart.org/content/win-jingle
+  dog snarl grunt grumble: https://opengameart.org/content/dog-snarl-grunt-grumble
+  thruster: https://opengameart.org/content/thruster
+  various sound effects 0: https://opengameart.org/content/various-sound-effects-0
+  fantasy weapons and apparel sfx library: https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library
+  underwater or space engine rumble: https://opengameart.org/content/underwater-or-space-engine-rumble
+  wind hit time morph: https://opengameart.org/content/wind-hit-time-morph
+  metal impact sounds: https://opengameart.org/content/metal-impact-sounds
+  cugzilia ii prototype sound effects: https://opengameart.org/content/cugzilia-ii-prototype-sound-effects
+  dialog vocal samples: https://opengameart.org/content/dialog-vocal-samples
+  steam release sounds: https://opengameart.org/content/steam-release-sounds
+  wind whoosh loop: https://opengameart.org/content/wind-whoosh-loop
 
 QUÉ SONIDO SALE DE DÓNDE
   abstinencia.flac: old-man-cough.flac, de old man cough. Dura 1,20 segundos.
@@ -97,6 +113,7 @@ QUÉ SONIDO SALE DE DÓNDE
   amb_mar.flac: wave_02_cc0-18363__jasinski__alkaibeach.flac, de beach ocean waves. Dura 2,10 segundos.
   amb_montana.flac: short_wind_sound.wav, de short wind sound. Dura 3,60 segundos.
   amb_noche.flac: cricket_1.ogg, de swamp environment audio. Dura 8,00 segundos.
+  amb_pabellon.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Dura 8,00 segundos.
   amb_parque.flac: birds-isaiah658_0.ogg, de ambient bird sounds. Dura 9,00 segundos.
   amb_playa.flac: beach.wav, de 18 random video game sound effects. Dura 3,50 segundos.
   amb_puerto.flac: puerto_2571.wav, de BigSoundBank.com y LaSonotheque.org. Dura 9,00 segundos.
@@ -117,14 +134,21 @@ QUÉ SONIDO SALE DE DÓNDE
   barrio_defendido.flac: redoble_2402.wav, «Drum Roll 1 L», de Joseph SARDIN. Licencia CC0 (dominio público). https://bigsoundbank.com/drum-roll-1-l-s2402.html. Dura 1,41 segundos.
   barrio_perdido.flac: campana_0135.wav, «Church Bell», de Joseph SARDIN. Licencia CC0 (dominio público). https://bigsoundbank.com/church-bell-s0135.html. Dura 1,90 segundos.
   beber.flac: bubble_01.ogg, de 40 CC0 water, splash, slime SFX. Dura 0,53 segundos.
+  bolos_rodar.flac: qubodup-bowling_roll.ogg, de bowling ball rolling. Dura 1,30 segundos.
   bolsa.flac: paper_01.ogg, de 100 CC0 SFX. Dura 0,41 segundos.
   brazada.flac: brazada.ogg, de Freesound, grabaciones CC0 de gecop, Bidone, ccovi, 16HPanskaWillheimova_Sara, TRP, Fission9, swordofkings128, TicAshfield y freemaster2. Dura 0,90 segundos.
   buho.flac: buho_1763.wav, de BigSoundBank.com y LaSonotheque.org. Dura 2,20 segundos.
   buscando.flac: click2.wav, de 51 UI sound effects, de Kenney. Dura 0,05 segundos.
+  caballos_galope.flac: Trot.ogg, de horse trotting. Dura 1,20 segundos.
   caja.flac: coin3.wav, de RPG Sound Pack. Dura 0,28 segundos.
   campana_ring.flac: impactBell_heavy_001.ogg, de Impact Sounds, de Kenney. Dura 1,16 segundos.
   campanadas.flac: bell_ding1.wav, de bell dingschimes. Dura 0,50 segundos.
+  campanilla_tienda.flac: bell_01.ogg, de 100 CC0 SFX. Dura 0,90 segundos.
+  carga_cajas.flac: impactPlank_medium_002.ogg, de Impact Sounds, de Kenney. Dura 0,17 segundos.
   carrete.flac: reel.wav, de fisheefects. Dura 0,90 segundos.
+  cartas.flac: card-place-1.ogg, de Casino Audio, de Kenney. Dura 0,17 segundos.
+  caza_crujido.flac: rustle10.flac, de 20 rustles dry leaves. Dura 0,41 segundos.
+  caza_huye.flac: rustle05.flac, de 20 rustles dry leaves. Dura 0,88 segundos.
   celda.flac: metal_close_01.ogg, de 100 cc0 metal and wood sfx. Dura 0,30 segundos.
   cesta.flac: lata_0246.wav, «Tin can #1», de DenisChardonnet. Licencia CC0 (dominio público). https://bigsoundbank.com/tin-1-s0246.html. Dura 0,60 segundos.
   chat.flac: confirmation_002.ogg, de Interface Sounds, de Kenney. Dura 0,49 segundos.
@@ -137,14 +161,18 @@ QUÉ SONIDO SALE DE DÓNDE
   claxon_camion.flac: claxon_camion_2721.wav, de BigSoundBank.com y LaSonotheque.org. Dura 0,90 segundos.
   claxon_helados.flac: 24.wav, de bell arpeggio 24. Dura 1,60 segundos.
   claxon_lejano.flac: Car_Horn.ogg, de Car Sound Effects Pack. Dura 0,41 segundos.
+  claxon_trompeta.flac: claxon_camion_2721.wav, de BigSoundBank.com y LaSonotheque.org. Dura 0,90 segundos.
   cocina_cortar.flac: tabla_calabacin_2068.wav, «Cutting board, zucchini #1», de Joseph SARDIN. Licencia CC0 (dominio público). https://bigsoundbank.com/cutting-board-zucchini-1-s2068.html. Dura 1,41 segundos.
   cocina_freir.flac: sarten_0144.wav, «Frying pan #2», de Joseph SARDIN. Licencia CC0 (dominio público). https://bigsoundbank.com/frying-pan-2-s0144.html. Dura 2,40 segundos.
   cocina_hervir.flac: caldo_0492.wav, «Small Broth in a Pot», de Joseph SARDIN. Licencia CC0 (dominio público). https://bigsoundbank.com/small-broth-in-a-pot-s0492.html. Dura 2,40 segundos.
   cohete.flac: rocket_01.ogg, de 50 cc0 sci fi sfx. Dura 1,00 segundos.
   comer.flac: crunch.5.ogg, de 7 eating crunches. Dura 0,61 segundos.
+  compartimento.flac: drawer_close.wav, de various sound effects. Dura 0,50 segundos.
   cristal.flac: bfh1_glass_breaking_03.ogg, de 75 CC0 breaking, falling, hit SFX. Dura 0,59 segundos.
   curar.flac: Chime_Confirm.mp3, de Chimey UI sounds. Dura 0,97 segundos.
   dados.flac: dice-shake-1.ogg, de Casino Audio, de Kenney. Dura 1,28 segundos.
+  dardo.flac: impactWood_light_001.ogg, de Impact Sounds, de Kenney. Dura 0,08 segundos.
+  detector_radar.flac: beep.wav, de beep tone sound sfx. Dura 0,18 segundos.
   dialogo.flac: drop_001.ogg, de Interface Sounds, de Kenney. Dura 0,06 segundos.
   diana.flac: impactWood_light_000.ogg, de Impact Sounds, de Kenney. Dura 0,08 segundos.
   diana_ok.flac: pleasing-bell.wav, de pleasing bell sound effect. Dura 0,62 segundos.
@@ -173,6 +201,7 @@ QUÉ SONIDO SALE DE DÓNDE
   evento.flac: chirptone.wav, de modern ringtone chirptone. Dura 0,80 segundos.
   explosion.flac: cannon_01.ogg, de 25 CC0 bang, firework SFX. Dura 0,69 segundos.
   fama.flac: applause-clapping-church-crowd-immersive.wav, de applause in a large hall or church. Dura 0,80 segundos.
+  fichas.flac: chips-stack-1.ogg, de Casino Audio, de Kenney. Dura 0,07 segundos.
   frenazo.flac: frenazo_2370.wav, de BigSoundBank.com y LaSonotheque.org. Dura 1,20 segundos.
   fuego.flac: fire.wav, de fireplace sound loop. Dura 5,00 segundos.
   gallo.flac: gallo_0283.wav, de BigSoundBank.com y LaSonotheque.org. Dura 2,08 segundos.
@@ -183,9 +212,11 @@ QUÉ SONIDO SALE DE DÓNDE
   grito.flac: scream2.ogg, de War on Water sound effects. Dura 0,73 segundos.
   grito_hombre.flac: 3yell4.wav, de Male grunt and yelling sounds. Dura 0,46 segundos.
   grito_mujer.flac: wscream_2_0.wav, de girly scream. Dura 0,64 segundos.
+  guardacostas.flac: motorboat3.ogg, de War on Water sound effects. Dura 0,64 segundos.
   guardado.flac: Chime_Load.mp3, de Chimey UI sounds. Dura 1,26 segundos.
   hacha.flac: impactPlank_medium_002.ogg, de Impact Sounds, de Kenney. Dura 0,17 segundos.
   helicoptero_policia.flac: heli_0.ogg, de helicopter sfx. Dura 4,00 segundos.
+  hipodromo_salida.flac: impactBell_heavy_000.ogg, de Impact Sounds, de Kenney. Dura 0,93 segundos.
   hospital_despertar.flac: monitor_0457.wav, de BigSoundBank.com y LaSonotheque.org. Dura 2,40 segundos.
   intermitente.flac: blinker03.wav, de car blinker sfx. Dura 0,56 segundos.
   jornada.flac: tickloop-amp.wav, de clock wind sounds. Dura 1,22 segundos.
@@ -194,12 +225,15 @@ QUÉ SONIDO SALE DE DÓNDE
   lanzar.flac: swing.wav, de RPG Sound Pack. Dura 0,11 segundos.
   latido.flac: heartbeat_fast_0.wav, de heartbeat sounds. Dura 0,93 segundos.
   levantarse.flac: cloth1.ogg, de 50 RPG sound effects, de Kenney. Dura 0,25 segundos.
+  llaves_local.flac: keys_01.ogg, de 100 cc0 metal and wood sfx. Dura 0,25 segundos.
   llegada.flac: bell.wav, de correct bell. Dura 1,56 segundos.
   lluvia.flac: loop_rain.ogg, de 40 CC0 water, splash, slime SFX. Dura 6,00 segundos.
   logro.flac: sfx_-_success.ogg, de 16bit success sound. Dura 1,25 segundos.
   lugar_fuente.flac: loop_water_01.ogg, de 40 CC0 water, splash, slime SFX. Dura 2,80 segundos.
   lugar_rio.flac: loop_water_02.ogg, de 40 CC0 water, splash, slime SFX. Dura 6,00 segundos.
   martillo.flac: impactMining_002.ogg, de Impact Sounds, de Kenney. Dura 0,43 segundos.
+  medalla.flac: WinBrass.ogg, de win jingle. Dura 1,60 segundos.
+  megafonia_tren.flac: bell_ding2.wav, de bell dingschimes. Dura 0,89 segundos.
   megafono.flac: megafono_3142.flac, «Megaphone, larsen #4», de Joseph SARDIN. Licencia CC0 (dominio público). https://bigsoundbank.com/megaphone-larsen-4-s3142.html. Dura 0,80 segundos.
   menu_ajuste.flac: click3.wav, de 51 UI sound effects, de Kenney. Dura 0,05 segundos.
   menu_atras.flac: switch7.wav, de 51 UI sound effects, de Kenney. Dura 0,10 segundos.
@@ -208,15 +242,19 @@ QUÉ SONIDO SALE DE DÓNDE
   menu_ok.flac: switch2.wav, de 51 UI sound effects, de Kenney. Dura 0,09 segundos.
   mision_fallo.flac: negative_sound.ogg, de UI sound effects: button clicks, user feedback, notifications. Dura 0,98 segundos.
   mision_ok.flac: sfx_-_success.ogg, de 16bit success sound. Dura 1,25 segundos.
+  mordisco.flac: dog-snarl.flac, de dog snarl grunt grumble. Dura 0,63 segundos.
+  motor_apagar.flac: Car_Engine_Turning_Off.ogg, de Car Sound Effects Pack. Dura 1,60 segundos.
   motor_avioneta.flac: motor_avioneta.ogg, de Freesound, grabaciones CC0 de gecop, Bidone, ccovi, 16HPanskaWillheimova_Sara, TRP, Fission9, swordofkings128, TicAshfield y freemaster2. Dura 4,00 segundos.
   motor_barco.flac: friendlyboat.ogg, de War on Water sound effects. Dura 2,20 segundos.
   motor_bici.flac: bicycle_spokes-1.ogg, de Bicycle sounds. Dura 0,90 segundos.
   motor_camion.flac: motor_camion_1442.wav, de BigSoundBank.com y LaSonotheque.org. Dura 1,50 segundos.
   motor_coche.flac: Car_Engine_Loop.ogg, de Car Sound Effects Pack. Dura 2,40 segundos.
   motor_deportivo.flac: loop_2_0.wav, de racing car engine sound loops. Dura 0,46 segundos.
+  motor_escape_deportivo.flac: loop_1_0.wav, de racing car engine sound loops. Dura 0,45 segundos.
   motor_furgoneta.flac: Car_Engine_Loop_2.ogg, de Car Sound Effects Pack. Dura 3,20 segundos.
   motor_helicoptero.flac: helicopter_0.mp3, de helicopter sounds. Dura 4,00 segundos.
   motor_lancha.flac: motorboat2.ogg, de War on Water sound effects. Dura 0,75 segundos.
+  motor_locomotora.flac: motor_camion_1442.wav, de BigSoundBank.com y LaSonotheque.org. Dura 1,50 segundos.
   motor_moto.flac: motor_looping_0.mp3, de motor sound effect. Dura 0,75 segundos.
   motor_seco.flac: Car_Engine_Turning_Off.ogg, de Car Sound Effects Pack. Dura 1,80 segundos.
   motor_tractor.flac: tractor_0132.wav, de BigSoundBank.com y LaSonotheque.org. Dura 1,50 segundos.
@@ -227,12 +265,15 @@ QUÉ SONIDO SALE DE DÓNDE
   murmullo.flac: charla_2968.wav, de BigSoundBank.com y LaSonotheque.org. Dura 0,40 segundos.
   navaja.flac: drawKnife1.ogg, de 50 RPG sound effects, de Kenney. Dura 0,27 segundos.
   nevera.flac: nevera_puerta_1158.wav, «Fridge door», de Joseph SARDIN. Licencia CC0 (dominio público). https://bigsoundbank.com/fridge-door-s1158.html. Dura 1,10 segundos.
+  nitro.flac: space_ship_0.ogg, de thruster. Dura 2,00 segundos.
   nivel.flac: Level Up.mp3, de 7 assorted sound effects menu level up. Dura 1,50 segundos.
   noche_juntos.flac: ding_deep.ogg, de UI sound effects: button clicks, user feedback, notifications. Dura 0,88 segundos.
   notificacion.flac: lowRing.wav, de patreon menu soundpacks. Dura 0,97 segundos.
   paisano.flac: alarm2.ogg, de UI sound effects: button clicks, user feedback, notifications. Dura 0,43 segundos.
   pajaro.flac: bird2.wav, de Bird, cricket, frog and mosquito sounds. Dura 0,22 segundos.
   panico.flac: crowd_shouting_0.ogg, de crowd shoutingspeaking ambience. Dura 3,80 segundos.
+  paracaidas_abrir.flac: snd_flap.wav, de various sound effects 0. Dura 0,38 segundos.
+  paracaidas_toma.flac: boots-leather-jump-02.wav, de fantasy weapons and apparel sfx library. Dura 0,39 segundos.
   pareja.flac: bell_ding3.wav, de bell dingschimes. Dura 1,21 segundos.
   pasan_horas.flac: Chime_Sleep.mp3, de Chimey UI sounds. Dura 1,33 segundos.
   paso_acera0.flac: sfx100v2_footstep_01.ogg, de 100 CC0 SFX #2. Dura 0,28 segundos.
@@ -250,24 +291,32 @@ QUÉ SONIDO SALE DE DÓNDE
   paso_plaza1.flac: Fantozzi-StoneR3.flac, de Fantozzi's Footsteps. Dura 0,34 segundos.
   paso_via0.flac: impactMetal_light_000.ogg, de Impact Sounds, de Kenney. Dura 0,18 segundos.
   paso_via1.flac: impactMetal_light_001.ogg, de Impact Sounds, de Kenney. Dura 0,14 segundos.
+  pecio_cruje.flac: floor_creak2.wav, de various sound effects. Dura 1,48 segundos.
   perro_olfatea.flac: perro_respira_1547.wav, de BigSoundBank.com y LaSonotheque.org. Dura 0,45 segundos.
   pesca_lanzar.flac: plop_02.ogg, de 100 CC0 SFX. Dura 0,14 segundos.
+  petardeo.flac: shot_03.ogg, de 25 CC0 bang, firework SFX. Dura 0,49 segundos.
   pez_pica.flac: splash_10.ogg, de 40 CC0 water, splash, slime SFX. Dura 0,21 segundos.
   pinchazo.flac: bang_03.ogg, de 25 CC0 bang, firework SFX. Dura 0,56 segundos.
+  pinchos.flac: chain_01.ogg, de 80 CC0 RPG SFX. Dura 0,36 segundos.
   pintura.flac: compressed-air-spray-01.wav, de fantasy sound effects tinysized sfx. Dura 0,44 segundos.
   plato_servido.flac: plato_pequeno_1190.wav, «Small plate, set on table», de Joseph SARDIN. Licencia CC0 (dominio público). https://bigsoundbank.com/small-plate-set-on-table-s1190.html. Dura 0,52 segundos.
   policia_perdida.flac: Chime_Exit.mp3, de Chimey UI sounds. Dura 1,23 segundos.
   precio_escasez.flac: error_005.ogg, de Interface Sounds, de Kenney. Dura 0,14 segundos.
   precio_ganga.flac: coin3.wav, de RPG Sound Pack. Dura 0,28 segundos.
   prestigio.flac: bell_ding2.wav, de bell dingschimes. Dura 0,89 segundos.
+  propulsor.flac: underwater_or_space_engine_0.ogg, de underwater or space engine rumble. Dura 1,00 segundos.
+  puente_eco.flac: qubodup-megaswosh1.wav, de wind hit time morph. Dura 0,48 segundos.
   puerta_coche.flac: Car_Hood_Close.ogg, de Car Sound Effects Pack. Dura 0,50 segundos.
   puerta_entrar.flac: doorOpen_1.ogg, de 50 RPG sound effects, de Kenney. Dura 0,87 segundos.
   puerta_salir.flac: doorClose_1.ogg, de 50 RPG sound effects, de Kenney. Dura 0,42 segundos.
+  pulso_mesa.flac: impactWood_heavy_001.ogg, de Impact Sounds, de Kenney. Dura 0,17 segundos.
   radio_cambio.flac: scratch_004.ogg, de Interface Sounds, de Kenney. Dura 0,31 segundos.
+  rampa_aviso.flac: metal_sheet_05.ogg, de 100 cc0 metal and wood sfx. Dura 0,15 segundos.
   recarga.flac: Rack.mp3, de Shotgun reload sound effects. Dura 0,46 segundos.
   rechazo.flac: error_001.ogg, de Interface Sounds, de Kenney. Dura 0,15 segundos.
   recoger.flac: Item Pickup.mp3, de 7 assorted sound effects, menu and level up. Dura 0,38 segundos.
   recoger_municion.flac: cartriges.ogg, de War on Water sound effects. Dura 0,50 segundos.
+  redada.flac: bfh1_breaking_02.ogg, de 75 CC0 breaking, falling, hit SFX. Dura 0,20 segundos.
   regalo.flac: cover-paper-tear-01.wav, de fantasy sound effects tinysized sfx. Dura 0,60 segundos.
   reloj.flac: ticking clock - tick2.wav, de Ticking clock. Dura 0,18 segundos.
   reparar.flac: tools_03.ogg, de 100 CC0 SFX. Dura 0,53 segundos.
@@ -276,7 +325,10 @@ QUÉ SONIDO SALE DE DÓNDE
   rodadura.flac: rolling.ogg, de 30 CC0 SFX loops. Dura 0,84 segundos.
   ruleta.flac: qubodup-bowling_roll.ogg, de bowling ball rolling. Dura 2,40 segundos.
   ruptura.flac: cover-paper-tear-02.wav, de fantasy sound effects tinysized sfx. Dura 1,01 segundos.
+  sabotaje.flac: Scissors_Snip_02.wav, de 58 random sound effects. Dura 0,23 segundos.
   salpicadura.flac: splash_05.ogg, de 40 CC0 water, splash, slime SFX. Dura 0,71 segundos.
+  salto_aterriza.flac: thud2.wav, de metal impact sounds. Dura 0,39 segundos.
+  silbato.flac: whistle.wav, de cugzilia ii prototype sound effects. Dura 0,80 segundos.
   simon_0.flac: Instrument__001.wav, de SFX: The Ultimate 2017 16 bit Mini pack. Dura 0,50 segundos.
   simon_1.flac: Instrument__002.wav, de SFX: The Ultimate 2017 16 bit Mini pack. Dura 0,50 segundos.
   simon_2.flac: Instrument__003.wav, de SFX: The Ultimate 2017 16 bit Mini pack. Dura 0,50 segundos.
@@ -287,6 +339,7 @@ QUÉ SONIDO SALE DE DÓNDE
   sirena_barco.flac: steam_whistle.wav, de steam whistle. Dura 2,31 segundos.
   sirena_lejana.flac: policia_0886.wav, de BigSoundBank.com y LaSonotheque.org. Dura 1,90 segundos.
   sobredosis.flac: heartbeat_fast_reverb.wav, de heartbeat sounds. Dura 1,11 segundos.
+  susurro.flac: whisper_1.ogg, de dialog vocal samples. Dura 0,25 segundos.
   territorio.flac: gong_01.ogg, de 100 CC0 SFX. Dura 1,09 segundos.
   timbre.flac: timbre_2365.wav, «Doorbell #6», de Dorian CLAIR. Licencia CC0 (dominio público). https://bigsoundbank.com/doorbell-6-s2365.html. Dura 1,80 segundos.
   tomar_copa.flac: bottle.wav, de RPG Sound Pack. Dura 0,35 segundos.
@@ -300,8 +353,10 @@ QUÉ SONIDO SALE DE DÓNDE
   tren.flac: tren.ogg, de Freesound, grabaciones CC0 de gecop, Bidone, ccovi, 16HPanskaWillheimova_Sara, TRP, Fission9, swordofkings128, TicAshfield y freemaster2. Dura 8,00 segundos.
   tren_silbato.flac: tren_silbato.ogg, de Freesound, grabaciones CC0 de gecop, Bidone, ccovi, 16HPanskaWillheimova_Sara, TRP, Fission9, swordofkings128, TicAshfield y freemaster2. Dura 3,00 segundos.
   trueno.flac: sfx100v2_thunder_01.ogg, de 100 CC0 SFX #2. Dura 4,04 segundos.
+  turbo.flac: steam hisses - Marker #1.wav, de steam release sounds. Dura 0,50 segundos.
+  viento_caida.flac: wind_woosh_loop.ogg, de wind whoosh loop. Dura 2,00 segundos.
   viento_playa.flac: Wind2.ogg, de Wind. Dura 6,00 segundos.
 
 SONIDOS ORIGINALES DEL JUEGO INCLUIDOS PARA QUE EL PACK ESTÉ COMPLETO
   Sustituye cualquiera de ellos por una grabación tuya con el mismo nombre.
-  alarma_cabina, aterrizaje, baliza, baliza_destino, bordillo, chat_accion, chat_fuera, chat_personaje, cruce, cursor_mapa, despido, espera_servidor, factura, inspeccion, loc_casete, loc_lugar, loc_mision, loc_objeto, loc_vehiculo, lugar_academia, lugar_aeropuerto, lugar_armeria, lugar_banco, lugar_bar, lugar_boya, lugar_casa, lugar_casino, lugar_cine, lugar_club, lugar_comida, lugar_comisaria, lugar_contacto, lugar_embarcadero, lugar_empleo, lugar_estacion, lugar_generico, lugar_gimnasio, lugar_helipuerto, lugar_hospital, lugar_iglesia, lugar_mina, lugar_ong, lugar_periodico, lugar_prision, lugar_protectora, lugar_proveedor, lugar_salida, lugar_taller, lugar_taxi, lugar_tienda, lugar_tranvia, lugar_tren, radar, semaforo_pio, semaforo_rojo, semaforo_tic, semaforo_verde, sonar, titulo, tono_alineacion, tono_altitud, tono_apuntado, tono_libre, tono_objetivo, tono_pared, turbulencia
+  alarma_cabina, aterrizaje, aviso_senal, baliza, baliza_destino, billar_tacada, billar_tronera, bolos_pleno, bordillo, caza_pasos, caza_reclamo, chat_accion, chat_fuera, chat_personaje, claxon_doble, claxon_musical, cliente_contento, cliente_enfadado, control_policia, cruce, cursor_mapa, despido, escaner_caja, espera_servidor, factura, freno_tren, golf_golpe, golf_hoyo, inspeccion, loc_casete, loc_lugar, loc_mision, loc_objeto, loc_vehiculo, lugar_academia, lugar_aeropuerto, lugar_armeria, lugar_banco, lugar_bar, lugar_boya, lugar_casa, lugar_casino, lugar_cine, lugar_club, lugar_comida, lugar_comisaria, lugar_contacto, lugar_embarcadero, lugar_empleo, lugar_estacion, lugar_generico, lugar_gimnasio, lugar_helipuerto, lugar_hospital, lugar_iglesia, lugar_mina, lugar_ong, lugar_periodico, lugar_prision, lugar_protectora, lugar_proveedor, lugar_salida, lugar_taller, lugar_taxi, lugar_tienda, lugar_tranvia, lugar_tren, noche_para, paracaidas_planeo, paso_nivel, pecio_sonar, puertas_abrir, puertas_cerrar, pulso_ritmo, punteria_centro, punteria_tono, radar, reponer, salto, semaforo_pio, semaforo_rojo, semaforo_tic, semaforo_verde, silbato_anden, sonar, tenis_bote, tenis_golpe, titulo, tono_alineacion, tono_altitud, tono_apuntado, tono_libre, tono_objetivo, tono_pared, turbulencia

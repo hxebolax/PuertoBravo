@@ -3,7 +3,8 @@ from .i18n import tr
 import math
 import random
 
-from . import mundo as M
+from . import ficha_vehiculo, mundo as M
+from .extras import agua_de
 from .menus import Menu, Opcion
 
 PELICULAS = [
@@ -51,6 +52,11 @@ def salida(p, l):
     if j.estrellas and _policia_cerca(p):
         app.son("error")
         app.decir(tr("¡Con la policía pegada no puedes salir a la carretera! Despístalos primero."), True)
+        return
+    corte = p.salida_cortada(l)                                  # con el nivel más alto, un control corta la carretera (persecucion.py)
+    if corte:
+        app.son("error")
+        app.decir(corte, True)
         return
 
     def ir():
@@ -156,7 +162,9 @@ def tranvia(p, l):
     ops = [Opcion(tr('Ir a {corto}: {len} {v}, {precio} euros').format(corto=(corto(x)), len=(len(recorrido_tranvia(p, l, x))), v=(tr('parada') if len(recorrido_tranvia(p, l, x)) == 1 else tr('paradas')), precio=(p.precio('tranvia', PRECIO_TRANVIA))), ir(x),
                   ayuda=tr("El tranvía va parando en cada parada y la anuncia. Durante el viaje, con Intro te bajas en la próxima, aunque no sea la que habías elegido. ")
                         + p.mundo.describir(x.x, x.y) + ".") for x in otras]
-    m = _menu(p, l, ops or [Opcion(tr("Esta es la única parada de la línea"), ayuda=tr("El tranvía no tiene otra parada a la que llevarte desde aquí."))],
+    from . import ferrocarril                                    # conducir el tranvía: de conductor, o uno vacío de las cocheras
+    ops = (ops or [Opcion(tr("Esta es la única parada de la línea"), ayuda=tr("El tranvía no tiene otra parada a la que llevarte desde aquí."))]) + ferrocarril.opciones_parada(p, l)
+    m = _menu(p, l, ops,
               intro=tr('El tranvía recorre {nombre}. Hay {len} paradas. Elige en cuál quieres bajarte').format(nombre=(p.mundo.nombre), len=(len(linea))))
 
 
@@ -196,7 +204,9 @@ def tren(p, l):
     intro = tr("El tren llega a todas las localidades a las que se puede ir por tierra")
     if p.mundo.tren_donde():
         intro += tr('. La vía cruza {nombre} por {tren_donde}: cada minuto y medio, más o menos, pasa un tren, y se le oye venir').format(nombre=(p.mundo.nombre), tren_donde=(p.mundo.tren_donde()))
-    m = _menu(p, l, ops or [Opcion(tr("De esta estación no sale ningún tren"), ayuda=tr("Desde esta localidad no se llega por tierra a ninguna otra estación de tren."))], intro=intro)
+    from . import ferrocarril                                    # conducir el tren: de maquinista, mercancías o uno vacío del depósito
+    ops = (ops or [Opcion(tr("De esta estación no sale ningún tren"), ayuda=tr("Desde esta localidad no se llega por tierra a ninguna otra estación de tren."))]) + ferrocarril.opciones_estacion(p, l)
+    m = _menu(p, l, ops, intro=intro)
 
 
 # ------------------------------------------------------------------ aeropuerto: trayectos largos, avionetas y helicópteros
@@ -332,7 +342,7 @@ def embarcadero(p, l):
 
     def pescar():
         app.cerrar(m)
-        p.empezar_pesca(desde_muelle=True)
+        p.empezar_pesca(desde_muelle=True, agua=agua_de(l, p.mundo))
 
     def practicas():
         app.cerrar(m)
@@ -349,6 +359,8 @@ def embarcadero(p, l):
         lista.append(Opcion(tr('Alquilar una lancha: {precio} euros').format(precio=(p.precio('alquiler_lancha', 60))), alquilar, ayuda=tr("La lancha de alquiler se devuelve sola al atracar en cualquier muelle.")))
         lista.append(Opcion(tr("Robar una embarcación amarrada"), robar, ayuda=tr("Gratis, pero puede que te vean.")))
         lista.append(Opcion(tr("Pescar desde el muelle"), pescar, ayuda=tr("Desde tierra solo pican peces pequeños. Los grandes están mar adentro.")))
+        from . import escuelas
+        lista += escuelas.opciones_embarcadero(p, l)             # la escuela de navegación (issue 58)
         otros = [b for b in j.barcos if b.get("en") != l.id]
         for b in otros:
             e = p.lug(b.get("en"))
@@ -391,7 +403,7 @@ def punto_pesca(p, l):
         return
     p.app.decir(f"{l.nombre}. {l.desc}", True)
     if not p.pesca:
-        p.empezar_pesca(desde_muelle=p.mundo.tipo != "mar")
+        p.empezar_pesca(desde_muelle=p.mundo.tipo != "mar", agua=agua_de(l, p.mundo))
 
 
 def nautica(p, l):
@@ -409,8 +421,10 @@ def nautica(p, l):
                 app.son("mision_ok")
                 app.decir(tr('¡{nombre} es tuyo! Te espera amarrado en {nombre2}.').format(nombre=(mo['nombre']), nombre2=(emb.nombre)), True)
         return f
-    ops = [Opcion(tr('{nombre}: {precio} euros').format(nombre=(mo['nombre']), precio=(mo['precio'])), comprar(mo), ayuda=mo.get("desc", "")) for mo in p.datos["vehiculos"] if mo.get("barco") and mo.get("precio")]
-    _menu(p, l, ops, tr("F1 describe cada embarcación"))
+    ops = [Opcion(tr('{nombre}: {precio} euros').format(nombre=(mo['nombre']), precio=(mo['precio'])), comprar(mo), ayuda=ficha_vehiculo.ayuda_compra(p, mo)) for mo in p.datos["vehiculos"] if mo.get("barco") and mo.get("precio")]
+    from . import pecios
+    ops.append(pecios.opcion_nautica(p))                         # el equipo de buceo con propulsor (issue 58)
+    _menu(p, l, ops, tr("F1 dice cómo es cada embarcación, su ficha técnica y cómo queda frente a la tuya"))
 
 
 def concesionario(p, l):
@@ -450,7 +464,7 @@ def concesionario(p, l):
                 llevarse(mo, caros)
             return f
         sub = Menu(app, tr("¿De cuál pides las llaves? Cuanto más caro, con más ganas te busca la policía"),
-                   [Opcion(tr('{nombre}, que vale {precio} euros').format(nombre=(mo['nombre']), precio=(mo['precio'])), con(mo), ayuda=mo.get("desc", "")) for mo in caros] + [Opcion(tr("Dejarlo"), lambda: app.cerrar(sub))])
+                   [Opcion(tr('{nombre}, que vale {precio} euros').format(nombre=(mo['nombre']), precio=(mo['precio'])), con(mo), ayuda=ficha_vehiculo.ayuda_compra(p, mo)) for mo in caros] + [Opcion(tr("Dejarlo"), lambda: app.cerrar(sub))])
         app.abrir(sub)
 
     def llevarse(mo, caros):
@@ -466,13 +480,13 @@ def concesionario(p, l):
         p.cambiar_ciudadania(-2.0)
         app.decir(tr('{situar}. Sube con F y sal de aquí.').format(situar=(p.situar(v.x, v.y, tr('El coche está')))))
     marcas = l.get("modelos")
-    ops = [Opcion(tr('{nombre}: {precio} euros').format(nombre=(mo['nombre']), precio=(mo['precio'])), comprar(mo), ayuda=mo.get("desc", ""))
+    ops = [Opcion(tr('{nombre}: {precio} euros').format(nombre=(mo['nombre']), precio=(mo['precio'])), comprar(mo), ayuda=ficha_vehiculo.ayuda_compra(p, mo))
            for mo in p.datos["vehiculos"] if mo.get("precio") and not mo.get("barco") and (not marcas or mo["id"] in marcas)]
     ops.append(Opcion(lambda: tr('Trabajar aquí de vendedor[|a]: ocho horas, sueldo y comisión. Llevas {get} coches vendidos').format(get=(p.j.stats.get('coches_vendidos', 0))), vender,
                       ayuda=tr("Una jornada atendiendo clientes. Cobras un sueldo fijo y una comisión por cada coche que vendas: vendes más cuanto mejor sea tu labia y tu prestigio entre los vecinos. Una jornada al día.")))
     ops.append(Opcion(tr("Pedir las llaves para una prueba y no volver"), elegir_para_llevarse,
                       ayuda=tr("Te llevas un coche de exposición sin pagarlo: eliges cuál. Es un robo a la vista de todos: salta la alarma y la policía sale a por ti con fuerza, más cuanto más caro sea.")))
-    m = _menu(p, l, ops, tr("F1 describe cada vehículo"))
+    m = _menu(p, l, ops, tr("F1 dice cómo es cada vehículo, su ficha técnica y cómo queda frente al tuyo"))
 
 
 # ======================================================================= dinero
@@ -625,6 +639,9 @@ def gimnasio(p, l):
             if p.mision or p.trabajo:
                 p.app.son("error")
                 p.app.decir(tr("Termina antes lo que tienes entre manos."), True)
+            elif j.estrellas and p.hay_arena() and c.get("deportivo", True):     # al pabellón no se entra para despistar a la policía
+                p.app.son("error")
+                p.app.decir(tr("Con la policía buscándote, en el gimnasio no te dejan subir al ring. Despístalos antes."), True)
             elif p.pagar(int(c.get("inscripcion", 0))):
                 p.empezar_combate(l, c)
         return f

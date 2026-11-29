@@ -403,7 +403,10 @@ class Online:
         c = self.coop
         if not c:
             return tr("No hay ninguna actividad conjunta")
-        que = tr('Carrera hasta {destino} con {apuesta} euros de apuesta').format(destino=(c['destino']), apuesta=(c['apuesta'])) if c["tipo"] == "carrera" else tr('Reparto en equipo: quedan {len} entregas').format(len=(len(c['restantes'])))
+        if c["tipo"] == "desafio":
+            que = tr("Reto de {j} con {a} euros de apuesta").format(j=c["destino"], a=c["apuesta"]) + (tr(": han acabado {n}").format(n=len(c.get("puntos", {}))) if c["estado"] == "marcha" else "")
+        else:
+            que = tr('Carrera hasta {destino} con {apuesta} euros de apuesta').format(destino=(c['destino']), apuesta=(c['apuesta'])) if c["tipo"] == "carrera" else tr('Reparto en equipo: quedan {len} entregas').format(len=(len(c['restantes'])))
         fase = {"propuesta": tr("propuesta por ") + c["nombre"], "marcha": tr("en marcha")}[c["estado"]]
         return tr('{que}, {fase}. Participantes: {len}').format(que=(que), fase=(fase), len=(len(c['participantes'])))
 
@@ -419,6 +422,67 @@ class Online:
                      "apuesta": apuesta, "estado": "propuesta", "participantes": {self.red.id}, "restantes": []}
         self._act(que="propuesta", tipo="carrera", lugar=lugar.id, mapa=lugar.mapa, apuesta=apuesta)
         return True, tr('Propones una carrera hasta {nombre} con {apuesta} euros de apuesta. Cuando tus amigos acepten, dale a Empezar.').format(nombre=(lugar.nombre), apuesta=(apuesta))
+
+    # ---------------------------------------------------------- retos del tiempo libre (1.8.0)
+    # Dardos, bolos, golf o una carrera deportiva: cada uno juega su partida y la mejor marca se lleva las apuestas. En
+    # el golf y en las carreras gana la marca más baja (golpes o tiempo). En un servidor no hay retos.
+    MENOR_GANA = ("golf", "pruebas")
+
+    def _nombre_desafio(self, juego, extra):
+        from . import ocio
+        if juego == "pruebas":
+            pr = ocio.de(self, "pruebas_deportivas", extra)
+            return pr["nombre"] if pr else tr("carrera deportiva")
+        g = ocio.de(self, "juegos_ocio", juego)
+        nombre = g["nombre"].lower() if g else juego
+        return tr("{j} a {n} hoyos").format(j=nombre, n=extra) if juego == "golf" else nombre
+
+    def proponer_desafio(self, juego, apuesta, extra=None):
+        if getattr(self, "en_servidor", False):
+            return False, tr("En un servidor en línea los retos de ocio entre jugadores no están.")
+        if not self.online_activo() or not self.remotos:
+            return False, tr("Necesitas al menos un amigo conectado.")
+        if self.coop:
+            return False, tr("Ya hay una actividad propuesta o en marcha.")
+        apuesta = max(0, int(apuesta or 0))
+        if self.j.dinero < apuesta:
+            return False, tr('No tienes los {apuesta} euros de la apuesta.').format(apuesta=(apuesta))
+        nombre = self._nombre_desafio(juego, extra)
+        self.coop = {"tipo": "desafio", "de": self.red.id, "nombre": "ti", "juego": juego, "extra": extra, "destino": nombre, "apuesta": apuesta,
+                     "estado": "propuesta", "participantes": {self.red.id}, "restantes": [], "lugar": None, "puntos": {}}
+        self._act(que="propuesta", tipo="desafio", juego=juego, extra=extra, apuesta=apuesta)
+        return True, tr("Retas a tus amigos: {j}, con {a} euros de apuesta. Cuando acepten, dale a Empezar en Jugar con amigos.").format(j=nombre, a=apuesta)
+
+    def desafio_puntos(self, puntos):
+        """Has acabado tu partida del reto: tu marca va a los demás y, si ya han acabado todos, se sabe quién gana."""
+        c = self.coop
+        if not c or c.get("tipo") != "desafio" or c["estado"] != "marcha":
+            return
+        c["puntos"][self.red.id] = float(puntos)
+        self._act(que="puntos", n=float(puntos))
+        self._desafio_fin()
+
+    def _desafio_fin(self):
+        c = self.coop
+        if not c or set(c["puntos"]) < set(c["participantes"]):
+            if c and self.red.id in c["puntos"]:
+                self.decir(tr("Esperando a que acaben los demás: faltan {n}.").format(n=len(set(c["participantes"]) - set(c["puntos"]))))
+            return
+        menor = c["juego"] in self.MENOR_GANA
+        mejor = (min if menor else max)(c["puntos"].values())
+        ganan = sorted(i for i, v in c["puntos"].items() if v == mejor)
+        bote = c["apuesta"] * len(c["participantes"])
+        self.coop = None
+        self.j.stats["coop"] = self.j.stats.get("coop", 0) + 1
+        if self.red.id in ganan:
+            self.son("mision_ok", cat="interfaz")
+            if bote:
+                self.dar_dinero(bote // len(ganan))
+            self.decir(tr("¡Ganas el reto!") + (" " + tr("Te llevas {n} euros.").format(n=bote // len(ganan)) if bote else ""))
+        else:
+            self.son("mision_fallo", cat="interfaz", vol=0.5)
+            quien = next((r.nombre for r in self.remotos.values() if r.id in ganan), None)
+            self.decir(tr("Has perdido el reto.") + (" " + tr("Gana {n}.").format(n=quien) if quien else ""))
 
     def proponer_reparto(self):
         """Reparto en equipo: cuatro entregas por la localidad. Entre todos, contrarreloj; si se completa, cobran todos."""
@@ -472,6 +536,13 @@ class Online:
         c["estado"] = "marcha"
         c["t0"] = self.t
         self.son("mision_ok", cat="interfaz", vol=0.5)
+        if c["tipo"] == "desafio":
+            self.j.dinero -= min(self.j.dinero, c["apuesta"])
+            c["puntos"] = {}
+            self.decir(tr("¡Empieza el reto! {j}. Hay {v} euros en juego.").format(j=c["destino"], v=c["apuesta"] * len(c["participantes"])), True)
+            from . import ocio
+            ocio.jugar_desafio(self, c["juego"], c.get("extra"))
+            return
         if c["tipo"] == "carrera":
             self.j.dinero -= min(self.j.dinero, c["apuesta"])
             l = self.lugares.get(c["lugar"])
@@ -505,6 +576,19 @@ class Online:
                 self.coop = {"tipo": "carrera", "de": de, "nombre": nombre, "lugar": l.id, "mapa": l.mapa, "destino": self.nombre_lugar(l), "apuesta": apuesta,
                              "estado": "propuesta", "participantes": {de}, "restantes": []}
                 texto = tr('{nombre} propone una carrera hasta {nombre_lugar} con {apuesta} euros de apuesta.').format(nombre=(nombre), nombre_lugar=(self.nombre_lugar(l)), apuesta=(apuesta))
+            elif d.get("tipo") == "desafio":
+                juego = str(d.get("juego", ""))
+                from . import ocio
+                if juego not in ocio.DE_PANTALLA + ("pruebas",) or getattr(self, "en_servidor", False):
+                    return
+                try:
+                    apuesta = max(0, min(5000, int(d.get("apuesta", 0))))
+                except (TypeError, ValueError):
+                    return
+                extra = d.get("extra")
+                self.coop = {"tipo": "desafio", "de": de, "nombre": nombre, "juego": juego, "extra": extra, "destino": self._nombre_desafio(juego, extra), "apuesta": apuesta,
+                             "estado": "propuesta", "participantes": {de}, "restantes": [], "lugar": None, "puntos": {}}
+                texto = tr("{nombre} te reta: {j}, con {a} euros de apuesta.").format(nombre=nombre, j=self.coop["destino"], a=apuesta)
             elif d.get("tipo") == "reparto":
                 lugares = [i for i in (d.get("lugares") or []) if i in self.lugares][:8]
                 if not lugares:
@@ -545,6 +629,13 @@ class Online:
             self.cancelar_gps()
             self.son("mision_fallo", cat="interfaz", vol=0.5)
             self.decir(tr('{nombre} ha llegado primero y se lleva las apuestas.').format(nombre=(nombre)))
+        elif que == "puntos" and c["estado"] == "marcha" and c["tipo"] == "desafio" and de in c["participantes"]:
+            try:
+                c["puntos"][de] = float(d.get("n", 0))
+            except (TypeError, ValueError):
+                return
+            self.decir(tr("{nombre} ha acabado su partida del reto.").format(nombre=nombre))
+            self._desafio_fin()
         elif que == "punto" and c["estado"] == "marcha" and c["tipo"] == "reparto":
             self._coop_punto(d.get("lugar"), nombre)
         elif que == "cancelada" and de == c["de"]:

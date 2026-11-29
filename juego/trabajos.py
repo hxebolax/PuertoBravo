@@ -22,7 +22,8 @@ def _resto(t):
 class Trabajos:
     def _destino_azar(self, minimo=150, maximo=650, excluir=None, sin_tipos=()):
         x, y = self.pos()
-        todos = [l for l in self.mundo.lugares.values() if l.tipo not in ("salida", "muelle", "embarcadero") + tuple(sin_tipos) and "xy" not in l.d]
+        mias = set(self.j.propiedades)                           # nadie pide una pizza desde una casa tuya donde no vive nadie
+        todos = [l for l in self.mundo.lugares.values() if l.tipo not in ("salida", "muelle", "embarcadero") + tuple(sin_tipos) and "xy" not in l.d and l.id not in mias]
         ops = [l for l in todos if minimo <= math.hypot(l.x - x, l.y - y) <= maximo and l is not excluir]
         return random.choice(ops or todos or list(self.mundo.lugares.values()))
 
@@ -115,7 +116,7 @@ class Trabajos:
             self.gps_a_lugar(l, auto=True, callar=True)
         elif tipo == "mensajeria":
             x, y = self.pos()
-            ops = [l for l in self.mundo.lugares.values() if math.hypot(l.x - x, l.y - y) > 350]
+            ops = [l for l in self.mundo.lugares.values() if math.hypot(l.x - x, l.y - y) > 350 and l.id not in self.j.propiedades]
             l = random.choice(ops or list(self.mundo.lugares.values()))
             d = self._dist(l)
             t.update(lugar=l, limite=None, dist=d, texto=tr('Mensajería del mar: lleva el paquete a {nombre}.').format(nombre=(l.nombre)))
@@ -156,7 +157,7 @@ class Trabajos:
             t.update(lugar=l, limite=35 + d / 4.0, texto=tr('Mensajería: entrega el paquete en {nombre}.').format(nombre=(l.nombre)))
             self.gps_a_lugar(l, auto=True, callar=True)
         elif tipo == "camion":
-            otros = [m for m in self.mapas.values() if m.id != self.mundo.id and m.tipo != "mar"
+            otros = [m for m in self.mapas.values() if m.id != self.mundo.id and m.tipo not in ("mar", "recinto")
                      and any(l.tipo == "salida" for l in m.lugares.values()) and self.saltos_por_tierra(self.mundo.id, m.id) is not None]
             if not otros or not any(l.tipo == "salida" for l in self.mundo.lugares.values()):
                 self.terminar_trabajo(tr("Desde aquí no sale ninguna carretera para los camiones."))
@@ -231,6 +232,7 @@ class Trabajos:
         if not t["def"].get("xy"):
             i, jj = int(round(x / M.B)), int(round(y / M.B))
             nombre += tr(', cruce de {v} con {v2}').format(v=(self.mundo.calles[jj]), v2=(self.mundo.avenidas[i]))
+        nombre += self.carrera_altura_txt(t)                    # en una carrera aérea, la altura del punto (escuelas.py)
         t["texto"] = tr('Carrera {nombre}: {nombre2}.').format(nombre=(t['def']['nombre']), nombre2=(nombre))
         self.fijar_gps(x, y, nombre, auto=True, radio=14)
 
@@ -394,7 +396,7 @@ class Trabajos:
                 self.terminar_trabajo(tr("Te has bajado del vehículo: carrera abandonada."))
                 return
             px, py = t["puntos"][t["idx"]]
-            if math.hypot(px - x, py - y) <= (25 if t["def"].get("xy") else 14):
+            if math.hypot(px - x, py - y) <= (25 if t["def"].get("xy") else 14) and self.carrera_altura_ok(t):      # en una carrera aérea, a su altura (escuelas.py)
                 t["idx"] += 1
                 self.son("llegada", cat="interfaz")
                 if t["idx"] >= len(t["puntos"]):
@@ -413,3 +415,15 @@ class Trabajos:
                     self._carrera_punto()
             elif _agotado(t):
                 self.terminar_trabajo(tr("Se acabó el tiempo. Has perdido la carrera."))
+
+
+def _pl():
+    try:
+        from .i18n import actual
+        return actual() == "pl"
+    except Exception:  # noqa: BLE001
+        return False
+
+
+if _pl():
+    NOMBRE_TRABAJO.update({"taxi": "[taksówkarz|taksówkarka]", "vigilante": "[strażnik|strażniczka]", "camion": "[przewoźnik|przewoźniczka]"})

@@ -51,6 +51,7 @@ class Jugador:
         self.voluntario_dia = 0
         self.reputacion = 0.0
         self.relaciones = {}
+        self.turnos_escena = {}      # escenas privadas: por dónde va la rueda de cada tipo de noche y de los relatos de cada persona
         self.ocultos_social = []     # personas de la vida social que has quitado del móvil: no salen hasta que las recuperes
         self.conocidos = []          # gente de la calle que te ha dado su número
         self.intimos = {}            # artículos íntimos (contenido para adultos): preservativos, velas...
@@ -110,6 +111,12 @@ class Jugador:
         self.proveedores = {}        # lo que te guarda cada proveedor que has asaltado: {lugar: {"asaltado", "veto", "caro"}}
         self.represalias = []        # gente que viene a por ti: [{"cuando", "lugar", "n"}]
         self.banda_gente = []        # la gente de tu banda, uno por uno: [{"id", "n", "g", "punteria", "conduccion", "nervios", "lealtad", "exp", "baja"}] (golpes.py)
+        self.saltos = []             # las rampas que has saltado limpio (acrobacias.py)
+        self.paracaidas = 0          # los paracaídas que llevas
+        self.paracaidismo = {}       # tu mejor puntuación en cada diana: {diana: puntos}
+        self.retos = {}              # los retos de las escuelas: {reto: {"m": medalla de 1 a 3, "s": mejor nota}} (escuelas.py)
+        self.pecios = []             # lo que has sacado de los pecios: ["pecio:cosa"] (pecios.py)
+        self.equipo_buceo = False    # el equipo de buceo con propulsor
         self.hangares = {}           # tus plazas de hangar: {campo: {"propia", "naves": [fichas], "pagado": día, "debe": euros}} (vuelo.py)
         self.tributos = {}           # bandas que te pagan por dejarles estar: {banda: {"euros", "hasta"}}
         self.tratos = {}             # último día que negociaste cada cosa con cada banda: {"banda:asunto": día}
@@ -137,10 +144,17 @@ class Jugador:
         self.antecedentes = []       # antecedentes penales: [{"d": día, "g": gravedad de 1 a 3, "t": texto, "c": día en que caduca}] (honrado.py)
         self.contrato = {}           # tu contrato fijo: empleo, puesto, jefe, turnos del periodo, avisos y méritos
         self.titulos = {}            # estudios: {título: {"s": sesiones hechas, "ok": día en que lo conseguiste o 0}}
+        self.locales = {}            # los locales que has tomado y lo de llevar en persona los tuyos: {lugar: {"modo", "como", "dueno", "rencor", ...}} (locales.py)
         self.empresa = {}            # cómo llevas cada negocio tuyo: {lugar: {"nivel", "emp", "rep", "precios", "horario", "tapadera", "visto"}}
         self.creditos = []           # créditos e hipotecas: [{"tipo", "lugar", "cuota", "quedan", "prox", "impagos", "atraso"}]
         self.honra = {}              # lo demás de la vida y sus consecuencias: cobros, deudas, fiado, rumores, asuntos pendientes, abogado
         self.policia = {}            # el oficio de policía: {"alta": día, "expulsado": día, "detenciones", "multas", "avisos", "bajas"}
+        self.imperio = {}            # los negocios del crimen (imperio.py): locales tuyos, exportación de coches, contrabando, taller de armas y discotecas
+        self.cortos = {}             # ventas en corto en la bolsa: {empresa: {"n", "precio", "dia", "garantia"}} (bolsa.py)
+        self.bolsa_golpes = {}       # lo que has hecho hoy contra cada empresa: {empresa: [día, veces]} (bolsa.py)
+        self.caza = None             # el encargo de cazarrecompensas en curso: a quién buscas, dónde y lo que pagan (recompensas.py)
+        self.caza_hechos = {}        # los buscados que ya has entregado: {id: día}, para que no vuelvan enseguida al tablón
+        self.ocio = {}               # el tiempo libre: licencias, caza sin vender, récords y partidas (ocio.py)
         self.stats = {"muertes": 0, "detenciones": 0, "enemigos": 0, "vehiculos_robados": 0,
                       "metros_pie": 0.0, "metros_coche": 0.0, "dinero_ganado": 0, "misiones": 0,
                       "carreras_taxi": 0, "pizzas": 0, "carreras": [], "tiempo": 0.0, "vendidos": 0}

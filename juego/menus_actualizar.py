@@ -389,6 +389,9 @@ def opciones(app):
         Opcion(tr("Componentes: idiomas, voces, documentación, sonidos y mods"), lambda: __import__("juego.menus_componentes", fromlist=["x"]).buscar(app),
                ayuda=tr("Lo que se publica aparte del juego, sin esperar a una versión nueva: un idioma, sus voces, la documentación corregida, un pack de sonidos o un mod. "
                      "Se busca en la misma fuente que las versiones, y se instala sin cerrar el juego. Todo va firmado por quien publica el juego.")),
+        Opcion(tr("Novedades de los componentes"), lambda: __import__("juego.menus_componentes", fromlist=["x"]).buscar_novedades(app),
+               ayuda=tr("Qué ha traído cada versión de cada componente publicado, lo tengas o no: un idioma, unas voces, un pack de sonidos o un mod. "
+                     "Intro abre uno y lees sus versiones, de la más nueva a la más antigua. Hace falta conexión.")),
         Opcion(lambda: tr('Buscar componentes nuevos al arrancar: {v}').format(v=(tr('sí') if cfg['comp_auto'] else tr('no'))),
                ajuste=lambda d: cfg.__setitem__("comp_auto", not cfg["comp_auto"]),
                ayuda=tr("Al abrir el juego mira si hay componentes nuevos o con versión nueva y te avisa. No instala nada sin que tú lo pidas, salvo que actives la opción de abajo.")),

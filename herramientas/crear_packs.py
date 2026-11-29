@@ -300,6 +300,11 @@ def info(col):
 EXTRA = {
     # combustible, averías, multas y beber (1.7.0)
     "repostar": ("WAT", "loop_water_01", {"dur": 1.6}), "beber": ("WAT", "bubble_01"), "motor_seco": ("CAR", "Car_Engine_Turning_Off"),
+    "motor_apagar": ("CAR", "Car_Engine_Turning_Off", {"dur": 1.6}),      # el motor que se apaga con la llave (issue 48)
+    "amb_pabellon": ("BSB", "charla_2968", {"bucle": 8.0, "desde": 40.0}),     # el público del pabellón de los combates
+    # los negocios del crimen (1.8.0): la patrullera de los guardacostas, la carga de cajas, el sabotaje y la redada
+    "guardacostas": ("SND", "Pirates/motorboat3", {"bucle": 2.0, "desde": 0.1}), "carga_cajas": ("K", "impactPlank_medium_002"),
+    "sabotaje": ("@58-random-sound-effects", "Sound_Effects/Scissors_Snip_02"), "redada": ("BF", "bfh1_breaking_02"),
     "pinchazo": ("BANG", "bang_03", {"dur": 0.9}), "reserva": ("IF", "error_004"), "multa": ("@steam-whistle", "steamwhistle_0", {"dur": 0.35}),
     "buho": ("BIRD", "birdNight"), "claxon_camion": ("@steam-whistle", "steamwhistle_0", {"dur": 0.8}),
     "claxon_helados": ("@bell-arpeggio-24", "24", {"dur": 1.6}),
@@ -346,6 +351,39 @@ EXTRA = {
     "rodadura": ("LOOPS", "rolling", {"bucle": 0.85, "desde": 0.02}),
     "amigo_entra": ("IF", "maximize_004"), "amigo_sale": ("IF", "minimize_004"), "chat": ("IF", "confirmation_002"),
     "gallo": ("BSB", "gallo_0283"), "frenazo": ("BSB", "frenazo_2370", {"dur": 1.2}),
+    "susurro": ("@dialog-vocal-samples", "vocal_samples/whisper_1"),       # tu pareja te cuenta lo que le gustaría probar (issue 53)
+    # persecuciones más listas (1.8.0, issue 56): la banda de pinchos y el mordisco del perro policía. El control de carretera no tiene
+    # grabación que sirva (motores al ralentí con el aviso luminoso): los packs llevan el sintetizado
+    "pinchos": ("R80", "chain_01", {"dur": 0.9}), "mordisco": ("@dog-snarl-grunt-grumble", "dog_0/dog/dog-snarl", {"dur": 0.8}),
+    # el tiempo libre (1.8.0): bolos, cartas y fichas, caballos, caza, dardos, pulsos y el silbato. Los tonos de la puntería,
+    # el billar, el golf y el tenis no tienen grabación que sirva: van con el sonido del juego.
+    "bolos_rodar": ("@bowling-ball-rolling", "qubodup-bowling-roll/qubodup-bowling-roll/qubodup-bowling_roll", {"dur": 1.3}),
+    "cartas": ("CAS", "card-place-1"), "fichas": ("CAS", "chips-stack-1"),
+    "caballos_galope": ("@horse-trotting", "Trot", {"bucle": 1.2, "desde": 0.1}), "hipodromo_salida": ("K", "impactBell_heavy_000"),
+    "caza_crujido": ("@20-rustles-dry-leaves", "qubodup-rustle/rustle/rustle10", {"dur": 0.6}),
+    "caza_huye": ("@20-rustles-dry-leaves", "qubodup-rustle/rustle/rustle05", {"dur": 1.1}),
+    "dardo": ("K", "impactWood_light_001"), "pulso_mesa": ("K", "impactWood_heavy_001"),
+    "silbato": ("@cugzilia-ii-prototype-sound-effects", "cugzilia_ii_prototype_sound_effects/whistle", {"dur": 0.8}),
+    # tuneo, saltos, paracaídas y buceo (issue 58, versión 1.8.0). Se quedan con el sonido del juego: claxon_doble (la única
+    # grabación es la del claxon normal, y no se distinguirían), claxon_musical, salto, paracaidas_planeo y pecio_sonar
+    "nitro": ("@thruster", "space_ship_0", {"dur": 2.0, "fundido": 0.4}),
+    "turbo": ("@steam-release-sounds", "steam_hisses/steam hisses - Marker #1", {"dur": 0.5, "fundido": 0.15}),
+    "motor_escape_deportivo": ("@racing-car-engine-sound-loops", "loop_1_0", {"bucle": 0.45, "desde": 0.02}),
+    "petardeo": ("BANG", "shot_03", {"dur": 0.12, "veces": (0.0, 0.14, 0.23, 0.37)}),
+    "claxon_trompeta": ("BSB", "claxon_camion_2721", {"dur": 1.0, "fundido": 0.2}),
+    "detector_radar": ("@beep-tone-sound-sfx", "beep", {"dur": 0.08, "veces": (0.0, 0.1)}),
+    "rampa_aviso": ("@100-cc0-metal-and-wood-sfx", "100-CC0-wood-metal-SFX/metal_sheet_05", {"dur": 0.15}),
+    "salto_aterriza": ("@metal-impact-sounds", "thud2"),
+    "viento_caida": ("@wind-whoosh-loop", "wind_woosh_loop", {"bucle": 2.0, "desde": 0.5}),
+    "paracaidas_abrir": ("@various-sound-effects-0", "snd_flap", {"dur": 1.0}),
+    "paracaidas_toma": ("@fantasy-weapons-and-apparel-sfx-library", "weapons-apparel/sfx/boots-leather-jump-02"),
+    "medalla": ("@win-jingle", "winjingle/WinBrass", {"dur": 1.6, "fundido": 0.3}),
+    "puente_eco": ("@wind-hit-time-morph", "qubodup-timehitwind/qubodup-megaswosh1"),
+    "propulsor": ("@underwater-or-space-engine-rumble", "underwater_or_space_engine_0", {"bucle": 1.0, "desde": 10.0}),
+    "pecio_cruje": ("@various-sound-effects", "sounds_8/floor_creak2", {"desde": 0.4, "dur": 1.5, "fundido": 0.3}),
+    "compartimento": ("@various-sound-effects", "sounds_8/drawer_close", {"dur": 0.5}),
+    # detrás del mostrador y los locales que tomas (issue 55): la campanilla de la puerta y las llaves del local
+    "campanilla_tienda": ("C100", "bell_01", {"dur": 0.9}), "llaves_local": ("@100-cc0-metal-and-wood-sfx", "100-CC0-wood-metal-SFX/keys_01", {"dur": 1.0}),
 }
 # La calle (1.7.1): gritos y quejas con voz de hombre y de mujer, la munición que se recoge y el helicóptero de la policía.
 # El megáfono se queda en todos los packs con el sonido del juego: lo que dice lo lee el lector, y una grabación con palabras estorbaría.
@@ -430,6 +468,9 @@ PROPIAS = {
     "bajo_agua": ("FS162", "bajo_agua", {"bucle": 8.0, "desde": 5.0}), "brazada": ("FS162", "brazada", {"dur": 0.9}),
     "paso_via0": ("K", "impactMetal_light_000", {"dur": 0.25}), "paso_via1": ("K", "impactMetal_light_001", {"dur": 0.25}),
     "avion": ("FS162", "avion", {"bucle": 8.0, "desde": 6.0}), "avion_despegue": ("FS162", "avion_despegue", {"dur": 8.0}),
+    # conducir el tren y el tranvía (issue 54): la locomotora diésel es un motor grande como el del camión, y la megafonía, una campanilla.
+    # Para los frenos, las puertas, el silbato del andén, el aviso de señal y el paso a nivel no hay grabación que sirva: suenan los del juego.
+    "motor_locomotora": ("BSB", "motor_camion_1442", {"bucle": 1.5, "desde": 3.0}), "megafonia_tren": ("@bell-dingschimes", "bell_ding2", {"dur": 1.5}),
 }
 for _pack in PACKS.values():
     _pack["sonidos"].update(PROPIAS)

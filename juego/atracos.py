@@ -131,6 +131,7 @@ class Atracos:
             return False
         self.atracadas[l.id] = self.dia
         self.recordar_atraco(l)
+        self.bolsa_golpe(l.id, "atraco")                         # si el local es de una empresa de la bolsa, sus acciones caen (bolsa.py)
         quien = encargado(l.tipo)
         botin = int(caja["dinero"])
         nivel = max(1, int(caja.get("busqueda") or 1))

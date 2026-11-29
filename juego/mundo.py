@@ -63,7 +63,7 @@ def texto_reloj(rel):
 
 def metros(d):
     d = int(round(d))
-    return tr("1 metro") if d == 1 else tr('{d} metros').format(d=(d))
+    return _metry_pl(d) if _pl() else (tr("1 metro") if d == 1 else tr('{d} metros').format(d=(d)))
 
 
 def _leer_json(ruta_archivo):
@@ -80,10 +80,26 @@ def _es_dato(nombre):
     return nombre.lower().endswith((".json", rutas.EXT_DATOS))
 
 
-SECCIONES_VIDA = ("prendas", "complementos", "protecciones", "jornadas", "combates", "combustible", "muebles", "mejoras", "realismo", "ambiente", "tarifas", "vehiculos_propios", "calle", "guerra_barrios",
-                  "carta_domicilio", "cartas", "domicilio", "atracos", "pactos", "reconquista", "contratos", "reacciones", "planes_pareja", "convivencia", "alquiler", "desguace", "mochila", "objetos_valor", "encuentros", "horarios_locales", "calzado", "vestuario", "bolsa", "bolsa_empresas", "necesidades", "capo", "policia_oficio", "avisos_policia",
+SECCIONES_VIDA = ("sucesos", "prendas", "complementos", "protecciones", "jornadas", "combates", "combustible", "muebles", "mejoras", "realismo", "ambiente", "tarifas", "vehiculos_propios", "calle", "guerra_barrios",
+                  "carta_domicilio", "cartas", "domicilio", "atracos", "pactos", "reconquista", "contratos", "reacciones", "planes_pareja", "convivencia", "alquiler", "desguace", "mochila", "objetos_valor", "encuentros", "horarios_locales", "calzado", "vestuario", "bolsa", "bolsa_empresas", "necesidades", "capo", "policia_oficio", "avisos_policia", "policia_persecucion", "cazarrecompensas", "buscados",
                   "pasillos", "productos", "tipos_tienda", "recetas", "cocina", "escolta_misiones", "persecuciones", "golpes", "papeles_golpe", "vuelo", "aeronaves", "mapa_aire",
-                  "vida_honrada", "titulos", "empleos_fijos", "mejoras_negocio", "incidencias_trabajo", "buenas_acciones")
+                  "vida_honrada", "titulos", "empleos_fijos", "mejoras_negocio", "incidencias_trabajo", "buenas_acciones",
+                  "exportacion", "encargos_exportacion", "contrabando", "rutas_contrabando", "taller_armas", "pedidos_armas", "discoteca", "discoteca_opciones",
+                  # más para los vehículos (issue 58, 1.8.0): tuneo, saltos, paracaídas, escuelas y buceo
+                  "tuneo", "claxones", "saltos", "rampas", "paracaidas", "paracaidas_saltos", "dianas", "escuelas", "retos", "buceo", "pecios",
+                  # trabajar detrás del mostrador y los locales tuyos (issue 55, 1.8.0)
+                  "dependiente", "clientes_tienda", "mostradores", "locales_propios", "tomar_locales", "concesionario_propio", "compradores_coches")
+# El tiempo libre (1.8.0, ocio.json): billar, dardos, bolos, golf, tenis, pulsos, póquer, caballos, caza y carreras deportivas.
+SECCIONES_OCIO = ("ocio", "juegos_ocio", "rivales_ocio", "zonas_dardos", "palos_golf", "hoyos_golf", "mesas_poquer", "caballos", "presas_caza",
+                  "licencias_ocio", "pruebas_deportivas")
+# Contenido para adultos de la noche con alguien: cada archivo y sus secciones. Los mods las suman o las sustituyen por id.
+ARCHIVOS_PRIVADOS = (("escenas_privadas.json", ("escenas_privadas", "acuerdos_privados", "momentos_privados")),
+                     ("relatos_privados.json", ("relatos_privados",)),
+                     # las noches con alguien (issue 53, noches.py): tipos de noche, tienda íntima, fantasías, ambientes y ajustes
+                     ("noches.json", ("tipos_noche", "articulos_intimos", "fantasias", "ambientes_noche", "ajustes_noches")))
+SECCIONES_PRIVADAS = tuple(clave for _, claves in ARCHIVOS_PRIVADOS for clave in claves)
+# Conducir el tren y el tranvía (ferrocarril.json): números y frases, los modelos, las líneas con sus paradas y horarios, y los sucesos
+SECCIONES_FERROCARRIL = ("ferrocarril", "trenes", "lineas_tren", "sucesos_tren")
 
 
 def cargar_datos(con_mods=True, traducir=True):
@@ -113,12 +129,34 @@ def cargar_datos(con_mods=True, traducir=True):
         d["adultos"] = _leer_json(os.path.join(rutas.DATOS, "adultos.json"))
     except (OSError, ValueError):
         d["adultos"] = {"personas": [], "actividades": [], "regalos": [], "sustancias": []}
+    for archivo, claves in ARCHIVOS_PRIVADOS:                  # escenas privadas y relatos de cada persona (escenas_privadas.py)
+        try:
+            privado = _leer_json(os.path.join(rutas.DATOS, archivo))
+        except (OSError, ValueError):
+            privado = {}                                       # unos datos antiguos, sin el archivo: la noche se cuenta como siempre
+        for clave in claves:
+            v = privado.get(clave, [])
+            d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
     try:
         vida = _leer_json(os.path.join(rutas.DATOS, "vida.json"))
     except (OSError, ValueError):
         vida = {}
     for clave in SECCIONES_VIDA:                               # ropa, complementos, protecciones, jornadas, combates, combustible, muebles, mejoras y tarifas
         d[clave] = list(vida.get(clave, []))
+    try:
+        ferro = _leer_json(os.path.join(rutas.DATOS, "ferrocarril.json"))
+    except (OSError, ValueError):
+        ferro = {}                                             # unos datos antiguos, sin ese archivo: vale lo de serie
+    for clave in SECCIONES_FERROCARRIL:
+        v = ferro.get(clave, [])
+        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+    try:
+        ocio = _leer_json(os.path.join(rutas.DATOS, "ocio.json"))
+    except (OSError, ValueError):
+        ocio = {}                                              # unos datos antiguos, sin el archivo: el tiempo libre vale lo de serie
+    for clave in SECCIONES_OCIO:
+        v = ocio.get(clave, [])
+        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
     from . import gente
     try:
         gen = _leer_json(os.path.join(rutas.DATOS, "gente.json"))
@@ -158,7 +196,7 @@ def cargar_datos(con_mods=True, traducir=True):
                 continue
             for nuevo in mod.get("gente", []) if isinstance(mod.get("gente", []), list) else []:      # las listas de la gente se suman, o se sustituyen si el mod lo pide
                 d["gente"] = [gente.fusionar_gente(d["gente"][0] if d["gente"] else {}, nuevo)]
-            for clave in ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:]:
+            for clave in ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO:
                 for nuevo in mod.get(clave, []):
                     lista = d[clave]
                     ident = nuevo.get("id")
@@ -209,15 +247,25 @@ def cargar_datos(con_mods=True, traducir=True):
     realismo.configurar(d)
     gente.configurar(d)
     misvehiculos.configurar(d)
-    from . import bolsa, encuentros, mochila
+    from . import bolsa, encuentros, imperio, mochila
     mochila.configurar(d)
+    imperio.configurar(d)                                      # los negocios del crimen: pedidos, rutas, bandas y discoteca (1.8.0)
     bolsa.configurar(d)
     encuentros.configurar(d)
     calle.configurar(d)
     guerra.configurar(d)
     golpes.configurar(d)
     vuelo.configurar(d)
-    from . import agente, ajustes, alquiler, atracos, compra, bolsa, capo, contratos, convivencia, desguace, domicilio, encuentros, mochila, necesidades, vestuario, escolta, honrado, pactos, reacciones, reconquista      # noqa: F401  (cada uno apunta sus ajustes al cargarse)
+    from . import noches
+    noches.configurar(d)
+    from . import ferrocarril
+    ferrocarril.configurar(d)
+    from . import acrobacias, escuelas, pecios, tuneo
+    tuneo.configurar(d)
+    acrobacias.configurar(d)
+    escuelas.configurar(d)
+    pecios.configurar(d)
+    from . import agente, ajustes, alquiler, atracos, bolsa, capo, compra, contratos, convivencia, dependiente, desguace, domicilio, encuentros, escolta, honrado, locales, mochila, necesidades, ocio, pactos, persecucion, reacciones, recompensas, reconquista, vestuario      # noqa: F401  (cada uno apunta sus ajustes al cargarse)
     ajustes.configurar_todos(d)
     return d
 
@@ -292,6 +340,7 @@ class Lugar:
             "protectora": "lugar_protectora", "feria": "lugar_casino", "tesoro": "lugar_boya", "club": "lugar_club", "proveedor": "lugar_proveedor",
             "empleo": "lugar_empleo", "academia": "lugar_academia", "ong": "lugar_ong",
             "tranvia": "lugar_tranvia", "tren": "lugar_tren", "aeropuerto": "lugar_aeropuerto",
+            "exportacion": "lugar_taller", "taller_armas": "lugar_taller",
         }.get(self.tipo, "lugar_generico")
 
     def get(self, k, defecto=None):
@@ -388,6 +437,7 @@ class Mundo:
         self.trafico = int(c.get("trafico", 7))
         self.peatones = int(c.get("peatones", 7))
         self.policia = bool(c.get("policia", True))
+        self.sucesos = [] if c.get("sin_sucesos") else c.get("sucesos") if isinstance(c.get("sucesos"), list) else None    # los sucesos callejeros que admite; None, todos
         self.nombre_objeto = c.get("nombre_objeto", tr("Cinta de casete"))
         self.nombre = c["nombre"]
         self.avenidas = c["avenidas"]
@@ -892,3 +942,20 @@ class Mar(Mundo):
         d = math.hypot(dx, dy) or 1.0
         x, y = self.punto_libre(lugar.x + dx / d * 12, lugar.y + dy / d * 12)
         return x, y, dir_de_rumbo(rumbo_a(dx, dy))
+
+
+def _pl():
+    """Łatka działa tylko przy języku polskim: po hiszpańsku i angielsku gra zostaje jak u autora."""
+    try:
+        from .i18n import actual
+        return actual() == "pl"
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _metry_pl(d):
+    if d == 1:
+        return "1 metr"
+    if d % 10 in (2, 3, 4) and d % 100 not in (12, 13, 14):
+        return f"{d} metry"
+    return f"{d} metrów"

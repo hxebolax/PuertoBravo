@@ -39,15 +39,22 @@ from .contratos import Contratos
 from .reacciones import Reacciones
 from .convivencia import Convivencia
 from .agente import Agente
+from .persecucion import Persecucion
+from .recompensas import Recompensas
 from .alquiler import Alquiler
 from . import desguace
 from .mochila import Mochila
 from .bolsa import Bolsa
 from .capo import Capo
+from .imperio import Imperio
 from .online import Online
 from .enlinea import EnLinea
 from .trabajos import Trabajos
 from .vida import Vida
+from .tuneo import Tuneo
+from .acrobacias import Acrobacias
+from .escuelas import Escuelas
+from .pecios import Pecios
 
 UMBRAL_ESTRELLAS = [1, 4, 8, 13, 20]
 
@@ -91,7 +98,8 @@ def migrar(d):
 
 
 class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3, Adultos, Vida, Online, EnLinea, Charla, Intimidad, Necesidades, Azar, Combustible, Realismo, MisVehiculos, Calle, Guerra,
-              Domicilio, Atracos, Golpes, Vuelo, Pactos, Contratos, Reacciones, Convivencia, Agente, Compra, Reconquista, Escolta, Destinos, Honrado, Alquiler, Mochila, Bolsa, Capo):
+              Domicilio, Atracos, Golpes, Vuelo, Pactos, Contratos, Reacciones, Convivencia, Agente, Compra, Reconquista, Escolta, Destinos, Honrado,
+              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios):
     pausa_mundo = False
 
     def __init__(self, app, guardado=None, personaje=None):
@@ -194,6 +202,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.ultimo_veh = None           # el vehículo del que te acabas de bajar: no desaparece aunque te alejes
         self.mis_iniciar()               # tus vehículos: no desaparecen nunca (misvehiculos.py)
         self.calle_iniciar()             # patrullas, ambulancias, rendición y helicóptero (calle.py)
+        self.pol_iniciar()               # controles, pinchos, perros, unidades especiales y la radio de la policía (persecucion.py)
+        self.caza_iniciar()              # el trabajo de cazarrecompensas (recompensas.py)
         self.guerra_iniciar()            # la guerra de barrios en la calle, si el modo está encendido (guerra.py)
         self.reconquista_iniciar()       # las bandas vencidas intentan recuperar tus barrios (reconquista.py)
         self.agente_iniciar()            # el oficio de policía, si el modo está encendido (agente.py)
@@ -201,6 +211,10 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.honrado_iniciar()           # la vida y sus consecuencias: prestigio, antecedentes, carrera, empresa y banco (honrado.py)
         self.golpes_iniciar()            # los golpes preparados con tu banda (golpes.py)
         self.vuelo_iniciar()             # volar de verdad: secuestros, vuelos comerciales y hangares (vuelo.py)
+        self.tuneo_iniciar()             # nitro, turbo, escape, claxon, detector y compartimento oculto (tuneo.py)
+        self.acrobacias_iniciar()        # saltos con rampa y paracaídas (acrobacias.py)
+        self.escuelas_iniciar()          # retos de las escuelas de vuelo y de navegación (escuelas.py)
+        self.pecios_iniciar()            # buceo con propulsor y pecios (pecios.py)
         if guardado:
             self.cargar_dict(guardado)
         else:
@@ -337,7 +351,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
     # ----------------------------------------------------------------- básicos
     def decir(self, texto, interrumpir=False):
         self.voz.detalle = self.cfg["detalle_voz"]
-        self.voz.decir(self.app.mando.textos(texto), interrumpir)
+        from . import teclado
+        self.voz.decir(teclado.textos(self.cfg, self.app.mando.textos(texto)), interrumpir)      # con tus botones y tus teclas
 
     def son(self, nombre, xy=None, **kw):
         if nombre == "comer":
@@ -380,6 +395,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         m = int(self.reloj % 60)
         franja = tr("de la madrugada") if h < 6 else tr("de la mañana") if h < 13 else tr("de la tarde") if h < 21 else tr("de la noche")
         h12 = h % 12 or 12
+        if _pl():
+            return f"{h}:{m:02d}"
         return tr('{h12} y {m:02d} {franja}').format(h12=(h12), m=(m), franja=(franja)) if m else tr('{h12} en punto {franja}').format(h12=(h12), franja=(franja))
 
     def estado_musica(self):
@@ -481,6 +498,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         j = self.j.a_dict()
         j["x"], j["y"] = px, py
         j["mapa"] = self.mundo.id
+        if self.mundo.id == "arena":                             # en el pabellón no se queda nadie: la partida te deja en la puerta del gimnasio
+            j["mapa"], j["x"], j["y"] = self.vuelta_arena()
         j["guardaespaldas"] = sum(1 for p in self.personas if p.tipo == "aliado" and not p.muerto and not getattr(p, "de_banda", False))
         d = {"version": FORMATO, "jugador": j, "reloj": self.reloj, "dia": self.dia, "momento": time.time(),
              "fallos": dict(self.fallos), "decisiones": dict(self.decisiones), "saltadas": list(self.saltadas),
@@ -517,8 +536,15 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         from . import i18n
         jug = d.get("jugador", {})
         if isinstance(jug, dict):              # guardada en otro idioma: lo que se guarda por nombre, al de ahora
-            d["jugador"] = i18n.al_idioma_de_ahora(jug, respetar=("nombre", "apellido", "dicho", "semilla"))
+            d["jugador"] = i18n.al_idioma_de_ahora(jug, respetar=("nombre", "apellido", "dicho", "semilla", "invitacion", "ultimo_plan_propuesto", "contacto"))
         self.j.de_dict(d.get("jugador", {}))
+        for r in (self.j.relaciones.values() if isinstance(self.j.relaciones, dict) else ()):
+            if isinstance(r, dict):                              # una partida de antes de la 1.7.7: sin invitaciones ni contactos
+                r.setdefault("dia_invitacion", -999)
+                if r.get("invitacion") is not None and not isinstance(r["invitacion"], dict):
+                    r.pop("invitacion")
+                if r.get("contacto") is not None and not (isinstance(r["contacto"], dict) and r["contacto"].get("id")):
+                    r.pop("contacto")
         genero.poner(self.j.genero)
         if self.j.personaje == "propio":
             registro.ocultar(self.j.nombre)
@@ -542,7 +568,13 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.dia = int(d.get("dia", 1))
         self.completadas = list(d.get("completadas", []))
         self.lluvia = bool(d.get("lluvia", False))
-        self.j.puntos_busqueda = 0.0
+        # si te buscaban al guardar, te siguen buscando al cargar (foro, 1.7.6): el nivel vuelve a subir y se dice, y las
+        # patrullas salen como siempre. Antes se perdía, y guardar y cargar era una forma de quitarse a la policía.
+        try:
+            puntos = max(0.0, float(self.j.puntos_busqueda or 0))
+        except (TypeError, ValueError):
+            puntos = 0.0
+        self.j.puntos_busqueda = 0.0 if self.cfg["sin_policia"] else puntos
         self.j.estrellas = 0
         self.j.x, self.j.y = self.mundo.punto_libre(self.j.x, self.j.y)
         if self.j.arma not in self.j.armas:
@@ -574,6 +606,29 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
                         sig.add(v)
             nivel = sig
         return None
+
+    def km_por_tierra(self, origen):
+        """Los kilómetros de carretera desde una localidad hasta cada una a la que se llega sin cruzar el mar, siguiendo las
+        salidas como el viaje: {mapa: km}, con la de origen a 0. Una salida sin «km» cuenta 20, como en el viaje."""
+        import heapq
+        dist, cola = {origen: 0.0}, [(0.0, origen)]
+        while cola:
+            d, mid = heapq.heappop(cola)
+            m = self.mapas.get(mid)
+            if d > dist.get(mid, d) or m is None or m.tipo == "mar":
+                continue
+            for l in m.lugares.values():
+                dest = l.get("a_mapa") if l.tipo == "salida" else None
+                if dest not in self.mapas or self.mapas[dest].tipo == "mar":
+                    continue
+                try:
+                    km = max(0.1, float(l.get("km", 20)))
+                except (TypeError, ValueError):
+                    km = 20.0
+                if d + km < dist.get(dest, float("inf")):
+                    dist[dest] = d + km
+                    heapq.heappush(cola, (d + km, dest))
+        return dist
 
     def medio_por_rail(self, origen, destino):
         """Cómo se va por raíl de una localidad a otra: «tranvia» si son vecinas por carretera, «tren» si se llega por tierra
@@ -706,10 +761,13 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             self.forzando = None
         self.gps = None
         self.guerra_retirada(callar=True)                       # una guerra de barrio no sigue desde otra localidad
+        por_mar = self.pol_por_mar(mapa_id)                     # huyendo por mar con el nivel más alto, la búsqueda sigue (persecucion.py)
         self._fin_persecucion()
         self.calle_cambio_mapa()
         self.mundo = self.mapas[mapa_id]
         j.mapa = mapa_id
+        if por_mar:
+            self.pol_seguir_por_mar(por_mar)
         if v:
             v.x, v.y = x, y
             v.vel = 0.0
@@ -727,7 +785,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             self._reponer_veh_fuera()
             self._reponer_mis_vehiculos()
         self.barrio_act = self.mundo.barrio(x, y)["id"]
-        if self.barrio_act not in j.barrios_vistos:
+        if self.barrio_act not in j.barrios_vistos and self.mundo.tipo != "recinto":      # el pabellón no es una localidad
             j.barrios_vistos.append(self.barrio_act)
         self.cruce_act = self.mundo.cruce(x, y)
         self.lugar_act = self.lugar_cercano(22)
@@ -782,6 +840,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             self._mayus_sola = False                             # ha habido otra tecla: la Mayúsculas era para una combinación
         j = self.j
         if self.transicion:
+            return
+        if self.caida and self.tecla_caida(ev):                  # en el aire, con el paracaídas (acrobacias.py)
             return
         if k == pygame.K_ESCAPE:
             mj.pausa(self)
@@ -949,6 +1009,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
 
     def _fin_agua(self):
         self.nadando = self.buceando = False
+        self.propulsor_sonido(False)
         if self.agua_canal is not None:
             self.agua_canal.parar()
             self.agua_canal = None
@@ -969,7 +1030,11 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             self.t_fondo = 5.0
             self.son("salpicadura", vol=0.6, tono=0.7)
             self.agua_canal = self.son("bajo_agua", bucle=True, vol=0.6, cat="ambiente")
-            self.decir(tr("Te sumerges. Aguantas la respiración una media hora de reloj de arena: unos treinta segundos. Con la X vuelves a subir."), True)
+            if self.j.equipo_buceo:                              # con el equipo de buceo con propulsor (pecios.py)
+                from . import pecios
+                self.decir(tr("Te sumerges con las botellas y el propulsor. Tienes aire para unos {s} segundos, y el sonar te lleva a los pecios. Con la X vuelves a subir.").format(s=pecios.AJ.entero("aire_segundos")), True)
+            else:
+                self.decir(tr("Te sumerges. Aguantas la respiración una media hora de reloj de arena: unos treinta segundos. Con la X vuelves a subir."), True)
 
     def nadar(self, dt):
         """Un fotograma en el agua sin barco. Devuelve True si ha cambiado el mapa (te has ahogado o has llegado a tierra)."""
@@ -982,7 +1047,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         se_mueve = bool(dx or dy)
         if se_mueve:
             n = math.hypot(dx, dy)
-            vel = 1.1 if self.buceando else 1.7
+            from . import pecios
+            vel = (pecios.AJ("vel_propulsor") if self.con_propulsor() else 1.1) if self.buceando else 1.7
             nx, ny = j.x + dx / n * vel * dt, j.y + dy / n * vel * dt
             if self.mundo.transitable(nx, ny):
                 j.x, j.y = nx, ny
@@ -993,9 +1059,17 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
                 self.t_brazada = 0.85
                 self.son("brazada", vol=0.3 if self.buceando else 0.7, tono=(0.6 if self.buceando else 1.0) * random.uniform(0.93, 1.07),
                          pan=-0.3 if int(self.t / 0.85) % 2 else 0.3)
-        self.aguante -= (1.1 if se_mueve else 0.35) * dt
+        self.propulsor_sonido(se_mueve)                          # el zumbido del propulsor, buceando con el equipo (pecios.py)
+        if self.con_propulsor():
+            from . import pecios
+            self.aguante -= (1.1 if se_mueve else 0.35) * dt * pecios.AJ("cansancio") / 100.0
+            self.aire -= dt * 100.0 / max(30.0, pecios.AJ("aire_segundos"))
+            self.pecios_paso(dt)
+        else:
+            self.aguante -= (1.1 if se_mueve else 0.35) * dt
         if self.buceando:
-            self.aire -= dt * 100.0 / 30.0
+            if not self.con_propulsor():
+                self.aire -= dt * 100.0 / 30.0
             self.t_fondo -= dt
             if self.t_fondo <= 0:                                # mirando el fondo, a veces aparece algo
                 self.t_fondo = 5.0
@@ -1156,7 +1230,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         elif k == pygame.K_h:
             self.son("grito", vol=0.5)
             self.sv_ruido("grito")
-            if self.dar_alto():                                  # de servicio como policía, la H da el alto
+            if self.dar_alto() or self.caza_alto():              # de servicio como policía, la H da el alto; y a quien buscas por una recompensa
                 return
             for p in self.personas:
                 if p.tipo == "civil" and not p.muerto and p.dist(j.x, j.y) < 15:
@@ -1283,7 +1357,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             lista += [(v.nombre + (tr(", vehículo aparcado") if v.ia == "aparcado" else tr(", policía") if v.ia == "policia" else tr(", en marcha") if v.ia else tr(", vehículo parado")), v.x, v.y, v)
                       for v in self.vehiculos if v is not self.j.veh and not v.muerto and v.dist(x, y) <= 70]
         if f in ("todo", "personas"):
-            lista += [(p.nombre + (tr(" hostil") if p.hostil else ""), p.x, p.y, p) for p in self.personas if not p.muerto and p.dist(x, y) <= 60]
+            lista += [(_opis_radar(p) + (tr(" hostil") if p.hostil else ""), p.x, p.y, p) for p in self.personas if not p.muerto and p.dist(x, y) <= 60]
             lista += [(r.nombre + (tr(", tu amigo, al volante") if r.veh else tr(", tu amigo, a pie")), r.x, r.y, r) for r in getattr(self, "remotos", {}).values()
                       if r.mapa == self.mundo.id and r.visto and r.dist(x, y) <= 200]
         if f in ("todo", "objetos"):
@@ -1333,6 +1407,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         antes = (self.gps or {}).get("anterior")
         if antes is None:
             return False
+        if self.piloto_completo() and self._llegado_a(self.gps):
+            self.pausar_piloto(antes["nombre"])                   # llegado al desvío: el piloto no se va solo a lo de antes (issue 62)
         self.gps = antes
         antes["clave"] = None
         self.t_gps = 0.0
@@ -1400,6 +1476,11 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             if base is not None and math.hypot(base["dest"][0] - x, base["dest"][1] - y) >= 3:      # si es el mismo sitio, no hay desvío que valga
                 g["anterior"] = base
                 g["sobre_auto"] = bool(base["auto"] or base.get("sobre_auto"))      # un desvío de lo que marca la misión o el trabajo
+        if auto and viejo is not None and self.piloto_completo() and self._llegado_a(viejo) and \
+                math.hypot(viejo["dest"][0] - x, viejo["dest"][1] - y) > 30:
+            self.pausar_piloto(nombre)                           # el paso siguiente de una misión o un trabajo: el piloto espera (issue 62)
+        elif not auto:
+            self.piloto_en_pausa = False                         # lo has marcado tú: el piloto va adonde le dices
         self.gps = g
         self.t_gps = 0.0
         self._recalcular_gps()
@@ -1536,6 +1617,15 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         if v and d0 <= (g["radio"] or 16) and (g.get("final") or not g["auto"]) and g["sigue"] is None:
             # al volante y ya en el sitio: nada de «queda al este», que con el coche no se puede acercar más
             return ("fin", tr("Estás en {nombre}. {pista}").format(nombre=g['nombre'], pista=self.pista_de_llegada(self._lugar_del_gps()) or (tr('Pulsa Intro para continuar el viaje.') if g.get('final') else '')).strip())
+        if v and self.volando(v) and self.vuelo_real():
+            # en un helicóptero o una avioneta no se va por las calles (foro, 1.7.6: en tierra pedía giros que no se pueden
+            # hacer): en tierra, despegar; en el aire, hacia dónde queda y a cuánto, en línea recta
+            dx, dy = g["dest"]
+            if getattr(v, "fase", "tierra") == "tierra":
+                return ("tierra", tr('{nombre} queda a {metros}, {direccion}. En tierra no se rueda: despega con flecha arriba y vuela hacia allí.').format(
+                    nombre=(g['nombre']), metros=(M.metros(d0)), direccion=(self.direccion_txt(dx, dy))))
+            return (("aire", int(d0 // 150), M.cardinal(M.rumbo_a(dx - x, dy - y))), tr('{nombre}, a {metros} en línea recta, {direccion}.').format(
+                nombre=(g['nombre']), metros=(M.metros(d0)), direccion=(self.direccion_txt(dx, dy))))
         if not ruta:
             return ("fin", tr('{nombre}: estás en el destino.').format(nombre=(g['nombre'])))
         if len(ruta) == 1:
@@ -1564,8 +1654,9 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         clave = (int(p1[0]), int(p1[1]), len(ruta))
         total = d1 + sum(math.hypot(ruta[k + 1][0] - ruta[k][0], ruta[k + 1][1] - ruta[k][1]) for k in range(len(ruta) - 1))
         pre = ""
-        if v and abs(M.norm180(r1 - v.rumbo)) > 120 and d1 > 8:
-            pre = tr("Da media vuelta: frena y pulsa U. ")
+        if v and self.hace_falta_vuelta(v, g["ruta"]):          # la misma cuenta que usa el piloto (issue 62)
+            # si conduce el piloto, la media vuelta la da él y lo dice: nada de pedirte que frenes y pulses U
+            pre = "" if self.piloto_completo() else tr("Da media vuelta: frena y pulsa U. ")
         elif not relativo:
             pre = tr('Ve hacia el {cardinal}. ').format(cardinal=(M.cardinal(r1)))
         if ultimo:
@@ -1642,7 +1733,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
                                 g["recordado"] = clave
                         except (ValueError, IndexError):
                             pass
-                elif clave != "fin" and g["recordado"] != clave and g["ruta"]:
+                elif isinstance(clave, tuple) and not isinstance(clave[0], str) and g["recordado"] != clave and g["ruta"]:     # un cruce; en el aire no los hay
                     p1 = (clave[0], clave[1])
                     if math.hypot(p1[0] - x, p1[1] - y) < (40 if self.j.veh else 10):
                         g["recordado"] = clave
@@ -1727,7 +1818,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             self.forzando = None
             self.decir(tr("Dejas de forzar la cerradura."))
         correr = self.corriendo_ahora()
-        vel = (1.3 if j.agachado else 6.0 * (1 + 0.015 * self.nivel("resistencia")) if correr else 2.6) * self.mod_velocidad() * self.mod_necesidades()
+        vel = (1.3 if j.agachado else 6.0 * (1 + 0.015 * self.nivel("resistencia")) if correr else 2.6) * self.mod_velocidad() * self.mod_necesidades() * self.pol_factor_pie()
         n = math.hypot(dx, dy)
         if self.cfg["movimiento"] == "brujula" and not solo:
             j.rumbo = M.rumbo_a(dx, dy)
@@ -1789,7 +1880,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         from . import menus_juego as mj
         j = self.j
         x, y = self.pos()
-        if self.agente_intro():                                  # de servicio: detener a quien se ha rendido, o tratar con el conductor que ha parado
+        if self.agente_intro() or self.caza_intro():             # de servicio: detener a quien se ha rendido, o tratar con el conductor que ha parado; o esposar a quien buscas por una recompensa (recompensas.py)
             return
         mar = self.mundo.tipo == "mar"
         if not j.veh or mar:
@@ -1909,7 +2000,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
 
     def usar_botiquin(self):
         j = self.j
-        herido = self.aliado_herido_cerca() if j.salud >= j.salud_max else None
+        lleno = j.salud > j.salud_max - 1                              # a menos de un punto se dice «100»: no se gasta para nada
+        herido = self.aliado_herido_cerca() if lleno else None
         if j.objetos.get("botiquin", 0) <= 0:
             self.app.son("error")
             self.decir(tr("No te quedan botiquines."), True)
@@ -1918,8 +2010,9 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             herido.salud = min(self.salud_max_aliado(herido), herido.salud + 50)
             self.son("curar", cat="interfaz")
             self.decir(tr('Curas a {nombre} con un botiquín. {salud} Te quedan {botiquin}.').format(nombre=herido.nombre, salud=self.salud_aliado_txt(herido), botiquin=j.objetos['botiquin']), True)
-        elif j.salud >= j.salud_max:
-            self.decir(tr("Tu salud ya está al máximo."), True)
+        elif lleno:
+            self.app.son("error")
+            self.decir(tr("Tu salud ya está al máximo: guardas el botiquín."), True)
         else:
             j.objetos["botiquin"] -= 1
             j.salud = min(j.salud_max, j.salud + 50)
@@ -1970,7 +2063,9 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             transporte.paso(self, dt)                           # tranvías por las vías, y los trenes y aviones que se oyen de lejos
         j.stats["tiempo"] += dt
         self._tiempo(dt)
-        if j.veh:
+        if self.caida:
+            self.paso_caida(dt)                                 # en el aire, con el paracaídas (acrobacias.py)
+        elif j.veh:
             self.conducir(dt)
         elif self.mundo.tipo == "mar":
             if self.nadar(dt):
@@ -1983,6 +2078,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.actualizar_chofer(dt)
         self.actualizar_personas(dt)
         self.actualizar_policia(dt)
+        self.actualizar_persecucion(dt)                          # controles, pinchos, perros, unidades especiales y la radio (persecucion.py)
         self.actualizar_combate(dt)
         if self.transicion:
             return
@@ -1997,10 +2093,15 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.actualizar_atracos(dt)
         self.actualizar_golpe(dt)
         self.actualizar_vuelo(dt)
+        self.actualizar_tuneo(dt)
+        self.actualizar_acrobacias(dt)
+        self.actualizar_reto(dt)
         self.actualizar_reacciones(dt)
         self.actualizar_convivencia(dt)
         self.actualizar_agente(dt)
         self.actualizar_honrado(dt)
+        self.actualizar_imperio(dt)                              # el viaje del contrabando y los pedidos de exportación (imperio.py)
+        self.actualizar_caza(dt)
         self.t_poblar -= dt
         if self.t_poblar <= 0:
             self.t_poblar = 0.6
@@ -2012,13 +2113,17 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         if j.veh:
             self.oy_rumbo += M.norm180(j.veh.rumbo - self.oy_rumbo) * min(1.0, dt * 4)
         self.mez.situar_oyente(x, y, self.frente())
-        # dónde suena todo: el eco del barrio, y la altura si vas volando (solo lo usa el motor envolvente)
+        # dónde suena todo: el eco del barrio, y la altura si vas volando: los dos motores alejan con ella la calle
+        # (efectos y ambiente), y el envolvente además la pone por debajo
         from .audio_al import entorno_de
         self.mez.entorno = entorno_de(self.mundo.barrio(x, y).get("ambiente", ""))
         alt = self.vuelo_alt()
         self.mez.altura = 0.0 if alt <= 0 else (35.0 if not self.vuelo_real() else min(110.0, 20.0 + alt * 0.15))
+        if self.caida:                                           # cayendo en paracaídas, la calle también se aleja con la altura
+            self.mez.altura = min(110.0, 20.0 + self.caida["alt"] * 0.15)
 
     def _tiempo(self, dt):
+        minuto_antes = int(self.reloj)
         antes = int(self.reloj // 60)
         self.reloj += dt / 2.0
         self.pasar_necesidades(dt / 2.0)
@@ -2032,6 +2137,9 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             self.plazas_usadas.clear()
             self._cobrar_negocios()
             self.sortear_dia()
+        if self.j.relaciones and int(self.reloj) != minuto_antes and not self.en_servidor:
+            from . import encuentros                             # una invitación a salir: el móvil suena si no molesta (1.7.7)
+            encuentros.avisar_llamada(self)
         hora = int(self.reloj // 60)
         if hora != antes:
             r = 1.0 if self.en_servidor else random.random()     # y también si llueve
@@ -2063,6 +2171,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.repartir_ingresos_negocios(total)
         self.cobrar_banco()
         self.ingresos_territorios()
+        from . import locales
+        locales.dia(self)                                        # los locales que has tomado: lo que dan y lo que trama su dueño de antes (issue 55)
         from . import sistemas
         sistemas.paga(self)
         sistemas.sucesos_territorio(self)
@@ -2074,6 +2184,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.dia_alquiler()
         self.dia_seguro()
         self.dia_capo()                                          # tu gente, tus laboratorios, tus casas y el gestor (capo.py)
+        self.dia_imperio()                                       # el taller, el almacén y las discotecas (imperio.py)
         self.dia_pactos()
         self.dia_reconquista()
         self.dia_honrado()
@@ -2108,7 +2219,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         if b["id"] != self.barrio_act:
             primera = self.barrio_act is None
             self.barrio_act = b["id"]
-            nuevo = b["id"] not in j.barrios_vistos
+            nuevo = b["id"] not in j.barrios_vistos and self.mundo.tipo != "recinto"
             if nuevo:
                 j.barrios_vistos.append(b["id"])
             if self.cfg["anunciar_barrios"] and not primera:
@@ -2183,7 +2294,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         if nuevo is not self.lugar_act:
             self.lugar_act = nuevo
             if nuevo:
-                if nuevo.id not in j.visitados:
+                if nuevo.id not in j.visitados and self.mundo.tipo != "recinto":
                     j.visitados.append(nuevo.id)
                 if self.cfg["anunciar_lugares"]:
                     extra = ""
@@ -2216,13 +2327,15 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         x, y = self.pos()
         b = self.mundo.barrio(x, y)
         nombre = b["ambiente"]
-        noche = self.es_noche()
+        techo = self.mundo.tipo == "recinto"                     # bajo techo (el pabellón): ni noche, ni lluvia, ni pájaros
+        noche = self.es_noche() and not techo
+        lluvia = self.lluvia and not techo
         if nombre != self.amb_nombre and self.mez.pedir(nombre):      # los ambientes largos se cargan al entrar en el barrio
             if self.amb_canal:
                 self.amb_canal.parar()
             self.amb_nombre = nombre
             self.amb_canal = self.son(nombre, bucle=True, cat="ambiente", vol=0.5)
-            self.mez.soltar({nombre, "amb_noche", "lluvia"} if (noche or self.lluvia) else {nombre})
+            self.mez.soltar({nombre, "amb_noche", "lluvia"} if (noche or lluvia) else {nombre})
         if self.amb_canal:
             self.amb_canal.volumen(0.22 if noche else 0.5)
         if noche and self.noche_canal is None and self.mez.pedir("amb_noche"):
@@ -2230,13 +2343,15 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         elif not noche and self.noche_canal is not None:
             self.noche_canal.parar()
             self.noche_canal = None
-        if self.lluvia and self.lluvia_canal is None and self.mez.pedir("lluvia"):
+        if lluvia and self.lluvia_canal is None and self.mez.pedir("lluvia"):
             self.lluvia_canal = self.son("lluvia", bucle=True, cat="ambiente", vol=0.6)
-        elif not self.lluvia and self.lluvia_canal is not None:
+        elif not lluvia and self.lluvia_canal is not None:
             self.lluvia_canal.parar()
             self.lluvia_canal = None
         self.t_azar -= dt
-        if self.t_azar <= 0:
+        if self.t_azar <= 0 and techo:
+            self.t_azar = random.uniform(4, 11)
+        elif self.t_azar <= 0:
             self.t_azar = random.uniform(4, 11)
             a = random.uniform(0, 2 * math.pi)
             d = random.uniform(18, 45)
@@ -2350,6 +2465,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         tope = max(1, round((max(1, m.peatones // 3) if noche else m.peatones) * self.azar_factor("peatones")))
         if self.lluvia:
             tope = max(1, tope // 2)
+        if m.peatones <= 0:                                      # un mapa sin peatones (la plataforma, el pabellón): ni uno
+            tope = 0
         if n < tope and not self.sv_peatones_comunes():
             bi, bj = m.bloque(x, y)
             bi = max(0, min(m.NX - 2, bi + random.choice([-1, 0, 0, 1])))
@@ -2428,3 +2545,34 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             self.forzando = None
         self.app.radio.apagar()
         self.mez.parar_todo()
+
+
+def _pl():
+    """Łatka działa tylko przy języku polskim: po hiszpańsku i angielsku gra zostaje jak u autora."""
+    try:
+        from .i18n import actual
+        return actual() == "pl"
+    except Exception:  # noqa: BLE001
+        return False
+
+# ---------------------------------------------------------------- łatka polskiej wersji (latki/radar_przechodnie.py)
+def _opis_radar(p):
+    """Jak radar nazywa osobę: przechodnia opisuje płcią, wiekiem i zawodem; resztę zostawia jak była."""
+    if not _pl() or p.tipo != "civil" or p.hostil or getattr(p, "tag", None) or p.nombre not in ("Peatón", "Przechodzień"):
+        return p.nombre
+    try:
+        from .charla import ficha
+        f = ficha(p)
+    except Exception:                                     # noqa: BLE001 — radar nie może się wywrócić przez opis
+        return p.nombre
+    kobieta = f.get("genero") == "m"
+    wiek = f.get("edad", 40)
+    if wiek < 30:
+        osoba = "młoda kobieta" if kobieta else "młody mężczyzna"
+    elif wiek >= 60:
+        osoba = "starsza pani" if kobieta else "starszy pan"
+    else:
+        osoba = "kobieta" if kobieta else "mężczyzna"
+    zawod = str(f.get("oficio") or "").strip()
+    tekst = osoba + (", " + zawod if zawod else "")
+    return tekst[:1].upper() + tekst[1:]

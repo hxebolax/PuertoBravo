@@ -30,11 +30,13 @@
     {"id": "vs_era", "nombre": "La Era", "tipo": "carrera", "bloque": [0, 2], "lado": "E", "pos": 50, "desc": "La explanada donde se trilla en verano. Los mozos corren aquí con lo que tengan."},
     {"id": "vs_molino", "nombre": "Molino viejo", "tipo": "monumento", "bloque": [2, 2], "xy": [52, 50], "desc": ""},
     {"id": "vs_girasoles", "nombre": "Campo de girasoles", "tipo": "monumento", "bloque": [2, 0], "xy": [36, 30], "desc": ""},
+    {"id": "vs_coto", "nombre": "Coto de caza Los Olivares", "tipo": "coto", "bloque": [2, 2], "xy": [50, 20], "desc": "Monte bajo, olivos viejos y la caseta del guarda. Aquí se caza conejo, perdiz y jabalí, cada uno en su temporada."},
     {"id": "vs_salida_norte", "nombre": "Salida norte, carretera de Monteferro", "tipo": "salida", "bloque": [1, 2], "lado": "N", "pos": 36, "a_mapa": "monteferro", "a_lugar": "mf_salida_sur", "km": 30, "horas": 0.7, "desc": "La carretera de montaña que sube a la ciudad minera de Monteferro."},
     {"id": "vs_panaderia", "nombre": "Horno de la Tía Paca", "tipo": "comida", "carta": "horno", "bloque": [0, 1], "lado": "S", "pos": 36, "desc": "Pan de leña y empanadas recién hechas."},
     {"id": "vs_cultivo", "nombre": "Invernadero del Tío Lucas", "tipo": "proveedor", "bloque": [2, 2], "xy": [20, 20], "adultos": true, "factor": {"hierba": 0.5, "polvo": 1.5, "pastillas": 1.4, "cristal": 1.5}, "desc": "Un invernadero entre los olivos. Lo que cultiva el tío Lucas no son tomates."},
     {"id": "villaseca_tren", "nombre": "Estación de tren de Villaseca", "tipo": "tren", "bloque": [0, 0], "lado": "S", "pos": 45, "desc": "Un andén, una taquilla y el panel de salidas. De aquí salen los trenes a las demás localidades a las que se llega por tierra."},
-    {"id": "villaseca_aerodromo", "cajero": true, "nombre": "Aeródromo de Villaseca", "tipo": "aeropuerto", "aerodromo": true, "bloque": [2, 0], "lado": "S", "pos": 45, "precio": 120, "desc": "A las afueras: una pista corta de tierra, una manga de viento y una caseta. Llegan y salen avionetas de línea, y se alquilan avionetas."}
+    {"id": "villaseca_aerodromo", "cajero": true, "nombre": "Aeródromo de Villaseca", "tipo": "aeropuerto", "aerodromo": true, "bloque": [2, 0], "lado": "S", "pos": 45, "precio": 120, "desc": "A las afueras: una pista corta de tierra, una manga de viento y una caseta. Llegan y salen avionetas de línea, y se alquilan avionetas."},
+    {"id": "vs_pista_escondida", "nombre": "Pista de fumigar del Cortijo Quemado", "tipo": "escondite", "bloque": [2, 2], "lado": "E", "pos": 36, "desc": "Una pista de tierra entre olivos, de cuando se fumigaba desde el aire. Ya no la usa nadie que tenga papeles."}
   ],
   "tren_eje": "H",
   "tren_n": 0,

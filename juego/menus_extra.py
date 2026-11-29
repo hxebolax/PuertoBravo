@@ -293,7 +293,8 @@ def servicios(p):
         Opcion(lambda: tr('Cambiar la rueda pinchada con la de repuesto: llevas {get}').format(get=(j.objetos.get('rueda', 0))), rueda,
                ayuda=tr("Con el vehículo parado, estando en él o al lado. Tardas un cuarto de hora. Las ruedas de repuesto se compran en los talleres y en las gasolineras.")),
         Opcion(tr("Que venga la grúa a cambiarte la rueda"), grua_rueda,
-               ayuda=tr("Si has pinchado y no llevas repuesto. Cuesta el doble que en el taller, tarda media hora y no viene si te busca la policía."))] if p.averias_activas() else [])))
+               ayuda=tr("Si has pinchado y no llevas repuesto. Cuesta el doble que en el taller, tarda media hora y no viene si te busca la policía."))]
+        if p.averias_activas() or getattr(j.veh or p.tu_vehiculo(30), "pinchos", False) else [])))
 
 
 # ========================================================= habilidades y logros
@@ -560,8 +561,50 @@ def bolsa(p):
                    ayuda=tr("Las vendes al precio de hoy y te dice si con ellas ganas o pierdes respecto a lo que te costaron. Si tienes menos de diez, vendes las que tengas.")),
             Opcion(tr("Vender todas"), vender(None),
                    ayuda=tr("Vendes todas las que tienes de esta empresa al precio de hoy, y te dice cuánto ganas o pierdes con la venta.")),
-            Opcion(e["desc"] + div, ayuda=tr("A qué se dedica esta empresa y si reparte dividendos."))])
+            Opcion(e["desc"] + div, ayuda=tr("A qué se dedica esta empresa y si reparte dividendos."))] + cortos(ident) + posee(e))
         app.abrir(mm)
+
+    def cortos(ident):
+        """La venta en corto (1.8.0): apostar a que baja. En un servidor, no."""
+        if p.en_servidor:
+            return []
+        e = B.EMPRESAS[ident]
+
+        def abrir(n):
+            def f():
+                ok, texto = p.abrir_corto(ident, n)
+                if ok:
+                    p.son("bolsa", cat="interfaz")
+                elif texto:
+                    app.son("error")
+                if texto:
+                    app.decir(texto, True)
+                app.pila[-1].refrescar(False)
+            return f
+
+        def cerrar():
+            balance, texto = p.cerrar_corto(ident)
+            p.son("bolsa", cat="interfaz")
+            app.decir(texto, True)
+            app.pila[-1].refrescar(False)
+        c = p.cortos().get(ident)
+        lista = [Opcion(tr('Vender en corto 10 acciones: dejas {garantia} euros de garantía').format(garantia=int(round(10 * p.precio_accion(ident) * B.AJ("corto_garantia") / 100.0))), abrir(10),
+                        ayuda=tr('Apuestas a que {empresa} va a bajar: si baja, ganas la diferencia; si sube, la pierdes. Cada día cuesta un {interes:g} por ciento, y si pierdes casi toda la garantía, el banco la cierra.').format(empresa=e["nombre"], interes=B.AJ("corto_interes"))),
+                 Opcion(tr('Vender en corto 100 acciones: dejas {garantia} euros de garantía').format(garantia=int(round(100 * p.precio_accion(ident) * B.AJ("corto_garantia") / 100.0))), abrir(100),
+                        ayuda=tr("Lo mismo, con cien. Si vas a golpear a esta empresa, es el momento."))]
+        if c:
+            lista.insert(0, Opcion(tr('Cerrar tu venta en corto de {n} acciones: {balance}').format(n=c["n"], balance=p.balance_txt(p.corto_balance(ident))), cerrar,
+                                   ayuda=tr("Te devuelven la garantía más lo que has ganado, o menos lo que has perdido, ya con el interés de los días.")))
+        return lista
+
+    def posee(e):
+        nombres = [p.nombre_lugar(p.lugares[i]) for i in e.get("locales", []) if i in p.lugares]
+        if not nombres and not e.get("camiones"):
+            return []
+        sale = [p.lugares[i].nombre for i in e.get("camiones", []) if i in p.lugares]
+        texto = (tr('Es dueña de: {lista}').format(lista=", ".join(nombres)) if nombres else "") + (
+            (". " if nombres else "") + tr('Sus camiones salen de: {lista}').format(lista=", ".join(sale)) if sale else "")
+        return [Opcion(texto, ayuda=tr("Lo que hagas contra estos sitios hunde sus acciones: atracarlos, un golpe a su banco, sabotear sus camiones o destrozar sus locales. Su rival, entonces, sube."))]
 
     def ops():
         lista = []

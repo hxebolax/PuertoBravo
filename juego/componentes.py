@@ -14,6 +14,8 @@ Cómo funciona:
    idioma; un pack, en data/sonidos; un mod, en data/mods... Cualquier otra ruta en el ZIP hace que se rechace entero.
 4. Lo instalado se apunta en data/componentes.json: qué versión de cada uno. Así se sabe qué hay nuevo.
 5. Nunca toca partidas, opciones, tu música ni tus grabaciones propias.
+6. Cada componente lleva sus novedades: qué trae cada versión, de la más nueva a la más antigua, en cada idioma
+   («novedades» del manifiesto). Se leen antes de instalar y en Opciones, Actualizaciones, Novedades de los componentes.
 """
 import json
 import os
@@ -56,6 +58,21 @@ DESCRIPCIONES = {
     "mod": es("{descripcion} Se carga solo al abrir el juego. Para quitarlo, desactívalo en Opciones, Mods, o en el editor de mods con Control M."),
 }
 
+# Lo que cuenta una versión nueva de un componente cuando quien lo publica no ha escrito sus novedades (issue 63). Como
+# las descripciones, herramientas/publicar_componentes.py lo escribe en el manifiesto en cada idioma. {juego} es la
+# versión del juego con la que sale.
+NOVEDADES_TIPO = {
+    "idioma": es("Textos nuevos y corregidos, al día con la versión {juego} del juego, y sus guías puestas al día."),
+    "voces": es("Voces nuevas o corregidas, al día con la versión {juego} del juego."),
+    "documentacion": es("El manual y las guías, puestos al día con la versión {juego} del juego."),
+    "sonidos": es("Sonidos nuevos o cambiados, al día con la versión {juego} del juego."),
+    "mod": es("Cambios en el mod, al día con la versión {juego} del juego."),
+    "musica": es("Música nueva o cambiada."),
+    "radio": es("Programas de radio nuevos o cambiados."),
+}
+NOVEDADES_PRIMERA = es("Primera versión publicada.")
+MAX_NOVEDADES = 30          # cuántas versiones de cada componente lleva el manifiesto, de la más nueva a la más antigua
+
 NOMBRE_TIPO = {"idioma": tr("Idiomas"), "voces": tr("Voces"), "documentacion": tr("Documentación"), "sonidos": tr("Packs de sonidos"), "mod": tr("Mods"),
                "musica": tr("Música de ambiente"), "radio": tr("Radio")}
 
@@ -74,6 +91,15 @@ class Componente:
         self.tamano = int(d["size"])
         self.requiere = str(d.get("requiere_juego") or "0")
         self.borra = [str(x) for x in (d.get("borra") or [])]       # lo que una versión anterior traía y esta ya no
+        self.novedades = []                                          # [(versión, juego, texto)], de la más nueva a la más antigua
+        for n in (d.get("novedades") or [])[:MAX_NOVEDADES]:
+            try:
+                texto = str((n.get("textos") or {}).get(cod) or n.get("texto") or "").strip()
+                if texto:
+                    self.novedades.append((int(n["version"]), str(n.get("juego") or ""), texto))
+            except (AttributeError, KeyError, TypeError, ValueError):
+                continue
+        self.novedades.sort(key=lambda x: -x[0])
         junto = urllib.parse.urljoin(url_manifiesto, urllib.parse.quote(self.archivo))
         principal = str(d.get("url") or "")
         espejo = str((d.get("espejos") or {}).get("github") or "")
@@ -94,6 +120,23 @@ class Componente:
     @property
     def tipo_txt(self):
         return tr(NOMBRE_TIPO.get(self.tipo, self.tipo))
+
+    def novedades_desde(self, version=0):
+        """Lo que traen las versiones posteriores a ``version``, de la más nueva a la más antigua: [(versión, juego, texto)]."""
+        return [n for n in self.novedades if n[0] > version]
+
+
+def version_txt(n):
+    """Una versión del componente con sus novedades, para decirla: «Versión 5, con el juego 1.8.0: ...»."""
+    v, juego, texto = n
+    if juego:
+        return tr("Versión {v}, con el juego {juego}: {texto}").format(v=v, juego=juego, texto=texto)
+    return tr("Versión {v}: {texto}").format(v=v, texto=texto)
+
+
+def novedades_txt(c, desde=0):
+    """Las novedades de un componente desde la versión que tienes, en una frase. Vacío si no trae notas."""
+    return " ".join(version_txt(n) for n in c.novedades_desde(desde))
 
 
 def _leer(nombre, clave):

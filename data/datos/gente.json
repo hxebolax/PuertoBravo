@@ -107,7 +107,9 @@
     {"id": "agente_escopeta", "nombre": "Policía con escopeta", "arma": "escopeta_combate", "salud": 95, "punteria": 0.44, "vehiculo": "patrulla", "ocupantes": 2, "voz": "grave",
      "frases": ["¡Al suelo o disparo!", "¡Última advertencia!"]},
     {"id": "asalto", "nombre": "Agente de la Unidad Borrasca", "arma": "fusil", "armas": ["fusil", "fusil", "escopeta_combate"], "salud": 140, "punteria": 0.55, "vehiculo": "furgon_asalto", "ocupantes": 3, "voz": "grave",
-     "frases": ["¡Unidad Borrasca! ¡Objetivo a la vista!", "¡Desplegaos! ¡Que no salga de la manzana!", "¡Borrasca en posición!"]}
+     "frases": ["¡Unidad Borrasca! ¡Objetivo a la vista!", "¡Desplegaos! ¡Que no salga de la manzana!", "¡Borrasca en posición!"]},
+    {"id": "especial", "nombre": "Agente de la Unidad Especial", "arma": "fusil", "armas": ["fusil", "fusil", "ametralladora", "escopeta_combate"], "salud": 190, "punteria": 0.6, "vehiculo": "furgon_asalto", "ocupantes": 4, "voz": "grave",
+     "frases": ["¡Unidad Especial! ¡Al suelo!", "¡Cubridme, entro!", "¡Objetivo localizado, cerrad el cerco!"]}
   ],
   "policia_niveles": [
     {"id": "nivel_1", "nivel": 1, "tipos": ["agente"]},

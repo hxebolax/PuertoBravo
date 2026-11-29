@@ -25,7 +25,9 @@
     {"id": "mar_gaviotas", "nombre": "Islote de las Gaviotas", "tipo": "monumento", "xy": [600, 700], "sonido": "gaviota", "desc": "Un peñasco blanco de guano. El griterío de las gaviotas se oye a media milla."},
     {"id": "mar_plataforma", "nombre": "Plataforma Neptuno", "tipo": "muelle", "xy": [350, 450], "a_mapa": "plataforma", "a_lugar": "pl_embarcadero", "desc": "Una vieja plataforma petrolífera en mitad del mar, al suroeste. Tiene un pantalán para atracar."},
     {"id": "mar_calamar", "nombre": "Fosa del Calamar", "tipo": "pesca", "xy": [2250, 950], "desc": "Aguas profundas donde viven los calamares gigantes. Pulsa P para pescar."},
-    {"id": "mar_arrecife", "nombre": "Arrecife de las Sirenas", "tipo": "tesoro", "xy": [1750, 1150], "desc": "Un arrecife poco profundo donde han encallado barcos durante siglos. Buen sitio para bucear."}
+    {"id": "mar_arrecife", "nombre": "Arrecife de las Sirenas", "tipo": "tesoro", "xy": [1750, 1150], "desc": "Un arrecife poco profundo donde han encallado barcos durante siglos. Buen sitio para bucear."},
+    {"id": "mar_cita_pesquero", "nombre": "Frente a la Punta Negra", "tipo": "escondite", "xy": [140, 1000], "desc": "Aguas oscuras al oeste del puerto, donde la costa se vuelve acantilado. De noche, aquí fondean pesqueros que no pescan."},
+    {"id": "mar_cita_carguero", "nombre": "Fondeadero de la Roca del Diablo", "tipo": "escondite", "xy": [1930, 830], "desc": "Junto a la Roca del Diablo, mar adentro. Los cargueros que no quieren entrar en puerto pasan aquí la mercancía a lanchas rápidas."}
   ],
   "casetes": [[200, 900], [1000, 900], [1800, 1100], [2300, 500], [400, 200], [1500, 150], [1250, 650], [2150, 1200]]
 }

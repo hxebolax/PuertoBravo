@@ -172,11 +172,15 @@ def test_el_tutorial_de_trabajos_desde_otra_localidad(robot):
     robot.tecla(pygame.K_j)
     robot.frames(5)
     assert p.trabajo and p.trabajo["tipo"] == "taxi" and p.practica_de("servicio") and p.gps is not None, robot.dicho()
-    # el piloto del GPS, con la Y, hace el servicio entero: va a por el cliente y le lleva a su destino
+    # el piloto del GPS, con la Y, hace el servicio entero: va a por el cliente y le lleva a su destino. Al llegar a por el
+    # cliente se para y dice el destino nuevo, y la Y lo deja seguir (issue 62)
     robot.tecla(pygame.K_y)
     hecho = False
     for _ in range(4000):
         robot.frames(10)
+        if getattr(p, "piloto_en_pausa", False):
+            assert "El piloto se para aquí" in robot.dicho()
+            robot.tecla(pygame.K_y)
         if not p.practica_de("servicio"):
             hecho = True
             break

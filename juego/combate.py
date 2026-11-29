@@ -45,10 +45,10 @@ def ficha_arma(a):
         partes.append(tr('Alcance {_grado}: {_num} metros').format(_grado=(_grado(alcance, ((25, 'corto'), (50, 'medio')), 'largo')), _num=(_num(alcance))))
     if tipo == "explosivo" and a.get("radio"):
         partes.append(tr('La explosión alcanza {_num} metros alrededor').format(_num=(_num(a['radio']))))
-    que = "golpe" if tipo == "cuerpo" else "lanzamiento" if tipo == "explosivo" else "disparo"
+    que = ("cios" if tipo == "cuerpo" else "rzut" if tipo == "explosivo" else "strzał") if _pl() else ("golpe" if tipo == "cuerpo" else "lanzamiento" if tipo == "explosivo" else "disparo")
     ritmo = _grado(cad, ((0.2, tr("muy rápida")), (0.5, tr("rápida")), (0.9, tr("media"))), tr("lenta"))
     if cad < 0.34:
-        partes.append(tr('Cadencia {ritmo}: unos {int} {que}s por segundo').format(ritmo=(ritmo), int=(int(round(1 / cad))), que=(que)) + (tr(", automática: dispara mientras mantienes pulsado") if a.get("automatica") else ""))
+        partes.append(tr('Cadencia {ritmo}: unos {int} {que}s por segundo').format(ritmo=(ritmo), int=(_ile_pl_walka(int(round(1 / cad)), que) if _pl() else int(round(1 / cad))), que=('' if _pl() else que)) + (tr(", automática: dispara mientras mantienes pulsado") if a.get("automatica") else ""))
     else:
         partes.append(tr('Cadencia {ritmo}: un {que} cada {v}').format(ritmo=(ritmo), que=(que), v=(tr('segundo') if cad == 1 else _num(cad) + tr(' segundos'))))
     if tipo != "explosivo":
@@ -267,7 +267,7 @@ class Combate:
                 o = enc[0] if enc else None
         if o is None:
             return
-        d = o.dist(x, y)
+        d = self.dist_tiro(o, x, y)                              # volando, la altura también cuenta
         if d > a["alcance"]:
             if fuego and self.t - self.t_fuera_alcance > 2.5:
                 self.t_fuera_alcance = self.t
@@ -334,6 +334,17 @@ class Combate:
                                  "sigue": o if getattr(o, "volando", False) else None})
         self.decir(tr('Quedan {v}.').format(v=(m['cargador'] + m['reserva'])))
 
+    def dist_tiro(self, o, x, y):
+        """La distancia de tiro hasta o: la del suelo y, si vas volando, también la altura (en el foro, a 800 metros
+        se acertaba a un atracador de la calle)."""
+        alt = self.vuelo_alt() if hasattr(self, "vuelo_alt") else 0.0
+        d = o.dist(x, y)
+        return math.hypot(d, alt) if alt > 0 else d
+
+    def _va_contigo(self, p):
+        """Tu perro o un guardaespaldas que viaja contigo en el vehículo: va donde tú (extras.py, extras3.py)."""
+        return bool(self.j.veh) and p.tipo in ("aliado", "perro") and getattr(p, "puesto", None) is None
+
     def _estallar(self, e):
         j = self.j
         x, y, r = e["x"], e["y"], e["radio"]
@@ -348,6 +359,8 @@ class Combate:
         self.sv_explosion(x, y, e.get("arma"))
         self.delito(3, tr("uso de explosivos"), siempre=self.mundo.policia and random.random() < 0.5)
         for p in list(self.personas):
+            if self._va_contigo(p):                              # va de copiloto: el vehículo le protege, como a ti
+                continue
             if not p.muerto and (p.tipo not in ("aliado", "perro") or self.cfg["fuego_amigo"]):
                 d = p.dist(x, y)
                 if d < r:
@@ -403,7 +416,7 @@ class Combate:
             self.detener(sin_trato=True)
         self.son("esposas", cat="interfaz", vol=0.5)
         from . import mochila
-        lleva = self.moc_comprometido()                          # te cachea: con mercancía o algo robado encima no hay multa (mochila.py)
+        lleva = self.oculto_cacheo(self.moc_comprometido())      # te cachea: con mercancía o algo robado encima no hay multa (mochila.py); el compartimento oculto lo puede salvar (tuneo.py)
         if lleva:
             soborno = int(multa * 1.5)
             prob = max(0.15, prob - 0.2)
@@ -416,8 +429,14 @@ class Combate:
         app.abrir(menu)
 
     def _ruido_disparo(self, x, y):
-        if not self.en_defensa_propia():                         # disparar a quien te ha atacado primero no es delito
-            self.delito(0.4, tr("disparos en la vía pública"))
+        """Disparar sin silenciador por la calle es delito, pero una ráfaga cuenta una vez (calle, disparos_cada segundos) y,
+        sin herir a nadie, la búsqueda no pasa de disparos_nivel_max (foro, 1.7.6: antes cada bala la subía y en unos segundos
+        llegaba al máximo). Lo que la sube de verdad es herir o matar a gente y a policías."""
+        from . import calle
+        if not self.en_defensa_propia() and self.t - getattr(self, "_t_disparo_delito", -999.0) >= calle.aj("disparos_cada"):     # a quien te ha atacado primero, no es delito
+            self._t_disparo_delito = self.t
+            nivel = int(calle.aj("disparos_nivel_max"))
+            self.delito(0.4, tr("disparos en la vía pública"), tope=UMBRAL[nivel] - 0.01 if 1 <= nivel <= 4 else None)
         self.susto_por_tiros(x, y)
 
     def susto_por_tiros(self, x, y, radio=40):
@@ -433,6 +452,9 @@ class Combate:
         if p.tipo in ("aliado", "perro"):                        # los tuyos: solo con fuego amigo, y sin volverse enemigos a la primera
             self.herir_amigo(p, dano)
             return
+        if p.tipo == "perro_policia":                            # el perro policía: herirle es delito (persecucion.py)
+            self.danar_perro_policia(p, dano)
+            return
         j = self.j
         self.sv_golpe_eco(p, dano)                               # en una misión en grupo, el golpe cuenta para todos
         self.sv_golpe_policia(p, dano)                           # y si es un agente que persigue a otro jugador, le llega a su juego
@@ -446,6 +468,8 @@ class Combate:
             p.muerto = True
             p.t_estado = self.t
             self.son("muerte_npc", xy=(p.x, p.y), ref=6, tono=p.tono)
+            if getattr(p, "caza", False):                        # quien buscabas por una recompensa: se cobra lo de como sea (recompensas.py)
+                self.caza_muerto(p)
             if not getattr(p, "inofensivo", False) and not getattr(p, "deportivo", False):
                 self.aviso_ambulancia(p.x, p.y)                  # al rato acude una ambulancia
             if p.tipo == "civil":
@@ -591,7 +615,9 @@ class Combate:
         self.quitar_vehiculo(v)
 
     # ---------------------------------------------------------------- delitos
-    def delito(self, puntos, texto=None, siempre=False):
+    def delito(self, puntos, texto=None, siempre=False, tope=None):
+        """Un delito que suma «puntos» de búsqueda si alguien lo ve. Con «tope», no deja la cuenta por encima de él: un
+        delito menor no sube la búsqueda pasado cierto nivel."""
         j = self.j
         if self.cfg["sin_policia"]:
             return
@@ -615,6 +641,10 @@ class Combate:
         self.cambiar_ciudadania(-0.6 * puntos)
         if j.ciudadania >= 50:
             puntos *= 0.7            # a un buen vecino se le pasan por alto las faltas pequeñas
+        if tope is not None:
+            puntos = min(puntos, tope - j.puntos_busqueda)
+            if puntos <= 0:
+                return
         if j.estrellas == 0 and j.puntos_busqueda + puntos >= UMBRAL[0] and texto:
             self.decir(tr('Te han visto. Delito: {texto}.').format(texto=(texto)))
         elif texto:
@@ -633,6 +663,8 @@ class Combate:
         if j.estrellas > 0 and hablar:
             self.son("policia_perdida", cat="interfaz")
             self.decir(tr("Has despistado a la policía. Ya no te buscan."))
+            self.pol_perdido()                                   # y por la radio de la policía, si la oyes (persecucion.py)
+        self.pol_limpiar()                                       # fuera los controles, los pinchos, el perro y las lanchas
         j.puntos_busqueda = 0.0
         j.estrellas = 0
         self.t_evasion = 0.0
@@ -662,6 +694,8 @@ class Combate:
             por = tr(' Delito: {texto}.').format(texto=motivo[0]) if j.estrellas > 0 and motivo and self.t - motivo[1] < 10 else ""
             self._ultimo_delito = None
             self.decir(tr('Nivel de búsqueda {n} de 5.{pista}').format(n=(n), pista=(pista)) + por + (" " + aviso if aviso else ""))
+            j.estrellas = n
+            self.pol_nivel_sube(n)                               # la radio de la policía da tu descripción (persecucion.py)
         j.estrellas = n
         if n == 0:
             return
@@ -678,7 +712,7 @@ class Combate:
             any(v.ia == "policia" and not v.muerto and v.dist(x, y) < r_v for v in self.vehiculos)
         if self.vuelo_alto():                                    # volando alto, las patrullas de tierra no te siguen
             cerca = False
-        cerca = cerca or self.heli_te_tiene() or self.radar_te_tiene()      # con el helicóptero encima, o en el radar con un aparato secuestrado, no hay quien despiste a nadie
+        cerca = cerca or self.heli_te_tiene() or self.radar_te_tiene() or self.pol_contacto(x, y)      # o el perro policía, o una lancha de la policía en el mar      # con el helicóptero encima, o en el radar con un aparato secuestrado, no hay quien despiste a nadie
         if cerca:
             self.t_evasion = 0.0
         else:
@@ -739,6 +773,7 @@ class Combate:
         v.hostil = True
         v.vel = 12.0
         self.vehiculos.append(v)
+        self.pol_radio("radio_refuerzos", calle=self._pol_calle_de(x, y))      # la radio de la policía lo cuenta, si la oyes
 
     # ---------------------------------------------------------------- personas
     def _andar_hacia(self, p, tx, ty, vel, dt):
@@ -792,6 +827,8 @@ class Combate:
                 continue
             if p.tipo == "perro":
                 self.actualizar_perro(p, dt)
+                continue
+            if p.tipo == "perro_policia":                        # lo mueve persecucion.py
                 continue
             if p.estado == "sigue" and p.tipo == "civil":            # alguien que se ha venido contigo un rato
                 self.paso_seguidor(p, dt)
@@ -944,6 +981,7 @@ class Combate:
                 if j.veh:
                     self.son("bala_impacto", vol=0.6)
                     self.danar_vehiculo(j.veh, a["dano"] * 0.4)
+                    self.tiro_a_ruedas(j.veh)                    # a veces revienta una rueda, salvo con neumáticos a prueba de balas (tuneo.py)
                     if random.random() < 0.3:
                         self.danar_jugador(a["dano"] * 0.2, (p.x, p.y))
                 else:
@@ -974,7 +1012,7 @@ class Combate:
                     d = o.dist(x, y)
                     self.t_objetivo = max(0.25, min(1.0, d / 40.0))
                     f = min(d, 25) / d if d > 0.5 else 1.0
-                    dentro = d <= self.arma()["alcance"]
+                    dentro = self.dist_tiro(o, x, y) <= self.arma()["alcance"]
                     self.son("tono_objetivo" if dentro else "tono_apuntado", xy=(x + (o.x - x) * f, y + (o.y - y) * f),
                              ref=8, maxd=80, vol=0.7, cat="interfaz")
         if j.salud < 30 and self.latido_canal is None:
@@ -1013,6 +1051,7 @@ class Combate:
         j.animo = max(0.0, j.animo - 12)
         j.efectos = []
         self.perder_mercancia(todo=False)
+        self.salir_arena()                                       # te sacan del pabellón: al hospital de la localidad del gimnasio
         h = self._reaparecer("hospital")
         j.salud = j.salud_max
         j.blindaje = 0.0
@@ -1028,7 +1067,9 @@ class Combate:
         self.app.abrir(Dialogo(self.app, [(tr("Narrador"), tr('Todo se vuelve negro. Horas después despiertas en {nombre}, {nombre2}, con un vendaje nuevo y {coste} euros menos. Son las {hora_txt}.').format(nombre=(h.nombre), nombre2=(self.mundo.nombre), coste=(coste), hora_txt=(self.hora_txt())))], fin))
 
     def _reaparecer(self, tipo):
-        """Te lleva al hospital o comisaría más cercano (de este mapa, o del principal)."""
+        """Te lleva al hospital o comisaría más cercano: el de este mapa, si lo hay; si no, el de la localidad más cercana
+        por carretera, siguiendo las salidas (issue 41: de un pueblo sin comisaría, a la del pueblo de al lado, no siempre a
+        Puerto Bravo). Si no se llega por tierra (una isla, el mar), el de Puerto Bravo."""
         x, y = self.pos()
         aqui = [l for l in self.mundo.lugares.values() if l.tipo == tipo]
         if aqui:
@@ -1036,7 +1077,9 @@ class Combate:
             self.teletransportar(l.x, l.y)
             return l
         todos = [l for l in self.lugares.values() if l.tipo == tipo]
-        l = next((q for q in todos if q.mapa == "puerto_bravo"), todos[0])
+        km = self.km_por_tierra(self.mundo.id)
+        cerca = [q for q in todos if q.mapa in km]
+        l = min(cerca, key=lambda q: km[q.mapa]) if cerca else next((q for q in todos if q.mapa == "puerto_bravo"), todos[0])
         remolque = self.remolcar_barco(l.mapa)
         if remolque:
             self.decir(remolque)
@@ -1090,12 +1133,13 @@ class Combate:
         j.animo = max(0.0, j.animo - 15)
         j.reputacion = max(0.0, j.reputacion - 3)
         j.efectos = []
-        requisado = self.perder_mercancia()
+        a_salvo = self.oculto_esconde()                          # escondido en el compartimento oculto de tu vehículo, no te lo quitan (tuneo.py)
+        requisado = 0 if a_salvo else self.perder_mercancia()
         if requisado:
             multa_extra = min(j.dinero, requisado * self.precio("multa_mercancia", 20))
             j.dinero -= multa_extra
             multa += multa_extra
-        robados = self.moc_requisar()                            # lo robado de la mochila se queda en comisaría (mochila.py)
+        robados = 0 if a_salvo else self.moc_requisar()          # lo robado de la mochila se queda en comisaría (mochila.py)
         quitado = []
         if requisado:
             quitado.append(tr('las {requisado} unidades de mercancía que llevabas').format(requisado=(requisado)))
@@ -1129,3 +1173,24 @@ class Combate:
         if quitado:
             texto += tr(" También te requisan ") + tr(" y ").join(quitado) + "."
         self.app.abrir(Dialogo(self.app, [(tr("Narrador"), texto)], fin))
+
+
+def _pl():
+    """Łatka działa tylko przy języku polskim: po hiszpańsku i angielsku gra zostaje jak u autora."""
+    try:
+        from .i18n import actual
+        return actual() == "pl"
+    except Exception:  # noqa: BLE001
+        return False
+
+# ---------------------------------------------------------------- łatka polskiej wersji (latki/walka_liczebniki.py)
+_FORMY_WALKA = {"cios": ("cios", "ciosy", "ciosów"), "rzut": ("rzut", "rzuty", "rzutów"), "strzał": ("strzał", "strzały", "strzałów")}
+
+
+def _ile_pl_walka(n, que):
+    f = _FORMY_WALKA.get(que, (que, que, que))
+    if n == 1:
+        return f"{n} {f[0]}"
+    if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+        return f"{n} {f[1]}"
+    return f"{n} {f[2]}"

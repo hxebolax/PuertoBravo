@@ -3,7 +3,7 @@ from .i18n import tr
 import math
 import random
 
-from . import gente as G
+from . import gente as G, vuelo
 from . import mundo as M
 from .entidades import Objeto, Persona
 
@@ -15,6 +15,8 @@ HABILIDADES = {
 }
 
 MODELOS_ENCARGO = ["sedan", "deportivo", "todoterreno", "furgoneta", "moto", "descapotable", "pickup", "utilitario", "buggy", "limusina"]
+ARENA = "arena"                  # el pabellón de los combates del gimnasio (data/datos/mapas/arena.json)
+ARENA_RING = "arena_ring"
 
 LOGROS = [
     ("primera", tr("De vuelta a casa"), tr("Completa tu primera misión."), lambda p: len(p.completadas) >= 1),
@@ -24,9 +26,9 @@ LOGROS = [
     ("millonario", tr("Magnate"), tr("Reúne 250000 euros entre efectivo y banco."), lambda p: p.j.dinero + p.j.banco >= 250000),
     ("casero", tr("Casero"), tr("Ten tres viviendas."), lambda p: sum(1 for i in p.j.propiedades if p.lug(i) and p.lug(i).tipo == "casa") >= 3),
     ("empresario", tr("Empresario"), tr("Ten tres negocios."), lambda p: sum(1 for i in p.j.propiedades if p.lug(i) and p.lug(i).tipo == "negocio") >= 3),
-    ("viajero", tr("Trotamundos"), tr("Visita todas las localidades."), lambda p: all(any(b["id"] in p.j.barrios_vistos for b in m.barrios) for m in p.mapas.values())),
+    ("viajero", tr("Trotamundos"), tr("Visita todas las localidades."), lambda p: all(any(b["id"] in p.j.barrios_vistos for b in m.barrios) for m in p.mapas.values() if m.tipo != "recinto")),
     ("explorador", tr("Explorador"), tr("Visita cien lugares."), lambda p: len(p.j.visitados) >= 100),
-    ("cartografo", tr("Cartógraf[o|a]"), tr("Visita todos los lugares del juego."), lambda p: len(p.j.visitados) >= len(p.lugares)),
+    ("cartografo", tr("Cartógraf[o|a]"), tr("Visita todos los lugares del juego."), lambda p: len(p.j.visitados) >= sum(1 for l in p.lugares.values() if l.mapa != ARENA)),
     ("coleccionista", tr("Coleccionista"), tr("Encuentra diez objetos de colección."), lambda p: len(p.j.casetes) >= 10),
     ("completista", tr("Lo tengo todo"), tr("Encuentra todos los objetos de colección."), lambda p: len(p.j.casetes) >= p.total_casetes()),
     ("pescador", tr("Lobo de mar"), tr("Pesca veinticinco peces."), lambda p: p.j.stats.get("peces", 0) >= 25),
@@ -59,7 +61,40 @@ LOGROS = [
     ("titulado", tr("Con todas las letras"), tr("Consigue tres títulos."), lambda p: len(p.hon_titulos()) >= 3),
     ("buen_camino", tr("El buen camino"), tr("Termina la historia del buen camino con el final honrado."), lambda p: (p.decisiones.get("_final_honrado") or {}).get("clase") == "honrado"),
     ("samaritano", tr("Buen[|a] samaritan[o|a]"), tr("Haz diez buenas acciones por la calle."), lambda p: p.j.stats.get("buenas_acciones", 0) >= 10),
+    # más para los vehículos (issue 58, versión 1.8.0)
+    ("acrobata", tr("Especialista de cine"), tr("Haz limpios todos los saltos con rampa."), lambda p: _todos(p.j.saltos, "acrobacias", "RAMPAS")),
+    ("paracaidista", tr("Justo en el centro"), tr("Toma tierra en el centro de una diana con el paracaídas."), lambda p: any(int(n) >= _puntos_max() for n in p.j.paracaidismo.values())),
+    ("medallista", tr("Alumn[o|a] de oro"), tr("Saca la medalla de oro en todos los retos de las escuelas de vuelo y de navegación."),
+     lambda p: _todos([k for k, e in p.j.retos.items() if (e or {}).get("m") == 3], "escuelas", "RETOS")),
+    ("as_del_aire", tr("As del aire"), tr("Gana todas las carreras aéreas."), lambda p: bool([c for c in p.datos["carreras"] if c.get("tipo") == "aire"])
+     and all(c["id"] in p.j.stats["carreras"] for c in p.datos["carreras"] if c.get("tipo") == "aire")),
+    ("pecios", tr("Buzo de los pecios"), tr("Saca todo lo que guardan los pecios del fondo del mar."),
+     lambda p: bool(__import__("juego.pecios", fromlist=["x"]).PECIOS) and all(pe["id"] + ":" + c["id"] in p.j.pecios for pe in __import__("juego.pecios", fromlist=["x"]).PECIOS for c in pe["cosas"])),
 ]
+
+
+def _todos(hechos, modulo, lista):
+    """¿Están hechos todos los de esa lista de los datos? Con la lista vacía, no."""
+    todos = getattr(__import__("juego." + modulo, fromlist=["x"]), lista)
+    return bool(todos) and all(x["id"] in hechos for x in todos)
+
+
+def _puntos_max():
+    from .acrobacias import AJP
+    return AJP.entero("puntos_1")
+
+
+# Las clases de suceso callejero que sabe llevar el juego; cada suceso de los datos (sección sucesos) es de una.
+CLASES_SUCESO = ("objeto", "atraco", "banda")
+
+
+def _rango(v, lo, hi):
+    """Un [mínimo, máximo] de los datos como dos enteros, o los de serie si no vale."""
+    try:
+        a, b = int(v[0]), int(v[1])
+        return (a, b) if a <= b else (b, a)
+    except (TypeError, ValueError, IndexError, KeyError):
+        return lo, hi
 
 
 class Extras2:
@@ -177,54 +212,79 @@ class Extras2:
         if texto:
             self.decir(texto)
 
+    def sucesos_posibles(self):
+        """Los sucesos callejeros que pueden salir aquí (issue 41): los de la sección sucesos de los datos, donde un mod añade
+        los suyos, menos los que el jugador ha quitado en Opciones, los que esta localidad no admite (su campo sucesos) y
+        los que son de otras localidades (el campo mapas del suceso)."""
+        apagados = set(self.cfg["sucesos_apagados"] or [])
+        admite = getattr(self.mundo, "sucesos", None)
+        out = []
+        for s in self.datos.get("sucesos") or []:
+            if not isinstance(s, dict) or s.get("clase") not in CLASES_SUCESO or s.get("id") in apagados:
+                continue
+            if admite is not None and s.get("id") not in admite:
+                continue
+            if s.get("mapas") and self.mundo.id not in s["mapas"]:
+                continue
+            out.append(s)
+        return out
+
     def _eventos(self, dt):
         j = self.j
         ev = self.evento
         if ev:
             ev["t"] -= dt
+            s = ev.get("suceso") or {}
             malos = [p for p in ev.get("personas", []) if p.tipo == "enemigo"]
-            if ev["tipo"] in ("atraco", "banda") and malos and all(p.muerto for p in malos):
-                premio = ev["premio"]
-                self._fin_evento(tr("La víctima te da las gracias y una recompensa.") if ev["tipo"] == "atraco" else tr("Los vecinos, agradecidos, hacen una colecta para ti."), premio)
-            elif ev["tipo"] == "maletin" and ev["objeto"] not in self.objetos:
+            if ev.get("clase", ev["tipo"]) in ("atraco", "banda") and malos and all(p.muerto for p in malos):
+                self._fin_evento(s.get("gracias") or tr("Los vecinos, agradecidos, hacen una colecta para ti."), ev["premio"])
+            elif ev.get("clase", ev["tipo"]) in ("objeto", "maletin") and ev["objeto"] not in self.objetos:
                 self.j.stats["eventos"] = self.j.stats.get("eventos", 0) + 1
                 self._fin_evento()
             elif ev["t"] <= 0:
-                self._fin_evento({"atraco": tr("El atracador ha huido con el botín."), "banda": tr("Los pandilleros se han marchado."),
-                                  "maletin": tr("Alguien ha encontrado el maletín antes que tú.")}[ev["tipo"]])
+                self._fin_evento(s.get("pierdes") or tr("Ya no hay nada que hacer: el suceso ha terminado."))
             return
         if self.mision or self.trabajo or self.guerra or j.estrellas or self.mundo.tipo in ("mar", "isla") or self.transicion or not self.cfg["sucesos"]:
             return
+        if self.volando() and self.vuelo_real() and self.vuelo_alt() >= vuelo.AJ("alt_alta"):
+            return                                               # volando alto no te enteras de lo que pasa en la calle
         self.t_evento -= dt
         if self.t_evento > 0:
             return
-        tipo = random.choice(["atraco", "banda", "maletin", "maletin"])
+        posibles = self.sucesos_posibles()
+        if not posibles:
+            self.t_evento = 60
+            return
+        s = random.choices(posibles, weights=[max(0.0, float(x.get("peso", 1) or 0)) or 0.01 for x in posibles])[0]
         pos = self._punto_cercano(45, 80)
         if pos is None:
             self.t_evento = 20
             return
         x, y = pos
-        self.son("evento", cat="interfaz")
-        if tipo == "maletin":
-            o = Objeto("dinero", tr("Maletín perdido"), x, y)
-            o.valor = random.randint(150, 600)
+        self.son(s.get("sonido") or "evento", cat="interfaz")
+        tipo = s["clase"]
+        lo, hi = _rango(s.get("premio"), 150, 400)
+        aviso = str(s.get("aviso") or s.get("nombre") or "")
+        if tipo == "objeto":
+            o = Objeto("dinero", str(s.get("objeto") or s.get("nombre") or tr("Maletín perdido")), x, y)
+            o.valor = random.randint(lo, hi)
             self.objetos.append(o)
-            self.evento = {"tipo": tipo, "t": 150.0, "objeto": o}
-            self.decir(tr('Suceso: alguien ha perdido un maletín por aquí cerca. {situar}. Búscalo con el radar, pulsando Tabulador.').format(situar=(self.situar(x, y, tr('Está')))))
+            self.evento = {"tipo": s.get("id", tipo), "clase": tipo, "t": float(s.get("duracion", 150)), "objeto": o, "suceso": s}
+            self.decir(aviso.replace("{situar}", self.situar(x, y, str(s.get("situar") or tr("Está")))))
             return
         personas = []
         if tipo == "atraco":
-            v = Persona("civil", x, y, tr("Víctima del atraco"))
+            v = Persona("civil", x, y, str(s.get("victima") or tr("Víctima del atraco")))
             v.estado = "quieto"
             v.tag = "evento"
             personas.append(v)
-            n = 1
-            clase, nombre = "atracador", tr("Atracador")
-        else:
-            n = random.randint(2, 3)
-            clase, nombre = "pandillero_calle", tr("Pandillero")
+        a, b = _rango(s.get("cuantos"), 1 if tipo == "atraco" else 2, 1 if tipo == "atraco" else 3)
+        n = max(1, min(6, random.randint(a, b)))
+        clase = str(s.get("enemigo") or ("atracador" if tipo == "atraco" else "pandillero_calle"))
+        nombre = str(s.get("nombre_enemigo") or (tr("Atracador") if tipo == "atraco" else tr("Pandillero")))
+        armas = [x for x in (s.get("armas") or ["navaja", "pistola", "bate"]) if x in self.armas_d] or ["navaja"]
         for _ in range(n):
-            f = G.enemigo(G.grupo(clase, tipo=nombre, arma=random.choice(["navaja", "pistola", "bate"]), salud=55))
+            f = G.enemigo(G.grupo(clase, tipo=nombre, arma=random.choice(armas), salud=int(s.get("salud", 55))))
             e = G.vestir(Persona("enemigo", *self.mundo.punto_libre(x + random.uniform(-3, 3), y + random.uniform(-3, 3)), f["nombre"]), f)
             e.hostil = True
             e.estado = "ataca"
@@ -233,12 +293,10 @@ class Extras2:
             e.agresor = True                                     # están atracando o amenazando a alguien: pararles los pies no es delito
             personas.append(e)
         self.personas += personas
-        self.evento = {"tipo": tipo, "t": 110.0, "personas": personas, "premio": random.randint(150, 400) * n}
+        self.evento = {"tipo": s.get("id", tipo), "clase": tipo, "t": float(s.get("duracion", 110)), "personas": personas, "premio": random.randint(lo, hi) * n, "suceso": s}
         if tipo == "atraco":
             self.son("grito", xy=(x, y), ref=10, maxd=120)
-            self.decir(tr('Suceso: están atracando a alguien. {situar}. Si quieres ayudar, pulsa Q para fijar al atracador.').format(situar=(self.situar(x, y, tr('Ocurre')))))
-        else:
-            self.decir(tr('Suceso: unos pandilleros tienen atemorizada la calle. {situar}. Si quieres echarlos, pulsa Q para fijarlos.').format(situar=(self.situar(x, y, tr('Están')))))
+        self.decir(aviso.replace("{situar}", self.situar(x, y, str(s.get("situar") or tr("Ocurre")))))
 
     # ------------------------------------------------------ encargos repetibles
     def _empezar_repetible(self, m):
@@ -283,7 +341,8 @@ class Extras2:
                                           G.grupo("vigilante_armado", armados, tipo=tr("Vigilante de seguridad"), arma="subfusil", salud=85)) if g["n"] > 0]},
                 {"tipo": "recoger", "lugar": l.id, "objeto": tr("Botín de la cámara acorazada"), "texto": tr("La cámara acorazada está abierta. Recoge el botín.")},
                 {"tipo": "policia", "nivel": max(1, int(caja["busqueda"]) or 4), "texto": tr("¡Ha saltado la alarma silenciosa! Despista a la policía para quedarte el botín.")}],
-            "recompensa": {"dinero": int(caja["dinero"])}}
+            "recompensa": {"dinero": int(caja["dinero"])},
+            "al_completar": lambda: self.bolsa_golpe(l.id, "banco")}       # un buen golpe a un banco hunde las acciones de su dueña (bolsa.py)
         if golpe:
             self.golpe_adaptar(m, l, golpe)                      # preparado con la banda: la cámara tarda en abrirse y cada uno hace su papel
         self._empezar_repetible(m)
@@ -304,7 +363,8 @@ class Extras2:
         return c
 
     def empezar_encargo_coche(self, l):
-        ids = [i for i in MODELOS_ENCARGO if i in self.modelos]
+        from . import desguace
+        ids = [i for i in desguace.AJ.lista("modelos_encargo") if i in self.modelos] or [i for i in MODELOS_ENCARGO if i in self.modelos]
         mo = self.modelos[random.choice(ids)]
         donde = self._destino_azar(150, 800, l)
         self._empezar_repetible({
@@ -336,9 +396,63 @@ class Extras2:
                           "texto": tr('{entrada} Tu rival es {rival}. Pulsa Q para fijarlo y Espacio para golpear.').format(entrada=(entrada), rival=(rival)),
                           "enemigos": [{"n": 1, "tipo": rival[0].upper() + rival[1:], "arma": "punos", "deportivo": bool(c.get("deportivo", True)),
                                         "salud": int(c.get("salud", 60)) + int(c.get("salud_asalto", 0)) * n + int(c.get("salud_victoria", 20)) * g}]})
-        self._empezar_repetible({"id": c["id"], "titulo": tr('{nombre} contra {v}').format(nombre=(c['nombre']), v=(rivales[0])) if asaltos == 1 else c["nombre"], "lugar": l.id, "contador": c["id"],
-                                 "pasos": pasos, "solo_punos": True, "recompensa": {"dinero": int(c.get("premio", 150)) + int(c.get("premio_victoria", 100)) * g}})
+        m = {"id": c["id"], "titulo": tr('{nombre} contra {v}').format(nombre=(c['nombre']), v=(rivales[0])) if asaltos == 1 else c["nombre"], "lugar": l.id, "contador": c["id"],
+             "pasos": pasos, "solo_punos": True, "recompensa": {"dinero": int(c.get("premio", 150)) + int(c.get("premio_victoria", 100)) * g}}
+        if self.hay_arena() and c.get("deportivo", True):        # se pelea en el pabellón, sin nadie que pase por al lado. Una pelea
+                                                                 # ilegal de un mod (deportivo: no) sigue en la calle, con sus testigos
+            for paso in pasos:
+                paso["lugar"] = ARENA_RING
+            m["arena"] = {"mapa": l.mapa, "x": l.x, "y": l.y}
+        self._empezar_repetible(m)
         self.son("campana_ring", cat="interfaz")
+
+    # ------------------------------------------------------------- el pabellón
+    # Los combates del gimnasio se pelean en un mapa aparte (data/datos/mapas/arena.json): sin tráfico, sin peatones y sin
+    # policía. Al aporrear el golpe con el rival lejos ya no se le da al que pasa, que se quedaba en una agresión con la
+    # policía en mitad del combate. Se entra al empezar el combate y se vuelve a la puerta del gimnasio al terminar, de
+    # cualquier manera: ganando, perdiendo, dejándolo o cayendo. En un servidor, y en las peleas ilegales de los mods, se
+    # sigue peleando en la calle.
+    def hay_arena(self):
+        return ARENA in self.mapas and ARENA_RING in self.lugares and not getattr(self, "en_servidor", False)
+
+    def entrar_arena(self, m):
+        if not m.get("arena") or not self.hay_arena() or self.mundo.id == ARENA:
+            return
+        if self.j.veh:
+            self.salir_vehiculo(forzado=True)
+        self.salir_interior(silencio=True)
+        ring = self.lugares[ARENA_RING]
+        self.cambiar_mapa(ARENA, ring.x, ring.y)
+        self.teletransportar(ring.x, ring.y)
+        self.decir(tr("Pasas al pabellón de los combates: aquí no hay nadie de la calle, solo tu rival y los tuyos."))
+
+    def vuelta_arena(self):
+        """A dónde se vuelve del pabellón: (mapa, x, y). La puerta del gimnasio del combate o, si no se sabe, un gimnasio."""
+        r = (self.mision or {}).get("def", {}).get("arena") if self.mision else None
+        r = r or getattr(self, "_arena_vuelta", None)
+        if r and r.get("mapa") in self.mapas:
+            return r["mapa"], float(r["x"]), float(r["y"])
+        l = next((l for l in self.lugares.values() if l.tipo == "gimnasio" and l.mapa == "puerto_bravo"), None) \
+            or next((l for l in self.lugares.values() if l.tipo == "gimnasio"), None)
+        if l is not None:
+            return l.mapa, l.x, l.y
+        l = next(iter(self.app.mundo.lugares.values()))
+        return l.mapa, l.x, l.y
+
+    def salir_arena(self, m=None):
+        if self.mundo.id != ARENA:
+            return
+        if m and m.get("arena"):
+            self._arena_vuelta = m["arena"]
+        mapa, x, y = self.vuelta_arena()
+        self._arena_vuelta = None
+        ms, self.mision = self.mision, None                      # salir no cuenta como abandonar el combate
+        try:
+            self.cambiar_mapa(mapa, x, y)
+            self.teletransportar(x, y)
+        finally:
+            self.mision = ms
+        self.decir(tr("Sales del pabellón a la puerta del gimnasio."))
 
     def empezar_boxeo(self, l):
         self.empezar_combate(l, self.combate_def("boxeo") or {"id": "boxeo", "nombre": tr("Combate de boxeo")})

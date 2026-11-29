@@ -262,7 +262,7 @@ def test_adultos_pareja_gestos_noches_y_club(robot, monkeypatch):
     # las cuatro maneras de pasar la noche, y lo comprado se nota
     for a in p.articulos_intimos():
         assert p.comprar_articulo(a)
-    assert j.intimos == {"preservativos": 6, "lenceria": 1, "aceite": 1, "velas": 1, "juguete": 1}
+    assert {k: j.intimos[k] for k in ("preservativos", "lenceria", "aceite", "velas", "juguete")} == {"preservativos": 6, "lenceria": 1, "aceite": 1, "velas": 1, "juguete": 1}      # y lo nuevo de la 1.8.0 (noches.json)
     vistos = set()
     for tipo, (titulo, frases, animo, horas) in intimidad.ENCUENTROS.items():
         p.dia += 1

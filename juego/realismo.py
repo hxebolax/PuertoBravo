@@ -81,13 +81,21 @@ class Realismo:
                         else tr("Ve despacio a un taller, o llama a la asistencia en carretera desde el móvil, en Servicios.")))
 
     def factor_averia_velocidad(self, v):
-        return 0.45 if self._con_averias(v) and getattr(v, "pinchada", False) else 1.0
+        from . import persecucion
+        if persecucion.pinchado_por_pinchos(v):                  # una rueda reventada por los pinchos de la policía: también sin averías
+            return persecucion.factor_pinchos_velocidad(v)
+        # una rueda reventada a tiros (tuneo.py) se nota también sin averías
+        return 0.45 if getattr(v, "pinchada", False) and (self._con_averias(v) or getattr(v, "reventada", False)) else 1.0
 
     def factor_averia_frenos(self, v):
-        if not self._con_averias(v):
-            return 1.0
-        f = 0.7 if getattr(v, "pinchada", False) else 1.0
-        if getattr(v, "revision_debida", False):
+        from . import persecucion
+        if persecucion.pinchado_por_pinchos(v):                  # los pinchos de la policía (persecucion.py), con o sin averías
+            f = persecucion.factor_pinchos_frenos(v)
+        elif getattr(v, "pinchada", False) and (self._con_averias(v) or getattr(v, "reventada", False)):
+            f = 0.7                                              # un pinchazo, o una rueda reventada a tiros aunque no haya averías
+        else:
+            f = 1.0
+        if self._con_averias(v) and getattr(v, "revision_debida", False):
             pasado = getattr(v, "km", 0.0) % aj("revision_km")
             f *= max(0.6, 1.0 - 0.4 * pasado / aj("revision_km"))
         return f
@@ -110,6 +118,8 @@ class Realismo:
                 return False
             j.objetos["rueda"] -= 1
         v.pinchada = False
+        v.pinchos = False
+        v.reventada = False
         self.pasar_horas(0.25)
         self.son("reparar", cat="interfaz")
         self.decir(tr('Un cuarto de hora de gato y llave: rueda cambiada. {nombre} vuelve a rodar bien.').format(nombre=(v.nombre)), True)
@@ -118,11 +128,14 @@ class Realismo:
     def pasar_revision(self, v):
         v.revision_debida = False
         v.pinchada = False
+        v.pinchos = False
+        v.reventada = False
         v.km_revision = getattr(v, "km", 0.0)
 
     def averias_txt(self, v):
+        from . import persecucion
         if not self._con_averias(v):
-            return ""
+            return tr(" Tiene una rueda reventada por los pinchos de la policía.") if persecucion.pinchado_por_pinchos(v) else ""
         t = tr(' Lleva {int} kilómetros.').format(int=(int(getattr(v, 'km', 0.0))))
         if getattr(v, "pinchada", False):
             t += tr(" Tiene una rueda pinchada.")
@@ -136,6 +149,8 @@ class Realismo:
             d["km"] = round(v.km, 2)
         if getattr(v, "pinchada", False):
             d["pinchada"] = True
+            if getattr(v, "pinchos", False):                     # reventada por los pinchos de la policía: se nota aunque no haya averías
+                d["pinchos"] = True
         if getattr(v, "revision_debida", False):
             d["revision"] = True
         if getattr(v, "queroseno", None) is not None:            # el combustible de una aeronave (vuelo.py)
@@ -150,6 +165,7 @@ class Realismo:
         if d.get("km"):
             v.km = float(d["km"])
         v.pinchada = bool(d.get("pinchada"))
+        v.pinchos = bool(d.get("pinchos")) and v.pinchada
         v.revision_debida = bool(d.get("revision"))
         if "queroseno" in d:
             try:

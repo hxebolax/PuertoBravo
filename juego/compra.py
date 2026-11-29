@@ -96,6 +96,9 @@ PRODUCTOS = [
     _pr("queso", tr("Queso, una cuña"), "lacteos", 3, 12, "nevera", hambre=18, salud=4, desc=tr("Se come tal cual, y entra en alguna receta.")),
     _pr("yogur", tr("Yogures"), "lacteos", 1, 8, "nevera", hambre=12, sed=5, salud=4, desc=tr("Se comen tal cual.")),
     _pr("pan", tr("Barra de pan"), "panaderia", 1, 2, "despensa", hambre=15, desc=tr("Se come tal cual, y entra en alguna receta. Mañana estará duro.")),
+    _pr("croissant", tr("Cruasán"), "panaderia", 1, 2, "despensa", hambre=12, animo=1, desc=tr("Recién hecho. Se come tal cual.")),
+    _pr("magdalenas", tr("Magdalenas, media docena"), "panaderia", 2, 5, "despensa", hambre=16, animo=1, desc=tr("Para el desayuno. Se comen tal cual.")),
+    _pr("empanada", tr("Empanada de atún, una porción"), "panaderia", 3, 2, "nevera", hambre=24, salud=5, desc=tr("Para comer sin cocinar, en casa o por la calle.")),
     _pr("arroz", tr("Arroz, un paquete"), "despensa", 1),
     _pr("macarrones", tr("Macarrones, un paquete"), "despensa", 1),
     _pr("garbanzos", tr("Garbanzos, un bote"), "despensa", 2),
@@ -128,6 +131,7 @@ TIPOS_TIENDA = [
     {"id": "sin_comida", "nombre": tr("Tienda que no vende comida para casa"), "pasillos": [], "palabras": ["ferretería", tr("efectos navales")], "recargo": 100},
     {"id": "ultramarinos", "nombre": tr("Ultramarinos o tienda de barrio"), "pasillos": ["fruteria", "lacteos", "panaderia", "despensa", "bebidas", "preparados"],
      "palabras": ["ultramarinos", "colmado", "economato"], "resto": True, "recargo": 110},
+    {"id": "panaderia", "nombre": tr("Panadería"), "pasillos": ["panaderia"], "palabras": [tr("panadería"), "horno", "obrador"], "recargo": 105},
 ]
 
 
@@ -190,16 +194,16 @@ def comestible(prod):
 
 
 def _cuantos(n, uno, varios):
-    return f"{n} {uno if n == 1 else varios}"
+    return _ile_pl(n, uno, varios) if _pl() else f"{n} {uno if n == 1 else varios}"
 
 
 def _euros(n):
-    return f"{int(n)} {'euro' if int(n) == 1 else 'euros'}"
+    return f"{int(n)} euro" if _pl() else f"{int(n)} {'euro' if int(n) == 1 else 'euros'}"
 
 
 def _junta(nombres):
     nombres = list(nombres)
-    return nombres[0] if len(nombres) == 1 else ", ".join(nombres[:-1]) + tr(" y ") + nombres[-1] if nombres else "nada"
+    return nombres[0] if len(nombres) == 1 else ", ".join(nombres[:-1]) + tr(" y ") + nombres[-1] if nombres else ("nic" if _pl() else "nada")
 
 
 def efecto_txt(d, realista=True):
@@ -744,7 +748,7 @@ class Tienda(sistemas.Local):
                     t += tr(", de oferta")
                 if p.agotado(self.l, prod):
                     return tr('{nombre}: hoy no queda').format(nombre=(prod['nombre']))
-                t += ". " + ((tr("Para beber") if prod.get("bebida") else tr("Para comer")) + tr(" tal cual") if comestible(prod) else tr("Para cocinar"))
+                t += ". " + (tr("Para asearte") if _num(prod, "aseo") > 0 else (tr("Para beber") if prod.get("bebida") else tr("Para comer")) + tr(" tal cual") if comestible(prod) else tr("Para cocinar"))
                 return t + (tr('. En la cesta: {v}').format(v=(self.cesta[prod['id']])) if self.cesta.get(prod["id"]) else "")
             return f
 
@@ -856,3 +860,35 @@ class MenuCesta(Menu):
             self.opciones[self.i].ajuste(1 if ev.key == pygame.K_RIGHT else -1)
         else:
             super().tecla(ev)
+
+
+def _pl():
+    """Łatka działa tylko przy języku polskim: po hiszpańsku i angielsku gra zostaje jak u autora."""
+    try:
+        from .i18n import actual
+        return actual() == "pl"
+    except Exception:  # noqa: BLE001
+        return False
+
+# ---------------------------------------------------------------- łatka polskiej wersji (latki/liczebniki_zakupy.py)
+_FORMY_PL = {}
+for _klucze, _formy in (
+        (("producto", "productos", "produkt", "produkty"), ("produkt", "produkty", "produktów")),
+        (("pasillo", "pasillos", "alejka", "alejki"), ("alejka", "alejki", "alejek")),
+        (("ración", "raciones", "porcja", "porcje"), ("porcja", "porcje", "porcji")),
+        (("día", "días", "dzień", "dni"), ("dzień", "dni", "dni")),
+        (("cosa", "cosas", "rzecz", "rzeczy"), ("rzecz", "rzeczy", "rzeczy")),
+        (("receta", "recetas", "przepis", "przepisy"), ("przepis", "przepisy", "przepisów")),
+        (("unidad", "unidades", "sztuka", "sztuki"), ("sztuka", "sztuki", "sztuk"))):
+    for _k in _klucze:
+        _FORMY_PL[_k] = _formy
+
+
+def _ile_pl(n, uno, varios):
+    """1 produkt, 2–4 produkty (ale 12–14 produktów), 0 i 5 i więcej produktów."""
+    f = _FORMY_PL.get(uno) or _FORMY_PL.get(varios) or (uno, varios, varios)
+    if n == 1:
+        return f"{n} {f[0]}"
+    if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+        return f"{n} {f[1]}"
+    return f"{n} {f[2]}"

@@ -11,35 +11,31 @@ import random
 from . import gente
 from .charla import ficha
 
-# tipo de encuentro: (nombre, lo que se cuenta, ánimo que da, horas)
-ENCUENTROS = {
-    "romantico": (tr("Una noche romántica"), [tr("Cenáis despacio, con velas, y os quedáis hablando hasta que sobran las palabras."),
-                                          tr("Suena música bajita. Bailáis en el salón, muy cerca, y lo demás llega solo."),
-                                          tr("Os miráis un rato largo antes del primer beso. La noche se hace corta.")], 24, 8),
-    "apasionado": (tr("Una noche apasionada"), [tr("No llegáis ni a encender la luz. La ropa va quedando por el pasillo."),
-                                            tr("Os buscáis con prisa, como si llevarais semanas esperándolo. Nadie duerme mucho."),
-                                            tr("La puerta se cierra de un golpe y ya no hay nada más en el mundo que vosotros dos.")], 26, 8),
-    "jugueton": (tr("Una noche de risas y juegos"), [tr("Empezáis de broma, con cosquillas y almohadas, y acabáis sin aliento por otros motivos."),
-                                                  tr("Os retáis, os provocáis, os reís. Es de esas noches en las que todo vale si lo queréis los dos."),
-                                                  tr("Entre risas y susurros descubrís un par de cosas nuevas el uno del otro.")], 22, 7),
-    "tranquilo": (tr("Una noche tranquila"), [tr("Un masaje lento, una ducha larga, y os dormís abrazados."),
-                                          tr("Hoy no hay prisa. Caricias, la ventana abierta y el mar de fondo."),
-                                          tr("Os quedáis piel con piel, hablando bajito, hasta que os vence el sueño.")], 20, 9),
-}
+# Los tipos de noche y la tienda íntima están en los datos (data/datos/noches.json; noches.configurar los pone aquí al
+# cargar). Esto es solo la copia de serie por si faltan: una frase por tipo y los preservativos.
+TIPOS_SERIE = [
+    {"id": "romantico", "nombre": tr("Una noche romántica"), "animo": 24, "horas": 8, "articulo": "velas", "aventura": True,
+     "frases": [tr("Cenáis despacio, con velas, y os quedáis hablando hasta que sobran las palabras.")]},
+    {"id": "apasionado", "nombre": tr("Una noche apasionada"), "animo": 26, "horas": 8, "articulo": "lenceria", "aventura": True,
+     "frases": [tr("No llegáis ni a encender la luz. La ropa va quedando por el pasillo.")]},
+    {"id": "jugueton", "nombre": tr("Una noche de risas y juegos"), "animo": 22, "horas": 7, "articulo": "juguete", "aventura": True,
+     "frases": [tr("Empezáis de broma, con cosquillas y almohadas, y acabáis sin aliento por otros motivos.")]},
+    {"id": "tranquilo", "nombre": tr("Una noche tranquila"), "animo": 20, "horas": 9, "articulo": "aceite",
+     "frases": [tr("Un masaje lento, una ducha larga, y os dormís abrazados.")]},
+]
+ARTICULOS_SERIE = [{"id": "preservativos", "nombre": tr("Caja de preservativos"), "precio": 9, "unidades": 6,
+                    "desc": tr("Seis unidades. Evitan sustos: sin ellos, cada encuentro con alguien a quien no conoces bien tiene su riesgo.")}]
+# tipo de encuentro: (nombre, lo que se cuenta, ánimo que da, horas); TIPOS, el dato entero; MEJORA, el artículo que lo mejora
+ENCUENTROS = {t["id"]: (t["nombre"], list(t["frases"]), t["animo"], t["horas"]) for t in TIPOS_SERIE}
+TIPOS = {t["id"]: t for t in TIPOS_SERIE}
+ARTICULOS = [dict(a) for a in ARTICULOS_SERIE]
+MEJORA = {t["id"]: t["articulo"] for t in TIPOS_SERIE}
 GESTOS = {
     "beso": (tr("Darle un beso"), 4, 4, 35, tr("Le das un beso. {n} sonríe y te lo devuelve.")),
     "baile": (tr("Bailar juntos"), 5, 5, 20, tr("Bailáis pegados un par de canciones. {n} se deja llevar.")),
     "masaje": (tr("Darle un masaje"), 6, 5, 45, tr("Le das un masaje en los hombros. {n} cierra los ojos y suspira.")),
     "susurro": (tr("Decirle algo al oído"), 3, 3, 30, tr("Le dices algo al oído. {n} se ríe y te mira de otra manera.")),
 }
-ARTICULOS = [
-    {"id": "preservativos", "nombre": tr("Caja de preservativos"), "precio": 9, "unidades": 6, "desc": tr("Seis unidades. Evitan sustos: sin ellos, cada encuentro con alguien a quien no conoces bien tiene su riesgo.")},
-    {"id": "lenceria", "nombre": tr("Lencería fina"), "precio": 60, "afinidad": 9, "desc": tr("Un regalo para tu pareja, o para estrenarlo en vuestra próxima noche: la hace más especial.")},
-    {"id": "aceite", "nombre": tr("Aceite de masaje"), "precio": 22, "afinidad": 5, "desc": tr("Con olor a naranja. Mejora las noches tranquilas y los masajes.")},
-    {"id": "velas", "nombre": tr("Velas aromáticas"), "precio": 14, "afinidad": 4, "desc": tr("Para las noches románticas.")},
-    {"id": "juguete", "nombre": tr("Un juguete para dos"), "precio": 45, "afinidad": 7, "desc": tr("Para parejas con confianza. Mejora las noches de risas y juegos.")},
-]
-MEJORA = {"romantico": "velas", "tranquilo": "aceite", "jugueton": "juguete", "apasionado": "lenceria"}
 
 
 class Intimidad:
@@ -52,8 +48,16 @@ class Intimidad:
     def articulos_intimos(self):
         return ARTICULOS
 
+    def articulo_intimo(self, ident):
+        """Un artículo de la tienda íntima por su id (los preservativos, por ejemplo), o None."""
+        return next((a for a in ARTICULOS if a["id"] == ident), None)
+
     def comprar_articulo(self, art):
         j = self.j
+        if art.get("duradero") and j.intimos.get(art["id"], 0) > 0:      # lo que no se gasta (la venda, las esposas) se compra una vez
+            self.app.son("error")
+            self.decir(tr('Ya tienes {lower}. No se gasta.').format(lower=art['nombre'].lower()), True)
+            return False
         if not self.pagar(art["precio"]):
             return False
         j.intimos[art["id"]] = j.intimos.get(art["id"], 0) + art.get("unidades", 1)
@@ -88,6 +92,82 @@ class Intimidad:
         f["interes"] = True
         return f"{n}: " + random.choice([tr("Pues tú tampoco estás nada mal."), tr("Me gusta cómo me miras. Sigue hablando."), tr("¿Siempre eres así, o es que hoy te has levantado con suerte?")]) + tr(" Le gustas.")
 
+    def mostrar_interes(self, q):
+        """Sin el contenido para adultos, con la vida sentimental apta para todos: decirle a alguien de la calle que te
+        gustaría tener una cita. Lo mismo que coquetear en cuanto a quién puede decir que sí, pero contado sin nada de
+        coqueteo, con las frases de los datos (vida.json, encuentros). Un no es un no."""
+        from .encuentros import AJ
+        j = self.j
+        f = ficha(q)
+        n = f["nombre"]
+        if not self.me_atrae(f["genero"]):
+            return tr('{n} no es tu tipo.').format(n=n)
+        if f.get("calabazas"):
+            return tr('{n} ya te dijo que no. Déjalo estar.').format(n=(n))
+        mi_genero = self.cfg["mi_genero"]
+        compatible = f["disponible"] and (mi_genero == "x" or mi_genero in f["le_atraen"])
+        encanto = f["confianza"] + (j.animo - 50) * 0.3 + min(20, j.reputacion * 0.15) + j.ciudadania * 0.1 + random.uniform(-15, 15)
+        self.son("murmullo", xy=(q.x, q.y), vol=0.5)
+        f["coqueteos"] = f.get("coqueteos", 0) + 1
+        if not compatible or (f["coqueteos"] > 4 and f["confianza"] < 30):
+            f["calabazas"] = True
+            self._trato(f, -3)
+            self.cambiar_animo(-2)
+            return AJ.frase("frases_interes_no", n=n)
+        if encanto < 12:
+            self._trato(f, 2)
+            return AJ.frase("frases_interes_pronto", n=n)
+        self._trato(f, 6)
+        self.cambiar_animo(2)
+        f["interes"] = True
+        return AJ.frase("frases_interes_si", n=n)
+
+    def _interes_mutuo(self, f):
+        genero = self.cfg["mi_genero"]
+        return (f["edad"] >= 18 and f["disponible"] and self.me_atrae(f["genero"])
+                and (genero == "x" or genero in f["le_atraen"])
+                and bool(f.get("interes")) and not f.get("calabazas") and not f.get("ofendido"))
+
+    def intercambiar_numero(self, q):
+        """Daros el número para una cita: esa persona pasa a tu Vida social, con una ficha hecha de lo que sabes de ella
+        (nunca lo que habéis hablado), y desde ahí podéis quedar y te puede llamar para invitarte. True si ya lo tenéis."""
+        from uuid import uuid4
+        from .encuentros import AJ
+        f = ficha(q)
+        if not self.vida_sentimental() or f["edad"] < 18:
+            return False
+        if self.en_servidor:
+            self.decir(tr("En un servidor en línea no se pueden intercambiar números para una cita."), True)
+            return False
+        if f.get("contacto_id") in self.j.relaciones:
+            return True
+        if not self._interes_mutuo(f) or f["confianza"] < AJ.entero("numero_confianza"):
+            self.decir(AJ.frase("frases_numero_no", n=f["nombre"]), True)
+            return False
+        lugares = [l for l in self.mundo.lugares.values() if not l.d.get("adultos") and l.id not in self.j.propiedades]
+        publicos = [l for l in lugares if l.tipo in ("bar", "taberna", "comida", "pizzeria", "tienda", "ropa", "cine", "gimnasio", "farmacia", "feria", "loteria", "plaza")]
+        lugares = publicos or lugares
+        if not lugares:
+            return False
+        lugar = min(lugares, key=lambda l: (l.x - q.x) ** 2 + (l.y - q.y) ** 2)
+        acts = [a["id"] for a in self.dato_adulto("actividades")]
+        regalos = [g["id"] for g in self.dato_adulto("regalos")]
+        from .laboratorio import RITMOS
+        pid = "contacto_" + uuid4().hex
+        pers = {"id": pid, "nombre": f["nombre"] + " " + f["apellido"], "edad": f["edad"], "genero": f["genero"], "oficio": f["oficio"],
+                "caracter": f["caracter"], "lugar": lugar.id, "desc": f["oficio"],
+                "gustos": random.sample(acts, min(2, len(acts))), "ritmo": random.choice(RITMOS)}
+        if regalos:
+            pers["regalo"] = random.choice(regalos)
+        from .noches import gustos_contacto
+        pers.update(gustos_contacto(self))                      # lo que le encanta, le da curiosidad o no quiere (issue 53)
+        r = self.relacion(pid)
+        r.update(contacto=pers, afinidad=min(AJ.entero("numero_afinidad"), max(5, int(f["confianza"]))))
+        f["contacto_id"] = pid
+        self.son("movil", cat="interfaz", vol=0.5)
+        self.decir(AJ.frase("frases_numero_si", n=pers["nombre"]), True)
+        return True
+
     def puede_proponer(self, q):
         f = ficha(q)
         return bool(f.get("interes")) and f["confianza"] >= 35 and not f.get("calabazas")
@@ -112,14 +192,15 @@ class Intimidad:
         if casa is None or en_hotel:
             if not self.pagar(self.precio("hotel_cita", 70)):
                 return False
-            donde = tr("un hotel")
+            donde, sitio = tr("un hotel"), "hotel"
         else:
-            donde = casa.nombre
+            donde, sitio = casa.nombre, "casa"
             if self.aventura_en_casa(casa):                      # tu pareja vive ahí, y estaba en casa
                 return False
         j.stats["aventuras"] = j.stats.get("aventuras", 0) + 1
         self.personas = [x for x in self.personas if x is not q]
-        self.encuentro(n, random.choice(["apasionado", "jugueton", "romantico"]), donde, desconocido=True)
+        tipos = [t for t in ENCUENTROS if TIPOS.get(t, {}).get("aventura")] or list(ENCUENTROS)      # los tipos de una aventura, en los datos
+        self.encuentro(n, random.choice(tipos), donde, desconocido=True, perfil=f, sitio=sitio)
         self.cambiar_reputacion(1)
         if j.pareja:
             self.celos()
@@ -137,36 +218,114 @@ class Intimidad:
             return tr(" No habéis usado protección.")
         return tr(" No lleváis protección.") if desconocido else ""
 
-    def encuentro(self, nombre, tipo, donde, desconocido=False, pid=None, sintonia=None):
+    def encuentro(self, nombre, tipo, donde, desconocido=False, pid=None, sintonia=None, perfil=None, escena=None, fantasia=None, sitio=None):
         """Una noche con alguien. Se cuenta sin detalles explícitos y tiene efectos en el ánimo, la salud y la relación.
 
         Con la opción «la noche, paso a paso», antes se juega: decides tú qué haces y la otra persona responde. Lo bien
         que os entendáis (sintonía, de 0 a 1) cambia el ánimo que te deja y lo que os acerca.
+
+        Con la opción «escenas privadas con lenguaje directo», antes hay una escena (escenas_privadas.py): la otra persona
+        propone, tú decides, y con cada persona puede salir uno de sus relatos. `perfil` es la ficha de alguien de la calle
+        (su carácter elige sus relatos) y `escena`, las líneas que cuenta la escena al acabar. Devuelve True si empieza algo.
+
+        `fantasia` es la que habéis acordado probar (noches.py; ya ha dicho que sí) y `sitio`, dónde estáis de verdad (casa,
+        hotel, barco, playa): con él la noche toma el ambiente que toque por el sitio, la hora y el tiempo.
         """
-        from .menus import Dialogo
+        from . import noches
         j = self.j
-        if self.cfg["noche_por_pasos"] and sintonia is None:
+        participante = (self.persona_social(pid) if pid else None) or perfil or {}
+        if participante.get("edad", 18) < 18:                  # nunca con menores, por si un mod o unos datos lo intentan
+            return False
+        fant = noches.fantasia(self, fantasia) if fantasia and pid and noches.activo(self) else None
+        if fant is None and escena is None and sintonia is None and self.cfg["escenas_directas"] and self.modo_adulto() and not self.en_servidor:
+            from .escenas_privadas import escena_de, ofrecer
+            if escena_de(self, tipo) is not None:
+                self._a_la_partida()
+                self.son("puerta_entrar", cat="interfaz", vol=0.6)
+                if ofrecer(self, nombre, tipo, donde, lambda lineas, s: self.encuentro(nombre, tipo, donde, desconocido, pid, sintonia=s, perfil=perfil, escena=lineas, sitio=sitio),
+                           participante=participante, pid=pid):
+                    return True
+        if self.cfg["noche_por_pasos"] and sintonia is None and escena is None:
             from .laboratorio import Noche
-            while len(self.app.pila) > 1 and self.app.pila[-1] is not self:
-                self.app.pila.pop()
-            self.app.teclas.clear()
+            self._a_la_partida()
             self.son("puerta_entrar", cat="interfaz", vol=0.6)
-            Noche(self, nombre, donde, lambda s: self.encuentro(nombre, tipo, donde, desconocido, pid, sintonia=s)).empezar()
-            return
+            Noche(self, nombre, donde, lambda s: self.encuentro(nombre, tipo, donde, desconocido, pid, sintonia=s, perfil=perfil, fantasia=fantasia, sitio=sitio),
+                  habitual=participante.get("ritmo")).empezar()
+            return True
+        if tipo not in ENCUENTROS:                              # un tipo que un mod ha quitado: el primero que haya
+            tipo = next(iter(ENCUENTROS))
         titulo, frases, animo, horas = ENCUENTROS[tipo]
         if sintonia is not None:
             animo = int(animo * (0.6 + 0.6 * sintonia))
             if pid:
                 self.sumar_afinidad(pid, int(round(6 * sintonia)))
         extra = ""
-        mejora = MEJORA.get(tipo)
-        if mejora and j.intimos.get(mejora, 0) > 0:
-            j.intimos[mejora] -= 1
-            animo += 6
-            extra = " " + {"velas": tr("Las velas hacen su parte."), "aceite": tr("El aceite de naranja lo cambia todo."), "juguete": tr("Estrenáis lo que compraste, entre risas."),
-                           "lenceria": tr("La lencería dura puesta muy poco.")}[mejora]
-            if pid:
-                self.sumar_afinidad(pid, 4)
+        if fant is not None:                                    # la fantasía: lo suyo se gasta, si se gasta (la venda o las esposas no)
+            art = self.articulo_intimo(fant.get("articulo")) if fant.get("articulo") else None
+            if art and not art.get("duradero") and j.intimos.get(art["id"], 0) > 0:
+                j.intimos[art["id"]] -= 1
+        else:
+            mejora = MEJORA.get(tipo)
+            if mejora and j.intimos.get(mejora, 0) > 0:
+                j.intimos[mejora] -= 1
+                animo += noches.AJ.entero("articulo_animo")
+                art = self.articulo_intimo(mejora) or {}
+                extra = (" " + str(art["frase_noche"])) if art.get("frase_noche") else ""
+                if pid:
+                    self.sumar_afinidad(pid, noches.AJ.entero("articulo_afinidad"))
+        # el ambiente, por el sitio, la hora a la que empieza y el tiempo que hace
+        amb = noches.elegir_ambiente(self, sitio) if escena is None else None
+        amb_txt = ""
+        if amb is not None:
+            amb_txt = noches.frase_de(self, "ambiente:" + str(amb["id"]), amb.get("frases"), nombre) + " "
+            try:
+                horas = float(amb.get("horas") or horas)
+                animo += int(amb.get("animo", 0) or 0)
+            except (TypeError, ValueError):
+                pass
+            if amb.get("sonido") and amb["sonido"] in self.mez.sonidos:
+                self.son(amb["sonido"], cat="interfaz", vol=0.5)
+        if fant is not None:
+            titulo = str(fant["nombre"])
+            frase = noches.frase_de(self, "fantasia:" + str(fant["id"]), fant.get("frases"), nombre) or noches.frase_de(self, "noche:" + tipo, frases, nombre)
+        else:
+            frase = noches.frase_de(self, "noche:" + tipo, frases, nombre)
+        primera = tr('{titulo} con {nombre}, en {donde}. {choice}{extra}').format(titulo=(titulo), nombre=(nombre), donde=(donde), choice=(amb_txt + frase), extra=(extra))
+        cuenta = dict(nombre=nombre, desconocido=desconocido, escena=escena, horas=horas, animo=animo, primera=primera, extra=extra)
+        res = noches.resultado(self, pid, participante, fant) if fant is not None else None
+        if res == "para":                                       # no era lo suyo: pide parar, y se para (no hay opción de seguir)
+            self._pedir_parar(pid, participante, fant, cuenta)
+            return True
+        despues = ""
+        if res:
+            mas, despues = noches.aplicar_resultado(self, pid, participante, fant, res)
+            cuenta["animo"] += mas
+        self._contar_noche(despues=despues, **cuenta)
+        return True
+
+    def _pedir_parar(self, pid, pers, fant, cuenta):
+        """A mitad de una fantasía que no era lo suyo, la otra persona pide parar. Se para siempre: lo que eliges es cómo."""
+        from . import noches
+        from .menus import Menu, Opcion
+        self._a_la_partida()
+        self.son("noche_para", cat="interfaz", vol=0.8)
+        n = cuenta["nombre"]
+
+        def parar(preguntando):
+            self.app.cerrar(m)
+            mas, despues = noches.aplicar_resultado(self, pid, pers, fant, "para", preguntando=preguntando)
+            cuenta["animo"] = max(0, cuenta["animo"] // 2 + mas)
+            self._contar_noche(despues=despues, **cuenta)
+        m = Menu(self.app, cuenta["primera"] + " " + noches.AJ.frase("frases_para", n=n), [
+            Opcion(tr("Parar en seco y preguntarle si está bien"), lambda: parar(True),
+                   ayuda=tr("Un para se respeta siempre. Preguntarle cómo está es lo que más os acerca después.")),
+            Opcion(tr("Parar sin decir nada"), lambda: parar(False), ayuda=tr("Paras, pero no preguntas."))], escapable=False)
+        self.app.abrir(m)
+
+    def _contar_noche(self, nombre, desconocido, escena, horas, animo, primera, extra="", despues=""):
+        """Lo que pasa al acabar la noche: protección, las horas, la salud, el ánimo y lo que se cuenta."""
+        from .menus import Dialogo
+        j = self.j
         proteccion = self._proteccion(desconocido)
         self.pasar_horas(horas, dormir=True)
         j.salud = j.salud_max
@@ -174,17 +333,32 @@ class Intimidad:
         j.stats["noches"] = j.stats.get("noches", 0) + 1
         self.son("puerta_entrar", cat="interfaz", vol=0.6)
         self.son("noche_juntos", cat="interfaz")
+        self._a_la_partida()
+        if escena:                                              # la escena privada: lo que ha contado, y la mañana
+            primera_escena, *resto = escena
+            lineas = [primera_escena + proteccion + extra, *resto,
+                      tr('Por la mañana, son las {hora_txt} y te sientes {animo_txt}.').format(hora_txt=self.hora_txt(), animo_txt=self.animo_txt())]
+            self.app.abrir(Dialogo(self.app, [(tr("Narrador"), x) for x in lineas]))
+            return
+        lineas = [primera]
+        if despues:
+            lineas.append(despues)
+        lineas.append(tr('Lo que pasa después es solo vuestro.{proteccion} Por la mañana, son las {hora_txt} y te sientes {animo_txt}.').format(proteccion=(proteccion), hora_txt=(self.hora_txt()), animo_txt=(self.animo_txt())))
+        self.app.abrir(Dialogo(self.app, [(tr("Narrador"), x) for x in lineas]))
+
+    def _a_la_partida(self):
+        """Cierra los menús abiertos (el móvil, la charla) para que la noche se cuente sobre el juego."""
         while len(self.app.pila) > 1 and self.app.pila[-1] is not self:
             self.app.pila.pop()
         self.app.teclas.clear()
-        self.app.abrir(Dialogo(self.app, [
-            (tr("Narrador"), tr('{titulo} con {nombre}, en {donde}. {choice}{extra}').format(titulo=(titulo), nombre=(nombre), donde=(donde), choice=(random.choice(frases)), extra=(extra))),
-            (tr("Narrador"), tr('Lo que pasa después es solo vuestro.{proteccion} Por la mañana, son las {hora_txt} y te sientes {animo_txt}.').format(proteccion=(proteccion), hora_txt=(self.hora_txt()), animo_txt=(self.animo_txt())))]))
 
     def gesto(self, pid, pers, clave):
         """Un gesto de cariño con alguien con quien tienes una relación: beso, baile, masaje o un susurro."""
         nombre, afin, animo, minimo, frase = GESTOS[clave]
         r = self.relacion(pid)
+        if self.hielo_ex(r):                                     # recién rota la relación, ni se te ocurra (issue 41)
+            self.decir(self.frase_hielo("gesto", pers), True)
+            return False
         if r["afinidad"] < minimo and self.j.pareja != pid:
             self.decir(tr('{nombre} se aparta con una sonrisa. Todavía es pronto para eso.').format(nombre=(pers['nombre'])), True)
             return False

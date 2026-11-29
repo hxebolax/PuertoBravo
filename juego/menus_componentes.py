@@ -4,6 +4,8 @@ Se buscan en la misma fuente que las versiones del juego (componentes.py) y se i
 solo trae lo que hay que hacer: los componentes que no tienes y los que tienen una versión nueva; lo que ya trae el juego
 o ya instalaste, al día, no sale. Si no hay nada, se dice y no se abre ninguna lista. Intro instala o actualiza el elegido,
 e «Instalar todo» los pone todos de una vez. Al arrancar, si está activado, se mira si hay componentes nuevos y se avisa.
+F1 sobre un componente dice qué es y qué traen sus versiones nuevas; Novedades de los componentes (aquí y en Opciones,
+Actualizaciones) abre el historial de cada uno, versión a versión, lo tengas o no (issue 63).
 """
 from .i18n import tr
 
@@ -92,6 +94,8 @@ def lista(app, publicados, antes=None):
         if ocultos:
             lista_.append(Opcion(tr("En las categorías que no te interesan hay {n} más").format(n=ocultos),
                                  ayuda=tr("No se muestran ni te avisan al arrancar. Cámbialo en Categorías que te interesan, aquí debajo.")))
+        lista_.append(Opcion(tr("Novedades de los componentes"), lambda: historial(app, publicados),
+                             ayuda=tr("Qué ha traído cada versión de cada componente, lo tengas o no: Intro abre uno y lees sus versiones, de la más nueva a la más antigua.")))
         lista_.append(Opcion(lambda: tr("Categorías que te interesan: ") + categorias_txt(app), lambda: elegir_categorias(app, al_cambiar=lambda: m.refrescar(False)),
                              ayuda=tr("Marca qué clase de componentes quieres ver: si no quieres mods, quítalos; si solo quieres idiomas, deja solo los idiomas. "
                                    "Lo que no te interesa no sale aquí ni te avisa al arrancar el juego.")))
@@ -118,13 +122,78 @@ def categoria(app, publicados, tipo):
                           lambda: instalar(app, suyos, publicados),
                           ayuda=tr("Descarga e instala, uno tras otro, todos los de esta categoría, y nada más.")))
     for c in suyos:
-        ops.append(Opcion(_linea(c, hay), lambda c=c: instalar(app, [c], publicados), ayuda=c.descripcion or tr("Intro lo instala o lo actualiza.")))
+        ops.append(Opcion(_linea(c, hay), lambda c=c: instalar(app, [c], publicados), ayuda=ayuda_de(c, hay.get(c.id, 0))))
     ops.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))
     m = Menu(app, tr("{tipo} para instalar o actualizar: {n}").format(tipo=suyos[0].tipo_txt, n=len(suyos)), ops,
              intro=tr("Intro instala o actualiza el componente elegido. F1 dice qué trae"))
     m.es_componentes = True
     app.abrir(m)
     return m
+
+
+def ayuda_de(c, tienes=0):
+    """Lo que dice F1 sobre un componente para instalar: qué es y qué traen las versiones que aún no tienes."""
+    partes = [c.descripcion or tr("Intro lo instala o lo actualiza.")]
+    nuevas = C.novedades_txt(c, tienes)
+    if nuevas:
+        partes.append(tr("Novedades: {t}").format(t=nuevas))
+    return " ".join(partes)
+
+
+def _estado_txt(c, hay):
+    v = hay.get(c.id, 0)
+    if not v:
+        return tr("no lo tienes")
+    if v >= c.version:
+        return tr("lo tienes al día")
+    return tr("tienes la versión {v}").format(v=v)
+
+
+def historial(app, publicados):
+    """Todos los componentes publicados, los tengas o no, por categorías y por nombre. Intro abre las versiones de uno."""
+    hay = C.instalados()
+    todos = sorted(publicados.values(), key=lambda c: (_orden(c.tipo), c.nombre.lower()))
+    if not todos:
+        app.decir(tr("No hay componentes publicados."), True)
+        return None
+    ops = []
+    for c in todos:
+        ultima = C.version_txt(c.novedades[0]) if c.novedades else tr("Este componente no trae notas de sus versiones.")
+        ops.append(Opcion(tr("{tipo}: {nombre}, versión {version}, {estado}").format(tipo=c.tipo_txt, nombre=c.nombre, version=c.version, estado=_estado_txt(c, hay)),
+                          lambda c=c: versiones(app, c), ayuda=ultima + " " + tr("Intro abre todas sus versiones.")))
+    ops.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))
+    m = Menu(app, tr("Novedades de los componentes: {n}").format(n=len(todos)), ops,
+             intro=tr("Intro abre las versiones del componente elegido. F1 dice lo que trae la última"))
+    app.abrir(m)
+    return m
+
+
+def versiones(app, c):
+    """Las versiones de un componente, de la más nueva a la más antigua, cada una con lo que trajo."""
+    if not c.novedades:
+        app.decir(tr("{nombre} no trae notas de sus versiones.").format(nombre=c.nombre), True)
+        return None
+    ops = [Opcion(C.version_txt(n), lambda n=n: app.decir(C.version_txt(n), True), ayuda=tr("Lo que trajo esta versión del componente. Intro lo repite.")) for n in c.novedades]
+    ops.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))
+    m = Menu(app, tr("{nombre}: novedades de cada versión").format(nombre=c.nombre), ops, intro=tr("De la más nueva a la más antigua"))
+    app.abrir(m)
+    return m
+
+
+def buscar_novedades(app):
+    """Opciones, Actualizaciones, Novedades de los componentes: busca los publicados y abre su historial."""
+    cfg = app.cfg
+
+    def trabajo(tarea):
+        return C.consultar(cfg["act_fuente"], cfg["act_url"], abrir=_abrir(app), claves=getattr(app, "act_claves", None))
+
+    def fin(publicados, error):
+        if error is not None:
+            app.son("error")
+            app.decir(str(error) if isinstance(error, C.A.ErrorActualizacion) else tr("No se pudo consultar la lista de componentes."), True)
+            return
+        historial(app, publicados or {})
+    app.abrir(Tarea(app, tr("Buscando componentes en {v}").format(v=TEXTO_FUENTE[cfg["act_fuente"]]), trabajo, fin))
 
 
 def categorias_txt(app):

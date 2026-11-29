@@ -25,14 +25,15 @@ TECLAS = {
         ("B", tr("pone el GPS y la baliza hacia lo último que dijo el radar. Si ya ibas a algún sitio, es un desvío: al subir a ese vehículo, llegar junto a esa persona, llegar a ese objeto o recogerlo, o llegar a ese lugar, "
               "el GPS vuelve solo a lo que llevabas, y lo dice")),
         ("F6", tr("cambia el filtro del radar: todo, lugares, vehículos, personas u objetos")),
-        ("L", tr("lista de lugares de la ciudad para marcar un destino. Dentro de un grupo, Tabulador cambia el orden: alfabético, o de más cerca a más lejos")),
+        ("L", tr("lista de lugares de la ciudad para marcar un destino. Dentro de un grupo, Tabulador cambia el orden: alfabético, o de más cerca a más lejos. "
+              "Con los horarios de los locales, F2 dice el horario del lugar y si ahora está abierto; F1 lo dice también, tras la descripción")),
         ("G", tr("repite la indicación del GPS. En una misión, sin destino marcado, vuelve a marcar lo que pide la misión; sin misión, recupera el último destino que quitaste")),
         (tr("Mayúsculas G"), tr("quita el destino del GPS. Si estabas en un desvío, el GPS vuelve a lo que llevabas; otra pulsación quita también eso")),
         (tr("Control G"), tr("recupera el último destino o desvío que quitaste con Mayúsculas G, sin tener que buscarlo otra vez. Si ahora vas a otro sitio, entra como desvío")),
         ("M", tr("abre el móvil: misiones, lugares, explorador de mapa, marcadores, servicios, habilidades, logros, propiedades y estadísticas. En Vida, reputación y consecuencias "
               "está cómo te ve la ciudad, cómo te ve la calle y qué ganas o pierdes por ello, con tus antecedentes, tu contrato, tus estudios, tus negocios y lo que te van a cobrar")),
         (tr("Intro"), tr("interactuar: entrar en un lugar, empezar una misión, recoger un objeto o hablar")),
-        ("F", tr("subir a un vehículo o bajarte")),
+        ("F", tr("subir a un vehículo o bajarte. También a un tranvía parado en su parada o al tren parado en la estación, para llevártelo")),
         (tr("Mayúsculas F"), tr("en un servidor, sacar a otro jugador de su vehículo y quedártelo: tiene que ir despacio y estar a tu lado")),
         ("Q", tr("fija al enemigo más cercano; púlsala otra vez para pasar al siguiente. Mayúsculas Q fija a cualquiera")),
         (tr("Números del 1 al 9"), tr("eligen arma. La coma pasa a la siguiente y Mayúsculas coma a la anterior")),
@@ -64,12 +65,14 @@ TECLAS = {
         ("X", tr("agacharte o levantarte. Al agacharte te aciertan menos, pero vas más lento")),
         (tr("Mayúsculas X"), tr("ponerte a cubierto tras una pared o un vehículo parado, o salir. A cubierto te alcanzan mucho menos; si te mueves, sales")),
         (tr("Retroceso"), tr("tiempo lento: todo va más despacio mientras te quede concentración. Otra pulsación lo quita")),
-        ("H", tr("gritar para espantar a los peatones. De servicio como policía, da el alto a los sospechosos")),
+        ("H", tr("gritar para espantar a los peatones. De servicio como policía, da el alto a los sospechosos; y a quien buscas por una recompensa, también")),
         ("E", tr("con un arma en la mano, atracar al peatón que tengas al lado")),
         ("Y", tr("si tienes perro, le pides que busque por el olfato el objeto más cercano")),
         (tr("Mayúsculas Y"), tr("el menú de tu perro: cómo está, acariciarlo, darle de comer, mandarlo a casa o llamarlo")),
         ("J", tr("hablar con la persona que tengas al lado. Cada una tiene su nombre, su oficio y su carácter: puedes saludar, preguntar por un sitio, invitar a un café, hacer amigos o escribir lo que quieras decirle")),
         (tr("Mayúsculas J"), tr("jugando con amigos o en un servidor, dice cómo va vestido el jugador que tengas más cerca: su ropa y sus complementos. En un servidor con canales de rol, lee además su ficha, si la ha escrito. Solo lo dice cuando lo pides")),
+        (tr("En caída libre"), tr("con el paracaídas, tras saltar de un aparato o desde lo alto de un sitio de salto: la S, Intro o Espacio lo abren; si no, se abre solo, más abajo, con una toma dura. "
+                           "Abierto, izquierda y derecha giran, flecha arriba avanza más y flecha abajo frena: frenar al llegar al suelo es tomar tierra con suavidad. La W dice la altura y dónde está la diana, que marca el GPS")),
         ("U", tr("caminar solo: con un destino marcado en el GPS, el personaje sigue la ruta él solo hasta llegar. Mantén Mayúsculas para que corra. Cualquier flecha, o la U otra vez, lo detiene")),
     ],
     "coche": [
@@ -85,7 +88,13 @@ TECLAS = {
         (tr("Mayúsculas Y"), tr("cómo conduce el piloto del GPS: normal; con prisa, que corre más y para en rojo; con mucha prisa, a toda velocidad y sin parar en los semáforos, para huir de la policía; o temerario, que además no frena por el que va delante")),
         ("E", tr("en conducción libre, endereza el coche hacia el punto cardinal más cercano")),
         ("W", tr("velocidad actual")),
+        ("S", tr("nitro, si tu vehículo lo lleva: un empujón corto, con su sonido, que gasta una carga. Las cargas se montan y se recargan en un taller")),
+        (tr("Mayúsculas S"), tr("volando a buena altura en un helicóptero o una avioneta, y con un paracaídas comprado, saltar: hay que pulsarla dos veces, porque el aparato se pierde. "
+                         "También es la salida de un aparato en apuros")),
+        (tr("Rampas"), tr("hay rampas escondidas por los mapas. Al acercarte bien alineado, el juego dice a cuántos metros está y a qué velocidad hace falta ir, y un toque metálico se repite, "
+                   "más agudo cuando ya la llevas. Entra recto y cae en la calzada para que el salto cuente como limpio. Los que llevas hechos están en el móvil, en Acrobacias, medallas y buceo")),
         (tr("Mayúsculas W"), tr("estado del vehículo: cómo está, sus mejoras, el combustible y las averías")),
+        (tr("Mayúsculas E"), tr("arrancar o apagar el motor. Se apaga con el vehículo parado: no gasta combustible, no anda y no se oye, para esperar en silencio u oír la radio aparcado. Otra vez lo arranca, si queda combustible; muy dañado, puede costar")),
         ("H", tr("claxon")),
         ("R", tr("cambia de emisora. Mayúsculas R apaga la radio")),
         (tr("Control"), tr("disparar desde el vehículo sin bajarte, con un arma de fuego en la mano: primero la Q fija a quien tengas cerca, y Control le dispara. La I cambia de arma. Con un arma automática, mantenla pulsada")),
@@ -120,11 +129,86 @@ TUTORIAL = [
 TECLAS_RECORRIDO = [
     (tr("Flecha izquierda y flecha derecha"), tr("ir a la habitación, la sala o el pasillo de al lado. Se oyen tus pasos hacia ese lado y el juego dice adónde llegas")),
     (tr("Intro"), tr("usar el sitio donde estás. En la cocina de casa, guardar la compra, abrir la nevera o la despensa y cocinar. En un pasillo de una tienda de comida, ver sus productos: "
-              "Intro o flecha derecha echa uno a la cesta y flecha izquierda lo devuelve. En la caja, pagar la cesta")),
-    ("C", tr("en una tienda de comida, qué llevas en la cesta y cuánto suma. Con mando, X o Cuadrado")),
+              "Intro o flecha derecha echa uno a la cesta y flecha izquierda lo devuelve. En la caja, pagar la cesta. Trabajando detrás del mostrador, en el mostrador atiendes al cliente "
+              "y en cada sección coges lo que pide: Intro o flecha derecha coge uno y flecha izquierda lo devuelve")),
+    ("C", tr("en una tienda de comida, qué llevas en la cesta y cuánto suma. Trabajando detrás del mostrador, qué pide el cliente, qué llevas y las tareas pendientes. Con mando, X o Cuadrado")),
     ("F1", tr("dónde estás, qué hace Intro ahí y adónde hay que ir para que te atiendan")),
-    (tr("Escape"), tr("salir. En una tienda de comida, con algo en la cesta, pregunta antes qué haces con ella: pagar, dejarla, llevártela sin pagar o seguir comprando")),
+    (tr("Escape"), tr("salir. En una tienda de comida, con algo en la cesta, pregunta antes qué haces con ella: pagar, dejarla, llevártela sin pagar o seguir comprando. "
+                      "Trabajando detrás del mostrador, primero avisa, y otro Escape seguido termina la jornada")),
 ]
+
+# Las teclas de la cabina de un tren o de un tranvía (ferrocarril.py). Van aparte de las del juego, como las de recorrer un local.
+TECLAS_CABINA = [
+    (tr("Flecha arriba"), tr("un punto más de tracción en el manipulador, o un punto menos de freno. Con las puertas abiertas no hay tracción")),
+    (tr("Flecha abajo"), tr("un punto menos de tracción y, pasado el neutro, un punto más de freno")),
+    (tr("Espacio"), tr("freno de emergencia. Con el vehículo parado, otra pulsación lo quita")),
+    ("H", tr("la bocina del tren, o la campana del tranvía. Tócala antes de cada paso a nivel y si hay algo en la vía")),
+    ("P", tr("abre y cierra las puertas, con el vehículo parado en el andén")),
+    ("A", tr("da por megafonía el aviso de la próxima parada")),
+    (tr("Intro"), tr("la velocidad, el límite, el manipulador, la próxima parada y cómo vas de horario")),
+    ("W", tr("solo la velocidad y el límite")),
+    (tr("Tabulador"), tr("lo que viene por delante: señales, curvas, pasos a nivel y el andén, con su distancia")),
+    ("T", tr("la hora y el horario: cuándo llegas a la próxima parada y si vas adelantado o retrasado")),
+    (tr("Inicio"), tr("llama al puesto de mando: para pedir paso ante una señal averiada, avisar de un viajero que se encuentra mal o repetir el último aviso")),
+    ("F1", tr("cómo se conduce")),
+    (tr("Escape"), tr("el menú de la cabina, para bajarte con el vehículo parado")),
+]
+# Las teclas de los juegos del tiempo libre (1.8.0): billar, dardos, bolos, golf, tenis, pulsos, caballos, caza y carreras
+# deportivas. Son las de las demás pantallas del juego, así que con el mando ya tienen botón (mando.PANTALLA). Dentro de
+# cada juego, F1 las dice. Las comunes valen en todos.
+TECLAS_OCIO = {
+    "comunes": [
+        (tr("Tabulador"), tr("cómo va la partida: el marcador, lo que queda y quién tira")),
+        ("N", tr("la situación: qué tienes delante, la distancia, el viento o lo último que has oído")),
+        ("F1", tr("estas teclas")),
+        (tr("Escape"), tr("dejarlo a medias: si había apuesta, la pierdes")),
+    ],
+    "billar": [
+        (tr("Flecha arriba y flecha abajo"), tr("elegir a qué bola tiras: el juego dice hacia qué tronera va y si el tiro es fácil o difícil")),
+        (tr("Flecha izquierda y flecha derecha"), tr("apuntar: el tono suena del lado hacia el que tienes que girar, más agudo cuanto más cerca, y da un toque doble cuando estás bien")),
+        (tr("Intro"), tr("empezar a apuntar, fijar la puntería y, con el barrido de la fuerza, golpear cuando suene el toque doble")),
+    ],
+    "dardos": [
+        (tr("Flecha arriba y flecha abajo"), tr("elegir a qué zona de la diana tiras: cuanto más vale, más pequeña")),
+        (tr("Flecha izquierda y flecha derecha"), tr("apuntar a un lado o a otro, con el tono")),
+        (tr("Intro"), tr("empezar a apuntar, fijar la puntería y lanzar cuando el barrido de la altura dé el toque doble")),
+    ],
+    "bolos": [
+        (tr("Flecha izquierda y flecha derecha"), tr("apuntar hacia los bolos, con el tono")),
+        (tr("Intro"), tr("coger la bola, fijar la puntería y lanzarla cuando el barrido de la fuerza dé el toque doble")),
+    ],
+    "golf": [
+        (tr("Flecha arriba y flecha abajo"), tr("elegir palo, con lo que alcanza cada uno. En el green, solo el putter")),
+        (tr("Flecha izquierda y flecha derecha"), tr("apuntar hacia la bandera, con el tono. Con viento, la N dice cuántos toques compensar")),
+        (tr("Intro"), tr("empezar a apuntar, fijar la puntería y golpear cuando el barrido de la fuerza dé el toque doble")),
+    ],
+    "tenis": [
+        (tr("Flecha izquierda, flecha arriba y flecha derecha"), tr("golpear justo después del bote: izquierda, de revés; arriba, una volea por el centro; derecha, de derecha. Hay que acertar el lado por el que llega")),
+        (tr("Intro"), tr("sacar, cuando te toca")),
+    ],
+    "pulsos": [
+        (tr("Intro"), tr("empujar, a la vez que el golpe del ritmo. A destiempo pierdes fuerza. El golpe suena más agudo cuanto más ganas")),
+    ],
+    "caballos": [
+        (tr("Intro"), tr("cómo van: los tres primeros y tu caballo")),
+    ],
+    "caza": [
+        (tr("Flecha izquierda y flecha derecha"), tr("girarte. Cuando miras hacia lo último que has oído, suena el toque doble")),
+        (tr("Flecha arriba"), tr("acercarte despacio a lo último que has oído. Si te oye, huye")),
+        (tr("Flecha abajo"), tr("agacharte o levantarte: agachado haces menos ruido")),
+        ("D", tr("el reclamo: lo que acude a él se acerca y se oye más")),
+        (tr("Intro"), tr("disparar hacia donde miras")),
+    ],
+    "pruebas": [
+        (tr("Flecha izquierda y flecha derecha"), tr("avanzar, una y otra a ritmo: zancadas, pedaladas o brazadas. Repetir la misma te hace perder el paso")),
+        (tr("Flecha arriba"), tr("apretar un rato, gastando fuerzas. Nadando, respirar")),
+        (tr("Flecha abajo"), tr("aflojar un rato para recuperar fuerzas")),
+        (tr("Intro"), tr("en un triatlón, cambiar de tramo en la transición")),
+    ],
+}
+# Cómo se llama cada juego en la ayuda y en la lista de teclas.
+TITULOS_OCIO = {"comunes": tr("En todos los juegos del tiempo libre"), "billar": tr("Billar"), "dardos": tr("Dardos"), "bolos": tr("Bolos"), "golf": tr("Golf"),
+                "tenis": tr("Tenis"), "pulsos": tr("Pulsos"), "caballos": tr("Carreras de caballos"), "caza": tr("Caza"), "pruebas": tr("Carreras deportivas")}
 
 INTRO = [
     (tr("Narrador"), tr("Puerto Bravo. Una ciudad de mar, con un puerto que nunca duerme y una playa que nunca descansa.")),

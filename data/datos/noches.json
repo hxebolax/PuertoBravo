@@ -1,0 +1,477 @@
+{
+  "nota": "Contenido para adultos (issue 53): las noches con alguien. Los tipos de noche y sus frases, la tienda íntima, las fantasías que se pueden probar, los ambientes según el sitio, la hora y el tiempo, y los números y frases de los gustos de cada persona. Todo se cuenta sin detalle explícito, todas las personas son adultas, todo es consentido y cualquiera de los dos puede decir que no o pedir parar. Los mods suman o sustituyen cada elemento por su id.",
+  "tipos_noche": [
+    {
+      "id": "romantico",
+      "nombre": "Una noche romántica",
+      "animo": 24,
+      "horas": 8,
+      "articulo": "velas",
+      "aventura": true,
+      "frases": [
+        "Cenáis despacio, con velas, y os quedáis hablando hasta que sobran las palabras.",
+        "Suena música bajita. Bailáis en el salón, muy cerca, y lo demás llega solo.",
+        "Os miráis un rato largo antes del primer beso. La noche se hace corta.",
+        "Te coge la cara entre las manos como si fuera algo frágil. Nadie tiene prisa por soltar a nadie.",
+        "Os contáis cosas que no le habíais contado a nadie, y cada confesión acaba en un beso.",
+        "La luz de la calle dibuja la persiana en la pared. Os quedáis mirándoos dentro de ese dibujo hasta muy tarde.",
+        "Brindáis por nada en concreto. El segundo brindis ya no llega a hacerse.",
+        "Un beso en la frente, otro en el cuello, otro más abajo del hombro. El resto de la noche es una conversación sin palabras.",
+        "Os quedáis en el sofá más de lo previsto, y del sofá al dormitorio hay tres besos de distancia.",
+        "Hoy todo va despacio, como si el reloj se hubiera puesto de vuestra parte."
+      ]
+    },
+    {
+      "id": "apasionado",
+      "nombre": "Una noche apasionada",
+      "animo": 26,
+      "horas": 8,
+      "articulo": "lenceria",
+      "aventura": true,
+      "frases": [
+        "No llegáis ni a encender la luz. La ropa va quedando por el pasillo.",
+        "Os buscáis con prisa, como si llevarais semanas esperándolo. Nadie duerme mucho.",
+        "La puerta se cierra de un golpe y ya no hay nada más en el mundo que vosotros dos.",
+        "Un botón salta y rueda por el suelo. Ninguno de los dos se agacha a buscarlo.",
+        "Contra la puerta, contra la pared, y por fin la cama, que hoy se queda pequeña.",
+        "Las manos van más rápido que las palabras, y las palabras se quedan en susurros a medias.",
+        "Os habéis estado provocando toda la tarde. Ahora se cobra cada mirada.",
+        "Se os olvida el mundo durante horas. Cuando volvéis a mirar el reloj, ya clarea.",
+        "Hay hambre en cada beso, y nadie quiere que se le pase.",
+        "La sábana acaba en el suelo y la almohada, quién sabe dónde."
+      ]
+    },
+    {
+      "id": "jugueton",
+      "nombre": "Una noche de risas y juegos",
+      "animo": 22,
+      "horas": 7,
+      "articulo": "juguete",
+      "aventura": true,
+      "frases": [
+        "Empezáis de broma, con cosquillas y almohadas, y acabáis sin aliento por otros motivos.",
+        "Os retáis, os provocáis, os reís. Es de esas noches en las que todo vale si lo queréis los dos.",
+        "Entre risas y susurros descubrís un par de cosas nuevas el uno del otro.",
+        "Una apuesta tonta, una prenda en juego, y nadie se acuerda después de quién ganó.",
+        "Os perseguís por la casa como críos. El que pilla elige, y hoy pilláis los dos.",
+        "Un juego de preguntas: cada respuesta sincera, un beso. Se os acaban antes las preguntas que las ganas.",
+        "Os reís tanto que hay que parar a respirar, y la pausa también acaba en otra cosa.",
+        "Un dado, unas reglas inventadas sobre la marcha y muchas ganas de hacer trampa.",
+        "Os ponéis serios un segundo y se os escapa la risa. Al final la risa también se apaga, despacio.",
+        "Todo empieza con una guerra de almohadas que nadie quiere ganar del todo."
+      ]
+    },
+    {
+      "id": "tranquilo",
+      "nombre": "Una noche tranquila",
+      "animo": 20,
+      "horas": 9,
+      "articulo": "aceite",
+      "aventura": false,
+      "frases": [
+        "Un masaje lento, una ducha larga, y os dormís abrazados.",
+        "Hoy no hay prisa. Caricias, la ventana abierta y el mar de fondo.",
+        "Os quedáis piel con piel, hablando bajito, hasta que os vence el sueño.",
+        "Una manta, una película que ninguno de los dos acaba viendo y unas manos que no se están quietas.",
+        "Le dibujas letras en la espalda y tiene que adivinarlas. Las últimas ya no las adivina.",
+        "Sin hablar mucho, sin hacer mucho. Basta con estar así de cerca.",
+        "Os quedáis abrazados escuchando la respiración del otro, que se va calmando hasta acompasarse.",
+        "Una caricia en el pelo, otra en la espalda. La noche va deshaciéndose como un nudo flojo.",
+        "Os metéis en la cama pronto y salís de ella tarde, sin que haya pasado nada urgente.",
+        "Hoy toca cuidarse. Cada caricia dice que no hace falta nada más."
+      ]
+    }
+  ],
+  "articulos_intimos": [
+    {"id": "preservativos", "nombre": "Caja de preservativos", "precio": 9, "unidades": 6, "desc": "Seis unidades. Evitan sustos: sin ellos, cada encuentro con alguien a quien no conoces bien tiene su riesgo."},
+    {"id": "lenceria", "nombre": "Lencería fina", "precio": 60, "afinidad": 9, "frase_noche": "La lencería dura puesta muy poco.", "desc": "Un regalo para tu pareja, o para estrenarlo en vuestra próxima noche: la hace más especial."},
+    {"id": "aceite", "nombre": "Aceite de masaje", "precio": 22, "afinidad": 5, "frase_noche": "El aceite de naranja lo cambia todo.", "desc": "Con olor a naranja. Mejora las noches tranquilas y los masajes, y abre la fantasía del masaje que va a más."},
+    {"id": "velas", "nombre": "Velas aromáticas", "precio": 14, "afinidad": 4, "frase_noche": "Las velas hacen su parte.", "desc": "Para las noches románticas. Con velas en casa, la noche puede ser de velas y música."},
+    {"id": "juguete", "nombre": "Un juguete para dos", "precio": 45, "afinidad": 7, "frase_noche": "Estrenáis lo que compraste, entre risas.", "desc": "Para parejas con confianza. Mejora las noches de risas y juegos, y abre la fantasía de estrenarlo juntos."},
+    {"id": "venda", "nombre": "Una venda de seda", "precio": 18, "afinidad": 4, "duradero": true, "desc": "Suave, negra, para los ojos. No se gasta. Abre la fantasía de los ojos vendados."},
+    {"id": "esposas", "nombre": "Unas esposas forradas", "precio": 25, "afinidad": 4, "duradero": true, "desc": "Forradas de terciopelo y con cierre de seguridad: se abren con un tirón. No se gastan. Abren la fantasía de ceder el control con las manos atadas."},
+    {"id": "disfraces", "nombre": "Un baúl de disfraces", "precio": 70, "afinidad": 6, "duradero": true, "desc": "Una bata blanca, una camisa de oficina, una chaqueta de camarero y algún sombrero. No se gasta. Abre los juegos de rol que lo piden."}
+  ],
+  "fantasias": [
+    {
+      "id": "pies",
+      "nombre": "Juegos con los pies",
+      "propuesta": "un juego con los pies",
+      "tipo": "jugueton",
+      "desc": "Empieza como un masaje de pies y sigue como un juego. Hay a quien le encanta y a quien le dan demasiadas cosquillas.",
+      "cuenta": "«Me da un poco de vergüenza decirlo, pero cuando me rozas los pies con los tuyos debajo de la mesa, pierdo el hilo.»",
+      "frases": [
+        "Empieza como un masaje de pies en el sofá, despacio, tobillo arriba. Las cosquillas se convierten en otra cosa y la conversación se pierde.",
+        "Un pie busca al otro bajo la mesa, sube por la pierna, se para y vuelve a empezar. Al final nadie se acuerda del postre.",
+        "{n} se tumba con los pies en tu regazo y te mira por encima del hombro. El juego tiene reglas, y las va inventando con los dedos de los pies."
+      ]
+    },
+    {
+      "id": "venda",
+      "nombre": "Con los ojos vendados",
+      "propuesta": "vendarse los ojos",
+      "tipo": "apasionado",
+      "articulo": "venda",
+      "desc": "Una venda de seda y el resto de los sentidos. Hace falta la venda de la tienda discreta, que no se gasta.",
+      "cuenta": "«Quiero que me vendes los ojos y me hagas adivinar dónde vas a besarme la próxima vez.»",
+      "frases": [
+        "La seda tapa la luz y deja todo lo demás. Cada caricia llega sin aviso, y cada una se siente el doble.",
+        "Con los ojos vendados, {n} tiene que adivinar dónde caerá el siguiente beso. Falla a propósito para que lo repitas.",
+        "Antes de atar la venda os ponéis una palabra para parar. No hace falta usarla, pero estar de acuerdo lo cambia todo."
+      ]
+    },
+    {
+      "id": "esposas",
+      "nombre": "Las manos atadas",
+      "propuesta": "atarse las manos con unas esposas forradas",
+      "tipo": "apasionado",
+      "articulo": "esposas",
+      "desc": "Ceder el control con unas esposas forradas, que se abren con un tirón. Hace falta comprarlas en la tienda discreta.",
+      "cuenta": "«¿Y si un día me atas las manos? Con algo suave. Solo para ver qué pasa cuando no puedo hacer nada más que esperar.»",
+      "frases": [
+        "El terciopelo se cierra en sus muñecas con un clic y una sonrisa nerviosa. Acordáis la palabra para parar, y después ya solo hay espera.",
+        "Con las manos atadas al cabecero, {n} no puede hacer otra cosa que dejarse llevar. Y se deja.",
+        "Hoy se cambian los papeles: el clic de las esposas suena en tus muñecas, y {n} se toma su tiempo, mucho tiempo."
+      ]
+    },
+    {
+      "id": "dar_control",
+      "nombre": "Ceder el control",
+      "propuesta": "dejar que lleve el control toda la noche",
+      "tipo": "apasionado",
+      "desc": "Esta noche manda la otra persona: tú obedeces, con una palabra para parar acordada.",
+      "cuenta": "«Me gustaría una noche mandar yo. Que hagas todo lo que te diga, y nada que no te diga.»",
+      "frases": [
+        "{n} se sienta en el borde de la cama y te da la primera orden en voz baja. Las siguientes no tardan en llegar.",
+        "Esta noche tú no decides nada. {n} se lo toma muy en serio, y tú descubres que te gusta obedecer.",
+        "«No te muevas», dice {n}. Y luego, mucho más tarde, «ahora sí». Esperar se convierte en lo mejor de la noche."
+      ]
+    },
+    {
+      "id": "tomar_control",
+      "nombre": "Llevar tú el control",
+      "propuesta": "dejarte el control toda la noche",
+      "tipo": "apasionado",
+      "desc": "Esta noche mandas tú, con su permiso y con una palabra para parar acordada.",
+      "cuenta": "«Hay noches en las que no quiero decidir nada. Que me digas tú qué hacer, y yo solo me deje llevar.»",
+      "frases": [
+        "Le dices a {n} que no se mueva. Te obedece con una sonrisa que dice que lleva días esperando esto.",
+        "Esta noche decides tú el ritmo, el sitio y el momento. {n} se rinde a cada decisión con un suspiro.",
+        "Le pides que cierre los ojos y que espere. La espera es larga, y vale la pena."
+      ]
+    },
+    {
+      "id": "rol_bar",
+      "nombre": "Desconocidos en un bar",
+      "propuesta": "hacer como que no os conocéis, en la barra de un bar",
+      "tipo": "jugueton",
+      "desc": "Un juego de rol: llegáis por separado, hacéis como que no os conocéis y alguien tiene que ligar con alguien.",
+      "cuenta": "«¿Sabes qué me haría gracia? Llegar a un bar por separado y que me tengas que ligar como si no me conocieras de nada.»",
+      "frases": [
+        "Llegas al bar y {n} ya está en la barra, haciendo como que no te ha visto. Te inventas un nombre, te pide fuego y la noche empieza con una mentira muy bonita.",
+        "«¿Vienes mucho por aquí?», te pregunta {n}, aguantándose la risa. Dos copas después os vais juntos, como dos desconocidos con prisa.",
+        "Hoy {n} se llama de otra manera y tiene otra vida. Te cuenta mentiras preciosas toda la noche, y al llegar a casa ya no le hace falta ninguna."
+      ]
+    },
+    {
+      "id": "rol_jefe",
+      "nombre": "Jefe y empleado",
+      "propuesta": "jugar a que uno es el jefe y el otro trabaja para él",
+      "tipo": "jugueton",
+      "articulo": "disfraces",
+      "desc": "Un juego de rol de oficina: una camisa del baúl de disfraces, una mesa y una reunión que se alarga. Hace falta el baúl de disfraces.",
+      "cuenta": "«Me haría gracia jugar a que te llamo a mi despacho. Con camisa, corbata y todo. Una reunión muy, muy larga.»",
+      "frases": [
+        "{n} se pone la camisa del baúl y te llama a su despacho, que hoy es la mesa de la cocina. La reunión empieza seria y acaba sin orden del día.",
+        "«Llegas tarde», dice {n}, muy en su papel. Te toca compensarlo con horas extra, y las horas extra se alargan.",
+        "Hoy mandas tú en la oficina imaginaria. {n} asiente a todo, y a cada «sí, jefe» se le escapa la sonrisa."
+      ]
+    },
+    {
+      "id": "rol_medico",
+      "nombre": "Médico y paciente",
+      "propuesta": "jugar a la consulta del médico",
+      "tipo": "jugueton",
+      "articulo": "disfraces",
+      "desc": "Un juego de rol con la bata blanca del baúl de disfraces: una consulta muy minuciosa. Hace falta el baúl de disfraces.",
+      "cuenta": "«No te rías, pero siempre he querido jugar a los médicos. Tú con la bata, y yo diciéndote dónde me duele.»",
+      "frases": [
+        "{n} se pone la bata blanca y te pide que te sientes en la camilla, que hoy es el borde de la cama. La revisión es muy minuciosa.",
+        "«Dígame dónde le duele», te pide {n}, con las gafas en la punta de la nariz. Le dices que en todas partes, y se lo toma muy en serio.",
+        "Hoy la bata la llevas tú. {n} se queja de un dolor que cambia de sitio cada vez que lo encuentras."
+      ]
+    },
+    {
+      "id": "striptease",
+      "nombre": "Un striptease",
+      "propuesta": "un striptease, con su música y sin prisa",
+      "tipo": "apasionado",
+      "desc": "Música, una silla y alguien que se toma su tiempo para quitarse la ropa prenda a prenda.",
+      "cuenta": "«Un día te voy a poner una silla en medio del salón, te voy a sentar, y no vas a poder tocar hasta que yo lo diga.»",
+      "frases": [
+        "{n} pone una canción lenta, te sienta en una silla y te prohíbe tocar. Cada prenda que cae tarda una eternidad, y cada eternidad merece la pena.",
+        "Hoy bailas tú. Al principio te da la risa, y luego ya no: {n} te mira como si no existiera nada más.",
+        "Una lámpara baja, una canción que no se acaba y una chaqueta que vuela por encima del sofá. El resto lo deja a tu imaginación muy poco tiempo."
+      ]
+    },
+    {
+      "id": "masaje",
+      "nombre": "Un masaje que va a más",
+      "propuesta": "un masaje con aceite, de esos que no se sabe cómo acaban",
+      "tipo": "tranquilo",
+      "articulo": "aceite",
+      "desc": "Con el aceite de naranja: un masaje que empieza en los hombros y no se queda ahí. Hace falta el aceite, que se gasta.",
+      "cuenta": "«Lo que más me apetece ahora mismo es un masaje largo. Con aceite. Y sin prisas por acabarlo.»",
+      "frases": [
+        "El aceite de naranja se calienta en tus manos. Empiezas por los hombros de {n}, sigues por la espalda, y a mitad de camino deja de ser un masaje.",
+        "{n} te pide que te tumbes boca abajo. Sus manos aceitadas bajan por tu espalda tan despacio que pierdes la cuenta de los minutos.",
+        "Un masaje de verdad, con la luz baja y la piel brillante. Cada vez que crees que se acaba, empieza otra parte."
+      ]
+    },
+    {
+      "id": "juguete",
+      "nombre": "Estrenar el juguete",
+      "propuesta": "estrenar juntos el juguete que compraste",
+      "tipo": "jugueton",
+      "articulo": "juguete",
+      "desc": "El juguete para dos de la tienda discreta, que se gasta. Entre risas, con curiosidad y sin prisa.",
+      "cuenta": "«Siempre he tenido curiosidad por esos juguetes que venden en el club. Me gustaría probar uno contigo.»",
+      "frases": [
+        "Abrís la caja como dos críos con un regalo. Leer las instrucciones da mucha risa, y probarlo da mucho más que risa.",
+        "{n} le encuentra un uso que no venía en el folleto. Os reís tanto que hay que empezar de nuevo dos veces.",
+        "La curiosidad gana a la vergüenza en cuanto se enciende. Después ninguno de los dos sabe dónde ha quedado el manual."
+      ]
+    },
+    {
+      "id": "nuevo",
+      "nombre": "Algo nuevo, a propuesta de uno de los dos",
+      "propuesta": "probar algo que no habéis hecho nunca",
+      "tipo": "romantico",
+      "desc": "Una idea nueva que se le ocurre a uno de los dos en el momento: lo que sea, si lo queréis los dos.",
+      "cuenta": "«Tengo una idea, pero no te la voy a contar. Te la voy a enseñar. ¿Te fías de mí?»",
+      "frases": [
+        "{n} te susurra una idea al oído que te pone las orejas rojas. Lo habláis, os reís, y luego lo probáis sin prisa.",
+        "Esta noche no hay plan. Uno propone, el otro dice que sí o que mejor no, y así vais descubriendo un mapa nuevo.",
+        "Algo que ninguno de los dos había hecho nunca. Al principio os mira la vergüenza; al rato, ya no."
+      ]
+    }
+  ],
+  "ambientes_noche": [
+    {
+      "id": "playa",
+      "nombre": "Una noche en la playa",
+      "sitios": ["playa"],
+      "desde": 21,
+      "hasta": 6,
+      "peso": 10,
+      "animo": 4,
+      "sonido": "amb_playa",
+      "frases": [
+        "Estáis en la arena, con las olas rompiendo a pocos metros y nadie más en toda la playa.",
+        "Una toalla, la luna sobre el agua y el rumor del mar tapando vuestros susurros.",
+        "La arena todavía guarda el calor del día. A lo lejos, las luces del paseo; aquí, solo vosotros."
+      ]
+    },
+    {
+      "id": "barco",
+      "nombre": "Una noche en tu barco",
+      "sitios": ["barco"],
+      "peso": 10,
+      "animo": 5,
+      "sonido": "amb_mar",
+      "frases": [
+        "El barco se mece despacio. Fuera solo se oye el agua contra el casco y alguna gaviota que no duerme.",
+        "Echáis el ancla lejos de la costa. Las luces de la ciudad quedan pequeñas y el camarote, muy cerca.",
+        "En cubierta, bajo las estrellas, con el balanceo del mar marcando el ritmo de la noche."
+      ]
+    },
+    {
+      "id": "suite",
+      "nombre": "Una suite de hotel",
+      "sitios": ["hotel"],
+      "peso": 6,
+      "animo": 3,
+      "frases": [
+        "La suite tiene una cama enorme, sábanas que crujen y una vista que ninguno de los dos mira.",
+        "Pedís algo al servicio de habitaciones y lo dejáis enfriar en la bandeja.",
+        "Un hotel tiene algo de escapada: nadie os conoce, nadie os espera, y la puerta tiene un cartel de no molestar."
+      ]
+    },
+    {
+      "id": "bano",
+      "nombre": "Un baño o una ducha juntos",
+      "sitios": ["casa", "hotel"],
+      "peso": 3,
+      "animo": 3,
+      "frases": [
+        "Empieza con un baño caliente y mucha espuma. El agua se enfría antes de que os acordéis de salir.",
+        "La ducha es pequeña para dos, y eso es justo lo mejor que tiene. El vapor empaña el espejo.",
+        "Os metéis en la bañera con dos copas. El agua desborda un poco cada vez que alguien se mueve."
+      ]
+    },
+    {
+      "id": "tormenta",
+      "nombre": "Con tormenta fuera",
+      "sitios": ["casa", "hotel", "barco"],
+      "tiempo": "lluvia",
+      "peso": 8,
+      "animo": 3,
+      "sonido": "trueno",
+      "frases": [
+        "Fuera cae una tormenta de las de verdad. Cada trueno os encuentra un poco más cerca.",
+        "La lluvia golpea los cristales y se va la luz. A oscuras, todo lo demás se oye el doble.",
+        "Truena tan cerca que {n} se ríe y se abraza a ti. No se suelta en toda la noche."
+      ]
+    },
+    {
+      "id": "velas_musica",
+      "nombre": "Con velas y música",
+      "sitios": ["casa", "hotel", "barco"],
+      "articulo": "velas",
+      "peso": 5,
+      "animo": 3,
+      "frases": [
+        "Enciendes las velas una a una mientras suena un disco viejo. La habitación huele a canela.",
+        "Velas en la mesilla, en la ventana y en el suelo. Una música lenta llena los huecos de la conversación.",
+        "La llama de las velas tiembla cada vez que pasáis cerca. La música se acaba y nadie se levanta a ponerla otra vez."
+      ]
+    },
+    {
+      "id": "antes_trabajo",
+      "nombre": "Uno rápido antes del trabajo",
+      "sitios": ["casa", "hotel"],
+      "desde": 6,
+      "hasta": 9,
+      "trabajo": true,
+      "horas": 1,
+      "peso": 12,
+      "animo": 2,
+      "frases": [
+        "Suena el despertador y ninguno de los dos se levanta. Llegarás al trabajo con el pelo mojado y una sonrisa que no se explica.",
+        "El café se queda en la encimera. Hay tiempo justo, y lo aprovecháis entero.",
+        "Un beso de buenos días que se alarga. Después hay que correr para no llegar tarde."
+      ]
+    },
+    {
+      "id": "manana_lenta",
+      "nombre": "Una mañana lenta",
+      "sitios": ["casa", "hotel", "barco"],
+      "desde": 7,
+      "hasta": 12,
+      "horas": 3,
+      "peso": 10,
+      "animo": 3,
+      "frases": [
+        "Una mañana sin alarmas. Entra el sol por la persiana y nadie tiene ninguna prisa por salir de la cama.",
+        "Desayuno en la cama, migas en las sábanas y ninguna gana de vestirse.",
+        "Os despertáis tarde y os volvéis a dormir, y entre una cosa y otra la mañana se os va sin daros cuenta."
+      ]
+    },
+    {
+      "id": "noche_cerrada",
+      "nombre": "Noche cerrada en casa",
+      "sitios": ["casa"],
+      "desde": 22,
+      "hasta": 5,
+      "peso": 2,
+      "frases": [
+        "La casa está en silencio, con la ventana entornada y la ciudad durmiendo ahí fuera.",
+        "Apagáis el móvil, cerráis la persiana y el mundo se queda al otro lado de la puerta."
+      ]
+    }
+  ],
+  "ajustes_noches": [
+    {
+      "id": "general",
+      "afinidad_noche": 5,
+      "afinidad_preferida": 9,
+      "articulo_animo": 6,
+      "articulo_afinidad": 4,
+      "afinidad_encanta": 8,
+      "animo_encanta": 8,
+      "afinidad_curiosidad": 4,
+      "animo_curiosidad": 4,
+      "curiosidad_gusta_pct": 60,
+      "afinidad_no_gusto": 3,
+      "afinidad_respeto": 2,
+      "afinidad_parar_preguntando": 2,
+      "afinidad_deseo": 1,
+      "afinidad_deseo_cumplido": 4,
+      "preguntar_afinidad": 45,
+      "propone_pct": 25,
+      "propone_afinidad": 55,
+      "ambiente_pct": 85,
+      "peso_encanta": 25,
+      "peso_curiosidad": 45,
+      "peso_no": 30,
+      "contacto_encanta": 2,
+      "contacto_curiosidad": 3,
+      "contacto_no": 2,
+      "tipos_hotel": ["hotel"],
+      "ambientes_playa": ["amb_playa"],
+      "frases_pregunta": [
+        "Le preguntas a {n}, bajito, si le apetecería {f}.",
+        "Antes de nada, le preguntas a {n} qué le parece {f}."
+      ],
+      "frases_si_encanta": [
+        "A {n} se le iluminan los ojos. «¿Lo dices en serio? Llevo tiempo queriendo pedírtelo.»",
+        "{n} se muerde el labio y asiente. «Sí. Muchísimo que sí.»"
+      ],
+      "frases_si_curiosidad": [
+        "{n} se lo piensa un momento y sonríe. «Nunca lo he probado. Vale, pero vamos poco a poco.»",
+        "«Me da curiosidad», reconoce {n}. «Probamos, y si no me gusta, paramos. ¿Trato?»"
+      ],
+      "frases_no": [
+        "{n} niega con la cabeza, sin dramas. «Eso no es lo mío. Pero me gusta que lo hablemos.»",
+        "«No, eso no», dice {n} con una sonrisa tranquila. «Otra cosa, cuando quieras.»"
+      ],
+      "frases_no_respetado": [
+        "Lo dejas estar. {n} te da un beso: preguntar antes cuenta, y respetar un no, más.",
+        "Le dices que sin problema. {n} se relaja y te coge la mano. Esta noche será otra cosa."
+      ],
+      "frases_no_directo": [
+        "{n} se aparta un poco. «Me lo podrías haber preguntado antes. Y no, eso no.» Lo respetas, y la noche sigue por otro lado.",
+        "«Para, para», dice {n}, medio en broma. «Eso no me apetece.» Lo dejas estar y no pasa nada más."
+      ],
+      "frases_encanta_despues": [
+        "Por cómo te mira {n} al despertar, ha sido exactamente lo que quería.",
+        "{n} no deja de sonreír en toda la mañana. Os ha unido mucho más de lo que esperabais."
+      ],
+      "frases_gusta_despues": [
+        "Al despertar, {n} te confiesa que le ha gustado más de lo que pensaba. Ya sabes que se puede repetir.",
+        "«Habrá que repetirlo», murmura {n} contra tu hombro."
+      ],
+      "frases_para": [
+        "A mitad, {n} te pone una mano en el pecho. «Para. Esto no es lo mío.»",
+        "{n} deja de moverse un momento. «¿Podemos parar? No me está gustando.»"
+      ],
+      "frases_parar_preguntando": [
+        "Paras en seco y le preguntas si está bien. {n} respira, te sonríe y te da las gracias. Acabáis la noche abrazados, sin más.",
+        "Lo dejáis al momento. Le preguntas cómo está y {n} te lo cuenta. Esta noche la confianza crece por otro lado."
+      ],
+      "frases_parar_callando": [
+        "Paras. {n} se da la vuelta y tarda un rato en volver a buscarte. Al final os dormís cerca, pero no tanto.",
+        "Lo dejáis. Ninguno de los dos dice nada durante un rato. Luego {n} te coge la mano, sin muchas ganas de hablar."
+      ],
+      "frases_deseo_limite": [
+        "{n} te lo dice claro: «Y ya que hablamos de esto: {f}, eso no. Prefiero decírtelo.»",
+        "{n} baja la voz un momento. «Una cosa que no me apetece nada: {f}. Lo demás, lo hablamos.»"
+      ],
+      "frases_deseo_nada": [
+        "{n} se ríe. «Ya te lo he contado todo. Ahora te toca sorprenderme a ti.»",
+        "«Ya sabes todo lo que me gusta», dice {n}. «Y lo que no, también.»"
+      ],
+      "frases_propone_pareja": [
+        "{n} se te acerca al oído: «¿Y si esta noche probamos {f}?»",
+        "«Tengo una idea para esta noche», dice {n}. «{f}. ¿Te apetece?»"
+      ],
+      "frases_propone_no": [
+        "Le dices a {n} que hoy no te apetece. «Otra noche, entonces», contesta, sin darle más importancia.",
+        "«Hoy no», le dices. {n} sonríe. «Vale. Me lo guardo para otro día.»"
+      ],
+      "frases_falta_articulo": [
+        "Para eso hace falta {a}. Se vende en la tienda discreta del club."
+      ]
+    }
+  ]
+}

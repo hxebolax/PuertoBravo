@@ -157,7 +157,7 @@ class MisVehiculos:
         viejo = viejos[0][1]
         if isinstance(viejo, dict):
             self.mis_lejos.remove(viejo)
-            ficha = {k: viejo[k] for k in ("modelo", "salud", "nombre", "mejoras", "litros", "km", "pinchada", "revision") if k in viejo}
+            ficha = {k: viejo[k] for k in ("modelo", "salud", "nombre", "mejoras", "litros", "km", "pinchada", "pinchos", "revision") if k in viejo}
             nombre = viejo.get("nombre") or _modelo_nombre(self, viejo["modelo"])
         else:
             ficha, nombre = self._ficha_garaje(viejo), viejo.nombre
@@ -210,6 +210,7 @@ class MisVehiculos:
         ficha = self._ficha_garaje(v)
         ficha["salud"] = float(v.salud_max)
         ficha.pop("pinchada", None)
+        ficha.pop("pinchos", None)
         pend = {"ficha": ficha, "dia": self.dia + 1, "franquicia": self.seguro_franquicia(v.modelo["id"])}
         self.j.seguro_pend = list(getattr(self.j, "seguro_pend", None) or []) + [pend]
         self.decir(tr('La grúa de tu seguro se lleva lo que queda de {nombre}. Mañana te lo devuelven reparado, con sus mejoras, por {franquicia} euros de franquicia.').format(nombre=(v.nombre), franquicia=(pend['franquicia'])))
@@ -579,6 +580,10 @@ class MisVehiculos:
             self.app.son("error")
             self.decir(tr("En mitad del mar no te pueden traer un vehículo."), True)
             return None
+        if self.mundo.tipo == "recinto":                          # el pabellón de los combates: dentro no se aparca
+            self.app.son("error")
+            self.decir(tr("Aquí dentro no te pueden traer un vehículo. Pídelo al salir."), True)
+            return None
         if self.j.estrellas > AJUSTES["chofer_busqueda_max"]:
             self.app.son("error")
             self.decir(tr("Con tanta policía buscándote, tu mecánico no se acerca."), True)
@@ -607,7 +612,22 @@ class MisVehiculos:
         self.vehiculo_traido(v)
         self.son(v.modelo.get("claxon", "claxon"), xy=(x, y))
         self.decir(tr('Tu mecánico te deja {nombre} en la calle. {situar}.').format(nombre=(v.nombre), situar=(self.situar(x, y, tr('Está')))), True)
+        self.gps_tras_traer(cosa, v)
         return v
+
+    def gps_tras_traer(self, cosa, v):
+        """Te han traído el vehículo al que te llevaba el GPS: ya no hay que ir a buscarlo. Si el destino era el propio
+        vehículo, pasa a donde lo han dejado (y se acaba al subir); si era la casa de su garaje o su localidad, se quita."""
+        g = self.gps
+        if g is None:
+            return
+        if g.get("cosa") is v or g.get("sigue") is v:
+            g["dest"], g["ruta"], g["clave"] = (v.x, v.y), [], None
+            self._recalcular_gps()
+        elif g.get("para") is not None and g.get("para") is cosa:
+            if not self._volver_del_desvio(tr('Ya tienes {nombre} a tu lado.').format(nombre=(v.nombre))):
+                self.gps = None
+                self.decir(tr('Ya tienes {nombre} a tu lado. El GPS se queda sin destino.').format(nombre=(v.nombre)))
 
     def vehiculo_traido(self, v):
         """Tu mecánico te acaba de dejar este vehículo: es el tuyo de ahora. Mayúsculas L y Servicios lo encuentran, no
@@ -641,7 +661,7 @@ class MisVehiculos:
             return False
         if es_ficha:
             self.mis_lejos.remove(cosa)
-            g.append({k: cosa[k] for k in ("modelo", "salud", "nombre", "mejoras", "litros", "km", "pinchada", "revision") if k in cosa})
+            g.append({k: cosa[k] for k in ("modelo", "salud", "nombre", "mejoras", "litros", "km", "pinchada", "pinchos", "revision") if k in cosa})
             nombre = cosa.get("nombre") or _modelo_nombre(self, cosa["modelo"])
         else:
             g.append(self._ficha_garaje(cosa))
@@ -750,6 +770,8 @@ class MisVehiculos:
             motivo = tr('{nombre} ya está en ello. Si quieres otro, despídelo antes.').format(nombre=(self.chofer['nombre']))
         elif self.mundo.tipo == "mar":
             motivo = tr("En mitad del mar no puede venir nadie a recogerte.")
+        elif self.mundo.tipo == "recinto":
+            motivo = tr("Aquí dentro no puede venir nadie a recogerte. Pídelo al salir.")
         elif j.estrellas > AJUSTES["chofer_busqueda_max"]:
             motivo = tr("Con tanta policía buscándote, nadie de la banda se acerca. Despístalos antes.")
         elif getattr(self, "pasajero", None) is not None:
@@ -1027,7 +1049,7 @@ def lista_mis_vehiculos(p):
                 ficha_d(d, "garaje", tr('En el garaje de {v}').format(v=(p.nombre_lugar(l) if l else tr('una casa'))), garaje=pid)
     for l, h, d in p.hangares_naves():                            # las aeronaves guardadas en tus hangares (vuelo.py)
         if d.get("modelo") in p.modelos:
-            ficha_d(d, "hangar", tr('En el hangar de {nombre_lugar}').format(nombre_lugar=(p.nombre_lugar(l))) + (tr('. Combustible, {int} por ciento').format(int=(int(float(d.get('queroseno', 100))))) if p.cfg["vuelo_combustible"] else ""), hangar=l.id)
+            ficha_d(d, "hangar", tr('En el hangar de {nombre_lugar}').format(nombre_lugar=(p.nombre_lugar(l))) + (tr('. Combustible, {int} por ciento').format(int=(int(float(d.get('queroseno', 100))))) if p.vuelo_con_combustible() else ""), hangar=l.id)
     return fichas
 
 
@@ -1046,14 +1068,20 @@ def menu_mis_vehiculos(p):
 
             def gps():
                 _volver_al_juego(p)
-                p.fijar_gps(v.x, v.y, v.nombre)
-                p.decir(tr('{situar}. {describir}. Marcado en el GPS.').format(situar=(p.situar(v.x, v.y, v.nombre)), describir=(p.mundo.describir(v.x, v.y))), True)
+                # Como Mayúsculas L: el destino es el vehículo, no el sitio. Si te lo traen, el GPS va adonde lo dejan, y al
+                # subir se acaba; antes se quedaba en el sitio de antes y el piloto del GPS te llevaba allí con él.
+                p.fijar_gps(v.x, v.y, v.nombre, desvio=True, cosa=v)
+                antes = (p.gps or {}).get("anterior")
+                p.decir(tr('{situar}. {describir}. Marcado en el GPS.').format(situar=(p.situar(v.x, v.y, v.nombre)), describir=(p.mundo.describir(v.x, v.y)))
+                        + (tr(' Al llegar, el GPS vuelve a {nombre}.').format(nombre=(antes['nombre'])) if antes is not None else ""), True)
 
             def gps_casa():
                 l = p.lug(f["garaje"])
                 if l is not None:
                     _volver_al_juego(p)
                     p.gps_a_lugar(l)
+                    if p.gps is not None:
+                        p.gps["para"] = cosa                     # se va a por este vehículo: si te lo traen, sobra
 
             def gps_lejos():
                 mapa = p.mapas.get(d.get("mapa"))
@@ -1062,6 +1090,8 @@ def menu_mis_vehiculos(p):
                 l = min(mapa.lugares.values(), key=lambda q: math.hypot(q.x - float(d.get("x", 0)), q.y - float(d.get("y", 0))))
                 _volver_al_juego(p)
                 p.gps_a_lugar(l)                                 # el GPS dice cómo se llega a esa localidad; allí, Mayúsculas L o esta lista
+                if p.gps is not None:
+                    p.gps["para"] = cosa
 
             def traer():
                 if p.traer_mi_vehiculo(cosa, f.get("garaje")) is not None:
@@ -1213,6 +1243,11 @@ def menu_mis_vehiculos(p):
                         Opcion(tr('Mandarlo a un garaje: {precio} euros').format(precio=(p.precio('mandar_vehiculo', 100))), sv_al_garaje,
                                ayuda=tr("Tu mecánico se lo lleva al garaje de la casa que elijas, y deja de estar en la calle del servidor: ya no caduca ni se lo puede llevar nadie.") + viejo),
                         Opcion(tr("Cambiarle el nombre"), sv_renombrar, ayuda=tr("El nombre lo guarda el servidor, y lo ven también los demás jugadores.") + viejo)]
+            if modelo:                                           # issue 45: lo que corre, acelera, frena, aguanta y le cabe, con sus mejoras
+                from . import ficha_vehiculo
+                mejoras = d.get("mejoras") if d is not None else getattr(v, "mejoras", None)
+                ops.append(Opcion(tr("Ficha técnica: ") + ficha_vehiculo.ficha(modelo, mejoras),
+                                  ayuda=tr("Las cifras de este vehículo con las mejoras del taller que lleva. En el concesionario, F1 sobre cada modelo dice su ficha y cómo queda frente al tuyo.")))
             ops.append(Opcion(f["texto"], ayuda=tr("Su nombre, dónde está, cómo está de daños y las mejoras que lleva.")))
             mm = Menu(app, f["nombre"], ops)
             app.abrir(mm)

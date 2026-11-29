@@ -1,0 +1,249 @@
+{
+  "ferrocarril": [
+    {
+      "id": "general",
+      "km_escala": 30, "km_minimo": 2.5, "km_defecto": 4,
+      "limite_tren": 120, "limite_mercancias": 80, "limite_tranvia": 50,
+      "limite_estacion": 40, "salida_m": 400, "limite_entrada": 60, "entrada_m": 900,
+      "curvas_min": 1, "curvas_max": 3, "curva_lim_min": 60, "curva_lim_max": 90, "curva_largo_min": 250, "curva_largo_max": 600,
+      "pasos_min": 0, "pasos_max": 2, "senal_cada": 1800, "limite_amarillo": 60,
+      "prob_rojo": 15, "rojo_min": 8, "rojo_max": 20, "topera_m": 120,
+      "tranvia_curva": 15, "tranvia_curva_m": 14, "tranvia_cruce": 30, "tranvia_limite_parada": 20, "tranvia_parada_m": 40,
+      "tranvia_prob_rojo": 25, "tranvia_rojo_min": 4, "tranvia_rojo_max": 10, "tranvia_paradas_min": 5, "tranvia_paradas_max": 9, "vueltas_libre": 4,
+      "tol_tren": 6, "tol_tranvia": 3, "tol_mercancias": 15, "max_tren": 40, "max_tranvia": 12, "max_mercancias": 60,
+      "embarque_tren": 12, "embarque_tranvia": 6, "silbato_s": 3, "viajeros_min": 5, "viajeros_max": 40,
+      "puntos": 4, "resistencia": 2, "brusco_tren": 1.1, "brusco_tranvia": 1.6, "margen_exceso": 5, "margen_freno": 15,
+      "aviso_tren": 900, "aviso_cerca_tren": 300, "aviso_tranvia": 70, "aviso_cerca_tranvia": 25, "megafonia_tren": 700, "megafonia_tranvia": 60,
+      "bocina_lejos": 500, "bocina_cerca": 40, "paso_oir": 450,
+      "ofertas": 3, "espera_max": 180, "media_horario": 72, "parada_horario": 30, "parada_horario_tranvia": 16, "salida_inicial": 25,
+      "puntual_s": 20, "puntual_extra": 30, "suave_extra": 20, "suave_umbral": 80, "queja_resta": 8,
+      "resta_brusco": 6, "resta_emergencia": 15, "resta_exceso": 10, "multa_rojo": 150, "multa_exceso": 60, "multa_paso": 40,
+      "prob_contrarreloj": 20, "contrarreloj_factor": 85, "contrarreloj_extra": 60, "reloj": 8,
+      "suceso_prob": 55, "sucesos_max": 2, "animal_aviso": 700, "animal_aviso_tranvia": 70, "animal_espanta": 60, "animal_espera": 8, "mareo_espera": 20,
+      "averiada_limite": 30, "averiada_radio": 200,
+      "robo_busqueda": 3, "robo_puntos": 3, "robo_radio": 7, "robo_rojo": 60, "robo_espera": 25, "robo_policia_estacion": 50,
+      "frases_megafonia": [
+        "Próxima estación: {estacion}.",
+        "Señores viajeros, en breves momentos llegaremos a {estacion}.",
+        "Próxima parada, {estacion}. No olviden sus pertenencias al bajar."
+      ],
+      "frases_megafonia_final": [
+        "Próxima estación: {estacion}, final de trayecto. Gracias por viajar con nosotros.",
+        "Llegamos a {estacion}, final de trayecto. Les rogamos que no olviden nada a bordo."
+      ],
+      "frases_megafonia_tranvia": [
+        "Próxima parada: {estacion}.",
+        "Próxima parada, {estacion}. Pulsen el botón para bajar."
+      ],
+      "frases_anden": [
+        "Megafonía del andén: tren con destino {destino}, va a efectuar su salida. Atención al cierre de puertas.",
+        "Megafonía del andén: el tren con destino {destino} saldrá en breve. Viajeros, al tren."
+      ],
+      "frases_anden_tranvia": [
+        "Tranvía con dirección {destino}.",
+        "Línea con dirección {destino}: suban, por favor."
+      ],
+      "frases_silbato": [
+        "El jefe de estación toca el silbato: vía libre, puedes salir.",
+        "Silbato desde el andén y la señal de salida en verde: adelante.",
+        "El jefe de estación levanta la paleta y toca el silbato: sal cuando quieras."
+      ],
+      "frases_listo_tranvia": [
+        "Puertas cerradas y semáforo en verde: puedes arrancar.",
+        "Semáforo de salida en verde: adelante."
+      ],
+      "frases_bien_parado": [
+        "Paras justo en la marca.",
+        "Parada perfecta: la cabeza en la marca del andén.",
+        "Clavado en la marca."
+      ],
+      "frases_corto": [
+        "Te has quedado corto: faltan {metros} hasta la marca.",
+        "Corto: te faltan {metros}."
+      ],
+      "frases_pasado": [
+        "Te has pasado {metros} de la marca.",
+        "Pasado: estás {metros} por delante de la marca."
+      ],
+      "frases_queja_corto": [
+        "Los viajeros de la cola bajan a la grava y se quejan.",
+        "Los del último vagón no llegan al andén: protestan a voces."
+      ],
+      "frases_queja_pasado": [
+        "Los viajeros tienen que andar por el andén hasta la puerta y protestan.",
+        "En el andén, la gente corre detrás del tren y refunfuña."
+      ],
+      "frases_perdida": [
+        "Te has pasado el andén de {estacion}: los viajeros que bajaban aquí protestan a voces.",
+        "¡Te saltas {estacion}! Dentro se arma un buen jaleo."
+      ],
+      "frases_sin_parar": [
+        "No has abierto en {estacion}: los viajeros que esperaban se quedan en tierra.",
+        "Sales de {estacion} sin abrir las puertas. Los de dentro y los de fuera se quejan."
+      ],
+      "frases_puertas_pronto": [
+        "Cierras las puertas antes de que terminen de subir: alguien se queda en el andén.",
+        "Las puertas se cierran en las narices de una señora con bolsas. No le ha gustado."
+      ],
+      "frases_frenazo": [
+        "¡Frenazo! Los viajeros de pie se van hacia delante.",
+        "Con el frenazo se cae una maleta de la rejilla. Alguien protesta.",
+        "¡Qué frenazo! Un niño se echa a llorar."
+      ],
+      "frases_sin_megafonia": [
+        "Los viajeros preguntan cuál es la próxima parada: no la has anunciado.",
+        "Alguien se acerca a la cabina a preguntar dónde estamos. Anuncia las paradas."
+      ],
+      "frases_puntual": [
+        "Llegas a {estacion} a la hora.",
+        "A la hora en {estacion}. Así da gusto."
+      ],
+      "frases_retraso": [
+        "Llegas a {estacion} con {retraso} de retraso.",
+        "{retraso} tarde en {estacion}. En el andén alguien mira el reloj."
+      ],
+      "frases_adelanto": [
+        "Llegas a {estacion} con adelanto: espera a la hora de salida.",
+        "Vas adelantado en {estacion}: el jefe de estación te hará esperar a tu hora."
+      ],
+      "frases_paga": [
+        "Fin del servicio. Cobras {paga} euros.",
+        "Servicio cumplido. La compañía te paga {paga} euros."
+      ],
+      "frases_sin_paga": [
+        "Fin del servicio. Con tantas quejas y sanciones, no cobras nada.",
+        "Servicio terminado, pero entre quejas y sanciones no te queda nada que cobrar."
+      ],
+      "frases_rojo_rebasado": [
+        "¡Rebasas una señal en rojo! El sistema de seguridad frena el tren de golpe.",
+        "¡Señal en rojo rebasada! Frenado de emergencia automático."
+      ],
+      "frases_exceso": [
+        "Exceso de velocidad: vas a {velocidad} y el límite es {limite}.",
+        "Vas demasiado deprisa: {velocidad}, con límite {limite}."
+      ],
+      "frases_freno_seguridad": [
+        "El sistema de seguridad frena: ibas muy por encima del límite.",
+        "Freno automático: el sistema de seguridad no te deja ir tan deprisa."
+      ],
+      "frases_paso_sin_bocina": [
+        "Cruzas el paso a nivel de {nombre} sin tocar la bocina. El puesto de mando lo anota.",
+        "Pasas por {nombre} sin avisar con la bocina: te sancionan."
+      ],
+      "nombres_paso_nivel": [
+        "el camino de la vega", "la carretera vieja", "el camino de los huertos", "la cañada real", "el polígono", "la granja de los Peña", "el molino", "la ermita"
+      ],
+      "frases_robo_tren": [
+        "Saltas a la cabina y echas al maquinista. Los viajeros bajan corriendo. El tren es tuyo, y el puesto de mando ya lo sabe.",
+        "Encañonas al maquinista, que salta al andén con las manos en alto. Los viajeros huyen. Por la radio ya están dando la alarma."
+      ],
+      "frases_robo_tranvia": [
+        "Te subes a la cabina y echas al conductor. Los viajeros salen huyendo. El tranvía es tuyo.",
+        "Sacas al conductor de un tirón. La gente baja gritando. Arranca antes de que llegue la policía."
+      ],
+      "frases_policia_estacion": [
+        "En el andén de {estacion} te espera la policía.",
+        "Hay coches patrulla junto a {estacion}. Si paras ahí, te cogen."
+      ],
+      "frases_policia_rojo": [
+        "El puesto de mando te pone la señal en rojo para pararte.",
+        "Te han cerrado la señal para pararte. Si te quedas ahí, llegará la policía."
+      ],
+      "frases_policia_llega": [
+        "La policía llega por la vía: tienes que saltar y correr.",
+        "Coches patrulla a los dos lados de la vía. Saltas de la cabina y echas a correr."
+      ],
+      "frases_deposito": [
+        "Te dan un {modelo} vacío, sin viajeros: solo para conducir.",
+        "El jefe del depósito te entrega un {modelo} sin viajeros. Disfrútalo."
+      ],
+      "frases_mando_paso": [
+        "Puesto de mando: autorizado a rebasar la señal averiada. Marcha con cuidado, como mucho a {limite}, hasta la siguiente.",
+        "Aquí el puesto de mando: la señal está averiada. Pasa a {limite} como mucho hasta la próxima."
+      ],
+      "frases_mando_mareo": [
+        "Puesto de mando: recibido. En {estacion} esperará una ambulancia.",
+        "Recibido. Avisamos a los sanitarios: te esperan en {estacion}."
+      ],
+      "frases_mando_nada": [
+        "Puesto de mando: sin novedad. Sigue tu marcha.",
+        "Aquí el puesto de mando: todo en orden en la línea."
+      ],
+      "frases_mando_robo": [
+        "El puesto de mando solo te repite que pares el tren.",
+        "Por la radio, una voz muy seria: «Detenga el vehículo inmediatamente»."
+      ],
+      "frases_topera": [
+        "¡Chocas contra la topera del final de la vía!",
+        "Un golpe seco: te has comido la topera del final de la vía."
+      ],
+      "cargas": ["contenedores", "cereal", "chatarra", "madera", "cemento", "coches nuevos", "combustible", "piezas de barco"],
+      "avisos_estacion_tren": ["3000", "1500", "800", "400", "200", "100", "50", "25", "10"],
+      "avisos_estacion_tranvia": ["150", "80", "40", "20", "10"]
+    }
+  ],
+  "trenes": [
+    {"id": "regional", "nombre": "Tren regional eléctrico", "tipo": "tren", "vel_max": 120, "acel": 0.8, "freno": 1.0, "emergencia": 1.5, "largo": 75, "toneladas": 160, "plazas": 220,
+     "motor": "tranvia", "tono": 0.7, "rodar": "tren", "bocina": "tren_silbato", "desc": "Tres coches eléctricos con cabina en cada punta. Arranca con brío y frena bien."},
+    {"id": "tranvia", "nombre": "Tranvía articulado", "tipo": "tranvia", "vel_max": 50, "acel": 1.1, "freno": 1.3, "emergencia": 2.6, "largo": 30, "toneladas": 40, "plazas": 180,
+     "motor": "tranvia", "tono": 1.0, "rodar": "tren", "bocina": "tranvia_campana", "desc": "Cinco módulos de piso bajo. Ágil, pero en las curvas de la ciudad hay que ir despacio."},
+    {"id": "mercancias", "nombre": "Tren de mercancías", "tipo": "mercancias", "vel_max": 90, "acel": 0.25, "freno": 0.45, "emergencia": 0.8, "largo": 420, "toneladas": 1400, "plazas": 0,
+     "motor": "motor_locomotora", "tono": 1.0, "rodar": "tren", "bocina": "tren_silbato", "desc": "Una locomotora diésel y veinte vagones. Tarda en coger velocidad y mucho más en perderla."}
+  ],
+  "lineas_tren": [
+    {"id": "regional_costa", "nombre": "Regional de la costa", "tipo": "pasajeros", "modelo": "regional", "limite": 120,
+     "paradas": [{"mapa": "puerto_bravo"}, {"mapa": "cala_brava", "km": 3.5, "limite": 110}, {"mapa": "san_lucero", "km": 6, "limite": 120}],
+     "salidas": ["6:15", "8:40", "10:05", "11:30", "13:30", "15:10", "16:45", "18:25", "20:00", "21:50"],
+     "pago_base": 90, "pago_km": 12},
+    {"id": "regional_interior", "nombre": "Regional del interior", "tipo": "pasajeros", "modelo": "regional", "limite": 110,
+     "paradas": [{"mapa": "puerto_bravo"}, {"mapa": "villaseca", "km": 4.5}, {"mapa": "monteferro", "km": 6.5, "limite": 100}, {"mapa": "fuentefria", "km": 4, "limite": 80}],
+     "salidas": ["6:30", "9:00", "11:45", "14:20", "17:00", "19:40", "22:10"],
+     "pago_base": 100, "pago_km": 12},
+    {"id": "transversal", "nombre": "Regional de San Lucero a Villaseca", "tipo": "pasajeros", "modelo": "regional", "limite": 120,
+     "paradas": [{"mapa": "san_lucero"}, {"mapa": "villaseca", "km": 5.5}],
+     "salidas": ["7:20", "10:50", "13:50", "17:30", "20:45"],
+     "pago_base": 80, "pago_km": 12},
+    {"id": "mercancias_puerto", "nombre": "Mercancías del interior al puerto", "tipo": "mercancias", "modelo": "mercancias", "limite": 80,
+     "paradas": [{"mapa": "monteferro"}, {"mapa": "villaseca", "km": 6.5}, {"mapa": "puerto_bravo", "km": 4.5, "lugar": "emb_puerto", "nombre": "Terminal de mercancías del puerto de Puerto Bravo"}],
+     "salidas": ["5:40", "9:30", "13:15", "17:50", "22:30"], "cargas": ["cemento", "madera", "mineral de hierro", "maquinaria", "piensos"],
+     "pago_base": 160, "pago_km": 16},
+    {"id": "mercancias_costa", "nombre": "Mercancías de la costa al puerto", "tipo": "mercancias", "modelo": "mercancias", "limite": 80,
+     "paradas": [{"mapa": "san_lucero"}, {"mapa": "cala_brava", "km": 6}, {"mapa": "puerto_bravo", "km": 3.5, "lugar": "emb_puerto", "nombre": "Terminal de mercancías del puerto de Puerto Bravo"}],
+     "salidas": ["4:50", "8:10", "12:40", "16:20", "21:00"], "cargas": ["contenedores", "pescado congelado", "coches nuevos", "sal", "conservas"],
+     "pago_base": 150, "pago_km": 16},
+    {"id": "mercancias_sierra", "nombre": "Mercancías de la sierra", "tipo": "mercancias", "modelo": "mercancias", "limite": 70,
+     "paradas": [{"mapa": "fuentefria"}, {"mapa": "monteferro", "km": 4}, {"mapa": "villaseca", "km": 6.5}],
+     "salidas": ["6:00", "12:00", "18:00"], "cargas": ["madera", "agua mineral", "piedra"],
+     "pago_base": 130, "pago_km": 15},
+    {"id": "tranvia_puerto_bravo", "nombre": "Tranvía de Puerto Bravo", "tipo": "tranvia", "modelo": "tranvia", "mapa": "puerto_bravo", "limite": 50,
+     "cada": 12, "desde": "6:00", "hasta": "23:30", "pago_base": 60, "pago_km": 6, "pago_parada": 8},
+    {"id": "tranvia_monteferro", "nombre": "Tranvía de Monteferro", "tipo": "tranvia", "modelo": "tranvia", "mapa": "monteferro", "limite": 45,
+     "cada": 15, "desde": "6:30", "hasta": "23:00", "pago_base": 55, "pago_km": 6, "pago_parada": 8},
+    {"id": "tranvia_san_lucero", "nombre": "Tranvía de San Lucero", "tipo": "tranvia", "modelo": "tranvia", "mapa": "san_lucero", "limite": 50,
+     "cada": 15, "desde": "6:15", "hasta": "23:45", "pago_base": 55, "pago_km": 6, "pago_parada": 8}
+  ],
+  "sucesos_tren": [
+    {"id": "animal_via", "tipo": "animal", "nombre": "Un animal en la vía", "peso": 30, "en_tren": true, "en_mercancias": true, "en_tranvia": false,
+     "animales": ["una vaca", "un jabalí", "un perro suelto", "unas cabras", "un caballo escapado"], "sonido": "ladrido",
+     "frases": ["¡Hay {animal} en la vía, a {distancia}! Toca la bocina o frena.", "¡Atención! {animal} cruza la vía a {distancia}."],
+     "frases_ido": ["{animal} se aparta de la vía.", "Con el susto, {animal} sale corriendo de la vía."],
+     "frases_quieto": ["{animal} no se mueve: tendrás que parar.", "{animal} se queda mirando el tren, sin moverse."],
+     "frases_golpe": ["¡Arrollas a {animal}! Un golpe seco y los viajeros gritan.", "¡No has podido frenar a tiempo: te llevas por delante a {animal}!"],
+     "frases_despacio": ["Llegas despacio hasta {animal}, que se aparta.", "Con el tren casi parado, {animal} se quita de en medio."]},
+    {"id": "palomas_via", "tipo": "animal", "nombre": "Palomas en la vía del tranvía", "peso": 20, "en_tren": false, "en_mercancias": false, "en_tranvia": true,
+     "animales": ["una bandada de palomas", "un perro suelto", "un gato despistado"], "sonido": "pajaro",
+     "frases": ["Hay {animal} en la vía, a {distancia}. Toca la campana.", "{animal} en mitad de las vías, a {distancia}."],
+     "frases_ido": ["{animal} se aparta de las vías.", "Con la campana, {animal} se quita de en medio."],
+     "frases_quieto": ["{animal} no se aparta: frena.", "{animal} sigue en las vías."],
+     "frases_golpe": ["¡Pasas por encima sin frenar! Los viajeros se asoman asustados.", "¡Demasiado deprisa! Por suerte, {animal} salta en el último momento, pero los viajeros protestan."],
+     "frases_despacio": ["Llegas despacio y {animal} se aparta.", "Paso a paso, {animal} deja libre la vía."]},
+    {"id": "mareo", "tipo": "mareo", "nombre": "Un viajero se marea", "peso": 20, "en_tren": true, "en_mercancias": false, "en_tranvia": true,
+     "frases": ["Un viajero del vagón {vagon} se encuentra mal. Avisa al puesto de mando para que le atiendan en {estacion}.", "En el vagón {vagon} una señora se ha mareado. Que la esperen en {estacion}: avisa al puesto de mando."],
+     "frases_ambulancia": ["En el andén espera la ambulancia: los sanitarios atienden al viajero.", "Los sanitarios suben y se llevan al viajero en camilla. Todo el vagón te da las gracias."],
+     "frases_sin_aviso": ["Nadie esperaba al viajero que se encontraba mal: sus acompañantes protestan.", "No avisaste: el viajero mareado tiene que esperar en un banco del andén, y su familia se queja."]},
+    {"id": "senal_averiada", "tipo": "senal_averiada", "nombre": "Una señal averiada", "peso": 15, "en_tren": true, "en_mercancias": true, "en_tranvia": true,
+     "frases": ["Puesto de mando: hay una señal averiada más adelante, a {distancia}. Para ante ella y pídenos paso.", "Aviso del puesto de mando: avería de señalización a {distancia}."]},
+    {"id": "retraso_anden", "tipo": "retraso", "nombre": "Retraso en el andén", "peso": 20, "en_tren": true, "en_mercancias": false, "en_tranvia": true, "segundos": 25,
+     "frases": ["En el andén de {estacion} un grupo con maletas tarda en subir: sales {segundos} segundos tarde. Recupera tiempo sin pasarte de los límites.", "Un señor con una bicicleta no cabe por la puerta en {estacion}: pierdes {segundos} segundos."]}
+  ]
+}

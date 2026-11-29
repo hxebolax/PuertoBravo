@@ -445,7 +445,11 @@ def test_donde_se_compra_cada_arma_y_se_dispara(robot):
         q.hostil, q.inofensivo, q.salud = True, True, 99999
         p.personas.append(q)
         p.objetivo = q
-        p.atacar()
+        for _ in range(10):                                   # un golpe cuerpo a cuerpo puede irse al aire: se repite hasta dar
+            j.t_ataque = 0.0
+            p.atacar()
+            if sonido in sonados:
+                break
         p.personas.remove(q)
         assert sonido in sonados, (ident, sonados[-5:])
     assert p.explosiones and p.explosiones[-1]["arma"] == "lanzagranadas" and p.explosiones[-1]["radio"] == 7
@@ -458,7 +462,7 @@ def test_mejoras_nuevas_del_taller_con_efecto_de_verdad(robot):
     j = p.j
     j.dinero = 100000
     p.cfg["sucesos"] = False
-    assert list(sistemas.MEJORAS) == ["motor", "frenos", "blindaje", "neumaticos", "suspension", "escape", "deposito"]
+    assert list(sistemas.MEJORAS)[:7] == ["motor", "frenos", "blindaje", "neumaticos", "suspension", "escape", "deposito"]      # y detrás las de la 1.8.0: nitro, turbo...
     v = p.crear_vehiculo("utilitario", j.x, j.y, 0, None)
     p._subir(v, False, callar=True)
     assert sistemas.factor_lluvia(v) == 0.6 and sistemas.factor_golpes(v) == 1.0 and sistemas.factor_motor_volumen(v) == 1.0 and sistemas.factor_deposito(v) == 1.0

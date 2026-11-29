@@ -277,6 +277,9 @@ class Agente:
         if frase:
             if getattr(p, "intimidar", False):
                 self.decir(tr('{nombre} suelta lo que lleva y se encoge: ').format(nombre=(p.nombre)) + random.choice([tr("¡Ya, ya! ¡Mañana tiene su dinero!"), tr("¡Basta! ¡Pago, pago!"), tr("¡Vale! ¡Lo he entendido!")]) + tr(" Ya está: no le toques más."))
+            elif getattr(p, "caza", False):                      # quien buscas por una recompensa: con su frase (recompensas.py)
+                from . import recompensas
+                self.decir(recompensas.AJ.frase("frases_rinde", alias=getattr(p, "caza_alias", p.nombre)))
             else:
                 self.decir(AJ.frase("frases_se_rinde", nombre=p.nombre) + tr(" Acércate y pulsa Intro para detenerle."))
 

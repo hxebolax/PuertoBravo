@@ -102,6 +102,12 @@ def resumen(nombre_esq, d):
         return ESQUEMAS[nombre_esq]["titulo"]
 
 
+
+def _localidades(b):
+    """Los mapas del juego que son localidades: el pabellón de los combates del gimnasio (tipo recinto) no lo es, y no
+    se ofrece para poner cosas en él."""
+    return [m for m in b["mapas"] if m.get("tipo") != "recinto"]
+
 class Mod:
     """Un mod en edición. Internamente todo está en forma editable."""
 
@@ -195,6 +201,12 @@ class Catalogo:
         sec = mod.secciones if mod else {}
         if ref == "sonido":
             return [(s, s) for s in self.sonidos]
+        if ref == "agua":
+            from juego.extras import AGUAS
+            return list(AGUAS)
+        if ref == "sitio_noche":
+            from .esquema_noches import SITIOS
+            return list(SITIOS)
         if ref == "habilidad":
             return [("conduccion", tr("Conducción")), ("punteria", tr("Puntería")), ("resistencia", tr("Resistencia")), ("pesca", tr("Pesca"))]
         if ref == "vendible":                                    # lo que una tienda puede vender además de comida
@@ -204,12 +216,12 @@ class Catalogo:
                     out[a["id"]] = str(a.get("nombre", a["id"]))
             return sorted(out.items(), key=lambda e: e[1].lower())
         if ref == "mapa":
-            out = [(m["id"], m["nombre"]) for m in b["mapas"]]
+            out = [(m["id"], m["nombre"]) for m in _localidades(b)]
             return out + [(m.get("id"), m.get("nombre", m.get("id"))) for m in sec.get("mapas", []) if m.get("id") and m.get("id") not in dict(out)]
         if ref == "lugar":
             out = {}
             nombres = {m["id"]: m["nombre"] for m in b["mapas"]}
-            for m in b["mapas"]:
+            for m in _localidades(b):
                 for l in m.get("lugares", []):
                     out[l["id"]] = tr('{nombre}, en {nombre2}').format(nombre=(l['nombre']), nombre2=(m['nombre']))
             for m in sec.get("mapas", []):
@@ -223,11 +235,17 @@ class Catalogo:
             return sorted(out.items(), key=lambda e: e[1].lower())
         tabla = {"modelo": ("vehiculos", b["vehiculos"]), "arma": ("armas", b["armas"]), "mision": ("misiones", b["misiones"]),
                  "tipo_enemigo": ("tipos_enemigo", b.get("tipos_enemigo", [])),
-                 "titulo_estudios": ("titulos", b.get("titulos", [])), "objeto": ("objetos", b.get("objetos", [])),
+                 "titulo_estudios": ("titulos", b.get("titulos", [])), "modelo_tren": ("trenes", b.get("trenes", [])), "objeto": ("objetos", b.get("objetos", [])),
                  "producto": ("productos", b.get("productos", [])), "pasillo": ("pasillos", b.get("pasillos", [])), "tipo_tienda": ("tipos_tienda", b.get("tipos_tienda", [])),
-                 "carta": ("cartas", b.get("cartas", [])),
+                 "mostrador": ("mostradores", b.get("mostradores", [])),
+                 "carta": ("cartas", b.get("cartas", [])), "suceso": ("sucesos", b.get("sucesos", [])),
+                 "diana": ("dianas", b.get("dianas", [])), "objeto_valor": ("objetos_valor", b.get("objetos_valor", [])),
                  "sustancia": ("sustancias", b["adultos"].get("sustancias", [])), "persona": ("personas", b["adultos"].get("personas", [])),
-                 "actividad": ("actividades", b["adultos"].get("actividades", [])), "regalo": ("regalos", b["adultos"].get("regalos", []))}
+                 "actividad": ("actividades", b["adultos"].get("actividades", [])), "regalo": ("regalos", b["adultos"].get("regalos", [])),
+                 "tipo_noche": ("tipos_noche", b.get("tipos_noche", [])), "articulo_intimo": ("articulos_intimos", b.get("articulos_intimos", [])),
+                 "fantasia": ("fantasias", b.get("fantasias", [])),
+                 "juego_ocio": ("juegos_ocio", b.get("juegos_ocio", [])), "presa_caza": ("presas_caza", b.get("presas_caza", [])),
+                 "licencia_ocio": ("licencias_ocio", b.get("licencias_ocio", []))}
         if ref in tabla:
             clave, lista = tabla[ref]
             campo = "titulo" if ref == "mision" else "nombre"
@@ -243,7 +261,7 @@ class Catalogo:
         b = self.base
         if clave == "lugares":
             out = []
-            for m in b["mapas"]:
+            for m in _localidades(b):
                 for l in m.get("lugares", []):
                     x = dict(l)
                     x["mapa"] = m["id"]
@@ -254,7 +272,7 @@ class Catalogo:
         if clave == "capitulos":
             return [{"clave": k, "valor": v} for k, v in b["capitulos"].items()]
         if clave == "mapas":
-            return list(b["mapas"])
+            return list(_localidades(b))
         if clave == "personajes":
             return list(b.get("personajes", []))
         return list(b.get(clave, []))

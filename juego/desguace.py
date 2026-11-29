@@ -29,6 +29,8 @@ AJ = Ajustes("desguace", {
 }, {
     "chatarra": ["autobus=1800"],
     "oficiales": ["patrulla", "ambulancia", "bomberos", "furgon_asalto", "blindado"],
+    # los modelos que piden los encargos de coche del desguace (1.8.0: antes, una lista fija en el código)
+    "modelos_encargo": ["sedan", "deportivo", "todoterreno", "furgoneta", "moto", "descapotable", "pickup", "utilitario", "buggy", "limusina"],
     "frases_oficial": [tr("Eso es un vehículo oficial: aquí no lo compra nadie, que se sabe de quién es y lo están buscando."),
                        tr("¿Un {modelo}? Ni loco. Eso lo reconoce cualquiera, y aquí no quiero problemas.")],
     "frases_alquilado": [tr("Ese vehículo es alquilado: no es tuyo para venderlo. Devuélvelo o déjalo donde te digan.")],

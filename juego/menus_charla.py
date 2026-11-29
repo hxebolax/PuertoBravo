@@ -32,7 +32,7 @@ def conversar(p, q):
             app.cerrar(menu)
 
     def sitios():
-        ops = [Opcion(tr('Dónde puedo {c}').format(c=(c)) if c in ("comer", "curarme", "dormir", "comprar") else tr('Dónde hay {c}').format(c=(c)) if c != "policía" else tr("Dónde está la policía"),
+        ops = [Opcion(_SITIO_PL[c] if _pl() and c in _SITIO_PL else tr('Dónde puedo {c}').format(c=(c)) if c in ("comer", "curarme", "dormir", "comprar") else tr('Dónde hay {c}').format(c=(c)) if c != "policía" else tr("Dónde está la policía"),
                       (lambda c=c: (app.cerrar(m), app.decir(p.responder(q, "sitio", c), True))),
                       ayuda=tr("Te dice cuál es el más cercano, a cuántos metros y hacia dónde, y te lo marca en el GPS. Si en esta localidad no hay, te lo dice.")) for c in SITIOS]
         m = Menu(app, tr("Preguntar por un sitio"), ops + [Opcion(tr("Volver"), lambda: app.cerrar(m))])
@@ -54,6 +54,13 @@ def conversar(p, q):
 
     def ligar():
         app.decir(p.ligar(q), True)
+
+    def interes():
+        app.decir(p.mostrar_interes(q), True)
+
+    def numero():
+        if p.intercambiar_numero(q):
+            menu.refrescar(False)
 
     def proponer(hotel):
         def hacer():
@@ -81,9 +88,17 @@ def conversar(p, q):
         if not p.en_servidor:
             lista.append(Opcion(lambda: tr('Proponerle que se una a tu banda: prima de {prima_recluta} euros').format(prima_recluta=(p.prima_recluta())), reclutar,
                                 ayuda=tr("Necesitas un territorio y hueco en la banda. Además, que te tenga confianza, que tu nombre suene en la calle y que tenga carácter para ello: "
-                                      "los muy tímidos y la gente mayor dicen que no. Si acepta, cobra la prima, se queda contigo con su nombre y pelea a tu lado como los demás de tu banda.")))
+                                      "la gente mayor no se une nunca, ni quien te habla así: {lista}. El carácter se nota en cómo te habla al saludar. Si acepta, cobra la prima, se queda contigo con su nombre y pelea a tu lado como los demás de tu banda.").format(
+                                    lista=(", ".join(p.nunca_reclutan()) or tr("nadie")))))
         if p.modo_adulto():
             lista.append(Opcion(tr("Coquetear"), ligar, ayuda=tr("Puede salir bien o mal, según la confianza, tu ánimo y lo que busque la otra persona. Un no es un no.")))
+        elif p.vida_sentimental() and not p.en_servidor and f["edad"] >= 18:     # la vida sentimental apta para todos
+            lista.append(Opcion(tr("Mostrar interés en una cita"), interes,
+                                ayuda=tr("Le dices que te gustaría quedar algún día. Puede salir bien o mal, según la confianza, tu ánimo y lo que busque la otra persona. Un no es un no.")))
+        if p.vida_sentimental() and not p.en_servidor and f["edad"] >= 18 and f.get("interes") and not f.get("calabazas") and f.get("contacto_id") not in p.j.relaciones:
+            lista.append(Opcion(tr("Intercambiar números para una cita"), numero,
+                                ayuda=tr("Si le interesas y te tiene algo de confianza, pasa a tu Vida social: desde ahí podéis quedar, y a veces te llamará para proponerte un plan.")))
+        if p.modo_adulto():
             if p.puede_proponer(q):
                 lista.append(Opcion(tr("Proponerle ir a tu casa"), proponer(False), ayuda=tr('Si no tienes casa en esta localidad, vais a un hotel por {precio} euros.').format(precio=(p.precio('hotel_cita', 70)))))
                 lista.append(Opcion(tr('Proponerle ir a un hotel: {precio} euros').format(precio=(p.precio('hotel_cita', 70))), proponer(True),
@@ -294,3 +309,16 @@ def local(app):
 
     m_ = Menu(app, tr("Modelo local"), ops, al_cerrar=cfg.guardar)
     app.abrir(m_)
+
+
+def _pl():
+    """Łatka działa tylko przy języku polskim: po hiszpańsku i angielsku gra zostaje jak u autora."""
+    try:
+        from .i18n import actual
+        return actual() == "pl"
+    except Exception:  # noqa: BLE001
+        return False
+
+_SITIO_PL = {"comer": "Gdzie mogę coś zjeść", "curarme": "Gdzie mogę się podleczyć", "dormir": "Gdzie mogę się przespać",
+             "comprar": "Gdzie mogę zrobić zakupy", "dinero": "Gdzie jest bank", "armas": "Gdzie jest sklep z bronią",
+             "trabajo": "Gdzie znajdę pracę", "taller": "Gdzie jest warsztat", "fiesta": "Gdzie można się zabawić", "policía": "Gdzie jest policja"}

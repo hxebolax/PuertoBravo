@@ -175,7 +175,7 @@ def definir_extra():
                 origen = _proteger(origen, os.path.join(base, "_paquete"))
             ORIGEN[a["destino"]] = origen
             arch.append(a["destino"])
-        META[spec["id"]] = {k: spec[k] for k in ("nombres", "descripcion", "descripciones") if k in spec}
+        META[spec["id"]] = {k: spec[k] for k in ("nombres", "descripcion", "descripciones", "novedades", "novedades_idiomas") if k in spec}
         EXTRAS.add(spec["id"])
         r.append((spec["id"], spec["tipo"], spec.get("nombre", spec["id"]), arch))
     return r
@@ -188,15 +188,18 @@ def idiomas_del_menu(base=DIST):
     return ["es"] + [c for c in otros if c != "es"]
 
 
-def _info_mod(ident):
-    """El nombre y la descripción de un mod del juego, de su archivo legible del proyecto (en la compilación va protegido)."""
+def _info_mod(ident, campo=None):
+    """El nombre y la descripción de un mod del juego, de su archivo legible del proyecto (en la compilación va protegido).
+    Con ``campo``, solo ese dato de Datos del mod (las novedades, por ejemplo)."""
     for ruta in (os.path.join(RAIZ, "data", "mods", ident + ".json"), os.path.join(DIST, "data", "mods", ident + ".json")):
         try:
             info = json.load(open(ruta, encoding="utf-8")).get("info") or {}
+            if campo:
+                return str(info.get(campo) or "")
             return str(info.get("nombre") or ""), str(info.get("descripcion") or "")
         except (OSError, ValueError, AttributeError):
             continue
-    return "", ""
+    return "" if campo else ("", "")
 
 
 def presentar(cid, tipo, base=DIST):
@@ -231,6 +234,55 @@ def presentar(cid, tipo, base=DIST):
     if not nombres:
         return {}
     return {"nombre": nombres["es"], "nombres": nombres, "descripcion": descripciones["es"], "descripciones": descripciones}
+
+
+NOVEDADES = os.path.join(RAIZ, "herramientas", "componentes_novedades.json")      # lo que trae la próxima versión de cada uno
+
+
+def _novedades_propias(cid, tipo):
+    """Lo que el autor ha escrito de la versión nueva: {"es": texto, otros idiomas...} o {}. Sale, por este orden, de
+    herramientas/componentes_novedades.json, del componente.json de componentes_extra («novedades» y
+    «novedades_idiomas»), del pack.json de un pack o de los datos del mod («novedades» en Datos del mod, en el editor)."""
+    try:
+        todas = json.load(open(NOVEDADES, encoding="utf-8"))
+        d = todas.get(cid)
+        if isinstance(d, str) and d.startswith("="):                 # «=sonidos-alternativo»: lo mismo que dice otro
+            d = todas.get(d[1:])
+    except (OSError, ValueError, AttributeError):
+        d = None
+    if isinstance(d, str) and d.strip():
+        return {"es": d.strip()}
+    if isinstance(d, dict) and str(d.get("es") or "").strip():
+        return {k: str(v).strip() for k, v in d.items() if str(v).strip()}
+    meta = META.get(cid) or {}
+    if str(meta.get("novedades") or "").strip():
+        return {"es": meta["novedades"].strip(), **{k: str(v).strip() for k, v in (meta.get("novedades_idiomas") or {}).items() if str(v).strip()}}
+    cod = cid.split("-", 1)[1] if "-" in cid else cid
+    texto = ""
+    if tipo == "sonidos":
+        for raiz in (DIST, RAIZ):
+            try:
+                texto = str(json.load(open(os.path.join(raiz, "data", "sonidos", cod, "pack.json"), encoding="utf-8")).get("novedades") or "")
+                break
+            except (OSError, ValueError, AttributeError):
+                continue
+    elif tipo == "mod":
+        texto = _info_mod(cod, "novedades")
+    return {"es": texto.strip()} if texto.strip() else {}
+
+
+def entrada_novedades(cid, tipo, version, base=DIST):
+    """La entrada del historial de una versión nueva de un componente, con su texto en cada idioma del menú."""
+    from juego import i18n
+    propias = _novedades_propias(cid, tipo)
+    textos = {}
+    for lengua in idiomas_del_menu(base):
+        if propias:
+            textos[lengua] = propias.get(lengua) or i18n.en_idioma(propias["es"], lengua)
+        else:
+            plantilla = C.NOVEDADES_PRIMERA if version <= 1 else C.NOVEDADES_TIPO.get(tipo, C.NOVEDADES_TIPO["mod"])
+            textos[lengua] = i18n.en_idioma(plantilla, lengua).replace("{juego}", VERSION)
+    return {"version": version, "juego": VERSION, "texto": textos["es"], "textos": textos}
 
 
 def huella(base, archivos):
@@ -292,10 +344,15 @@ def main(args):
         if not os.path.exists(destino_zip) or os.path.getsize(destino_zip) != tam:
             import shutil
             shutil.copy2(zruta, destino_zip)
+        historial = list(estado.get(cid, {}).get("novedades") or [])     # las versiones de antes de la 1.8.0 no tienen notas
+        if nuevo:
+            historial = [entrada_novedades(cid, tipo, version)] + [n for n in historial if int(n.get("version", 0)) < version]
+        historial = historial[:C.MAX_NOVEDADES]
+        presentacion = {k: v for k, v in (META.get(cid) or presentar(cid, tipo)).items() if k not in ("novedades", "novedades_idiomas")}
         lista.append({"id": cid, "tipo": tipo, "nombre": nombre, "version": version, "file": archivo, "sha256": sha, "size": tam,
                       "url": base_web + archivo, "espejos": {"github": f"https://github.com/{A.REPOSITORIO_GITHUB}/releases/download/{C.TAG_GITHUB}/{archivo}"},
-                      "requiere_juego": requiere(cid), "borra": sorted({destino_de(a) for a in set(viejos) - set(arch)}), **(META.get(cid) or presentar(cid, tipo))})
-        estado[cid] = {"version": version, "huella": hu, "archivos": arch}
+                      "requiere_juego": requiere(cid), "borra": sorted({destino_de(a) for a in set(viejos) - set(arch)}), "novedades": historial, **presentacion})
+        estado[cid] = {"version": version, "huella": hu, "archivos": arch, "novedades": historial}
     semilla = P.leer_privada()
     manifiesto = P.firmar({"formato": 1, "componentes": lista}, semilla)
     A.verificar_firma(dict(manifiesto))
@@ -307,6 +364,16 @@ def main(args):
     if not prueba:
         with open(ESTADO, "w", encoding="utf-8") as f:
             json.dump(estado, f, ensure_ascii=False, indent=1)
+        publicadas = {cid for cid, *_x in cambios if _x[5]}           # las novedades escritas a mano ya van en su versión
+        try:
+            pendientes = json.load(open(NOVEDADES, encoding="utf-8"))
+            quedan = {k: v for k, v in pendientes.items() if k.startswith("_") or k not in publicadas}
+            if quedan != pendientes:
+                with open(NOVEDADES, "w", encoding="utf-8") as f:
+                    json.dump(quedan, f, ensure_ascii=False, indent=1)
+                    f.write("\n")
+        except (OSError, ValueError, AttributeError):
+            pass
     print(f"{len(lista)} componentes publicados en {carpeta}. Cambian: {sum(1 for x in cambios if x[6])}.")
     if "github" in args:
         subprocess.run(["gh", "release", "view", C.TAG_GITHUB, "--repo", A.REPOSITORIO_GITHUB], check=False, capture_output=True)

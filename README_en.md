@@ -101,7 +101,7 @@ Everything that happens has its own sound, placed around you: what sounds to the
 - Stereo headphones.
 - A screen reader running, such as NVDA or JAWS. If there is none, the game speaks with the Windows voice.
 
-Download the latest version, unzip the folder wherever you like and run `PuertoBravo.exe`. It installs nothing: it is portable. Inside the game, `F1` tells you the keys at any time, and the main menu opens the full manual, which is in `data\docs\manual_en.html` (and in Spanish, `manual_es.html`) and can be navigated by headings. The game uses the language of Windows, Spanish, English, Vietnamese, Brazilian Portuguese or Russian, and you can choose it in Options, Language. The release notes of each version are written in Spanish and in English: with the game in Spanish you read them in Spanish, and with any other language, in English.
+Download the latest version, unzip the folder wherever you like and run `PuertoBravo.exe`. It installs nothing: it is portable. Inside the game, `F1` tells you the keys at any time, and the main menu opens the full manual, which is in `data\docs\manual_en.html` (and in Spanish, `manual_es.html`) and can be navigated by headings. The game uses the language of Windows, Spanish, English, Vietnamese, Brazilian Portuguese, Russian or Polish, and you can choose it in Options, Language. The release notes of each version are written in Spanish and in English: with the game in Spanish you read them in Spanish, and with any other language, in English.
 
 If something goes wrong, the game keeps a log of each session in `data\logs`, with no personal data: zip the session's folder and attach it to an [issue](https://github.com/hxebolax/PuertoBravo/issues), or send it on Mastodon to [@HXeBoLaX](https://comunidad.nvda.es/@HXeBoLaX). The manual explains how.
 
@@ -493,14 +493,16 @@ Thanks to everyone who has helped make Puerto Bravo better through GitHub. Whene
 
 ### Code, translations and mods
 
-- [patricus3](https://github.com/patricus3): the careless style of the GPS autopilot and the El Diablo mod, a hitman agency with its own missions and contracts. Their reports and suggestions also brought the English release notes and the hurried driving styles, building on any Windows, fixes for failing tests, each game saving to its own slot, the scrapyard paying for your vehicles' upgrades, the places list sorted from nearest to farthest, the fix to the build check, the lab without its minigame, the game saying why the wanted level goes up and the autopilot in a big hurry going at full speed. They also created the community's English Telegram group and run the Patricus productions player server.
+- [patricus3](https://github.com/patricus3): the careless style of the GPS autopilot and the El Diablo mod, a hitman agency with its own missions and contracts. Their reports and suggestions also brought the English release notes and the hurried driving styles, building on any Windows, fixes for failing tests, each game saving to its own slot, the scrapyard paying for your vehicles' upgrades, the places list sorted from nearest to farthest, the fix to the build check, the lab without its minigame, the game saying why the wanted level goes up, the autopilot in a big hurry going at full speed missions that can require job board contracts completed your explosives not hurting whoever rides with you in the car and gym fights taking place in their own arena. They also created the community's English Telegram group and run the Patricus productions player server.
 - [Daoductrung](https://github.com/Daoductrung): the Vietnamese translation of the game, all of its documentation and the Marisma Negra mod, and the fix so that the mod card and the workshop upgrades are in the game's language.
 - [leoguimaoficial](https://github.com/leoguimaoficial): the complete Brazilian Portuguese translation and its corrections.
-- [dimasya34](https://github.com/dimasya34): the Russian translation of the game, its README and its corrections, and the fix for the update installer, which could not run with the game in Russian.
+- [dimasya34](https://github.com/dimasya34): the Russian translation of the game, its README and its corrections, the fix for the update installer, which could not run with the game in Russian, and the controller names in Russian.
+- [MichalBrajer123](https://github.com/MichalBrajer123): the Polish translation of the game, its guides and the Marisma Negra mod, with the scene voices in Polish, and the suggestions to start and switch off the vehicle's engine and to get in with it off; nights with a partner with fantasies, moods and tastes, driving the train and the tram, working as a shop assistant and running your own places, smarter police chases with their radio, more free-time activities, more for vehicles (nitro, tuning, jumps, parachute and challenges) and criminal businesses with their stock market; and the report that the GPS pilot drove off on its own to a new destination.
+- [Inanis7787](https://github.com/Inanis7787): the private scenes with direct language of the adult content, the stories of each person in your social life, interactive dates, phone invitations and calls, and swapping numbers with people in the street.
 
 ### Bug reports and suggestions
 
-- [lishi-lg](https://github.com/lishi-lg): the first bug ever reported, with its error log, and the suggestions to lower your street reputation with the neighbourhood kids and to do more with your companion: buying them a drink, giving them a lottery ticket, getting home together and using the phone without leaving the house.
+- [lishi-lg](https://github.com/lishi-lg): the first bug ever reported, with its error log, and the suggestions to lower your street reputation with the neighbourhood kids and to do more with your companion: buying them a drink, giving them a lottery ticket, getting home together and using the phone without leaving the house; and the ones to take you to the nearest police station, to tell river and sea fishing apart, to choose street events and create them in mods, and a few days of grudge from your ex; the report that whoever lives with you was at home and at work at the same time, the suggestion to check a place's opening hours from the list of places, and an audio beginner's tutorial for the Player community.
 - [zeoltan](https://github.com/zeoltan): two unexpected crashes, the missing four-by-four and a sound pack proposal.
 - [aaronalostiza](https://github.com/aaronalostiza): the game closing when joining a server, and another error.
 - [jgudino013-ship-it](https://github.com/jgudino013-ship-it): gangs not attacking in waves when you are only defending yourself.
@@ -509,6 +511,9 @@ Thanks to everyone who has helped make Puerto Bravo better through GitHub. Whene
 - [retrochiptuner](https://github.com/retrochiptuner): the powder magazine key mission, which still showed as available.
 - [UnDuende](https://github.com/UnDuende): the community's Spanish Telegram group.
 - [ebram212131](https://github.com/ebram212131): the request for the game to run on Linux and Mac as well.
+- [matheus-raeski](https://github.com/matheus-raeski): the RP Brasil player server, a roleplay server in Portuguese.
+- [SeanTerry01](https://github.com/SeanTerry01): the report that the Marisma Negra card was in Spanish with the game in English, the suggestion to translate the game's name and the one to know what each version of a component brings.
+- [Selak998](https://github.com/Selak998): the suggestion of vehicle specifications, to compare them before buying.
 
 ---
 

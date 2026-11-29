@@ -23,10 +23,11 @@ _AJUSTES = {
     "helicoptero_nivel": 5, "helicoptero_llega": 20, "helicoptero_salud": 260, "helicoptero_altura": 40, "helicoptero_radio": 45,
     "helicoptero_pierde": 8, "helicoptero_busca": 35, "helicoptero_reconoce": 4, "helicoptero_vuelve": 90,
     "helicoptero_dano_minimo": 40, "helicoptero_multa": 2000,
+    "disparos_cada": 5, "disparos_nivel_max": 2,
 }
 # Los que pueden valer cero: una probabilidad a cero apaga esa parte, y cero patrullas es ninguna.
 _CERO = ("grito_prob", "parejas", "municion_prob", "arma_prob", "patrullas", "patrullas_noche", "auxilio_prob", "ambulancia_prob",
-         "rendicion_dinero", "helicoptero_multa", "helicoptero_dano_minimo")
+         "rendicion_dinero", "helicoptero_multa", "helicoptero_dano_minimo", "disparos_cada")
 _LISTAS = {
     "frases_huye": [tr("{quien} sale corriendo."), tr("{quien} grita y echa a correr."), tr("{quien} huye calle abajo."), tr("{quien} se asusta y corre.")],
     "frases_huyen": [tr("{n} personas salen corriendo."), tr("La gente huye: {n} personas echan a correr."), tr("{n} personas gritan y se dispersan.")],
@@ -112,6 +113,7 @@ class Calle:
         self.heli = None
         self.t_heli = None
         self._reacciones = []
+        self.pol_limpiar()               # ni controles, ni pinchos, ni el perro policía (persecucion.py)
 
     def actualizar_calle(self, dt):
         self._decir_reacciones()
@@ -485,7 +487,7 @@ class Calle:
         elif n:
             m = j.armas[a["id"]]
             m["reserva"] += n
-            self.decir(tr('Recoges {n} {v} de {nombre}. Llevas {v2}.').format(n=(n), v=(tr('bala') if n == 1 else tr('balas')), nombre=(a['nombre']), v2=(m['cargador'] + m['reserva'])))
+            self.decir(tr('Recoges {n} {v} de {nombre}. Llevas {v2}.').format(n=(n), v=(_naboje_pl(n) if _pl() else (tr('bala') if n == 1 else tr('balas'))), nombre=(a['nombre']), v2=(m['cargador'] + m['reserva'])))
         else:
             self.decir(tr('{nombre}: ya llevas una igual.').format(nombre=(a['nombre'])))
 
@@ -726,6 +728,8 @@ class Calle:
         h = self.heli
         if h and h["estado"] == "vigila" and l.tipo not in LISTAS["helicoptero_sin_techo"]:
             self._heli_pierde(tr("Al entrar bajo techo, el helicóptero te pierde de vista."))
+        if l.tipo not in LISTAS["helicoptero_sin_techo"]:
+            self.pol_bajo_techo()                                # y el perro policía se queda en la puerta (persecucion.py)
 
     def _heli_voz(self, texto):
         h = self.heli
@@ -748,6 +752,7 @@ class Calle:
         self.heli = {"estado": "llega", "veh": v, "ang": ang, "sentido": random.choice([-1, 1]), "t_oculto": 0.0, "t_visto": 0.0, "t_busca": 0.0,
                      "t_megafono": 0.0, "centro": (x, y), "vistos": set(), "pista": False}
         self.son("notificacion", cat="interfaz")
+        self.pol_radio("radio_helicoptero", prioridad=True, calle=self._pol_calle_de(x, y))
         self.decir(tr('Se oye un helicóptero: la policía te busca también desde el aire. {situar}. Mientras te tenga localizado no podrás despistar a nadie: pégate a una fachada, entra en un edificio o cambia de vehículo sin que te vea.').format(situar=(self.situar(v.x, v.y, tr('Viene')))))
 
     def _heli_fuera(self, texto=None, volver=None):
@@ -905,3 +910,20 @@ class Calle:
         for p in self.personas:
             if p.tipo == "civil" and not p.muerto and p.dist(x, y) < 50:
                 self.asustar(p, 14)
+
+
+def _pl():
+    """Łatka działa tylko przy języku polskim: po hiszpańsku i angielsku gra zostaje jak u autora."""
+    try:
+        from .i18n import actual
+        return actual() == "pl"
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _naboje_pl(n):
+    if n == 1:
+        return "nabój"
+    if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+        return "naboje"
+    return "nabojów"

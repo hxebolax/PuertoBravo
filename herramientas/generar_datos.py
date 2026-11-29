@@ -235,6 +235,15 @@ def html_teclas(nivel=3):
     if recorrido:
         partes.append(f"<{h}>" + tr("Recorriendo una casa, un local o una tienda por dentro") + f"</{h}>")
         partes.append(_lista(recorrido))
+    cabina = getattr(ayuda, "TECLAS_CABINA", None)
+    if cabina:
+        partes.append(f"<{h}>" + tr("En la cabina de un tren o de un tranvía") + f"</{h}>")
+        partes.append(_lista(cabina))
+    ocio = getattr(ayuda, "TECLAS_OCIO", None)
+    if ocio:
+        for clave, lista in ocio.items():
+            partes.append(f"<{h}>" + tr("Tiempo libre: {v}").format(v=ayuda.TITULOS_OCIO.get(clave, clave).lower() if clave != "comunes" else tr("en todos los juegos")) + f"</{h}>")
+            partes.append(_lista(lista))
     extra = getattr(ayuda, "TECLAS_ADULTOS", None)
     if extra:
         partes.append(f"<{h}>" + tr("Con el contenido para adultos activado") + f"</{h}>")
@@ -332,7 +341,7 @@ def cifras():
     from juego import mundo
     from juego.extras2 import LOGROS
     d = mundo.cargar_datos(con_mods=False, traducir=False)
-    mapas = mundo.crear_mapas(d)
+    mapas = {k: m for k, m in mundo.crear_mapas(d).items() if m.tipo != "recinto"}       # el pabellón de los combates no es una localidad
     lugares = sum(len(getattr(m, "lugares_todos", m.lugares)) for m in mapas.values())
     armas = d["armas"]
     armas = armas if isinstance(armas, list) else list(armas.values())

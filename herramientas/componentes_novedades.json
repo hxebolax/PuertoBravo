@@ -1,0 +1,3 @@
+{
+ "_leeme": "Lo que trae la próxima versión de cada componente, por su identificador (publicar_componentes.py lista los que hay), en español y, si se quiere, en cada idioma. Al publicar de verdad, lo de cada componente que cambia pasa a su historial y se quita de aquí. Lo que no está aquí sale de pack.json, del componente.json o de Datos del mod; y si no, una frase según su tipo."
+}
