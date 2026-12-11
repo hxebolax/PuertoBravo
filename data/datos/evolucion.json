@@ -1422,6 +1422,63 @@
       ]
     }
   ],
+  "llamar_encargado": [
+    {
+      "id": "general",
+      "madrugada_desde": 0,
+      "madrugada_hasta": 7,
+      "llamadas_dia": 3,
+      "llamadas_tope": 6,
+      "queja_lealtad": 2,
+      "queja_rencor": 3,
+      "cuarto_pct": 25,
+      "mitad_pct": 50,
+      "frases_contesta": [
+        "«{local}, dígame.» Es {n}, tu encargado.",
+        "«¿Sí? Aquí {n}, en {local}. ¿Qué necesitas?»"
+      ],
+      "frases_contesta_banda": [
+        "«¡Jefe! Aquí {n}, en {local}. Tú dirás.»",
+        "«Dime, jefe», contesta {n} desde {local}."
+      ],
+      "frases_contesta_dueno": [
+        "«{local}, dígame», contesta {n}, sin muchas ganas: todavía no te lo perdona del todo."
+      ],
+      "frases_madrugada": [
+        "«¿Sabes la hora que es? Estaba dormid{o}», protesta {n}. «Bueno, dime.»",
+        "«Son las tantas, jefe. Esto podía esperar a mañana», se queja {n}."
+      ],
+      "frases_pesado": [
+        "«¿Otra vez tú? Así no hay quien atienda a la clientela», se queja {n}.",
+        "«Jefe, que me llamas cada rato y tengo la tienda llena», protesta {n}."
+      ],
+      "frases_no_contesta": [
+        "Suena y suena, pero {n} no coge el teléfono: hoy ya le has llamado demasiadas veces.",
+        "Salta el buzón de voz de {n}. Por hoy, ya no te lo coge."
+      ],
+      "frases_hecho": [
+        "«Hecho.»",
+        "«Entendido, me pongo con ello.»",
+        "«Como digas.»"
+      ],
+      "frases_cerrar": [
+        "«Bajo la persiana y hasta mañana.» {local} cierra por hoy."
+      ],
+      "frases_abrir": [
+        "«Subo la persiana otra vez.» {local} vuelve a abrir hoy."
+      ],
+      "frases_lleno": [
+        "«Las estanterías de {seccion} están llenas, o lo que falta ya viene de camino. No cabe más.»"
+      ],
+      "frases_en_persona": [
+        "«Eso tendrás que venir a verlo en persona.»"
+      ],
+      "frases_como_va": [
+        "«Te cuento cómo va», dice {n}.",
+        "«Pues mira», empieza {n}."
+      ]
+    }
+  ],
   "negocios_mas": [
     {
       "id": "general",
