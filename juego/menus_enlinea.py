@@ -1,6 +1,6 @@
 """Menús para jugar en un servidor: la lista de servidores, y dentro de la partida, todo lo que se hace con los demás."""
 from .i18n import tr, tr_servidor
-from . import ajustes_servidor, enlinea, i18n, menus_contenido, red
+from . import ajustes_servidor, enlinea, i18n, menus_clasificaciones, menus_contenido, red
 from . import mundo as M
 from .menus import EntradaTexto, Menu, Opcion
 from .menus_online import deletrear
@@ -865,6 +865,8 @@ def menu(p):
         out += [Opcion(tr("Actividades en común: carrera y reparto en equipo"), lambda: actividades(p),
                        ayuda=tr("Proponer a los demás jugadores una carrera con apuesta o un reparto en equipo, o apuntarte a la que hayan propuesto.")),
                 Opcion(tr("Guardar ahora"), guardar, ayuda=tr("El personaje se guarda solo cada minuto y al salir. Esto lo guarda ya.")),
+                Opcion(tr("Clasificaciones de este servidor"), lambda: menus_clasificaciones.en_partida(p),
+                       ayuda=tr("Las tablas del servidor, tu sitio en ellas (con tu nombre, como anónimo o sin aparecer) y borrar tu historial.")),
                 Opcion(tr("Datos y reglas de este servidor"), info,
                        ayuda=tr("Lo que ha decidido quien lleva el servidor: combate, zonas seguras, precios de las bandas, tope de ganancias y más.")),
                 *([Opcion(tr("Ajustes del servidor"), lambda: ajustes_servidor.abrir(p),

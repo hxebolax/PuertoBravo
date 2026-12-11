@@ -285,6 +285,8 @@ POR_DEFECTO = {
     "fondear": True,               # el ancla y la marea (vehiculos_mas.py)
     "palmares_valor": True,        # las carreras que ha ganado un vehículo suben lo que paga el desguace (palmares.py, issue 158)
     "palmares_policia": True,      # los piques ganados hacen más reconocible un coche robado (palmares.py)
+    "clasificaciones": True,       # la clasificación local y el Salón de la Fama sin conexión (clasificaciones.py, issue 165)
+    "clasif_permiso": "preguntar", # cómo apareces en las clasificaciones de un servidor nuevo: preguntar | nombre | anonimo | no
     "rehenes": True,               # rehenes y escudo humano (combate_mas.py, issue 143)
     "remates": True,               # remates contra lo que hay alrededor (combate_mas.py)
     "aturdidoras": True,           # la pistola aturdidora en la armería (defensa.py, issue 143)
@@ -617,6 +619,7 @@ OPCIONES = {
     "respiracion_volumen": ["normal", "baja", "alta", "apagada"],
     "respiracion_frecuencia": ["normal", "lenta", "rapida"],
     "caidas_moto": ["normal", "leve", "realista", "sin"],
+    "clasif_permiso": ["preguntar", "nombre", "anonimo", "no"],
     "opciones_partida": ["avisar", "recuperar", "no"],
     "aliados_policia": ["defensa", "nunca", "siempre"],
     "policia_tope": ["expulsion", "suspension", "curso"],

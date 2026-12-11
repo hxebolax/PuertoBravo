@@ -6,7 +6,7 @@ from . import esquiva, muelle_gente, packs, contratos
 from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquileres, carnes, clientela, deportes, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas, adultos_ciudad, cruces, fiestas_mas, metas, oficios_jugados, salud, movil_vivo, negocios_mas, noqueo, tragaperras, calle_ausencia      # las opciones de la 1.8.6
 from . import carretera, parque_rampas, piloto_vehiculos, palmares      # carreteras, tráileres, piloto en todo, parque de rampas (issue 156) y palmarés (issue 158)
 from . import accesibilidad, alcaldia, apagones, arsenal_banda, ascensos, asistente, avisos_juego, banco_intereses, banda_heridos, bano, cafeina, caos, constructor, defensa, desarme, desgaste, epocas, gestor_mods, golpes_oficios, habilidades_mas, inquilinos_trato, joyas_puestas, mascotas_mas, menus_actualizar, menus_charla, menus_registro, menus_trucos, mercado_vivo, mision_al_entrar, mundo_abierto, musica, negocios_vida, ninera, nochevieja, novatos, pareja_se_entera, policia_golpes, portatil, ropa_hijos, sedes_banda, seguridad_privada, suplantacion, taller_modelos, venta_casa, ventanillas, votar, vozgen      # las opciones de la 1.8.5
-from . import agente_servicio, menus_contenido, reserva_policia
+from . import agente_servicio, clasificaciones, menus_contenido, reserva_policia
 from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, el tiempo real y las sustancias que quitan la voluntad
 from .config import OPCIONES
 from .menus import Menu, Opcion
@@ -1862,7 +1862,8 @@ def opciones(app, abrir=True, construir=False):
                        "lo básico, en cualquier servidor juegas como siempre; con a tu medida, eliges cada cosa en la opción de debajo. Sin conexión no cambia nada.")),
             Opcion(tr("Lo que juegas en línea, a tu medida"), lambda: menus_contenido.menu(app),
                    ayuda=tr("Un sí o no para cada cosa de lo que hay sin conexión que se puede jugar en un servidor. Solo cuenta con la opción de arriba en a tu medida.")),
-        ], tr("Qué hace el juego cuando el servidor en el que juegas se reinicia o se corta la conexión, lo que se oye de la calle entre jugadores y lo que juegas en un servidor de lo que hay sin conexión.")),
+            *clasificaciones.opciones(si_no, lista_p),      # la clasificación local, el Salón de la Fama y cómo apareces en las de un servidor (issue 165)
+        ], tr("Qué hace el juego cuando el servidor en el que juegas se reinicia o se corta la conexión, lo que se oye de la calle entre jugadores, lo que juegas en un servidor de lo que hay sin conexión y las clasificaciones.")),
         Opcion(tr("Actualizaciones"), lambda: menus_actualizar.opciones(app),
                ayuda=tr("Buscar una versión nueva del juego e instalarla, y elegir de dónde se actualiza: el servidor del juego, GitHub, los dos o una dirección tuya.")),
         Opcion(tr("Registro para informar de fallos"), lambda: menus_registro.opciones(app),
