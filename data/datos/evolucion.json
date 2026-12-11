@@ -309,7 +309,10 @@
       "prestigio": 75,
       "prestigio_pct": 50,
       "antes": 0.5,
-      "antes_prestigio": 1
+      "antes_prestigio": 1,
+      "frases_cobrados": [
+        "El banco te ha dado {euros} de intereses."
+      ]
     }
   ],
   "avisos_juego": [

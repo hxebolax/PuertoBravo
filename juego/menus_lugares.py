@@ -3,7 +3,7 @@ from .i18n import tr
 import math
 import random
 
-from . import contratos, epocas, ficha_vehiculo, mundo as M, cruces, carretera, carretera_viaje
+from . import banco_intereses, contratos, epocas, ficha_vehiculo, mundo as M, cruces, carretera, carretera_viaje
 from .extras import agua_de
 from .menus import Menu, Opcion, pedir_numero
 
@@ -657,6 +657,8 @@ def banco(p, l):
     AY_INGRESAR = tr("Pasas esa cantidad del efectivo a tu cuenta, si la llevas encima. Con dinero negro, el banco solo admite cada día hasta cierta cantidad sin preguntar.")
     AY_RETIRAR = tr("Sacas esa cantidad de tu cuenta, si la tienes, y la llevas encima, donde no está a salvo si te detienen o acabas en el hospital.")
     ops = [Opcion(lambda: tr('Saldo de tu cuenta: {banco} euros').format(banco=(j.banco)), ayuda=tr("El dinero del banco no se pierde si te detienen o acabas en el hospital, y da un pequeño interés cada día.")),
+           Opcion(lambda: banco_intereses.ultimo_txt(p), ayuda=tr("Lo que te dio el banco la última medianoche por el dinero de tu cuenta. Cuánto da se elige en Opciones, "
+                                                                  "Vida, reputación y consecuencias, en Intereses del banco; y si se dice cada noche, en Decir los intereses del banco.")),
            Opcion(tr("Ingresar todo el efectivo"), mover(None, True), ayuda=tr("Con dinero negro, el banco solo admite cada día hasta cierta cantidad sin preguntar: por encima, pide explicaciones, "
                                                                           "no te lo admite y avisa a Hacienda. Ingresar poco a poco, día a día, es una manera de blanquear.")),
            Opcion(tr("Ingresar 100 euros"), mover(100, True), ayuda=AY_INGRESAR), Opcion(tr("Ingresar 500 euros"), mover(500, True), ayuda=AY_INGRESAR),
@@ -675,7 +677,7 @@ def banco(p, l):
         ops.append(Opcion(TEXTO_GOLPE, preparar_golpe, ayuda=AYUDA_GOLPE))
     if not p.en_servidor:
         from . import menus_honrado as mh
-        ops.insert(12, Opcion(lambda: tr("Créditos, hipotecas y obligaciones. ") + mh.banco_txt(p), lambda: mh.menu_banco(p, l),
+        ops.insert(13, Opcion(lambda: tr("Créditos, hipotecas y obligaciones. ") + mh.banco_txt(p), lambda: mh.menu_banco(p, l),
                              ayuda=tr("Pedir un crédito personal, ver tus cuotas y liquidarlas, y consultar lo que te van a cobrar de facturas e impuestos. "
                                    "Lo que te prestan depende de tu prestigio, de tus ingresos estables y de tus antecedentes.")))
     _menu(p, l, ops)

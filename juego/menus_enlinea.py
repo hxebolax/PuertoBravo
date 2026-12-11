@@ -1,6 +1,6 @@
 """Menús para jugar en un servidor: la lista de servidores, y dentro de la partida, todo lo que se hace con los demás."""
 from .i18n import tr, tr_servidor
-from . import enlinea, i18n, menus_contenido, red
+from . import ajustes_servidor, enlinea, i18n, menus_contenido, red
 from . import mundo as M
 from .menus import EntradaTexto, Menu, Opcion
 from .menus_online import deletrear
@@ -867,6 +867,10 @@ def menu(p):
                 Opcion(tr("Guardar ahora"), guardar, ayuda=tr("El personaje se guarda solo cada minuto y al salir. Esto lo guarda ya.")),
                 Opcion(tr("Datos y reglas de este servidor"), info,
                        ayuda=tr("Lo que ha decidido quien lleva el servidor: combate, zonas seguras, precios de las bandas, tope de ganancias y más.")),
+                *([Opcion(tr("Ajustes del servidor"), lambda: ajustes_servidor.abrir(p),
+                          ayuda=tr("Solo para quien administra: las opciones del servidor por secciones, con su valor y su ayuda. Cámbialas, aplícalas "
+                                   "al momento o guárdalas en su archivo, sin tocarlo a mano. También con barra ajustes en el chat."))]
+                  if ajustes_servidor.disponible(p) else []),
                 Opcion(tr("Salir del servidor"), salir, ayuda=tr("Te pregunta antes. Tu personaje se guarda y vuelves al menú principal."))]
         return out
     app.abrir(Menu(app, tr("En línea"), ops, intro=tr("F1 explica cada opción")))

@@ -11,6 +11,7 @@ Solo usa la biblioteca de serie: el servidor tiene que poder funcionar con Pytho
 """
 import html
 import os
+import shutil
 import textwrap
 
 from . import idioma
@@ -674,15 +675,69 @@ def texto_conf(cfg=None):
 
 
 def guardar(ruta, cfg):
-    """Escribe servidor.conf, comentado, sin dejarlo a medias si algo falla. Devuelve los problemas que tenía lo pedido."""
+    """Escribe servidor.conf, comentado, sin dejarlo a medias si algo falla: primero en un archivo aparte, que se pasa a
+    disco, y luego lo cambia por el de antes de una vez. El de antes queda en servidor.conf.bak. Devuelve los problemas
+    que tenía lo pedido."""
     limpio, problemas = validar(cfg)
     carpeta = os.path.dirname(os.path.abspath(ruta))
     os.makedirs(carpeta, exist_ok=True)
     temporal = ruta + ".nuevo"
     with open(temporal, "w", encoding="utf-8", newline="\n") as f:
         f.write(texto_conf(limpio))
+        f.flush()
+        os.fsync(f.fileno())
+    if os.path.exists(ruta):
+        shutil.copy2(ruta, ruta + ".bak")
     os.replace(temporal, ruta)
     return problemas
+
+
+# Las opciones con las que quien administra puede quedarse fuera, o dejar fuera a otros: el panel del juego pide
+# confirmación antes de cambiarlas. Lo secreto (la contraseña) también lo es, y nunca se enseña.
+DELICADAS = frozenset(("puerto", "interfaz", "cifrado", "certificado", "llave", "entrada", "clave", "admins", "primer_admin", "vetados", "datos",
+                       "conexiones_por_ip", "version_minima", "versiones", "mundo_distinto"))
+OCULTO = "********"
+
+
+def delicada(clave):
+    o = POR_CLAVE.get(clave)
+    return o is not None and (o.clave in DELICADAS or o.tipo == SECRETO)
+
+
+def mostrar(clave, valor):
+    """Un valor para enseñarlo o apuntarlo: lo secreto, oculto; lo vacío, dicho."""
+    o = POR_CLAVE.get(clave)
+    if o is not None and o.tipo == SECRETO:
+        return OCULTO if valor not in ("", None) else tr("vacía")
+    return str(valor) if valor not in ("", None) else tr("vacío")
+
+
+def describir(cfg, pendientes=None):
+    """Todas las opciones, por secciones, para el panel del juego. Los textos van en español (el de origen), para que el
+    juego de cada jugador los diga en su idioma; los valores secretos no van: solo si hay uno puesto."""
+    pendientes = pendientes or {}
+    out = []
+    for ident, titulo, que in SECCIONES:
+        ops = []
+        for o in de_seccion(ident):
+            valor = cfg.get(o.clave, o.defecto)
+            d = {"clave": o.clave, "etiqueta": idioma.origen(o.etiqueta), "ayuda": idioma.origen(o.ayuda), "tipo": o.tipo,
+                 "reinicio": bool(o.reinicio), "delicada": delicada(o.clave), "largo": o.largo, "defecto": "" if o.tipo == SECRETO else o.defecto}
+            if o.tipo == ENTERO:
+                d.update(min=o.minimo, max=o.maximo)
+            if o.tipo == ELECCION:
+                d["valores"] = [[v, idioma.origen(t)] for v, t in o.valores]
+            if o.tipo == SECRETO:
+                d.update(valor="", puesto=bool(valor))
+                if o.clave in pendientes:
+                    d["pendiente_puesto"] = bool(pendientes[o.clave])
+            else:
+                d["valor"] = valor
+                if o.clave in pendientes:
+                    d["pendiente"] = pendientes[o.clave]
+            ops.append(d)
+        out.append({"id": ident, "titulo": idioma.origen(titulo), "que": idioma.origen(que), "opciones": ops})
+    return out
 
 
 def cambios(antes, despues):
