@@ -5,7 +5,9 @@ Con el modo apagado, los barrios se conquistan y se defienden desde el móvil, c
 - un barrio se conquista yendo allí: al plantar cara a los suyos empieza la guerra, que son varias oleadas que vienen
   a por ti; tu banda acude a ayudarte, y no hay que salir del barrio;
 - cuando una banda ataca un barrio tuyo, lo defiendes entrando en él: las oleadas empiezan al llegar.
-En un servidor en línea los barrios son de las bandas de los jugadores y este modo no hace nada.
+En un servidor en línea los barrios son de las bandas de los jugadores y este modo no hace nada; buscar pelea con una
+banda, sin barrio en juego, sí se juega si el servidor tiene las heridas encendidas y sabe arbitrarla: él la apunta, da
+por buena la victoria y paga el premio (contenido_arbitro.py).
 
 Los números y las frases salen de los datos (data/datos/vida.json, sección guerra_barrios).
 """
@@ -13,6 +15,7 @@ from .i18n import tr
 import random
 import zlib
 
+from . import contenido, contenido_arbitro
 from . import gente as G
 
 _AJUSTES = {"miembros_prob": 35, "bajas_para_empezar": 2, "ventana_bajas": 180, "oleadas": 3, "oleada_base": 3, "defensa_oleadas": 2,
@@ -171,8 +174,9 @@ class Guerra:
 
     def pelea_motivo(self):
         """Por qué no se puede buscar pelea ahora mismo, o cadena vacía si se puede."""
-        if getattr(self, "en_servidor", False):
-            return tr("En un servidor en línea no se puede: allí las peleas son con los demás jugadores y sus bandas.")
+        fuera = contenido.fuera(self, "guerra_calle", "guerra")
+        if fuera:
+            return fuera
         if self.mundo.tipo == "mar" or self.interior is not None:
             return tr("Aquí no pueden venir a buscarte: sal a la calle.")
         if self.guerra:
@@ -214,6 +218,7 @@ class Guerra:
             llegan, frase = sistemas.llamar(self)
             if llegan:
                 self.decir(frase)
+        contenido_arbitro.pelea_empieza(self)                    # en un servidor, que la apunte: el resultado lo da por bueno él
         return True
 
     # ------------------------------------------------------------------ oleadas
@@ -337,10 +342,12 @@ class Guerra:
                 self.cambiar_reputacion(1)
             self.decir(random.choice(LISTAS["frases_pelea_gana"]).format(banda=g["banda"], barrio=g["nombre"])
                        + tr(' No has ganado ningún barrio: {nombre} sigue como estaba. Con {banda}, {rep_banda_txt}.').format(nombre=(g['nombre']), banda=(g['banda']), rep_banda_txt=(self.rep_banda_txt(self.rep_banda(g['banda'])))))
+            self.cambiar_animo(3)
+            if contenido_arbitro.pelea_fin(self, g, "gana"):     # en un servidor, la fama y el premio llegan si la da por buena
+                return
             premio = int(aj("premio_pelea") * paga)
             if premio:
                 self.dar_dinero(premio, tr("Lo que se han dejado en la huida"))
-            self.cambiar_animo(3)
             return
         frase = random.choice(LISTAS["frases_gana"]).format(banda=g["banda"], barrio=g["nombre"])
         self.son("territorio", cat="interfaz")
@@ -374,6 +381,7 @@ class Guerra:
             return
         self.truco_guerra_se_va()                                # con el truco, la guerra queda pendiente para cuando vuelvas (trucos.py)
         self.guerra = None
+        contenido_arbitro.pelea_fin(self, g, "pierde")
         self.t_guerra_enfria = self.t + 40.0
         for e in g["vivos"]:
             if e in self.personas and not e.muerto:

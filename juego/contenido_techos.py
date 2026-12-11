@@ -4,12 +4,13 @@ lo que justifica cada jugador sin tener el juego.
 
 Va en el mundo que se manda al servidor (enlinea._mundo_servidor, clave «techos»), que no entra en la huella: un servidor
 anterior no lo mira, y uno de la 1.8.6 que no lo tiene usa sus cifras de serie (servidor/liquidacion.TECHOS_DE_SERIE).
-También van las máquinas de las tragaperras (para repetir cada tirada con la semilla del servidor), los días de las fiestas
-y las reglas del mundo que el servidor puede anunciar a todos a la vez.
+También van las máquinas de las tragaperras y los caballos (para repetir cada tirada y cada carrera con la semilla del
+servidor), los días de las fiestas, las reglas del mundo que el servidor puede anunciar a todos a la vez, dónde caen los
+golpes (heridas), el premio de las peleas con las bandas y los precios del botín de los bajos fondos.
 
 Se llama con los datos ya cargados y los módulos configurados (mundo.cargar_datos).
 """
-from . import ajustes, fiestas, ocio
+from . import ajustes, bajos_fondos, fiestas, guerra, heridas, ocio
 from . import tragaperras as T
 from .clima import dias_estacion
 
@@ -133,6 +134,15 @@ def _reglas(datos, fi):
     return out
 
 
+def _caballos(datos):
+    """Los caballos, para que el servidor rehaga quién corre cada carrera y la repita (azar_comun.caballos_campo)."""
+    todos = [x for x in datos.get("caballos") or [] if isinstance(x, dict) and x.get("id")]
+    juego = next((g for g in datos.get("juegos_ocio") or [] if isinstance(g, dict) and g.get("id") == "caballos"), {})
+    return {"caballos": [{"id": str(x["id"]), "velocidad": _n(x.get("velocidad"), 70), "regularidad": _n(x.get("regularidad"), 60)} for x in todos],
+            "n": max(2, min(len(todos), ocio.AJ.entero("caballos_corredores"))), "margen": ocio.AJ("caballos_margen"), "colocado": ocio.AJ("caballos_colocado"),
+            "apuestas": [int(_n(x)) for x in juego.get("apuestas") or [20]], "pasos": ocio.PASOS_CABALLOS}
+
+
 def para_servidor(datos):
     """Los techos de lo privado, para el mundo que se manda al servidor."""
     out = {"v": 1, "fuentes": _fuentes(datos), "delitos": dict(DELITOS), "objetos": {}}
@@ -146,6 +156,10 @@ def para_servidor(datos):
                          "bajos_fondos": {"botin": out["fuentes"]["bajos_fondos"], "delito": DELITOS["bajos_fondos"]},
                          "historia": {"botin": out["fuentes"]["historias"], "delito": 4.0},
                          "joyeria": {"botin": out["fuentes"]["joyeria"], "delito": DELITOS["joyeria"]}}
+    out["caballos"] = _caballos(datos)
+    out["heridas"] = {k: heridas.AJ(k) for k in ("zona_pct", "cabeza_pct", "brazo_pct", "pierna_pct")}
+    out["guerra"] = {"premio_pelea": int(guerra.aj("premio_pelea"))}
+    out["botines"] = {"bajos_fondos": bajos_fondos.botin_para_servidor()}
     try:
         out["fiestas"] = _fiestas(datos)
         out["reglas"] = _reglas(datos, out["fiestas"])

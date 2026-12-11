@@ -67,6 +67,15 @@ def opciones_info(p):
         out.append(Opcion(tr("Lo privado: hasta el {pct} por ciento de lo que dan los datos, y {e} por hora en total").format(pct=lim.get("techo_pct", 100), e=euros(int(lim.get("privado_euros_hora", 0)))),
                           ayuda=tr("Lo que ganas con lo que lleva tu juego se justifica al momento y se repasa cada hora del juego. Lo que pase de estos topes no "
                                    "se reconoce. Si tus cuentas no cuadran a menudo, el servidor puede retener lo que ganes hasta que quien lo lleva lo mire.")))
+    que = {"heridas": tr("dónde cae cada golpe entre jugadores"), "destrozos": tr("los destrozos de los coches de la calle"),
+           "guerra": tr("las peleas con las bandas de la calle"), "bajos_fondos": tr("el botín del sótano de los bajos fondos")}
+    arbitra = [que[x] for x in contenido.ARBITRA if contenido.arbitra(p, x)]
+    if arbitra:
+        out.append(Opcion(tr("Lo arbitra el servidor: {lista}").format(lista=", ".join(arbitra)),
+                          ayuda=tr("Esto no lo decide tu juego: lo decide el servidor, igual para todos, si tienes encendido lo que lo usa.")))
+    if contenido.repite(p, "caballos"):
+        out.append(Opcion(tr("Las carreras de caballos las sortea el servidor"),
+                          ayuda=tr("Los que corren salen de la semilla del servidor, y la carrera, de otra que da al apostar. Antes de pagarte, la repite.")))
     sis = p.sis.contenido
     if sis.retenido:
         out.append(Opcion(tr("Retenido: {e}").format(e=euros(sis.retenido)), ayuda=tr("Lo que el servidor te guarda hasta que quien lo lleva lo libere.")))

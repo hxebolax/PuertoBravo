@@ -40,6 +40,8 @@ SECCIONES = (
     ("contenido_mas", tr("Contenido en línea: más"), tr("Con el perfil a medida, el azar, la ciudad, las fiestas, las reglas del mundo, la banda, las épocas, "
                                                        "los vehículos a fondo y las heridas.")),
     ("liquidacion", tr("Liquidación y escenas privadas"), tr("Los topes del dinero de lo privado, la auditoría, las anomalías y las escenas privadas.")),
+    ("arbitro", tr("Contenido en línea: combate"), tr("Con las heridas encendidas en el contenido en línea, los destrozos de vehículos y las peleas con las "
+                                                     "bandas de la calle, que arbitra el servidor.")),
 )
 
 SI_NO = (("si", "sí"), ("no", "no"))
@@ -514,6 +516,29 @@ OPCIONES = (
        "búsqueda, y queda en la auditoría."), ENTERO, 30, 1, 1440),
     _o("instancia_grupo_max", "liquidacion", tr("Gente en una escena privada"),
        tr("Cuántos jugadores caben como mucho en una escena privada."), ENTERO, 4, 1, 16),
+    # ---------------------------------------------------------------- arbitro
+    _o("destrozos_en_linea", "arbitro", tr("Destrozos de vehículos"),
+       tr("Con si, quien tiene las heridas encendidas (en privado o en común) puede golpear y destrozar los coches del tráfico común, con "
+       "sus cristales, su alarma, su humo y sus consecuencias. El servidor valida cada golpe: tiene que estar cerca y no pasar del daño de "
+       "la opción siguiente. Con las heridas en común, además, la reacción de quien conduce sale del dado del servidor y quien está cerca "
+       "oye los golpes. Con no, destrozar vehículos solo se juega sin conexión. Lo nota quien juega con la versión 1.8.7 o posterior."), SINO, "si"),
+    _o("destrozos_dano_max", "arbitro", tr("Daño a vehículos cada diez segundos"),
+       tr("Lo más que puede quitar un jugador con las heridas encendidas a los vehículos de la calle en diez segundos, sumando todos sus "
+       "golpes y disparos. Lo que pase de ahí no cuenta."), ENTERO, 600, 50, 100000),
+    _o("guerras_en_linea", "arbitro", tr("Peleas con las bandas de la calle"),
+       tr("Con si, quien tiene las heridas encendidas puede buscar pelea con una banda de la calle (en el móvil, en Territorios): vienen a "
+       "por él en tandas, sin barrio en juego. La empieza su juego y el servidor la apunta, y es el servidor quien da por buena la victoria "
+       "y paga el premio de los datos. Con las heridas en común, quien está cerca la oye empezar y acabar. Con no, solo sin conexión. Lo "
+       "nota quien juega con la versión 1.8.7 o posterior."), SINO, "si"),
+    _o("guerra_calle_premio", "arbitro", tr("Premio de una pelea, como mucho"),
+       tr("Lo más que paga el servidor por ganar una pelea con una banda de la calle, en euros. El premio sale de los datos del juego "
+       "(de serie no hay premio); esto es su tope. Con 0, nunca se paga nada."), ENTERO, 2000, 0, 1000000),
+    _o("guerra_calle_espera", "arbitro", tr("Minutos entre peleas"),
+       tr("Cuántos minutos de reloj tiene que esperar un jugador para buscar otra pelea con una banda desde que empezó la anterior."),
+       ENTERO, 5, 0, 1440),
+    _o("guerra_calle_segundos", "arbitro", tr("Segundos por tanda, como poco"),
+       tr("Una pelea que se gana en menos de estos segundos por cada tanda de la banda no se da por buena: no se paga y se apunta en el "
+       "registro."), ENTERO, 8, 0, 600),
 )
 
 POR_CLAVE = {o.clave: o for o in OPCIONES}

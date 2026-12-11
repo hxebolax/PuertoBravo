@@ -298,7 +298,15 @@ _NUMEROS["bajos_fondos"] = {
     "infiltrado_pct": (tr("Probabilidad de que te cuelen un infiltrado cada día"), _PCT, 0, 100), "infiltrado_banda": (tr("Gente en la banda para que pase"), "", 1, 100),
     "infiltrado_dias": (tr("Días hasta la redada si no lo encuentras"), "", 1, 365), "pista_pct": (tr("Probabilidad de una pista cada día"), _PCT, 0, 100),
     "investigar_precio": (tr("Lo que cuesta que alguien investigue"), "", 0, 1000000), "redada_busqueda": (tr("Búsqueda tras la redada"), "", 0, 5),
-    "acierto_fama": (tr("Fama en la calle al dar con él"), "", 0, 10), "error_lealtad": (tr("Lealtad que pierde a quien señalas sin razón"), "", 0, 100)}
+    "acierto_fama": (tr("Fama en la calle al dar con él"), "", 0, 10), "error_lealtad": (tr("Lealtad que pierde a quien señalas sin razón"), "", 0, 100),
+    "sotano_horas": (tr("Sótano: horas del juego hasta poder volver a bajar"), "", 0, 720), "sotano_rondas": (tr("Sótano: cargas que caben en la furgoneta"), "", 1, 20),
+    "sotano_unidades": (tr("Sótano: unidades de cada carga, más o menos"), "", 1, 100), "sotano_prisa": (tr("Sótano: lo que cargas de más deprisa, en veces"), "", 1, 5),
+    "sotano_redada_pct": (tr("Sótano: probabilidad de una redada en cada carga con calma"), _PCT, 0, 100),
+    "sotano_redada_prisa_pct": (tr("Sótano: y en cada carga deprisa"), _PCT, 0, 100),
+    "sotano_parte_pct": (tr("Sótano: tu parte de lo que vale lo cargado, por ciento"), _PCT, 0, 100),
+    "sotano_busqueda": (tr("Sótano: búsqueda tras una redada"), "", 0, 5), "sotano_max": (tr("Sótano: unidades de cada mercancía, como mucho"), "", 1, 1000),
+    "precio_tabaco": (tr("Sótano: lo que vale un cartón de tabaco"), "", 0, 100000), "precio_telefonos": (tr("Sótano: lo que vale un teléfono"), "", 0, 100000),
+    "precio_relojes": (tr("Sótano: lo que vale un reloj"), "", 0, 100000), "precio_tarjetas": (tr("Sótano: lo que vale una tarjeta clonada"), "", 0, 100000)}
 _NUMEROS["heridas"] = {
     "zona_pct": (tr("Probabilidad de que se diga dónde te dan"), _PCT, 0, 100), "cabeza_pct": (tr("De ellas, en la cabeza"), _PCT, 0, 100),
     "brazo_pct": (tr("En un brazo"), _PCT, 0, 100), "pierna_pct": (tr("En una pierna"), _PCT, 0, 100), "cabeza_dano": (tr("Daño en la cabeza, en veces"), "", 1, 5),
@@ -448,6 +456,7 @@ _NUMEROS["mundo_abierto"] = {"fuera_dias_max": (tr("Días que cuentan mientras n
 _NUMEROS["novatos"] = {"fragmentos": (tr("Trozos de la ayuda que se le pasan a la IA"), "", 1, 30), "respuestas_sin_ia": (tr("Líneas que se dicen sin IA"), "", 1, 10),
                        "minimo": (tr("Palabras de la pregunta que tienen que salir, como poco"), "", 1, 10)}
 _LISTAS = {
+    "nombres_mercancia": tr("Cómo se dice cada mercancía del sótano, una por línea y en este orden: tabaco, teléfonos, relojes y tarjetas."),
     "repartidores": tr("Las empresas de reparto que traen el género a tus negocios, una por línea."),
     "ranuras": tr("Los sitios del cuerpo, uno por línea, como id=cómo se dice: mano_derecha=en la mano derecha."),
     "clases": tr("Dónde va cada clase de joya, una por línea, como clase=sitios: anillo=mano_derecha,mano_izquierda."),

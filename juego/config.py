@@ -215,6 +215,7 @@ POR_DEFECTO = {
     "recursos_juicio": True,       # recurrir la sentencia desde la cárcel (bajos_fondos.py)
     "sociedad_carcel": True,       # negocios del patio y motines (bajos_fondos.py)
     "infiltrados": True,           # infiltrados de la policía en tu banda (bajos_fondos.py)
+    "sotano_mercancia": True,      # mover mercancía en el sótano de los bajos fondos, una escena privada en un servidor (bajos_fondos.py)
     "heridas_zonas": True,         # dónde te dan: cabeza, pecho, brazo, pierna (heridas.py, issue 143)
     "hemorragia": "normal",        # hemorragias y shock: normal | suave | no (heridas.py)
     "silenciador_gasta": True,     # el silenciador se gasta (heridas.py)

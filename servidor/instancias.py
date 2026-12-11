@@ -6,7 +6,8 @@ El juego de cada uno pone la escena; el servidor le da un número, la vigila y d
   pone en ella tráfico, gente ni policía: los demás le ven entrar por una puerta y volver a salir;
 - un punto de control por minuto como mucho, con lo que lleva el botín;
 - al acabar, el servidor reconoce como mucho el techo de ese tipo de escena por cada uno, lo reparte a partes iguales por el
-  mismo camino que los encargos repetibles y aplica la búsqueda, con su tope;
+  mismo camino que los encargos repetibles y aplica la búsqueda, con su tope; si el tipo tiene precios en los datos (los
+  bajos fondos), el botín lo valora él con lo que dice el juego que se lleva (arbitro.cn_valorar), no con lo que declara;
 - si se cae el servidor o el juego, la escena se guarda y se puede recuperar al volver; si caduca, se reconoce el último
   punto, sin búsqueda, y queda en la auditoría. Si se va quien la empezó, se abandona sin botín.
 
@@ -136,6 +137,10 @@ class Instancias:
     def _ins_fin(self, ins, j, m):
         """Acaba la escena: el botín, con su techo, a partes iguales; y la búsqueda, con la suya."""
         valor = max(0, _entero(m.get("valor")))
+        valorado = self.cn_valorar(ins["tipo"], m.get("botin"))
+        if valorado is not None:
+            valor = min(valor, valorado)
+            self.cn_tel["botin_valorado"] += 1
         n = max(1, len(ins["miembros"]))
         reconoce = min(valor, ins["techo_botin"] * n)
         parte = reconoce // n

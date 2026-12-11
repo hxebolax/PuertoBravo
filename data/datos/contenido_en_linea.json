@@ -630,7 +630,9 @@
    "oleada": 5,
    "capacidad": "heridas",
    "contrato": "golpe",
-   "sistemas": []
+   "sistemas": [
+    "caos"
+   ]
   },
   {
    "id": "guerra_calle",
@@ -641,7 +643,9 @@
    "oleada": 5,
    "capacidad": "heridas",
    "contrato": "golpe",
-   "sistemas": []
+   "sistemas": [
+    "guerra"
+   ]
   },
   {
    "id": "epocas",
