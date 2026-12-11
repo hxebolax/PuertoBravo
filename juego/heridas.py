@@ -17,7 +17,9 @@
   Ducharte la limpia.
 
 Los números y las frases están en los datos (evolucion.json, ajuste_heridas) y en el editor. Cada parte con su opción
-(Opciones, Combate y Dificultad). Solo sin conexión. Subsistema p.sis.heridas; el estado en j.heridas.
+(Opciones, Combate y Dificultad). En un servidor, con su capacidad (contenido.py); con las heridas en común, también en
+los golpes de otros jugadores: dónde cae cada golpe lo decide el servidor, que ya ha decidido si llega (contenido_arbitro.py).
+Subsistema p.sis.heridas; el estado en j.heridas.
 """
 import random
 
@@ -84,13 +86,26 @@ class Heridas(Subsistema):
         p, st = self.p, self.st()
         if not origen or dano < 4:
             return 0.0
-        if getattr(p, "en_servidor", False) and (getattr(p, "sv", None) or {}).get("t_agresor") == p.t and not contenido.comun(p, "heridas"):
-            return 0.0                                           # el golpe de otro jugador: sus heridas, solo con las heridas en común
-        extra = 0.0
+        sv = getattr(p, "sv", None) or {}
+        if getattr(p, "en_servidor", False) and sv.get("t_agresor") == p.t:
+            if not contenido.comun(p, "heridas"):
+                return 0.0                                       # el golpe de otro jugador: sus heridas, solo con las heridas en común
+            golpe = sv.get("golpe") or {}
+            if "zona" in golpe:                                  # dónde cae lo ha decidido el servidor (servidor/arbitro.py)
+                return self._herida(dano, golpe.get("zona") if golpe.get("zona") in ZONAS else None, float(golpe.get("rs", 100) or 100), azar)
+        zona = None
         if self.si("heridas_zonas") and azar.random() * 100 < AJ("zona_pct"):
             r = azar.random() * 100
             zona = "cabeza" if r < AJ("cabeza_pct") else "brazo" if r < AJ("cabeza_pct") + AJ("brazo_pct") else \
                 "pierna" if r < AJ("cabeza_pct") + AJ("brazo_pct") + AJ("pierna_pct") else "pecho"
+        return self._herida(dano, zona, None, azar)
+
+    def _herida(self, dano, zona, tirada, azar):
+        """La herida de un golpe: zona (o None, si no cae en ninguna), y la tirada de la hemorragia, de 0 a 100 (o None: se
+        tira aquí). Cada parte, con su opción."""
+        p, st = self.p, self.st()
+        extra = 0.0
+        if self.si("heridas_zonas") and zona:
             if zona == "cabeza":
                 extra = dano * (AJ("cabeza_dano") - 1)
             if zona in ("brazo", "pierna"):
@@ -99,10 +114,16 @@ class Heridas(Subsistema):
         modo = _cfg(p, "hemorragia", "normal")
         if modo != "no" and contenido.permite(p, "heridas") and st.sangra <= 0:
             pct = AJ("sangra_suave_pct") if modo == "suave" else AJ("sangra_pct")
-            if azar.random() * 100 < pct:
+            if (azar.random() * 100 if tirada is None else tirada) < pct:
                 st.sangra = AJ("sangra_segundos")
                 p.decir(AJ.frase("frases_sangra", rng=azar))
         return extra
+
+    def dada(self, m):
+        """Le has dado a otro jugador y el servidor dice dónde (contenido_arbitro.py)."""
+        zona = m.get("zona")
+        if zona in ZONAS and self.si("heridas_zonas"):
+            self.p.decir(tr("Le das a {nombre} en {zona}.").format(nombre=str(m.get("nombre", ""))[:40] or tr("alguien"), zona=ZONAS[zona]), False)
 
     def _ahora(self):
         p = self.p

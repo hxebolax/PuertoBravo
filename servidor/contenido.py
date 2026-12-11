@@ -15,12 +15,14 @@ ya arbitrado, los robos en grupo en su instancia).
 - Las órdenes de consola contenido, liquidaciones, liberar, revertir e instancias; la telemetría, en la orden contenido,
   en estado y en el panel.
 
-La liquidación del dinero está en liquidacion.py; las instancias, en instancias.py. Solo la biblioteca de serie.
+La liquidación del dinero está en liquidacion.py; las instancias, en instancias.py; lo que arbitra del combate, el azar de
+los caballos y el botín que valora, en arbitro.py. Solo la biblioteca de serie.
 """
 import hashlib
 import json
 import time
 
+from .arbitro import Arbitro
 from .idioma import es, tr
 from .instancias import Instancias
 from .liquidacion import Liquidacion
@@ -48,7 +50,10 @@ ALIAS_PERFIL = {"core": "basico", "full": "rol_completo", "pve": "pve_realista",
 MAX_ESTADO = 64 * 1024            # lo más que ocupa el estado de lo privado dentro del personaje
 CLAVES_ESTADO = ("cn_esquema", "cn_seq", "cn_hora", "cn_pend", "cn_ins", "cn_activos")
 TELEMETRIA = ("liquidaciones", "duplicadas", "rechazadas", "recortado", "anomalias", "marcas", "retenido", "ingresos", "ingresos_no", "instancias",
-              "instancias_activas", "cortes_liquidando", "azar_ok", "azar_mal", "estado_malo", "consultas")
+              "instancias_activas", "cortes_liquidando", "azar_ok", "azar_mal", "estado_malo", "consultas", "golpes", "destrozos", "destrozos_mal",
+              "guerras", "guerras_mal", "botin_valorado")
+# Los juegos de azar cuyas jugadas repite el servidor antes de pagar (juego/contenido.REPITE).
+REPITE = ("tragaperras", "caballos")
 ORDENES_EN_CONTENIDO = {"content": "contenido", "settlements": "liquidaciones", "release": "liberar", "revert": "revertir", "instances": "instancias"}
 AYUDA_CONTENIDO = (
     ("contenido", tr("lo que se juega en línea: el perfil, cada capacidad y las cifras de la liquidación; contenido preajuste y el nombre lo cambia "
@@ -99,10 +104,13 @@ class CnJugador:
         self.azar = {}                         # las semillas de azar que se le han dado: sid -> {...}
         self.t_cn = 0.0
         self.fin = False                       # ha mandado ya la última liquidación al salir
+        self.repite = ()                       # los juegos de azar que su juego sabe jugar con la semilla del servidor
+        self.apuestas = {}                     # las últimas apuestas a los caballos: bid -> {...} (arbitro.py)
+        self.guerra = None                     # la pelea con una banda que lleva en marcha (arbitro.py)
 
 
-class Contenido(Liquidacion, Instancias):
-    """Mixin de Servidor, con la liquidación y las escenas privadas."""
+class Contenido(Liquidacion, Instancias, Arbitro):
+    """Mixin de Servidor, con la liquidación, las escenas privadas y lo que arbitra del combate y del azar."""
 
     def contenido_iniciar(self):
         self.cn_tel = {k: 0 for k in TELEMETRIA}
@@ -111,6 +119,7 @@ class Contenido(Liquidacion, Instancias):
         self._cn_mat = None
         self.liquidacion_iniciar()
         self.instancias_iniciar()
+        self.arbitro_iniciar()
 
     # ------------------------------------------------------------------ el perfil
     def cn_matriz(self):
@@ -135,7 +144,8 @@ class Contenido(Liquidacion, Instancias):
 
     def contenido_publico(self, j=None):
         return {"v": 1, "perfil": str(self.cfg.get("perfil_contenido", "basico")), "nivel": self.cn_nivel(), "sis": dict(self.cn_matriz()),
-                "limites": self.cn_limites(), "agregados": self.cn_agregados()}
+                "limites": self.cn_limites(), "agregados": self.cn_agregados(), "arbitra": self.cn_arbitra(),
+                "repite": [x for x in REPITE if x != "caballos" or self.cn_caballos() is not None]}
 
     def contenido_ok(self, j):
         """Lo que va en ok["servidor"]: solo a quien lo entiende."""
@@ -153,6 +163,7 @@ class Contenido(Liquidacion, Instancias):
             if str(c) in OLEADAS:
                 techo[str(c)] = modo_valido(v)
         j.cn = CnJugador(techo, caps)
+        j.cn.repite = tuple(str(x) for x in (cn.get("repite") or [])[:8] if str(x) in REPITE)
 
     def contenido_entra(self, j):
         """Ya dentro: lo que el servidor le guardaba (lo liberado, lo revertido) y la escena privada que se quedó a medias."""
@@ -318,7 +329,9 @@ class Contenido(Liquidacion, Instancias):
                          "instancias activas %d, cortes en plena liquidación %d, azar comprobado %d y rechazado %d. "
                          "Cada vuelta del servidor tarda %.3f milisegundos de media y %.3f como mucho.") % (
                         r["liquidaciones"], r["duplicadas"], r["rechazadas"], r["recortado"], r["anomalias"], r["marcas"], r["retenido"],
-                        r["instancias_activas"], r["cortes_liquidando"], r["azar_ok"], r["azar_mal"], r["tic_ms_media"], r["tic_ms_max"]))
+                        r["instancias_activas"], r["cortes_liquidando"], r["azar_ok"], r["azar_mal"], r["tic_ms_media"], r["tic_ms_max"])
+                    + " " + tr("Golpes con heridas arbitradas %d, destrozos validados %d y rechazados %d, peleas con bandas %d y no dadas por buenas %d, "
+                               "botines valorados %d.") % (r["golpes"], r["destrozos"], r["destrozos_mal"], r["guerras"], r["guerras_mal"], r["botin_valorado"]))
         if que == "liquidaciones":
             return self.liquidacion_texto(resto.strip())
         if que == "liberar":

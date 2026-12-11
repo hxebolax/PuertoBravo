@@ -293,8 +293,10 @@ class EstadoHeridas(Estado):
 
 
 class EstadoBajosFondos(Estado):
-    """j.bajos_fondos (bajos_fondos.py, 1.8.6, issue 143): la cara nueva, la oferta de cumplir condena por otro, el recurso y el infiltrado."""
+    """j.bajos_fondos (bajos_fondos.py, issue 143): la cara nueva, la oferta de cumplir condena por otro, el recurso, el infiltrado y
+    la última vez que moviste mercancía en el sótano."""
     CAMPOS = (("cara", "bf_cara", -999),             # el día de la última cara nueva
+              ("sotano", "bf_sotano", -99999),       # el minuto del juego (día por 1440 más la hora) en que bajaste al sótano
               ("oferta", "bf_oferta", {}),           # {"dias", "euros", "quien", "hasta"}: quien paga por que cumplas su condena
               ("recurso", "bf_recurso", {}),         # {"dia"}: cuándo llega la respuesta del recurso
               ("infiltrado", "bf_infiltrado", {}))   # {"id", "desde"}: quién de tu banda trabaja para la policía

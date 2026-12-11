@@ -77,7 +77,9 @@ class OficiosJugados(Subsistema):
 
     def opciones_movil(self, Opcion_):
         """«Trabajos turbios» en el móvil, con los que no tienen sitio fijo."""
-        return opciones_movil(self.p, Opcion_) if self.turbios_activos() else []
+        if not self.turbios_activos():
+            return contenido.opciones_fuera(self.p, "trabajos_turbios", Opcion_, tr("Trabajos turbios"))      # en un servidor que no los tiene, dice por qué
+        return opciones_movil(self.p, Opcion_)
 
     # ------------------------------------------------------------------ dónde y quién
     def turbios_activos(self):

@@ -2145,8 +2145,8 @@ class EnLinea:
         if self.en_servidor and arma_id:
             self.red.enviar({"t": "explosion", "x": round(x, 1), "y": round(y, 1), "arma": arma_id})
 
-    def _sv_agresor(self, ident, nombre):
-        self.sv["agresor"], self.sv["t_agresor"] = ident, self.t
+    def _sv_agresor(self, ident, nombre, golpe=None):            # golpe: el «herido» del servidor, con dónde cae si lo arbitra él (heridas.py)
+        self.sv["agresor"], self.sv["t_agresor"], self.sv["golpe"] = ident, self.t, golpe
         r = self.remotos.get(ident)
         if r is not None:
             if not r.hostil:
@@ -2154,7 +2154,7 @@ class EnLinea:
             r.hostil, r.t_hostil = True, self.t
 
     def _svm_herido(self, m):
-        self._sv_agresor(m.get("de"), str(m.get("nombre", "Alguien")))
+        self._sv_agresor(m.get("de"), str(m.get("nombre", "Alguien")), m)
         a = self.armas_d.get(m.get("arma"))
         ox, oy = float(m.get("x", self.j.x)), float(m.get("y", self.j.y))
         if a is not None:

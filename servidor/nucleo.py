@@ -2147,7 +2147,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
             n = max(0.0, min(500.0, finito(m.get("n", 0))))
         except (TypeError, ValueError):
             return
-        if v["por"] is None and v.get("dueno") not in (None, j.cuenta) and not self._puede_danar_aparcado(j, v):
+        if v["por"] is None and v.get("dueno") not in (None, j.cuenta) and (not self._puede_danar_aparcado(j, v) or not self.cn_destrozo(j, v, n, False)):
             return
         if v["por"] is not None and v["por"] != j.id:           # va alguien dentro: el daño se lo aplica su juego
             o = self.jugadores.get(v["por"])
@@ -2588,7 +2588,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
         if o.bot:
             return self.bot_golpeado(o, j)
         if o.dentro:
-            self._enviar(o, {"t": "herido", "de": j.id, "nombre": j.nombre, "arma": cual, "dano": dano, "x": round(j.x, 1), "y": round(j.y, 1)})
+            self._enviar(o, self.cn_golpe(j, o, {"t": "herido", "de": j.id, "nombre": j.nombre, "arma": cual, "dano": dano, "x": round(j.x, 1), "y": round(j.y, 1)}))
             self.seg_caida_propia(o, j)
         elif o.salud <= 0:                                     # se fue en pleno combate y ha caído igual
             self._caida(o, j, ausente=True)
@@ -2615,7 +2615,8 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
         self._enviar(j, {"t": "impacto", "a": o.id, "nombre": o.nombre, "dano": dano, "atropello": True})
         if o.bot:
             return self.bot_golpeado(o, j)
-        self._enviar(o, {"t": "herido", "de": j.id, "nombre": j.nombre, "arma": "atropello", "dano": dano, "x": round(j.x, 1), "y": round(j.y, 1), "clase": clase})
+        self._enviar(o, self.cn_golpe(j, o, {"t": "herido", "de": j.id, "nombre": j.nombre, "arma": "atropello", "dano": dano, "x": round(j.x, 1), "y": round(j.y, 1),
+                                             "clase": clase}))
         self.seg_caida_propia(o, j)
 
     def _m_atraco(self, j, m):
@@ -2685,7 +2686,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
             if o.bot:
                 self.bot_golpeado(o, j)
                 continue
-            self._enviar(o, {"t": "herido", "de": j.id, "nombre": j.nombre, "arma": m.get("arma"), "dano": dano, "x": round(x, 1), "y": round(y, 1)})
+            self._enviar(o, self.cn_golpe(j, o, {"t": "herido", "de": j.id, "nombre": j.nombre, "arma": m.get("arma"), "dano": dano, "x": round(x, 1), "y": round(y, 1)}))
             self.seg_caida_propia(o, j)
 
     def _m_caido(self, j, m):
