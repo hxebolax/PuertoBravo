@@ -248,6 +248,9 @@ SECCIONES_SUENOS_NOCHE = ("ajuste_suenos_noche", "suenos_noche", "ruidos_despert
 # Lo que se juega en línea de lo que hay sin conexión (contenido_en_linea.json, issues 154 y 155): los sistemas con su clase,
 # su oleada y su capacidad (contenido.py los lee para el móvil y la información del servidor), y lo que nunca se juega en línea
 SECCIONES_CONTENIDO_EN_LINEA = ("contenido_en_linea", "nunca_en_linea")
+# Las clasificaciones y el Salón de la Fama (clasificaciones.json, issue 165): las tablas con lo que mide cada una y su
+# desempate, los salones de las plazas y los números y frases (clasificaciones.py)
+SECCIONES_CLASIFICACIONES = ("tablas_clasificacion", "salones_fama", "ajuste_clasificaciones")
 # La mente y la vida que sigue (mente_vida.json, 1.8.3): las voces interiores y los pensamientos, el estrés y cómo afrontarlo,
 # el diario, los gustos y los cumpleaños, la ropa que se mancha y el olor, envejecer y el testamento, y los fans (mente.py y vida_sigue.py)
 SECCIONES_MENTE_VIDA = ("mente", "voces_interiores", "pensamientos", "estres", "afrontar_estres", "diario", "gustos", "temas_gustos",
@@ -736,6 +739,13 @@ def cargar_datos(con_mods=True, traducir=True):
         v = cel.get(clave, [])
         d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
     try:
+        cla = _leer_json(os.path.join(rutas.DATOS, "clasificaciones.json"))
+    except (OSError, ValueError):
+        cla = {}                                               # unos datos antiguos, sin el archivo: no hay tablas ni salones
+    for clave in SECCIONES_CLASIFICACIONES:
+        v = cla.get(clave, [])
+        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+    try:
         car = _leer_json(os.path.join(rutas.DATOS, "carreteras.json"))
     except (OSError, ValueError):
         car = {}                                               # unos datos antiguos, sin el archivo: las carreteras valen lo de serie
@@ -804,6 +814,7 @@ def cargar_datos(con_mods=True, traducir=True):
     if con_mods and os.path.isdir(rutas.MODS):
         from . import cifrado
         secciones_mod = ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES + SECCIONES_TACTICA + SECCIONES_BANDA_PROPIA + SECCIONES_VEHICULOS_CALLE + SECCIONES_VIDA_PROT + SECCIONES_MEJORAS + SECCIONES_TRUCOS + SECCIONES_FORO_183 + SECCIONES_ALIENTO_MOTOS + SECCIONES_SERVIDOR_SOCIAL + SECCIONES_MENTE_VIDA + SECCIONES_ACCESIBILIDAD + SECCIONES_FORO_183C + SECCIONES_AGENDA_AYUDAS + SECCIONES_FAMILIA + SECCIONES_OCIO_MESA + SECCIONES_CRIMEN_MEMORIA + SECCIONES_MUNDO_CUENTA + SECCIONES_PODER + SECCIONES_GOLPES_OFICIOS + SECCIONES_MUDANZA + SECCIONES_FAMILIA_PELIGRO + SECCIONES_FAMILIA_VIDA + SECCIONES_SOCIAL_FORO + SECCIONES_FORO_BANDA + SECCIONES_JOYERIA + SECCIONES_CONSTRUCTOR + SECCIONES_ALCALDIA +SECCIONES_PORTATIL + SECCIONES_CAOS + SECCIONES_POLICIA_GOLPES + SECCIONES_VIDA_COTIDIANA + SECCIONES_INQUILINOS + SECCIONES_EVOLUCION + SECCIONES_CARRETERA + SECCIONES_CONTENIDO_EN_LINEA
+        secciones_mod += SECCIONES_CLASIFICACIONES
         secciones_mod += SECCIONES_SUENOS_NOCHE
         nombres = sorted(os.listdir(rutas.MODS))
         for nombre in nombres:

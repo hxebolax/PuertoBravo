@@ -5,6 +5,7 @@ from .i18n import tr
 import math
 from .combate import ayuda_arma, ficha_corta
 from .menus import Menu, Opcion
+from . import menus_clasificaciones
 
 
 GRUPOS_MOVIL = ("ahora", "moverse", "tu", "gente", "calle", "ciudad", "final")
@@ -24,7 +25,7 @@ def _prefijos_movil():
                   tr("Tus conocidos: {len}"), tr("El Muelle, la red social: {n} seguidores")),
         "calle": (tr("Tu carrera: vida honrada y vida delictiva"), tr("Encargos y oficios"), tr("Vida, reputación y consecuencias"), tr("Territorios: guerras de barrio")),
         "ciudad": (tr("Política municipal: "), tr("Barrios"), tr("El agua: {kilos} sacados. Bolsa de basura: {n} de {max}"), tr("Lotería. "),
-                   tr("Acrobacias, medallas y buceo")),
+                   tr("Acrobacias, medallas y buceo"), tr("Clasificaciones")),
         "final": (tr("Jugar con amigos"), tr("Estadísticas")),
     }
     return {g: tuple(t.split("{")[0].strip() for t in lista) for g, lista in temas.items()}
@@ -362,7 +363,10 @@ def movil(p, aparato="movil", enchufe=None):
                                ayuda=tr("Cómo está el agua de cada zona, lo que has sacado de cada una y lo que llevas en la bolsa de basura."))] if p.cfg["limpieza_agua"] else []) + \
                   _grupo_movil(__import__("juego.ciudad_viva", fromlist=["x"]).opciones_movil(p, Opcion), "ciudad") +                   _grupo_movil(__import__("juego.tactica", fromlist=["x"]).opciones_movil(p, Opcion), "calle") + _grupo_movil(__import__("juego.menus_crimen", fromlist=["x"]).opciones_movil(p, Opcion), "calle") + _grupo_movil(__import__("juego.mecanico_mas", fromlist=["x"]).opciones_movil(p, Opcion), "calle") +_grupo_movil(__import__("juego.menus_mundo_cuenta", fromlist=["x"]).opciones_movil(p, Opcion), "ciudad") + _grupo_movil(__import__("juego.menus_poder", fromlist=["x"]).opciones_movil(p, Opcion), "gente") +                   _grupo_movil(__import__("juego.menus_vida_prot", fromlist=["x"]).opciones_movil(p, Opcion), "tu") + _grupo_movil(__import__("juego.menus_mente_vida", fromlist=["x"]).opciones_movil(p, Opcion), "tu") + _grupo_movil(__import__("juego.social_foro", fromlist=["x"]).opciones_movil(p, Opcion), "gente") + _grupo_movil(__import__("juego.menus_constructor", fromlist=["x"]).opciones_movil(p, Opcion), "tu") + _grupo_movil(__import__("juego.menus_trucos", fromlist=["x"]).opciones_movil(p, Opcion), "final") + [
                   ] + _grupo_movil(p.sis.esquiva.opciones_movil(p, Opcion), "gente") + _grupo_movil(p.sis.negocios.opciones_movil(Opcion), "tu") + [      # la persona que no se deja conquistar (esquiva.py)
-                  Opcion(tr("Estadísticas"), estadisticas, ayuda=tr("Las cifras de tu partida: misiones, dinero, tiempo jugado, lugares visitados, distancias y más."))]
+                  Opcion(tr("Estadísticas"), estadisticas, ayuda=tr("Las cifras de tu partida: misiones, dinero, tiempo jugado, lugares visitados, distancias y más.")),
+                  Opcion(tr("Clasificaciones"), lambda: menus_clasificaciones.en_partida(p),
+                         ayuda=tr("Sin conexión, la clasificación de las partidas de este ordenador, con la de ahora; en un servidor, la del servidor, con tu sitio en ella. "
+                                  "Cada tabla con lo que mide y su desempate, y la ficha de cada uno con Intro."))]
         return ordenar_movil(lista)
     def ops_y_llamada():
         lista = _pt.filtrar(p, ops, aparato, lambda: menu)        # cada aplicación en su aparato, y «Aplicaciones de tus aparatos» (portatil.py, 1.8.4)

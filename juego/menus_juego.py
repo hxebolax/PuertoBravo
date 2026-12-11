@@ -14,6 +14,7 @@ from . import mundo as M
 from .config import OPCIONES
 from .combate import ayuda_arma, ficha_corta
 from .menus import Dialogo, Menu, Opcion
+from . import menus_clasificaciones
 
 # Lo que vive en otros módulos (issue 102, 1.8.5): se importa aquí para que todo se siga llamando como antes.
 from .menus_partidas import NUMERADAS, RANURAS, NOMBRE_RANURA, ANTERIORES, _archivo, _archivos_validos, leer_ranura, estado_ranura, ranura_libre, VACIA, DANADA, BUENA, _apartar_anterior, id_partida, escribir_ranura, por_ranura, _libre_o_nuestra, ranura_para, guardar_por_si_acaso, texto_ranura, mas_reciente, cargar, autoguardar, guardado_rapido, menu_guardar, menu_cargar, CONSERVA, partida_mas  # noqa: E402,F401
@@ -43,6 +44,9 @@ def principal(app):
             Opcion(tr("Jugar con amigos"), lambda: app.decir(tr("Para jugar con amigos, empieza o carga tu partida, abre el móvil con la tecla M y entra en Jugar con amigos. "
                                                         "Desde ahí puedes abrir tu partida, con o sin contraseña, y darles tu dirección, o unirte a la de un amigo."), True),
                    ayuda=tr("El propio juego monta el servidor en tu ordenador. No hace falta ningún programa más.")),
+            Opcion(tr("Clasificaciones"), lambda: menus_clasificaciones.principal(app),
+                   ayuda=tr("Las clasificaciones de tus partidas en este ordenador, sin verificar, y las de los servidores de tu lista, sin entrar en ellos. "
+                         "Cada tabla mide una cosa: la historia, la exploración, la fortuna, las carreras... Son solo honor.")),
             Opcion(tr("Aprender los sonidos del juego"), lambda: sonidos(app),
                    ayuda=tr("Escucha cada sonido del juego con su explicación: primero los más importantes y después todos, por grupos, con un buscador.")),
             Opcion(tr("Opciones"), lambda: opciones(app), ayuda=tr("Sonido, voz, movimiento, orientación, dificultad, teclas, mando y el resto de ajustes, por secciones. Los cambios se guardan al salir.")),

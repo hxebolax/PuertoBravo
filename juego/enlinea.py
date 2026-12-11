@@ -1146,6 +1146,9 @@ class EnLinea:
     def _svm_cn(self, m):                        # lo del contenido en línea: contenido_red.py
         self.sis.contenido.mensaje(m)
 
+    def _svm_clasif(self, m):                    # las clasificaciones del servidor: clasif_partida.py
+        self.sis.clasif.mensaje(m)
+
     def _svm_aviso(self, m):
         if m.get("son") and m["son"] in self.mez.sonidos:
             self.son(m["son"], cat="interfaz", vol=0.6)

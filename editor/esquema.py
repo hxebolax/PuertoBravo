@@ -1829,6 +1829,8 @@ from . import esquema_suenos_noche  # noqa: E402  (los sueños al dormir, las su
 esquema_suenos_noche.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_contenido  # noqa: E402  (issues 154 y 155: lo que se juega en línea, lo que nunca, y las capacidades de un mod)
 esquema_contenido.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_clasificaciones  # noqa: E402  (issue 165: las tablas de las clasificaciones, los Salones de la Fama y sus números y frases)
+esquema_clasificaciones.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_alcaldia  # noqa: E402  (1.8.4, issue 87: ser alcalde o alcaldesa: localidades, grupos, promesas, presupuesto, ordenanzas, obras, crisis, asuntos, corrupción y prensa)
 esquema_alcaldia.aplicar(ESQUEMAS, SECCIONES)
 

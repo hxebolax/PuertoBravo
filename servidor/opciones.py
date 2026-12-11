@@ -39,6 +39,10 @@ SECCIONES = (
     ("contenido_mas", tr("Contenido en línea: más"), tr("Con el perfil a medida, el azar, la ciudad, las fiestas, las reglas del mundo, la banda, las épocas, "
                                                        "los vehículos a fondo y las heridas.")),
     ("liquidacion", tr("Liquidación y escenas privadas"), tr("Los topes del dinero de lo privado, la auditoría, las anomalías y las escenas privadas.")),
+    ("clasificaciones", tr("Clasificaciones y Salón de la Fama"), tr("Si hay clasificaciones en el servidor, las temporadas y el Salón de la Fama de "
+                                                                    "cada ciudad.")),
+    ("clasificaciones_tablas", tr("Clasificaciones: las tablas"), tr("Qué tablas de las clasificaciones están encendidas. Apagar una no borra lo "
+                                                                      "que tiene guardado.")),
 )
 
 SI_NO = (("si", "sí"), ("no", "no"))
@@ -513,6 +517,44 @@ OPCIONES = (
        "búsqueda, y queda en la auditoría."), ENTERO, 30, 1, 1440),
     _o("instancia_grupo_max", "liquidacion", tr("Gente en una escena privada"),
        tr("Cuántos jugadores caben como mucho en una escena privada."), ENTERO, 4, 1, 16),
+    # ---------------------------------------------------------- clasificaciones
+    _o("clasificaciones", "clasificaciones", tr("Clasificaciones del servidor"),
+       tr("Con si, el servidor lleva clasificaciones de sus jugadores: las calcula él con lo que guarda y comprueba (las misiones que ha pagado, "
+       "los barrios que existen en su mundo, el dinero que reconoce, las casas que vio pagar, el palmarés de los vehículos, las misiones en grupo "
+       "y las bajas entre jugadores), nunca con lo que diga el juego. Solo aparece quien lo autoriza, con su nombre o como anónimo; lo que tiene "
+       "trucos o va con un juego modificado sale aparte, sin puntuar. Se ven desde el menú principal del juego, sin entrar, desde el móvil y en el "
+       "Salón de la Fama de cada ciudad. Son solo honor: no dan dinero ni ventajas. Hace falta la versión 1.8.7 del juego o una posterior. Con no, "
+       "que es lo de serie, no hay clasificaciones; lo guardado se conserva."), SINO, "no"),
+    _o("clasif_temporadas", "clasificaciones", tr("Temporadas"),
+       tr("Con si, además de la clasificación de siempre hay temporadas: cada una dura los días de la opción de abajo y, al acabar, se guarda su foto "
+       "con los primeros de cada tabla y empieza otra. También se cierra con la orden clasificacion temporada cerrar. Con no, solo la de siempre."), SINO, "no"),
+    _o("clasif_temporada_dias", "clasificaciones", tr("Días que dura cada temporada"),
+       tr("Días de reloj. Al pasar, la temporada se cierra sola."), ENTERO, 30, 1, 365),
+    _o("clasif_salon_puerto_bravo", "clasificaciones", tr("Salón de la Fama de Puerto Bravo"),
+       tr("Con si, en la Plaza Mayor de Puerto Bravo, junto a la Fuente de los Delfines, los jugadores ven el Salón de la Fama de este servidor. Con no, allí no hay."),
+       SINO, "si"),
+    _o("clasif_salon_san_lucero", "clasificaciones", tr("Salón de la Fama de San Lucero"),
+       tr("Con si, en la plaza de la Fuente de los Leones de San Lucero hay Salón de la Fama. Con no, allí no hay."), SINO, "si"),
+    _o("clasif_salon_monteferro", "clasificaciones", tr("Salón de la Fama de Monteferro"),
+       tr("Con si, en la explanada de las Oficinas de la Compañía Minera de Monteferro hay Salón de la Fama. Con no, allí no hay."), SINO, "si"),
+    _o("clasif_historia", "clasificaciones_tablas", tr("Tabla: historia"),
+       tr("Las misiones de la historia que el servidor ha pagado a cada uno. Desempata quien llegó antes a la cifra."), SINO, "si"),
+    _o("clasif_exploracion", "clasificaciones_tablas", tr("Tabla: exploración"),
+       tr("Los barrios y localidades distintos que ha pisado cada personaje, de los que tiene el mundo del servidor. Se puede ver por ciudad. "
+       "Desempata quien llegó antes a la cifra."), SINO, "si"),
+    _o("clasif_fortuna", "clasificaciones_tablas", tr("Tabla: fortuna"),
+       tr("El dinero que el servidor reconoce a cada uno, en el bolsillo y en el banco. Solo con la economía del servidor encendida. Desempata quien "
+       "llegó antes a la cifra."), SINO, "si"),
+    _o("clasif_propiedades", "clasificaciones_tablas", tr("Tabla: propiedades"),
+       tr("Las casas y los negocios de cada uno que el servidor vio pagar. Se puede ver por ciudad. Desempata quien llegó antes a la cifra."), SINO, "si"),
+    _o("clasif_carreras", "clasificaciones_tablas", tr("Tabla: carreras ganadas"),
+       tr("Las carreras y los piques que han ganado los vehículos de cada uno aparcados en el servidor (su palmarés). Desempata quien ha ganado más "
+       "carreras distintas, y luego quien llegó antes."), SINO, "si"),
+    _o("clasif_grupo", "clasificaciones_tablas", tr("Tabla: misiones en grupo"),
+       tr("Las misiones en grupo que el servidor ha repartido: cuenta a quien ayuda y cobra su parte, y una vez a quien lleva el grupo. Desempata quien "
+       "llegó antes a la cifra."), SINO, "si"),
+    _o("clasif_duelos", "clasificaciones_tablas", tr("Tabla: duelos entre jugadores"),
+       tr("Los jugadores que cada uno ha tumbado en peleas que ha arbitrado el servidor. Desempata quien ha caído menos veces."), SINO, "si"),
 )
 
 POR_CLAVE = {o.clave: o for o in OPCIONES}

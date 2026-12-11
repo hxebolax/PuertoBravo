@@ -35,6 +35,7 @@ from .talleres import Talleres, talleres_validos
 from .social import Social
 from .comunidad import Comunidad
 from .contenido import AYUDA_CONTENIDO, Contenido, ORDENES_EN_CONTENIDO
+from .clasificaciones import AYUDA_CLASIF, Clasificaciones, ORDENES_EN_CLASIF
 from .seguridad import Seguridad, ident
 from .economia import DIAS_FUERA_MAX, Economia, ENCARGOS_DE_SERIE  # noqa: F401  (ENCARGOS_DE_SERIE: lo leen las pruebas por nucleo)
 
@@ -64,7 +65,9 @@ FUNCIONES = ("vehiculos", "combate", "bandas", "barrios", "grupos", "propiedades
              # desde la 1.8.4: rendirse ante la policía común con las manos arriba; lo decide el servidor (issue 90)
              "rendicion",
              # lo que se juega en línea de lo que hay sin conexión, por perfiles, con su liquidación y sus escenas privadas (issues 154 y 155)
-             "contenido")
+             "contenido",
+             # las clasificaciones y el Salón de la Fama, si quien lleva el servidor las enciende (clasificaciones.py)
+             "clasificaciones")
 CANALES =("todos", "cerca", "banda", "priv", "grupo")
 CANALES_ROL = ("ic", "ooc", "yo")                 # en personaje, fuera de personaje y una acción
 # Órdenes que cualquiera puede escribir en el chat con una barra delante, también con un juego anterior a los canales de rol.
@@ -77,7 +80,7 @@ ORDENES_EN = {"help": "ayuda", "status": "estado", "players": "jugadores", "who"
               "deleteaccount": "borrarcuenta", "rename": "renombrar", "invite": "invitar", "invites": "invitaciones", "revoke": "anular", "motd": "mensaje",
               "time": "hora", "gangs": "bandas", "save": "guardar", "backup": "copia", "backups": "copias", "reload": "recargar",
               "update": "actualizar", "restart": "reiniciar", "shutdown": "apagar", "stop": "apagar", "quit": "apagar", "exit": "apagar",
-              "notes": "notas", "market": "mercado", "season": "temporada", **ORDENES_EN_CONTENIDO}
+              "notes": "notas", "market": "mercado", "season": "temporada", **ORDENES_EN_CONTENIDO, **ORDENES_EN_CLASIF}
 # Cómo se dice cada orden española en inglés, para la ayuda: el primero de los suyos.
 EN_DE_ORDEN = {}
 for _en, _es in ORDENES_EN.items():
@@ -272,7 +275,7 @@ class Jugador:
         return {"id": self.id, "nombre": self.nombre, "banda": self.banda, "ia": self.bot}
 
 
-class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comunidad, Seguridad, Economia, Contenido):
+class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comunidad, Seguridad, Economia, Contenido, Clasificaciones):
     def __init__(self, config=None, mundo=None, reloj_real=time.time):
         self.cfg = dict(CONFIG)
         self.cfg.update(config or {})
@@ -1115,6 +1118,8 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
         m = await self._leer(lector, MAX_NORMAL, 15)
         if m and m.get("t") == "consulta":                    # lo público, sin entrar (contenido.py): se contesta y se cierra
             return self.contenido_consulta(j)
+        if m and m.get("t") == "clasif":                      # las clasificaciones, sin entrar (clasificaciones.py)
+            return self.clasif_consulta(j, m)
         if not m or m.get("t") != "hola":
             return False
         if self.cerrando:
@@ -1318,7 +1323,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
                          "trucos_nivel": str(self.cfg["permitir_trucos"]) if str(self.cfg["permitir_trucos"]) in ("si", "personaje") else "no",
                          "talleres": self.tl_def() is not None,
                          # lo de la 1.8.2: ceder un negocio (sin dinero; el juego calcula el prestigio con lo que dice el servidor)
-                         "ceder": True, **self.contenido_ok(j),
+                         "ceder": True, **self.contenido_ok(j), **self.clasif_ok(j),
                          "economia": self._economia_datos(j),
                          "precios": {k: int(self.cfg[k]) for k in ("precio_banda", "precio_barrio", "renta_barrio", "precio_guerra", "guerra_espera", "guerra_dura")}},
             "ficha": j.ficha,
@@ -1959,6 +1964,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
         if k % 5 == 0:
             self.liga_paso()
         if k % 60 == 0:
+            self.clasif_paso()                                # la temporada de las clasificaciones que acaba (clasificaciones.py)
             tope = self.ahora() - 3600.0 * int(self.cfg["vehiculos_horas"])
             for v in [v for v in self.vehiculos.values() if v["por"] is None and v.get("t", 0) < tope]:
                 self._quitar_vehiculo(v["id"])
@@ -3216,6 +3222,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
                 continue
             self.ayudas[clave] = time.time()
             self._enviar(o, {"t": "paga_mision", "titulo": mi["titulo"], "n": parte, "de": j.nombre})
+            self.clasif_evento(o, "grupo", lider=j, vez=m)       # cuenta en las clasificaciones, a quien ayuda y, una vez, a quien la lleva
         self.misiones_grupo.pop(j.id, None)
 
     # ============================================================ administrar
@@ -3251,7 +3258,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
         ("mercado", tr("los precios del mercado negro; mercado boletin lee el boletín ahora; mercado, el producto y un tanto por ciento fija un precio")),
         ("temporada", tr("el suceso de temporada en marcha y la lista; temporada lanzar y el suceso, temporada programar, el suceso y la hora, "
                          "temporada parar y temporada quitar, que anula los programados")),
-    ) + AYUDA_CONTENIDO
+    ) + AYUDA_CONTENIDO + AYUDA_CLASIF
 
     @staticmethod
     def orden_dicha(orden):
@@ -3370,6 +3377,8 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
                                                        + (tr(" (dentro)") if c["dentro"] else "") for c in cs) + "."
         if que in ("contenido", "liquidaciones", "liberar", "revertir", "instancias"):     # contenido en línea: servidor/contenido.py
             return self.orden_contenido(que, resto)
+        if que == "clasificacion":                             # las clasificaciones: servidor/clasificaciones.py
+            return self.orden_clasif(resto)
         if que in ("notas", "mercado", "temporada"):           # la calle entre jugadores (1.8.3): servidor/social.py
             return self.orden_social(que, resto)
         if que == "aviso" and resto:
