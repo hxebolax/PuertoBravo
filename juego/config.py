@@ -281,6 +281,8 @@ POR_DEFECTO = {
     "localizador_corte": True,     # el localizador de los coches robados corta el motor (vehiculos_mas.py)
     "registro_maletero": True,     # la policía mira el maletero al pararte (vehiculos_mas.py)
     "fondear": True,               # el ancla y la marea (vehiculos_mas.py)
+    "palmares_valor": True,        # las carreras que ha ganado un vehículo suben lo que paga el desguace (palmares.py, issue 158)
+    "palmares_policia": True,      # los piques ganados hacen más reconocible un coche robado (palmares.py)
     "rehenes": True,               # rehenes y escudo humano (combate_mas.py, issue 143)
     "remates": True,               # remates contra lo que hay alrededor (combate_mas.py)
     "aturdidoras": True,           # la pistola aturdidora en la armería (defensa.py, issue 143)

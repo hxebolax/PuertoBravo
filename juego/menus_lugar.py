@@ -1049,7 +1049,7 @@ def _desguace(p, l):
     v = j.veh or aparcado
 
     def precio():
-        return p.precio_receptador(v, desguace.precio(p, v), l)       # si hoy lo busca el receptador de este desguace, con su prima (tactica.py)
+        return p.precio_receptador(v, desguace.precio(p, v, l), l)       # si hoy lo busca el receptador de este desguace, con su prima (tactica.py)
 
     def vender():
         if v.tag:
@@ -1060,7 +1060,7 @@ def _desguace(p, l):
             app.son("error")
             app.decir(desguace.frase_lleno(), True)
             return
-        dicho = desguace.comentario(p, v)
+        dicho = " ".join(x for x in (desguace.comentario(p, v), p.sis.palmares.frase_tasar(v, l)) if x)      # y lo que ha ganado (palmares.py)
         n = precio()
         if n <= 0:
             app.son("error")
@@ -1088,9 +1088,9 @@ def _desguace(p, l):
         if n <= 0:
             return tr('{nombre}: aquí no lo compran. {motivo}').format(nombre=(v.nombre), motivo=(desguace.por_que_no(v)))
         extra = desguace.gastado_en_mejoras(v) and not desguace.robado(v)
-        return tr('Vender {nombre} por {precio} euros').format(nombre=(v.nombre), precio=(n)) +             (tr(', aparcado a {metros}').format(metros=M.metros(v.dist(*p.pos()))) if v is not j.veh else "") + (tr(", con parte de lo que pagaste en mejoras") if extra else "") +             (tr(", con la prima del receptador: hoy busca este modelo") if p.prima_receptador(v, l) else "")
+        return tr('Vender {nombre} por {precio} euros').format(nombre=(v.nombre), precio=(n)) +             (tr(', aparcado a {metros}').format(metros=M.metros(v.dist(*p.pos()))) if v is not j.veh else "") + (tr(", con parte de lo que pagaste en mejoras") if extra else "") +             (tr(", con la prima del receptador: hoy busca este modelo") if p.prima_receptador(v, l) else "") + (". " + p.sis.palmares.frase_tasar(v, l) if p.sis.palmares.extra(v, n, l) else "")
     m = _menu_lugar(p, l, [Opcion(texto, vender,
-                                  ayuda=tr("Te pagan al momento y el vehículo desaparece. Dan más cuanto más vale y mejor está, y menos si es robado o si ya les has vendido otros del mismo modelo. "
+                                  ayuda=tr("Te pagan al momento y el vehículo desaparece. Dan más cuanto más vale y mejor está, y por las carreras que ha ganado, y menos si es robado o si ya les has vendido otros del mismo modelo. "
                                            "De uno tuyo, comprado o mejorado en un taller, te devuelven además parte de lo que pagaste en mejoras. Un autobús, un barco o una aeronave se pagan como chatarra; "
                                            "un vehículo oficial o uno alquilado no se compran. Cada desguace compra unos pocos al día."))]
                    + __import__("juego.trucos_mundo", fromlist=["x"]).opciones_mercado(p, l, Opcion, lambda: app.cerrar(m)))      # el mercado de segunda mano (trucos)

@@ -607,7 +607,7 @@ class Trabajos:
                     self.trabajo = None
                     self.cancelar_gps()
                     self.app.son("mision_ok")
-                    self.decir(tr('¡Meta! Has terminado {nombre} en {int} segundos.').format(nombre=(c['nombre']), int=(int(tiempo))))
+                    self.decir(tr('¡Meta! Has terminado {nombre} en {int} segundos.').format(nombre=(c['nombre']), int=(int(tiempo))) + self.sis.palmares.ganada("legales", c["id"]))
                     self.dar_dinero(premio, tr("Premio"))
                 else:
                     self._carrera_punto()

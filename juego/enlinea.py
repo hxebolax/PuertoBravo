@@ -18,7 +18,7 @@ import socket
 import threading
 import time
 
-from . import contenido, contenido_techos, ed25519, red, registro, rutas
+from . import contenido, contenido_techos, ed25519, palmares, red, registro, rutas
 from . import mundo as M
 from .entidades import Persona
 from .online import Remoto
@@ -714,10 +714,10 @@ class EnLinea:
         v = self.j.veh
         if v is None or not getattr(v, "red_mio", False) or getattr(v, "id_red", None) is None:
             return
-        mejoras = dict(getattr(v, "mejoras", {}) or {})
-        if mejoras != getattr(v, "red_mejoras", None):
-            v.red_mejoras = mejoras
-            self.red.enviar({"t": "veh_mejoras", "id": v.id_red, "mejoras": mejoras})
+        mejoras, pal = dict(getattr(v, "mejoras", {}) or {}), palmares.limpio(getattr(v, "palmares", None))
+        if mejoras != getattr(v, "red_mejoras", None) or pal != getattr(v, "red_palmares", {}):      # y una carrera ganada (issue 158)
+            v.red_mejoras, v.red_palmares = mejoras, pal
+            self.red.enviar({"t": "veh_mejoras", "id": v.id_red, "mejoras": mejoras, "palmares": pal})
 
     def _sv_reenganche_paso(self):
         """Tras volver, y con tu posición ya enviada: pide al servidor el vehículo en el que ibas."""
@@ -877,7 +877,7 @@ class EnLinea:
             v = self.j.veh
             if v is not None and getattr(v, "red_mio", False):
                 self.red.enviar({"t": "veh_dejar", "id": v.id_red, "x": round(v.x, 1), "y": round(v.y, 1), "r": round(v.rumbo), "salud": round(v.salud, 1),
-                                 "mejoras": dict(getattr(v, "mejoras", {}) or {})})
+                                 "mejoras": dict(getattr(v, "mejoras", {}) or {}), "palmares": palmares.limpio(getattr(v, "palmares", None))})
             self.sis.contenido.al_salir()            # la última liquidación de lo privado (contenido_red.py)
             self.sv_guardar(ya=True)
             time.sleep(0.15)
@@ -2278,6 +2278,7 @@ class EnLinea:
         v.rumbo = float(d.get("r", 0))
         v.salud = min(v.salud_max, float(d.get("salud", v.salud_max)))
         v.id_red, v.red_mio, v.cerrado = d["id"], False, False
+        v.palmares = palmares.limpio(d.get("palmares"))          # un servidor anterior no lo trae
         if d.get("mejoras"):
             from . import sistemas
             sistemas.poner(v, d.get("mejoras"))
@@ -2292,14 +2293,14 @@ class EnLinea:
             return
         v.red_ref = v.id
         self.red.enviar({"t": "veh_tomar", "modelo": v.modelo["id"], "nombre": v.nombre, "salud": round(v.salud, 1), "ref": v.id,
-                         "mejoras": dict(getattr(v, "mejoras", {}) or {})})
+                         "mejoras": dict(getattr(v, "mejoras", {}) or {}), "palmares": palmares.limpio(getattr(v, "palmares", None))})
 
     def sv_bajado(self, v):
         if self.en_servidor and getattr(v, "red_mio", False) and not v.muerto:
             v.red_mio, v.red_dueno = False, True
             d = {"id": v.id_red, "modelo": v.modelo["id"], "nombre": v.nombre, "m": self.mundo.id, "x": round(v.x, 1), "y": round(v.y, 1),
                  "r": round(v.rumbo), "salud": round(v.salud, 1), "por": None,
-                 "mejoras": dict(getattr(v, "mejoras", {}) or {})}      # issue 94: con las del taller (un servidor anterior no las mira)
+                 "mejoras": dict(getattr(v, "mejoras", {}) or {}), "palmares": palmares.limpio(getattr(v, "palmares", None))}      # con las del taller y su palmarés (un servidor anterior no los mira)
             v.red_mejoras = d["mejoras"]
             self.sv["vehs"][v.id_red] = d
             self.sv.setdefault("mios", set()).add(v.id_red)
@@ -2460,7 +2461,7 @@ class EnLinea:
                 return
             self.pagar(int(pend.get("precio", 0)))
             ficha = {"modelo": d["modelo"], "salud": float(d.get("salud") or self.modelos[d["modelo"]]["salud"]), "nombre": d.get("nombre") or self.modelos[d["modelo"]]["nombre"],
-                     "mejoras": dict(d.get("mejoras") or {})}
+                     "mejoras": dict(d.get("mejoras") or {}), "palmares": palmares.limpio(d.get("palmares"))}
             self.j.garajes.setdefault(casa.id, []).append(ficha)
             self.son("arranque", vol=0.6)
             self.decir(tr('Tu mecánico se lleva {nombre} al garaje de {nombre_lugar}.').format(nombre=(ficha['nombre']), nombre_lugar=(self.nombre_lugar(casa))), True)

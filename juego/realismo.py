@@ -15,7 +15,7 @@ from . import contenido
 from .i18n import tr
 import random
 
-from . import ventanillas
+from . import palmares, ventanillas
 
 AJUSTES = {
     "sed_horas": 9, "higiene_horas": 30,
@@ -164,6 +164,7 @@ class Realismo:
             d["robado"] = True
         if getattr(v, "alquilado", False):
             d["alquilado"] = True
+        palmares.a_dict(v, d)                                    # las carreras que ha ganado (issue 158)
         return d
 
     def averias_de_dict(self, v, d):
@@ -179,6 +180,7 @@ class Realismo:
                 pass
         v.robado = bool(d.get("robado"))
         v.alquilado = bool(d.get("alquilado"))
+        palmares.de_dict(v, d)
 
     # ------------------------------------------------------------------ normas de tráfico
     def normas_activas(self):

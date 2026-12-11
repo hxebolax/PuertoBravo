@@ -2003,7 +2003,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
 
     # ================================================================ vehículos
     def _veh_publico(self, v):
-        return {k: v.get(k) for k in ("id", "modelo", "nombre", "m", "x", "y", "r", "salud", "por", "mejoras")}
+        return {k: v.get(k) for k in ("id", "modelo", "nombre", "m", "x", "y", "r", "salud", "por", "mejoras", "palmares")}
 
     @staticmethod
     def _mejoras_de(crudo):
@@ -2020,6 +2020,14 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
                 return None
         return mejoras if len(json.dumps(mejoras)) < 1000 else None
 
+    @classmethod
+    def _palmares_de(cls, crudo):
+        """El palmarés que manda un juego ({legales: {carrera: veces}, ilegales: {sitio: veces}}), limpio, o None."""
+        if not isinstance(crudo, dict):
+            return None
+        out = {t: cls._mejoras_de(crudo.get(t) or {}) for t in ("legales", "ilegales")}
+        return None if None in out.values() else {t: d for t, d in out.items() if d}
+
     def _m_veh_mejoras(self, j, m):
         """Las mejoras del vehículo que llevas han cambiado (el taller, el nitro gastado): las apunta el servidor ya, y
         no solo al bajarte, para que un corte o un reinicio no lo deje como estaba (issue 94)."""
@@ -2027,6 +2035,9 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
         mejoras = self._mejoras_de(m.get("mejoras"))
         if v is not None and v["por"] == j.id and j.vid == v["id"] and mejoras is not None:
             v["mejoras"] = mejoras
+            palmares = self._palmares_de(m.get("palmares"))   # las carreras que ha ganado (un juego anterior no lo manda)
+            if palmares is not None:
+                v["palmares"] = palmares
 
     def _m_veh_tomar(self, j, m):
         """El jugador se sube a un vehículo de su mundo: desde ahora es de todos, y cualquiera puede quitárselo."""
@@ -2043,7 +2054,8 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
         mejoras = self._mejoras_de(m.get("mejoras"))
         mejoras = {} if mejoras is None else mejoras
         v = {"id": self._nv, "modelo": modelo, "nombre": limpiar_nombre(m.get("nombre"), 40) or self.mundo["modelos"][modelo]["nombre"],
-             "m": j.mapa, "x": j.x, "y": j.y, "r": j.rumbo, "salud": salud, "por": j.id, "dueno": j.cuenta, "t": self.ahora(), "mejoras": mejoras}
+             "m": j.mapa, "x": j.x, "y": j.y, "r": j.rumbo, "salud": salud, "por": j.id, "dueno": j.cuenta, "t": self.ahora(), "mejoras": mejoras,
+             "palmares": self._palmares_de(m.get("palmares")) or {}}
         self.vehiculos[v["id"]] = v
         j.vid = v["id"]
         j.t_vid = time.monotonic()
@@ -2062,6 +2074,9 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
         mejoras = self._mejoras_de(datos.get("mejoras")) if "mejoras" in datos else None
         if mejoras is not None and v["por"] == j.id:             # las del taller, como las lleva (un juego anterior no las manda)
             v["mejoras"] = mejoras
+        palmares = self._palmares_de(datos.get("palmares")) if "palmares" in datos else None
+        if palmares is not None and v["por"] == j.id:
+            v["palmares"] = palmares
         v["por"] = None
         v["t"] = self.ahora()
         j.vid = None

@@ -16797,6 +16797,9 @@
 "Cada cuántos segundos se dice cuántos te persiguen": [
 "editor/esquema_mejoras.py"
 ],
+"Cada cuántos segundos se mira": [
+"editor/esquema.py"
+],
 "Cada delito cuenta la mitad más, así que la búsqueda sube antes. Cada modificador activo te hace ganar experiencia un veinticinco por ciento más deprisa.": [
 "juego/menus_opciones.py"
 ],
@@ -17270,6 +17273,9 @@
 ],
 "Cada uno, lo suyo.": [
 "juego/respuestas_datos2.py"
+],
+"Cada vehículo apunta las carreras que gana contigo: las legales, también las aéreas, las regatas y las de los mods, y los piques y carreras ilegales de la noche, cada una con su nombre. Lo consultas en el móvil, en Mis vehículos, con Intro sobre el vehículo, en Palmarés. Con sí, que es lo de serie, al ganar se dice que suma una más, y el desguace paga más por un vehículo con victorias: un poco por cada carrera y cada pique, más por los piques si hoy lo busca el receptador del mercado negro, cada vez menos por repetir la misma carrera y con un tope. Al tasarlo y al venderlo te dicen lo que ha ganado. Con no, el palmarés se sigue apuntando, pero no cuenta en el precio ni se dice al ganar.": [
+"juego/palmares.py"
 ],
 "Cada vehículo cuenta los kilómetros que rueda. De tarde en tarde pincha una rueda: se oye, y el coche no pasa de media velocidad hasta que la cambias, con una de repuesto desde el móvil, en un taller o llamando a la asistencia. Cada cierto número de kilómetros toca revisión en un taller; si no la pasas, los frenos van a peor. La tecla V, al volante, dice los kilómetros y lo que le pasa.": [
 "juego/menus_opciones.py"
@@ -19527,6 +19533,9 @@
 ],
 "Carreras: segundos que dura apretar o aflojar": [
 "editor/esquema_ocio.py"
+],
+"Carreras: {lista}.": [
+"juego/palmares.py"
 ],
 "Carretera de Fuentefría": [
 "data/datos/mapas/monteferro.json"
@@ -23736,6 +23745,9 @@
 "Con 0 nadie oye el disparo.": [
 "editor/esquema.py"
 ],
+"Con 0, solo te lo dicen.": [
+"editor/esquema.py"
+],
 "Con 0,4, alguien de lealtad 100 suma 40.": [
 "editor/esquema_familia_peligro.py"
 ],
@@ -24927,6 +24939,9 @@
 ],
 "Con la opción de las llamadas en normal; a menudo, el doble.": [
 "editor/esquema_mecanico_mas.py"
+],
+"Con la opción de los piques que hacen reconocible tu coche robado.": [
+"editor/esquema.py"
 ],
 "Con la opción de no adiestrar, {perro} ya sabe todas las órdenes.": [
 "juego/perros.py"
@@ -26754,6 +26769,9 @@
 "Con sí, que es lo de serie, un coche aparcado o parado es un obstáculo, como una pared: si andas contra él suena el golpe contra la chapa y no pasas; rodéalo. Antes de llegar suena un aviso corto desde el coche, y el escáner, con W, A, S y D, también lo avisa. Los que circulan te atropellan, como siempre. Caminando solo, con la U, el personaje los rodea por su cuenta. Con no, se pasa a través de los coches, como antes.": [
 "juego/menus_opciones.py"
 ],
+"Con sí, que es lo de serie, un coche robado que ha ganado piques o carreras ilegales es conocido: en una carrera ilegal la policía aparece más cuantos más piques lleva, y una patrulla que pase cerca puede reconocerlo y buscarte. Con un coche tuyo, comprado o mejorado en un taller, no pasa. Con no, da igual lo que haya ganado.": [
+"juego/palmares.py"
+],
 "Con sí, que es lo de serie, un detective privado te pasa casos: tres testigos cuentan el mismo suceso, uno dice la verdad, otro recuerda mal y otro miente. Señalas al culpable. Con no, no hay casos.": [
 "juego/historia_mas.py"
 ],
@@ -27101,6 +27119,14 @@
 ],
 "Con viva, que es lo de serie, en tus negocios con mostrador entran clientes de la ciudad hora a hora, según la hora, el fin de semana, la lluvia, tus precios, el horario y lo que piensan del negocio. Cada venta gasta género, también cuando atienden tu encargado o tus empleados; lo que se acaba no se vende, y ese día el negocio da menos. Si estás dentro con el negocio abierto, se oye: la puerta, la caja, el murmullo. Cada mañana tienes el parte de cada negocio. Con sencilla, igual pero sin los sonidos; con no, como antes: los estantes solo bajan cuando atiendes tú.": [
 "juego/clientela.py"
+],
+"Con {carreras} en el palmarés, este vale algo más.": [
+"juego/desguace.py",
+"data/datos/vida.json"
+],
+"Con {carreras} y {piques} en el palmarés, este tiene nombre. Eso se nota en lo que te doy.": [
+"juego/desguace.py",
+"data/datos/vida.json"
 ],
 "Con {herramienta} esto no sale. Busca la buena en la estantería: tecla H.": [
 "juego/talleres.py",
@@ -29315,6 +29341,9 @@
 "Cuando hayas robado unos {n} vehículos, te llamarán para decirte qué modelos buscan los desguaces.": [
 "juego/tactica.py"
 ],
+"Cuando hoy el receptador del mercado negro busca ese modelo en ese desguace: a su gente le gustan los coches con fama en la calle, y los piques valen esto en vez de lo de arriba.": [
+"editor/esquema.py"
+],
 "Cuando la gente tiene las manos ocupadas, no cuida los bolsillos. Te llevas un buen pellizco sin un solo grito.": [
 "data/datos/evolucion.json"
 ],
@@ -30506,6 +30535,9 @@
 "Cuánto menos roban en esa casa, por ciento": [
 "editor/esquema.py"
 ],
+"Cuánto más aparece la policía en una carrera ilegal por cada pique de un coche robado, por ciento": [
+"editor/esquema.py"
+],
 "Cuánto más cuenta un delito donde te evitan, por ciento": [
 "editor/esquema_honrado.py"
 ],
@@ -30644,6 +30676,15 @@
 ],
 "Cuánto se va el motor hacia el borde": [
 "editor/esquema_accesibilidad.py"
+],
+"Cuánto sube cada pique ante el receptador, por ciento": [
+"editor/esquema.py"
+],
+"Cuánto sube el precio cada carrera legal ganada, por ciento": [
+"editor/esquema.py"
+],
+"Cuánto sube el precio cada pique o carrera ilegal ganada, por ciento": [
+"editor/esquema.py"
 ],
 "Cuánto sube la sospecha con la opción atentos": [
 "editor/esquema_golpes_oficios.py"
@@ -45273,6 +45314,9 @@
 "El pagaré de Rufino": [
 "data/mods/rocaviva.json"
 ],
+"El palmarés de tus vehículos sube su valor": [
+"juego/palmares.py"
+],
 "El palo corta el aire y golpea la bola.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -46154,6 +46198,10 @@
 ],
 "El recepcionista no admite huéspedes con la policía detrás.": [
 "juego/menus_lugares.py"
+],
+"El receptador conoce este coche por sus piques en la calle: lleva {piques}. A su gente eso le gusta, y lo paga.": [
+"juego/desguace.py",
+"data/datos/vida.json"
 ],
 "El recibidor": [
 "editor/esquema.py"
@@ -49363,6 +49411,9 @@
 ],
 "En el desguace pagan lo que valga, como al venderlo. Con cero, nada.": [
 "editor/esquema_vehiculos_calle.py"
+],
+"En el desguace. Con 0, no cuentan.": [
+"editor/esquema.py"
 ],
 "En el despacho del bingo hay un disco duro con todo. Yo no sé ni abrir una lata. Tú, en cambio...": [
 "data/datos/misiones_extra.json"
@@ -54489,6 +54540,9 @@
 "Esa pieza no puede ir a {c}. Movimiento ilegal.": [
 "juego/mesa_ajedrez.py"
 ],
+"Esa probabilidad como mucho, por ciento": [
+"editor/esquema.py"
+],
 "Esa ranura está dañada y no se puede leer. El archivo se queda donde está, por si se puede rescatar.": [
 "juego/menus_partidas.py"
 ],
@@ -56409,6 +56463,18 @@
 ],
 "Este es el de la lonja, ese el del hielo y aquella, la del reparto. Ya saben quién eres. Cuando tengas tu local, te servirán como me servían a mí.": [
 "data/datos/misiones_honrada.json"
+],
+"Este ha ganado {carreras} y {piques}, y eso se paga.": [
+"juego/desguace.py",
+"data/datos/vida.json"
+],
+"Este ha ganado {carreras}, y eso se paga.": [
+"juego/desguace.py",
+"data/datos/vida.json"
+],
+"Este ha ganado {piques} en la calle, y eso se paga.": [
+"juego/desguace.py",
+"data/datos/vida.json"
 ],
 "Este juego se juega solo con el oído. Usa auriculares: lo que suena a tu derecha está a tu derecha, y lo que suena apagado está detrás de ti.": [
 "juego/ayuda.py"
@@ -76040,6 +76106,9 @@
 "La primera vez avisan; la siguiente, se llevan a los niños unos días.": [
 "editor/esquema_familia.py"
 ],
+"La primera vez cuenta entera; con 50, la segunda la mitad, la tercera un cuarto... Así repetir siempre la misma carrera rinde cada vez menos. Con 100, todas igual; con 0, solo la primera.": [
+"editor/esquema.py"
+],
 "La primera vez en cada asalto: nadie pierde un barrio por dormir una noche.": [
 "editor/esquema.py"
 ],
@@ -77779,8 +77848,14 @@
 "Las carreras de noche, si te gusta el motor. Yo no te he dicho nada.": [
 "juego/respuestas_datos2.py"
 ],
+"Las carreras de siempre, las aéreas, las regatas y las de los mods que ha ganado el vehículo. Se suma al precio que pagaría sin ellas. Con 0, no cuentan.": [
+"editor/esquema.py"
+],
 "Las carreras del día con sus cuotas. Apuestas a ganador o a colocado, entre los dos primeros, y la oyes en directo en el hipódromo o por la radio en la casa de apuestas.": [
 "data/datos/ocio.json"
+],
+"Las carreras legales y los piques que ha ganado este vehículo, y cuáles. Con la opción del palmarés, suben lo que paga el desguace.": [
+"juego/misvehiculos.py"
 ],
 "Las carreras se ven en directo": [
 "editor/esquema_ocio.py"
@@ -85182,6 +85257,9 @@
 "Lo que cuenta cada uno de los demás, por ciento": [
 "editor/esquema_banda_propia.py"
 ],
+"Lo que cuenta cada victoria repetida en la misma carrera, por ciento de la anterior": [
+"editor/esquema.py"
+],
 "Lo que cuenta como delito": [
 "editor/esquema_evolucion.py"
 ],
@@ -85634,6 +85712,15 @@
 "Lo que dice al salir": [
 "editor/esquema.py"
 ],
+"Lo que dice al tasar un vehículo con carreras y piques ganados": [
+"editor/esquema.py"
+],
+"Lo que dice al tasar uno con solo carreras legales": [
+"editor/esquema.py"
+],
+"Lo que dice al tasar uno con solo piques": [
+"editor/esquema.py"
+],
 "Lo que dice al volver a verle": [
 "editor/esquema_justicia.py"
 ],
@@ -85651,6 +85738,9 @@
 ],
 "Lo que dice cuando le contáis que os casáis": [
 "editor/esquema_iglesias.py"
+],
+"Lo que dice cuando lo compra el receptador y tiene piques": [
+"editor/esquema.py"
 ],
 "Lo que dice cuando no hay destino marcado": [
 "editor/esquema.py"
@@ -86429,6 +86519,9 @@
 "Lo que más prepara el examen.": [
 "juego/universidad.py"
 ],
+"Lo que más puede subir así, por ciento": [
+"editor/esquema.py"
+],
 "Lo que más teme": [
 "editor/esquema_poder.py"
 ],
@@ -86949,6 +87042,12 @@
 "Lo que puede salir mal. A quien le fallan los nervios llega tarde, no avisa o tarda más con la caja. Al de dentro le pueden herir y está de baja unos días. Al vigilante lo pueden detener, y si su lealtad es baja, da tu nombre: sube la búsqueda y te queda un antecedente. Si el golpe fracasa, todos pierden confianza en ti, y quien se queda sin ninguna se va.": [
 "juego/golpes.py"
 ],
+"Lo que puede subir el precio como mucho por el palmarés, en euros": [
+"editor/esquema.py"
+],
+"Lo que puede subir el precio como mucho por el palmarés, por ciento": [
+"editor/esquema.py"
+],
 "Lo que puedes hacer": [
 "editor/esquema_crimen_memoria.py",
 "editor/esquema_familia_vida.py",
@@ -87267,6 +87366,12 @@
 "Lo que se dice al ganar la pelea": [
 "editor/esquema.py"
 ],
+"Lo que se dice al ganar un pique": [
+"editor/esquema.py"
+],
+"Lo que se dice al ganar una carrera": [
+"editor/esquema.py"
+],
 "Lo que se dice al grabarlo": [
 "editor/esquema_golpes_oficios.py"
 ],
@@ -87313,6 +87418,9 @@
 "editor/esquema.py"
 ],
 "Lo que se dice cuando un agente te cachea y encuentra algo": [
+"editor/esquema.py"
+],
+"Lo que se dice cuando una patrulla reconoce el coche robado": [
 "editor/esquema.py"
 ],
 "Lo que se dice cuando vas con su estilo": [
@@ -90292,6 +90400,9 @@
 "juego/persecucion.py",
 "data/datos/vida.json"
 ],
+"Los piques ganados hacen tu coche robado más reconocible": [
+"juego/palmares.py"
+],
 "Los pisos altos de un hotel": [
 "data/datos/estadio_universidad.json"
 ],
@@ -92985,6 +93096,10 @@
 "Me han dicho que quieres algo tuyo. Bien. Un negocio no es comprar un local y sentarse a cobrar. Hay que estar: el cliente quiere ver al dueño.": [
 "data/datos/misiones_honrada.json"
 ],
+"Me han hablado de este: lleva {piques} de noche, y los ha ganado. Te doy algo más.": [
+"juego/desguace.py",
+"data/datos/vida.json"
+],
 "Me han parado los municipales porque no me va una luz de freno.": [
 "data/datos/talleres.json"
 ],
@@ -94340,6 +94455,9 @@
 ],
 "Metros a los que una lancha no te deja despistar a la policía": [
 "editor/esquema_policia.py"
+],
+"Metros a los que una patrulla puede reconocerlo": [
+"editor/esquema.py"
 ],
 "Metros a los que va a por alguien con un arma de cuerpo a cuerpo": [
 "editor/esquema_evolucion.py"
@@ -99629,6 +99747,9 @@
 ],
 "Nivel de búsqueda al descubrirte": [
 "editor/esquema_golpes_oficios.py"
+],
+"Nivel de búsqueda al reconocerlo": [
+"editor/esquema.py"
 ],
 "Nivel de búsqueda al robar un tren o un tranvía": [
 "editor/esquema_tren.py"
@@ -106421,6 +106542,40 @@
 "Palanca izquierda: caminar; empujada a fondo, correr": [
 "juego/mando.py"
 ],
+"Palmarés de los vehículos": [
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py"
+],
+"Palmarés: ha ganado {carreras} y {piques}.": [
+"juego/palmares.py"
+],
+"Palmarés: ha ganado {carreras}.": [
+"juego/palmares.py"
+],
+"Palmarés: ha ganado {piques}.": [
+"juego/palmares.py"
+],
+"Palmarés: todavía no ha ganado ninguna carrera.": [
+"juego/palmares.py"
+],
 "Palmeral": [
 "data/datos/mapas/isla_tortuga.json"
 ],
@@ -107206,6 +107361,9 @@
 ],
 "Para que todas las canciones de la radio, de Mi música y de la música de ambiente suenen igual de fuertes. Con suave, cada canción se lleva al mismo volumen tal como se oye, y los golpes más fuertes se redondean en vez de bajar la canción entera. Con normal, que es lo de serie, además se acercan un poco los pasajes flojos y los fuertes de una misma canción. Con fuerte, se acercan mucho: todo suena casi al mismo volumen, como en una radio de coche. Con no, como antes de esta versión: solo se iguala el nivel medio, y una canción con golpes muy fuertes puede quedar más baja. Se aplica desde la canción siguiente. No cambia los archivos de tu música.": [
 "juego/menus_opciones.py"
+],
+"Para que un coche caro con muchas victorias no sea una mina.": [
+"editor/esquema.py"
 ],
 "Para que un tiroteo no cuente cada disparo.": [
 "editor/esquema_mente_vida.py"
@@ -110854,6 +111012,9 @@
 "Pintura y matrículas nuevas: la policía deja de buscarte y de buscar este vehículo. No se puede con agentes o una patrulla cerca.": [
 "juego/menus_lugar.py"
 ],
+"Piques: {lista}.": [
+"juego/palmares.py"
+],
 "Pirata": [
 "data/datos/gente.json"
 ],
@@ -112630,6 +112791,10 @@
 "Por la radio anuncian: hoy, {torneo}, a las {hora} en {lugar}. Inscripción: {euros}.": [
 "juego/torneos.py",
 "data/datos/ocio_mesa.json"
+],
+"Por la radio de una patrulla: «Ese es el coche robado de las carreras ilegales». Te han reconocido.": [
+"juego/desguace.py",
+"data/datos/vida.json"
 ],
 "Por la radio, una voz muy seria: «Detenga el vehículo inmediatamente».": [
 "data/datos/ferrocarril.json"
@@ -115553,6 +115718,9 @@
 ],
 "Probabilidad de que una llamarada prenda fuego, por ciento": [
 "editor/esquema_trucos.py"
+],
+"Probabilidad de que una patrulla cerca reconozca el coche robado, por ciento por cada pique": [
+"editor/esquema.py"
 ],
 "Probabilidad de que una pista baste para descubrirlo": [
 "editor/esquema_vida_cotidiana.py"
@@ -126666,6 +126834,9 @@
 ],
 "Se me quedó sin gasóleo en mitad del campo, le eché y ya no arranca.": [
 "data/datos/talleres.json"
+],
+"Se mira cada tantos segundos, con una patrulla o un agente cerca, y una sola vez al día por coche.": [
+"editor/esquema.py"
 ],
 "Se mira la mano, sorprendid{h:o|a}. «Nadie se había dado cuenta.» Por primera vez, parece que no te lo dice para defenderse.": [
 "data/datos/vida_cotidiana.json"
@@ -138156,7 +138327,7 @@
 "Te paga, pero vive asustada. No es tu mejor trabajo.": [
 "data/datos/evolucion.json"
 ],
-"Te pagan al momento y el vehículo desaparece. Dan más cuanto más vale y mejor está, y menos si es robado o si ya les has vendido otros del mismo modelo. De uno tuyo, comprado o mejorado en un taller, te devuelven además parte de lo que pagaste en mejoras. Un autobús, un barco o una aeronave se pagan como chatarra; un vehículo oficial o uno alquilado no se compran. Cada desguace compra unos pocos al día.": [
+"Te pagan al momento y el vehículo desaparece. Dan más cuanto más vale y mejor está, y por las carreras que ha ganado, y menos si es robado o si ya les has vendido otros del mismo modelo. De uno tuyo, comprado o mejorado en un taller, te devuelven además parte de lo que pagaste en mejoras. Un autobús, un barco o una aeronave se pagan como chatarra; un vehículo oficial o uno alquilado no se compran. Cada desguace compra unos pocos al día.": [
 "juego/menus_lugar.py"
 ],
 "Te pagan por las que no tienen.": [
@@ -151589,6 +151760,10 @@
 "juego/enlinea.py",
 "juego/enlinea.py"
 ],
+"Una patrulla se fija en {vehiculo}: es el de los piques de la noche, y consta como robado. ¡Te buscan!": [
+"juego/desguace.py",
+"data/datos/vida.json"
+],
 "Una patrulla te mira dos veces: tu cara está en la lista de fugados. Te buscan.": [
 "juego/justicia.py",
 "data/datos/justicia.json"
@@ -151838,6 +152013,12 @@
 "Una por línea, con {barrio}.": [
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema.py"
+],
+"Una por línea, con {carreras} y {piques}.": [
+"editor/esquema.py"
+],
+"Una por línea, con {carreras}.": [
 "editor/esquema.py"
 ],
 "Una por línea, con {casa} e {inquilino}.": [
@@ -152124,6 +152305,12 @@
 "editor/esquema.py",
 "editor/esquema.py"
 ],
+"Una por línea, con {piques} y {carreras}.": [
+"editor/esquema.py"
+],
+"Una por línea, con {piques}.": [
+"editor/esquema.py"
+],
 "Una por línea, con {plazas}.": [
 "editor/esquema.py"
 ],
@@ -152150,6 +152337,12 @@
 "editor/esquema.py"
 ],
 "Una por línea, con {valor}, {cambio} y {balance}.": [
+"editor/esquema.py"
+],
+"Una por línea, con {vehiculo} y {carreras}, las que lleva.": [
+"editor/esquema.py"
+],
+"Una por línea, con {vehiculo} y {piques}, los que lleva.": [
 "editor/esquema.py"
 ],
 "Una por línea, de 100 hacia abajo: 100, 90, 80, 70 y 60.": [
@@ -152501,6 +152694,9 @@
 ],
 "Una por línea; puede llevar {modelo}.": [
 "editor/esquema.py",
+"editor/esquema.py"
+],
+"Una por línea; puede llevar {vehiculo}.": [
 "editor/esquema.py"
 ],
 "Una por línea; salen dos al azar, y en la primera se elige qué haces.": [
@@ -177831,6 +178027,9 @@
 "un pez limón": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"un pique": [
+"juego/palmares.py"
+],
 "un piso de alquiler": [
 "data/datos/constructor.json"
 ],
@@ -177972,6 +178171,9 @@
 ],
 "un sitio que sirva": [
 "juego/menus_adultos.py"
+],
+"un sitio que ya no está": [
+"juego/palmares.py"
 ],
 "un sitio seguro": [
 "juego/familia_peligro.py"
@@ -178240,6 +178442,9 @@
 ],
 "una carpa de Peñanegra": [
 "data/mods/rocaviva.json"
+],
+"una carrera": [
+"juego/palmares.py"
 ],
 "una cartera de piel": [
 "juego/mochila.py",
@@ -183506,6 +183711,9 @@
 "{nombre}, {n} sonidos, {clase}": [
 "juego/menus_opciones.py"
 ],
+"{nombre}, {n} veces": [
+"juego/palmares.py"
+],
 "{nombre}, {n} y {total}": [
 "editor/esquema_vehiculos.py"
 ],
@@ -184455,6 +184663,9 @@
 "{n} carraspea: «Con todo el respeto, {que} no da miedo a nadie».": [
 "juego/vida_protagonista.py",
 "data/datos/vida_protagonista.json"
+],
+"{n} carreras": [
+"juego/palmares.py"
 ],
 "{n} carriles por sentido": [
 "juego/carretera.py"
@@ -185785,6 +185996,9 @@
 ],
 "{n} piedras": [
 "juego/joyeria.py"
+],
+"{n} piques": [
+"juego/palmares.py"
 ],
 "{n} pisa a fondo: «¡Agárrate!».": [
 "juego/banda_chofer.py"
@@ -190539,6 +190753,14 @@
 "{vehiculo} se queda en el depósito de la policía. Se recupera en cualquier comisaría desde el día {dia}, pagando {precio}.": [
 "juego/policia_golpes.py",
 "data/datos/policia_golpes.json"
+],
+"{vehiculo} suma un pique más a su palmarés: ya lleva {piques}.": [
+"juego/desguace.py",
+"data/datos/vida.json"
+],
+"{vehiculo} suma una victoria más a su palmarés: ya lleva {carreras}.": [
+"juego/desguace.py",
+"data/datos/vida.json"
 ],
 "{vehiculo}, a {donde}": [
 "juego/vehiculos_calle.py"

@@ -186,7 +186,7 @@ class MisVehiculos:
         viejo = viejos[0][1]
         if isinstance(viejo, dict):
             self.mis_lejos.remove(viejo)
-            ficha = {k: viejo[k] for k in ("modelo", "salud", "nombre", "mejoras", "litros", "km", "pinchada", "pinchos", "revision") if k in viejo}
+            ficha = {k: viejo[k] for k in ("modelo", "salud", "nombre", "mejoras", "litros", "km", "pinchada", "pinchos", "revision", "palmares") if k in viejo}
             nombre = viejo.get("nombre") or _modelo_nombre(self, viejo["modelo"])
         else:
             ficha, nombre = self._ficha_garaje(viejo), viejo.nombre
@@ -744,7 +744,7 @@ class MisVehiculos:
             return False
         if es_ficha:
             self.mis_lejos.remove(cosa)
-            g.append({k: cosa[k] for k in ("modelo", "salud", "nombre", "mejoras", "litros", "km", "pinchada", "pinchos", "revision") if k in cosa})
+            g.append({k: cosa[k] for k in ("modelo", "salud", "nombre", "mejoras", "litros", "km", "pinchada", "pinchos", "revision", "palmares") if k in cosa})
             nombre = cosa.get("nombre") or _modelo_nombre(self, cosa["modelo"])
         else:
             g.append(self._ficha_garaje(cosa))
@@ -1262,7 +1262,7 @@ def menu_mis_vehiculos(p):
             def sv_datos():
                 if d is not None:
                     return d
-                return p.sv["vehs"].get(v.id_red) or {"id": v.id_red, "modelo": v.modelo["id"], "nombre": v.nombre, "salud": v.salud, "mejoras": dict(getattr(v, "mejoras", {}) or {})}
+                return p.sv["vehs"].get(v.id_red) or {"id": v.id_red, "modelo": v.modelo["id"], "nombre": v.nombre, "salud": v.salud, "mejoras": dict(getattr(v, "mejoras", {}) or {}), "palmares": getattr(v, "palmares", None)}
 
             def sv_traer():
                 if p.mundo.tipo == "mar":
@@ -1383,6 +1383,8 @@ def menu_mis_vehiculos(p):
                 mejoras = d.get("mejoras") if d is not None else getattr(v, "mejoras", None)
                 ops.append(Opcion(tr("Ficha técnica: ") + ficha_vehiculo.ficha(modelo, mejoras),
                                   ayuda=tr("Las cifras de este vehículo con las mejoras del taller que lleva. En el concesionario, F1 sobre cada modelo dice su ficha y cómo queda frente al tuyo.")))
+                ops.append(Opcion(p.sis.palmares.ficha_txt(d if d is not None else v),      # issue 158
+                                  ayuda=tr("Las carreras legales y los piques que ha ganado este vehículo, y cuáles. Con la opción del palmarés, suben lo que paga el desguace.")))
             ops.append(Opcion(f["texto"], ayuda=tr("Su nombre, dónde está, cómo está de daños y las mejoras que lleva.")))
             mm = Menu(app, f["nombre"], ops)
             app.abrir(mm)

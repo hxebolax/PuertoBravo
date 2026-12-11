@@ -295,6 +295,8 @@ class Astillero:
         if mo is None:
             return ""
         partes = [ficha_vehiculo.ficha(mo, {"barco:" + k: n for k, n in (b.get("astillero") or {}).items()})]
+        if b.get("palmares"):
+            partes.append(self.sis.palmares.ficha_txt(b))       # las regatas que ha ganado (palmares.py)
         o = _Barco(b)
         if self.combustible_activo():
             cap = self.ast_capacidad(b)
