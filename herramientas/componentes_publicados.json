@@ -17393,8 +17393,8 @@
   ]
  },
  "idioma-zh": {
-  "version": 5,
-  "huella": "c07063a6efa23e3ec05fbe5157d0b8f07498d2fd22c04e125976567612a5deb9",
+  "version": 6,
+  "huella": "d17c849b9f15576c397948529235bb7e14611d15d5c88f7f58d2343348e3caee",
   "archivos": [
    "data/idiomas/zh/idioma.json",
    "data/idiomas/zh/mando_teclas.json",
@@ -17408,6 +17408,20 @@
    "data/docs/teclas_zh.html"
   ],
   "novedades": [
+   {
+    "version": 6,
+    "juego": "1.8.6",
+    "texto": "Textos nuevos y corregidos, al día con la versión 1.8.6 del juego, y sus guías puestas al día.",
+    "textos": {
+     "es": "Textos nuevos y corregidos, al día con la versión 1.8.6 del juego, y sus guías puestas al día.",
+     "en": "New and corrected texts, up to date with version 1.8.6 of the game, and its guides brought up to date.",
+     "pl": "Nowe i poprawione teksty, zgodne z wersją gry 1.8.6, oraz zaktualizowane poradniki.",
+     "pt": "Textos novos e corrigidos, em dia com a versão 1.8.6 do jogo, e os seus guias atualizados.",
+     "ru": "Новые и исправленные тексты под версию игры 1.8.6 и обновлённые справки.",
+     "vi": "Văn bản mới và đã sửa, cập nhật theo phiên bản 1.8.6 của trò chơi, cùng các tài liệu hướng dẫn được cập nhật.",
+     "zh": "新增及修订文本，已同步至游戏1.8.6版本，附带最新指南。"
+    }
+   },
    {
     "version": 5,
     "juego": "1.8.6",
