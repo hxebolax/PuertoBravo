@@ -18,7 +18,7 @@ import socket
 import threading
 import time
 
-from . import contenido, contenido_techos, ed25519, palmares, red, registro, rutas
+from . import ajustes_servidor, contenido, contenido_techos, ed25519, palmares, red, registro, rutas
 from . import mundo as M
 from .entidades import Persona
 from .online import Remoto
@@ -1143,6 +1143,9 @@ class EnLinea:
             registro.excepcion("red", "Un mensaje del servidor no tiene la forma que este juego espera", tipo=str(m.get("t"))[:30])
         return True
 
+    def _svm_ajustes(self, m):                   # los ajustes del servidor, para quien administra: ajustes_servidor.py
+        ajustes_servidor.mensaje(self, m)
+
     def _svm_cn(self, m):                        # lo del contenido en línea: contenido_red.py
         self.sis.contenido.mensaje(m)
 
@@ -1716,6 +1719,8 @@ class EnLinea:
             orden, _, resto = texto[1:].partition(" ")
             if orden.lower() == "ficha":
                 self.sv_poner_ficha(resto)
+                return True
+            if ajustes_servidor.del_chat(self, texto):      # barra ajustes, sola: el panel de ajustes del servidor
                 return True
             if orden.lower() in ORDENES_ROL:
                 canal, texto = ORDENES_ROL[orden.lower()], resto.strip()

@@ -47,6 +47,12 @@ class EstadoAvisos(Estado):
               ("semana", "av_semana", -1))            # el día en que empezaron los retos de esta semana
 
 
+class EstadoIntereses(Estado):
+    """j.banco_intereses (banco_intereses.py): lo que te dio el banco la última vez, y qué día."""
+    CAMPOS = (("ultimo", "bi_ultimo", 0),             # euros
+              ("dia", "bi_dia", -1))
+
+
 class EstadoApagones(Estado):
     """j.apagones (apagones.py): el apagón de hoy, si lo hay."""
     CAMPOS = (("mapa", "apg_mapa", ""),

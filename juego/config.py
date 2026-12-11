@@ -199,6 +199,7 @@ POR_DEFECTO = {
     "taller_armas_modelos": "modelos",   # el taller de armas: modelos | antes (1.8.5, foro 1012, taller_modelos.py)
     "ascensos_espera": "paciencia",      # los que esperan un ascenso que no cabe: paciencia | quejas | se_van (1.8.5, foro 1013, ascensos.py)
     "intereses_banco": "realistas",      # los intereses del banco: realistas | generosos | no (1.8.5, banco_intereses.py)
+    "aviso_intereses": True,             # decir en el parte de la noche lo que te da el banco (banco_intereses.py, issue 163)
     "aviso_a_tiro": True,          # un tono al entrar y salir del alcance de tu arma quien va a por ti (1.8.5, avisos_juego.py)
     "voz_tras_sonido": True,       # en los avisos importantes, la voz espera a que acabe el sonido (avisos_juego.py)
     "parte_noche": "agrupado",     # lo de medianoche: agrupado | resumen | uno_a_uno (avisos_juego.py)

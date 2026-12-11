@@ -35,6 +35,7 @@ from .talleres import Talleres, talleres_validos
 from .social import Social
 from .comunidad import Comunidad
 from .contenido import AYUDA_CONTENIDO, Contenido, ORDENES_EN_CONTENIDO
+from .ajustes import AYUDA_AJUSTES, AjustesServidor, ORDENES_EN_AJUSTES
 from .seguridad import Seguridad, ident
 from .economia import DIAS_FUERA_MAX, Economia, ENCARGOS_DE_SERIE  # noqa: F401  (ENCARGOS_DE_SERIE: lo leen las pruebas por nucleo)
 
@@ -64,7 +65,9 @@ FUNCIONES = ("vehiculos", "combate", "bandas", "barrios", "grupos", "propiedades
              # desde la 1.8.4: rendirse ante la policía común con las manos arriba; lo decide el servidor (issue 90)
              "rendicion",
              # lo que se juega en línea de lo que hay sin conexión, por perfiles, con su liquidación y sus escenas privadas (issues 154 y 155)
-             "contenido")
+             "contenido",
+             # cambiar las opciones del servidor desde el juego, para quien administra (issue 163)
+             "ajustes")
 CANALES =("todos", "cerca", "banda", "priv", "grupo")
 CANALES_ROL = ("ic", "ooc", "yo")                 # en personaje, fuera de personaje y una acción
 # Órdenes que cualquiera puede escribir en el chat con una barra delante, también con un juego anterior a los canales de rol.
@@ -77,7 +80,7 @@ ORDENES_EN = {"help": "ayuda", "status": "estado", "players": "jugadores", "who"
               "deleteaccount": "borrarcuenta", "rename": "renombrar", "invite": "invitar", "invites": "invitaciones", "revoke": "anular", "motd": "mensaje",
               "time": "hora", "gangs": "bandas", "save": "guardar", "backup": "copia", "backups": "copias", "reload": "recargar",
               "update": "actualizar", "restart": "reiniciar", "shutdown": "apagar", "stop": "apagar", "quit": "apagar", "exit": "apagar",
-              "notes": "notas", "market": "mercado", "season": "temporada", **ORDENES_EN_CONTENIDO}
+              "notes": "notas", "market": "mercado", "season": "temporada", **ORDENES_EN_CONTENIDO, **ORDENES_EN_AJUSTES}
 # Cómo se dice cada orden española en inglés, para la ayuda: el primero de los suyos.
 EN_DE_ORDEN = {}
 for _en, _es in ORDENES_EN.items():
@@ -272,7 +275,7 @@ class Jugador:
         return {"id": self.id, "nombre": self.nombre, "banda": self.banda, "ia": self.bot}
 
 
-class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comunidad, Seguridad, Economia, Contenido):
+class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comunidad, Seguridad, Economia, Contenido, AjustesServidor):
     def __init__(self, config=None, mundo=None, reloj_real=time.time):
         self.cfg = dict(CONFIG)
         self.cfg.update(config or {})
@@ -1623,6 +1626,8 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
                     return self._aviso(j, es("Detrás de esa orden va lo que quieres decir. Por ejemplo: barra yo abre la puerta."))
             elif j.admin:
                 return self._aviso(j, self.orden(texto[1:], j.nombre))
+            elif self.es_orden_de_admin(orden):              # de quien no administra: ni se reenvía ni se contesta
+                return self.sin_permiso(j, orden)
         if canal in CANALES_ROL:
             return self._chat_rol(j, canal, texto)
         obj = {"t": "chat", "de": j.id, "nombre": j.nombre, "texto": texto, "canal": canal}
@@ -3251,7 +3256,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
         ("mercado", tr("los precios del mercado negro; mercado boletin lee el boletín ahora; mercado, el producto y un tanto por ciento fija un precio")),
         ("temporada", tr("el suceso de temporada en marcha y la lista; temporada lanzar y el suceso, temporada programar, el suceso y la hora, "
                          "temporada parar y temporada quitar, que anula los programados")),
-    ) + AYUDA_CONTENIDO
+    ) + AYUDA_CONTENIDO + AYUDA_AJUSTES
 
     @staticmethod
     def orden_dicha(orden):
@@ -3341,6 +3346,8 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
 
         def buscar(nombre):
             return next((j for j in dentro if j.nombre.lower() == nombre.lower()), None)
+        if que == "ajustes":                                   # apunta cada cambio sin lo secreto: servidor/ajustes.py
+            return self.orden_ajustes(resto, quien)
         if que not in ("ayuda", "?", "jugadores", "estado"):
             self.registrar_admin(quien, texto)                # el registro de administración (comunidad.py, 1.8.6)
         if quien != "consola" and que not in ("ayuda", "?", "jugadores", "estado"):
