@@ -273,6 +273,9 @@ POR_DEFECTO = {
     "trailers": True,              # tráileres y encargos de carga en las centrales de cargas
     "trailer_peso": "realista",    # lo que carga el tráiler se nota en los frenos y las cuestas: realista | suave | no
     "basculas": True,              # las básculas abiertas multan el sobrepeso, y los controles a quien se las salta
+    "carretera_bajarse": True,     # en la carretera, apartarse al arcén y bajarse a explorar a pie (carretera_a_pie.py)
+    "carretera_bajarse_multa": True,   # si te alejas mucho y tardas, una patrulla multa el vehículo mal parado
+    "carretera_ventanillas": True, # las ventanillas se bajan también en la carretera, y entonces se oye más de fuera
     "piloto_todos": True,          # el piloto del GPS lleva también barcos y aeronaves (piloto_vehiculos.py)
     "parque_rampas": True,         # el parque de rampas de La Colina (parque_rampas.py)
     "peso_carga": True,            # lo que llevas hace que acelere menos (vehiculos_mas.py)

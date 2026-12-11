@@ -240,9 +240,10 @@ SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "mode
 # El trato con tus inquilinos (inquilinos.json, 1.8.4, foro): los números y las frases, las formas de ser, los perfiles y
 # los sucesos al llamar a la puerta de una casa tuya alquilada (inquilinos_trato.py)
 SECCIONES_INQUILINOS = ("inquilinos_trato", "personalidades_inquilino", "perfiles_inquilino", "sucesos_inquilino")
-# Las carreteras entre localidades, los tráileres y el parque de rampas (carreteras.json, issue 156)
+# Las carreteras entre localidades, los tráileres, el parque de rampas y lo que se encuentra a pie junto a la carretera
+# (carreteras.json, issues 156 y 166)
 SECCIONES_CARRETERA = ("ajuste_carretera", "ajuste_trailer", "tramos_carretera", "carreteras", "sucesos_carretera", "cargas_trailer",
-                       "ajuste_parque_rampas", "rampas_parque")
+                       "ajuste_parque_rampas", "rampas_parque", "ajuste_carretera_pie", "hallazgos_carretera")
 # Los sueños al dormir, las sustancias que quitan la voluntad y el tiempo real (suenos_noche.json; suenos_noche.py, voluntad.py y tiempo_real.py)
 SECCIONES_SUENOS_NOCHE = ("ajuste_suenos_noche", "suenos_noche", "ruidos_despertar", "giros_sueno", "ajuste_voluntad", "ajuste_tiempo_real")
 # Lo que se juega en línea de lo que hay sin conexión (contenido_en_linea.json, issues 154 y 155): los sistemas con su clase,
@@ -1000,7 +1001,7 @@ def configurar_modulos(d):
     negocios_vida.configurar(d)                                # las especialidades de los negocios (1.8.5)
     from . import mundo_abierto, novatos, calle_ausencia       # noqa: F401  (calle_ausencia apunta sus ajustes al cargarse)
     mundo_abierto.configurar(d)                                # lo que abre cada localidad (1.8.5)
-    from . import banda_heridos, ninera, ropa_hijos, carretera, parque_rampas, suenos_noche, voluntad, tiempo_real      # noqa: F401  (apuntan sus ajustes al cargarse)
+    from . import banda_heridos, ninera, ropa_hijos, carretera, carretera_a_pie, parque_rampas, suenos_noche, voluntad, tiempo_real      # noqa: F401  (apuntan sus ajustes al cargarse)
     from . import clientela, negocios_mas, tragaperras, banda_negocios, banda_viva, banda_tareas, banda_romance, banda_chofer, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas      # noqa: F401  (adultos_ciudad y cruces llegan con oficios_jugados)  (1.8.6: issues 134, 135, 139, 140 y 141)
     salud.configurar(d)                                        # las enfermedades (1.8.6, issue 141)
     oficios_jugados.configurar(d)                              # los oficios que se juegan (1.8.6, issue 141)
