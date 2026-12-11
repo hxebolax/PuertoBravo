@@ -337,3 +337,25 @@ def test_el_tiempo_real(robot):
     assert p.dia == dia + 1 and abs(p.reloj - (17 * 60 + 30)) < 0.01
     p.cfg["reloj_sistema"] = False
     assert not tr_.activo()
+
+
+def test_el_sueno_no_empieza_encima_de_otro_menu(robot):
+    """Te acuestas desde un menú y, antes de que empiece el sueño, abres otro (la lotería de un bar): el sueño no se abre
+    encima de ese, que dejaría el menú sin salida; sobre el menú desde el que te acostaste, sí (GitHub, ronda en inglés)."""
+    from juego.menus import Menu, Opcion
+    p = partida(robot, suenos_noche="cada_noche", suenos_modo="jugar", suenos_mundo=False)
+    app = robot.app
+    cama = Menu(app, "Dormir", [Opcion("Volver", lambda: app.cerrar())])
+    app.abrir(cama)
+    p.pasar_horas(8, dormir=True)
+    tarea = next(t for t in app.tareas_fondo if isinstance(t, SN.TareaSueno))
+    assert tarea.origen is cama
+    otro = Menu(app, "Lotería", [Opcion("Comprar un billete", lambda: None)])
+    app.abrir(otro)
+    robot.frames(int(SN.TareaSueno.FPS * (SN.AJ("espera_max") + 1)))
+    assert not any(isinstance(x, PantallaSueno) for x in app.pila) and app.pila[-1] is otro
+    assert tarea not in getattr(app, "tareas_fondo", [])               # pasado el tiempo, se descarta
+    app.cerrar(otro)
+    p.pasar_horas(8, dormir=True)                                      # otro día, desde el mismo menú: ahí sí
+    robot.frames(int(SN.TareaSueno.FPS * (SN.AJ("espera_inicio") + 1)))
+    assert any(isinstance(x, PantallaSueno) for x in app.pila)
