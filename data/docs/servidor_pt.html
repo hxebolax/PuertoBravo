@@ -407,6 +407,8 @@ a { color: #9fd0ff; }
 <li><code>release (liberar) nome</code>: devolve a ele o que o servidor tinha retido por ganhos estranhos e tira a marca.</li>
 <li><code>revert (revertir) nome euros</code>: tira esses euros do que ele leva, no máximo o que tiver; nunca toca em casas, negócios nem veículos.</li>
 <li><code>instances (instancias)</code>: as cenas privadas em andamento e as que podem ser recuperadas.</li>
+<li><code>settings (ajustes)</code>: as opções do servidor sem mexer em arquivos: sem nada, as seções; ajustes e uma seção, suas opções com seu valor; ajustes e uma opção, sua ajuda e seu valor; ajustes, a opção e o valor a altera, aplica se for possível sem reiniciar e salva em servidor.conf. Para deixar um texto vazio, duas aspas seguidas.</li>
+<li><code>leaderboard (clasificacion)</code>: as classificações: se estão ligadas, suas tabelas, a temporada e quanta gente aparece; clasificacion ver e uma tabela diz seus primeiros; clasificacion ocultar, descalificar ou rehabilitar, um nome e, se quiser, uma tabela depois; clasificacion borrar e uma tabela a zera (é preciso repeti-lo com confirmar no final); clasificacion temporada cerrar fecha a temporada e salva sua foto.</li>
 </ul>
 <!-- ORDENES:FIN -->
 <p>Os nomes dos jogadores são digitados como estão, com seus espaços. Por exemplo,<code>expulsar Ana la Rápida</code>ou<code>decir Ana la Rápida: turn the music down</code>.</p>
@@ -1757,6 +1759,145 @@ a { color: #9fd0ff; }
 <ul>
 <li>Um número inteiro entre 1 e 16.</li>
 <li>Padrão: <code>4</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h3>Conteúdo online: combate</h3>
+<p>Com os ferimentos ligados no conteúdo online, os estragos em veículos e as brigas com as gangues da rua, arbitrados pelo servidor.</p>
+<h4>Estragos em veículos: <code>destrozos_en_linea</code></h4>
+<p>Com si, quem tem os ferimentos ligados (em privado ou em comum) pode bater e destruir os carros do trânsito comum, com seus vidros, seu alarme, sua fumaça e suas consequências. O servidor valida cada golpe: tem que estar perto e não passar do dano da opção seguinte. Com os ferimentos em comum, além disso, a reação de quem dirige sai do dado do servidor e quem está perto ouve os golpes. Com no, destruir veículos só se joga offline. Percebe isso quem joga com a versão 1.8.7 ou posterior.</p>
+<ul>
+<li>Valores: sim ou não.</li>
+<li>Padrão: <code>si</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Dano a veículos a cada dez segundos: <code>destrozos_dano_max</code></h4>
+<p>O máximo que um jogador com os ferimentos ligados pode tirar dos veículos da rua em dez segundos, somando todos os seus golpes e disparos. O que passar disso não conta.</p>
+<ul>
+<li>Um número inteiro entre 50 e 100000.</li>
+<li>Padrão: <code>600</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Brigas com as gangues da rua: <code>guerras_en_linea</code></h4>
+<p>Com si, quem tem os ferimentos ligados pode procurar briga com uma gangue da rua (no celular, em Territórios): eles vêm atrás dele em levas, sem bairro em jogo. Quem começa é o jogo dele e o servidor a registra, e é o servidor quem considera válida a vitória e paga o prêmio dos dados. Com os ferimentos em comum, quem está perto a ouve começar e acabar. Com no, só offline. Percebe isso quem joga com a versão 1.8.7 ou posterior.</p>
+<ul>
+<li>Valores: sim ou não.</li>
+<li>Padrão: <code>si</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Prêmio de uma briga, no máximo: <code>guerra_calle_premio</code></h4>
+<p>O máximo que o servidor paga por vencer uma briga com uma gangue da rua, em euros. O prêmio sai dos dados do jogo (por padrão não há prêmio); isto é o teto dele. Com 0, nunca se paga nada.</p>
+<ul>
+<li>Um número inteiro entre 0 e 1000000.</li>
+<li>Padrão: <code>2000</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Minutos entre brigas: <code>guerra_calle_espera</code></h4>
+<p>Quantos minutos de relógio um jogador tem que esperar para procurar outra briga com uma gangue desde que começou a anterior.</p>
+<ul>
+<li>Um número inteiro entre 0 e 1440.</li>
+<li>Padrão: <code>5</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Segundos por leva, no mínimo: <code>guerra_calle_segundos</code></h4>
+<p>Uma briga vencida em menos destes segundos por cada leva da gangue não é considerada válida: não é paga e fica anotada no registro.</p>
+<ul>
+<li>Um número inteiro entre 0 e 600.</li>
+<li>Padrão: <code>8</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h3>Classificações e Hall da Fama</h3>
+<p>Se há classificações no servidor, as temporadas e o Hall da Fama de cada cidade.</p>
+<h4>Classificações do servidor: <code>clasificaciones</code></h4>
+<p>Com si, o servidor mantém classificações dos seus jogadores: ele as calcula com o que guarda e verifica (as missões que pagou, os bairros que existem no seu mundo, o dinheiro que reconhece, as casas que viu pagar, o histórico dos veículos, as missões em grupo e as baixas entre jogadores), nunca com o que o jogo diz. Só aparece quem autoriza, com seu nome ou como anônimo; o que tem trapaças ou usa um jogo modificado aparece à parte, sem pontuar. Podem ser vistas no menu principal do jogo, sem entrar, no celular e no Hall da Fama de cada cidade. São só honra: não dão dinheiro nem vantagens. É preciso a versão 1.8.7 do jogo ou posterior. Com no, que é o padrão, não há classificações; o que foi guardado se conserva.</p>
+<ul>
+<li>Valores: sim ou não.</li>
+<li>Padrão: <code>no</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Temporadas: <code>clasif_temporadas</code></h4>
+<p>Com si, além da classificação geral há temporadas: cada uma dura os dias da opção abaixo e, ao terminar, salva-se sua foto com os primeiros de cada tabela e começa outra. Também se fecha com o comando clasificacion temporada cerrar. Com no, só a geral.</p>
+<ul>
+<li>Valores: sim ou não.</li>
+<li>Padrão: <code>no</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Dias que dura cada temporada: <code>clasif_temporada_dias</code></h4>
+<p>Dias de relógio. Quando passam, a temporada se fecha sozinha.</p>
+<ul>
+<li>Um número inteiro entre 1 e 365.</li>
+<li>Padrão: <code>30</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Hall da Fama de Puerto Bravo: <code>clasif_salon_puerto_bravo</code></h4>
+<p>Com si, na Plaza Mayor de Puerto Bravo, junto à Fonte dos Golfinhos, os jogadores veem o Hall da Fama deste servidor. Com no, lá não há.</p>
+<ul>
+<li>Valores: sim ou não.</li>
+<li>Padrão: <code>si</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Hall da Fama de San Lucero: <code>clasif_salon_san_lucero</code></h4>
+<p>Com si, na praça da Fonte dos Leões de San Lucero há Hall da Fama. Com no, lá não há.</p>
+<ul>
+<li>Valores: sim ou não.</li>
+<li>Padrão: <code>si</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Hall da Fama de Monteferro: <code>clasif_salon_monteferro</code></h4>
+<p>Com si, na esplanada dos Escritórios da Compañía Minera de Monteferro há Hall da Fama. Com no, lá não há.</p>
+<ul>
+<li>Valores: sim ou não.</li>
+<li>Padrão: <code>si</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h3>Classificações: as tabelas</h3>
+<p>Quais tabelas das classificações estão ligadas. Desligar uma não apaga o que ela tem guardado.</p>
+<h4>Tabela: história: <code>clasif_historia</code></h4>
+<p>As missões da história que o servidor pagou a cada um. Desempata quem chegou antes ao número.</p>
+<ul>
+<li>Valores: sim ou não.</li>
+<li>Padrão: <code>si</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Tabela: exploração: <code>clasif_exploracion</code></h4>
+<p>Os bairros e localidades diferentes que cada personagem visitou, dos que o mundo do servidor tem. Dá para ver por cidade. Desempata quem chegou antes ao número.</p>
+<ul>
+<li>Valores: sim ou não.</li>
+<li>Padrão: <code>si</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Tabela: fortuna: <code>clasif_fortuna</code></h4>
+<p>O dinheiro que o servidor reconhece a cada um, no bolso e no banco. Só com a economia do servidor ligada. Desempata quem chegou antes ao número.</p>
+<ul>
+<li>Valores: sim ou não.</li>
+<li>Padrão: <code>si</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Tabela: propriedades: <code>clasif_propiedades</code></h4>
+<p>As casas e os negócios de cada um que o servidor viu pagar. Dá para ver por cidade. Desempata quem chegou antes ao número.</p>
+<ul>
+<li>Valores: sim ou não.</li>
+<li>Padrão: <code>si</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Tabela: corridas vencidas: <code>clasif_carreras</code></h4>
+<p>As corridas e os rachas que os veículos de cada um estacionados no servidor venceram (o histórico deles). Desempata quem venceu mais corridas diferentes, e depois quem chegou antes.</p>
+<ul>
+<li>Valores: sim ou não.</li>
+<li>Padrão: <code>si</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Tabela: missões em grupo: <code>clasif_grupo</code></h4>
+<p>As missões em grupo que o servidor distribuiu: conta quem ajuda e recebe sua parte, e uma vez quem conduz o grupo. Desempata quem chegou antes ao número.</p>
+<ul>
+<li>Valores: sim ou não.</li>
+<li>Padrão: <code>si</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Tabela: duelos entre jogadores: <code>clasif_duelos</code></h4>
+<p>Os jogadores que cada um derrubou em brigas arbitradas pelo servidor. Desempata quem caiu menos vezes.</p>
+<ul>
+<li>Valores: sim ou não.</li>
+<li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <!-- OPCIONES:FIN -->

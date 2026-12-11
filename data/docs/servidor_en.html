@@ -407,6 +407,8 @@ a { color: #9fd0ff; }
 <li><code>release (liberar) name</code>: gives back what the server was holding from them for strange earnings and removes the flag.</li>
 <li><code>revert (revertir) name euros</code>: takes those euros from what they carry, at most what they have; never touches houses, businesses or vehicles.</li>
 <li><code>instances (instancias)</code>: the private scenes running and those that can be recovered.</li>
+<li><code>settings (ajustes)</code>: the server options without editing files: on its own, the sections; ajustes and a section, its options with their value; ajustes and an option, its help and value; ajustes, the option and the value changes it, applies it if possible without restarting and saves it to servidor.conf. To leave a text empty, two quotes in a row.</li>
+<li><code>leaderboard (clasificacion)</code>: the standings: whether they&#x27;re on, their tables, the season and how many people appear; clasificacion ver and a table gives its leaders; clasificacion ocultar, descalificar or rehabilitar, a name and, optionally, a table after it; clasificacion borrar and a table resets it to zero (you have to repeat it with confirmar at the end); clasificacion temporada cerrar closes the season and saves its snapshot.</li>
 </ul>
 <!-- ORDENES:FIN -->
 <p>Player names are typed as they are, with their spaces. For example, <code>expulsar Ana la Rápida</code> or <code>decir Ana la Rápida: turn the music down</code>.</p>
@@ -1758,6 +1760,145 @@ a { color: #9fd0ff; }
 <ul>
 <li>A whole number between 1 and 16.</li>
 <li>Default: <code>4</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h3>Online content: combat</h3>
+<p>With wounds turned on in the online content, vehicle damage and fights with the street gangs, which the server referees.</p>
+<h4>Vehicle damage: <code>destrozos_en_linea</code></h4>
+<p>With si, anyone with wounds turned on (private or shared) can hit and smash the cars in the shared traffic, with their glass, their alarm, their smoke and their consequences. The server validates each hit: they have to be close and not exceed the damage in the next option. With shared wounds, besides, the driver&#x27;s reaction comes from the server&#x27;s dice and anyone nearby hears the hits. With no, smashing vehicles is only played offline. Players on version 1.8.7 or later notice it.</p>
+<ul>
+<li>Values: si or no.</li>
+<li>Default: <code>si</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Damage to vehicles every ten seconds: <code>destrozos_dano_max</code></h4>
+<p>The most damage a player with wounds turned on can do to street vehicles in ten seconds, adding up all their hits and shots. Anything beyond that doesn&#x27;t count.</p>
+<ul>
+<li>A whole number between 50 and 100000.</li>
+<li>Default: <code>600</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Fights with the street gangs: <code>guerras_en_linea</code></h4>
+<p>With si, anyone with wounds turned on can pick a fight with a street gang (on the phone, in Territories): they come for them in waves, with no neighborhood at stake. Their game starts it and the server records it, and it&#x27;s the server that accepts the victory and pays the prize from the data. With shared wounds, anyone nearby hears it start and end. With no, only offline. Players on version 1.8.7 or later notice it.</p>
+<ul>
+<li>Values: si or no.</li>
+<li>Default: <code>si</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Fight prize, at most: <code>guerra_calle_premio</code></h4>
+<p>The most the server pays for winning a fight with a street gang, in euros. The prize comes from the game data (by default there&#x27;s no prize); this is its cap. With 0, nothing is ever paid.</p>
+<ul>
+<li>A whole number between 0 and 1000000.</li>
+<li>Default: <code>2000</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Minutes between fights: <code>guerra_calle_espera</code></h4>
+<p>How many real-time minutes a player has to wait to pick another fight with a gang since the previous one started.</p>
+<ul>
+<li>A whole number between 0 and 1440.</li>
+<li>Default: <code>5</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Seconds per wave, at least: <code>guerra_calle_segundos</code></h4>
+<p>A fight won in less than these seconds per gang wave isn&#x27;t accepted: it isn&#x27;t paid and it&#x27;s logged.</p>
+<ul>
+<li>A whole number between 0 and 600.</li>
+<li>Default: <code>8</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h3>Standings and Hall of Fame</h3>
+<p>Whether the server has standings, the seasons and each city&#x27;s Hall of Fame.</p>
+<h4>Server standings: <code>clasificaciones</code></h4>
+<p>With si, the server keeps standings of its players: it calculates them with what it stores and checks (the missions it has paid, the neighborhoods that exist in its world, the money it recognizes, the houses it saw paid for, the vehicles&#x27; race records, the group missions and the kills between players), never with what the game says. Only those who allow it appear, with their name or as anonymous; anything with cheats or a modified game appears separately, without scoring. They can be viewed from the game&#x27;s main menu, without joining, from the phone and in each city&#x27;s Hall of Fame. They&#x27;re honor only: they give no money or advantages. Version 1.8.7 of the game or later is needed. With no, the default, there are no standings; what&#x27;s stored is kept.</p>
+<ul>
+<li>Values: si or no.</li>
+<li>Default: <code>no</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Seasons: <code>clasif_temporadas</code></h4>
+<p>With si, besides the all-time standings there are seasons: each one lasts the days of the option below and, when it ends, its snapshot with the leaders of each table is saved and another begins. It&#x27;s also closed with the command clasificacion temporada cerrar. With no, only the all-time ones.</p>
+<ul>
+<li>Values: si or no.</li>
+<li>Default: <code>no</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Days each season lasts: <code>clasif_temporada_dias</code></h4>
+<p>Real-time days. When they pass, the season closes by itself.</p>
+<ul>
+<li>A whole number between 1 and 365.</li>
+<li>Default: <code>30</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Puerto Bravo Hall of Fame: <code>clasif_salon_puerto_bravo</code></h4>
+<p>With si, in the Plaza Mayor of Puerto Bravo, next to the Dolphin Fountain, players see this server&#x27;s Hall of Fame. With no, there isn&#x27;t one there.</p>
+<ul>
+<li>Values: si or no.</li>
+<li>Default: <code>si</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>San Lucero Hall of Fame: <code>clasif_salon_san_lucero</code></h4>
+<p>With si, there&#x27;s a Hall of Fame in the square of the Lion Fountain in San Lucero. With no, there isn&#x27;t one there.</p>
+<ul>
+<li>Values: si or no.</li>
+<li>Default: <code>si</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Monteferro Hall of Fame: <code>clasif_salon_monteferro</code></h4>
+<p>With si, there&#x27;s a Hall of Fame on the esplanade of the Monteferro Mining Company Offices. With no, there isn&#x27;t one there.</p>
+<ul>
+<li>Values: si or no.</li>
+<li>Default: <code>si</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h3>Standings: the tables</h3>
+<p>Which standings tables are turned on. Turning one off doesn&#x27;t delete what it has stored.</p>
+<h4>Table: story: <code>clasif_historia</code></h4>
+<p>The story missions the server has paid each player. Ties go to whoever reached the figure first.</p>
+<ul>
+<li>Values: si or no.</li>
+<li>Default: <code>si</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Table: exploration: <code>clasif_exploracion</code></h4>
+<p>The different neighborhoods and towns each character has visited, among those in the server&#x27;s world. It can be viewed by city. Ties go to whoever reached the figure first.</p>
+<ul>
+<li>Values: si or no.</li>
+<li>Default: <code>si</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Table: fortune: <code>clasif_fortuna</code></h4>
+<p>The money the server recognizes for each player, in their pocket and in the bank. Only with the server economy turned on. Ties go to whoever reached the figure first.</p>
+<ul>
+<li>Values: si or no.</li>
+<li>Default: <code>si</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Table: properties: <code>clasif_propiedades</code></h4>
+<p>Each player&#x27;s houses and businesses that the server saw paid for. It can be viewed by city. Ties go to whoever reached the figure first.</p>
+<ul>
+<li>Values: si or no.</li>
+<li>Default: <code>si</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Table: races won: <code>clasif_carreras</code></h4>
+<p>The races and street races won by each player&#x27;s vehicles parked on the server (their race record). Ties go to whoever has won more different races, then whoever got there first.</p>
+<ul>
+<li>Values: si or no.</li>
+<li>Default: <code>si</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Table: group missions: <code>clasif_grupo</code></h4>
+<p>The group missions the server has handed out: it counts whoever helps and collects their share, and once for whoever leads the group. Ties go to whoever reached the figure first.</p>
+<ul>
+<li>Values: si or no.</li>
+<li>Default: <code>si</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Table: duels between players: <code>clasif_duelos</code></h4>
+<p>The players each one has knocked down in fights refereed by the server. Ties go to whoever has gone down fewer times.</p>
+<ul>
+<li>Values: si or no.</li>
+<li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <!-- OPCIONES:FIN -->

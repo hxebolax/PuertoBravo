@@ -407,6 +407,8 @@ a { color: #9fd0ff; }
 <li><code>release (liberar) tên</code>: trả lại cho người đó số tiền máy chủ đã giữ vì khoản thu bất thường và gỡ dấu.</li>
 <li><code>revert (revertir) tên euro</code>: trừ số euro đó khỏi số người đó đang mang, tối đa bằng số có; không bao giờ đụng đến nhà, cơ sở kinh doanh hay phương tiện.</li>
 <li><code>instances (instancias)</code>: các cảnh riêng tư đang diễn ra và những cảnh có thể khôi phục.</li>
+<li><code>settings (ajustes)</code>: các tùy chọn của máy chủ mà không cần sửa tệp: không kèm gì, các mục; ajustes và một mục, các tùy chọn của mục đó kèm giá trị; ajustes và một tùy chọn, phần trợ giúp và giá trị của nó; ajustes, tùy chọn và giá trị thì thay đổi nó, áp dụng nếu được mà không cần khởi động lại và lưu vào servidor.conf. Để đặt một văn bản trống, gõ hai dấu nháy liền nhau.</li>
+<li><code>leaderboard (clasificacion)</code>: bảng xếp hạng: có đang bật không, các bảng, mùa và bao nhiêu người xuất hiện; clasificacion ver và một bảng cho biết những người đứng đầu; clasificacion ocultar, descalificar hoặc rehabilitar, một cái tên và, nếu muốn, một bảng phía sau; clasificacion borrar và một bảng thì đưa bảng đó về không (phải lặp lại với confirmar ở cuối); clasificacion temporada cerrar khép lại mùa và lưu ảnh chụp của mùa.</li>
 </ul>
 <!-- ORDENES:FIN -->
 <p>Tên người chơi được gõ nguyên văn như vốn có, bao gồm cả khoảng trắng. Ví dụ: <code>expulsar Ana la Rápida</code> hoặc <code>decir Ana la Rápida: vặn nhỏ nhạc xuống</code>.</p>
@@ -1758,6 +1760,145 @@ a { color: #9fd0ff; }
 <ul>
 <li>Một số nguyên từ 1 đến 16.</li>
 <li>Mặc định: <code>4</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h3>Nội dung trực tuyến: chiến đấu</h3>
+<p>Khi bật vết thương trong nội dung trực tuyến, việc phá phương tiện và các trận đánh với băng nhóm đường phố, do máy chủ phân xử.</p>
+<h4>Phá phương tiện: <code>destrozos_en_linea</code></h4>
+<p>Nếu chọn có, người bật vết thương (riêng tư hoặc chung) có thể đập và phá xe hơi trong dòng xe chung, với kính vỡ, còi báo động, khói và các hậu quả. Máy chủ xác nhận từng cú đánh: phải ở gần và không vượt quá mức sát thương của tùy chọn tiếp theo. Khi bật vết thương chung, ngoài ra, phản ứng của người lái được quyết định bằng xúc xắc của máy chủ và ai ở gần sẽ nghe thấy tiếng đập. Nếu chọn không, phá phương tiện chỉ có khi chơi ngoại tuyến. Người chơi phiên bản 1.8.7 trở lên mới thấy thay đổi này.</p>
+<ul>
+<li>Các giá trị: si (có) hoặc no (không).</li>
+<li>Mặc định: <code>si</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Sát thương lên phương tiện mỗi mười giây: <code>destrozos_dano_max</code></h4>
+<p>Mức tối đa mà một người chơi bật vết thương có thể gây ra cho phương tiện trên đường phố trong mười giây, cộng tất cả các cú đánh và phát bắn. Phần vượt quá không được tính.</p>
+<ul>
+<li>Một số nguyên từ 50 đến 100000.</li>
+<li>Mặc định: <code>600</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Đánh nhau với băng nhóm đường phố: <code>guerras_en_linea</code></h4>
+<p>Nếu chọn có, người bật vết thương có thể gây sự với một băng nhóm đường phố (trên điện thoại, trong mục Địa bàn): chúng kéo đến từng đợt, không có địa bàn nào bị đem ra tranh. Trò chơi của người đó bắt đầu trận đánh và máy chủ ghi nhận, và chính máy chủ công nhận chiến thắng và trả phần thưởng theo dữ liệu. Khi bật vết thương chung, ai ở gần sẽ nghe thấy trận đánh bắt đầu và kết thúc. Nếu chọn không, chỉ có khi chơi ngoại tuyến. Người chơi phiên bản 1.8.7 trở lên mới thấy thay đổi này.</p>
+<ul>
+<li>Các giá trị: si (có) hoặc no (không).</li>
+<li>Mặc định: <code>si</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Phần thưởng tối đa của một trận đánh: <code>guerra_calle_premio</code></h4>
+<p>Số tiền tối đa máy chủ trả khi thắng một trận đánh với băng nhóm đường phố, tính bằng euro. Phần thưởng lấy từ dữ liệu của trò chơi (mặc định không có thưởng); đây là mức trần. Với 0, không bao giờ trả gì.</p>
+<ul>
+<li>Một số nguyên từ 0 đến 1000000.</li>
+<li>Mặc định: <code>2000</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Số phút giữa các trận đánh: <code>guerra_calle_espera</code></h4>
+<p>Một người chơi phải chờ bao nhiêu phút thực tế để gây sự với một băng nhóm khác kể từ khi trận trước bắt đầu.</p>
+<ul>
+<li>Một số nguyên từ 0 đến 1440.</li>
+<li>Mặc định: <code>5</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Số giây mỗi đợt, tối thiểu: <code>guerra_calle_segundos</code></h4>
+<p>Một trận đánh thắng trong thời gian ít hơn số giây này cho mỗi đợt của băng nhóm sẽ không được công nhận: không trả thưởng và được ghi vào nhật ký.</p>
+<ul>
+<li>Một số nguyên từ 0 đến 600.</li>
+<li>Mặc định: <code>8</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h3>Bảng xếp hạng và Đại sảnh Danh vọng</h3>
+<p>Máy chủ có bảng xếp hạng hay không, các mùa và Đại sảnh Danh vọng của mỗi thành phố.</p>
+<h4>Bảng xếp hạng của máy chủ: <code>clasificaciones</code></h4>
+<p>Nếu chọn có, máy chủ có bảng xếp hạng người chơi: máy chủ tự tính với dữ liệu nó lưu và kiểm tra (các nhiệm vụ đã trả tiền, các khu phố có trong thế giới của nó, số tiền nó công nhận, các ngôi nhà nó thấy đã trả tiền, thành tích đua của các phương tiện, các nhiệm vụ tổ đội và số lần hạ gục giữa người chơi), không bao giờ dựa vào những gì trò chơi báo lên. Chỉ ai cho phép mới xuất hiện, với tên mình hoặc ẩn danh; những gì có mã gian lận hoặc dùng trò chơi đã bị sửa đổi bị tách riêng, không tính điểm. Xem được từ menu chính của trò chơi mà không cần vào, từ điện thoại và tại Đại sảnh Danh vọng của mỗi thành phố. Chỉ là danh dự: không cho tiền hay lợi thế. Cần trò chơi phiên bản 1.8.7 trở lên. Nếu chọn không, là mặc định, không có bảng xếp hạng; dữ liệu đã lưu vẫn được giữ.</p>
+<ul>
+<li>Các giá trị: si (có) hoặc no (không).</li>
+<li>Mặc định: <code>no</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Các mùa: <code>clasif_temporadas</code></h4>
+<p>Nếu chọn có, ngoài bảng xếp hạng từ trước đến nay còn có các mùa: mỗi mùa kéo dài số ngày của tùy chọn bên dưới và, khi kết thúc, ảnh chụp với những người đứng đầu mỗi bảng được lưu lại và mùa khác bắt đầu. Cũng có thể khép lại bằng lệnh clasificacion temporada cerrar. Nếu chọn không, chỉ có bảng từ trước đến nay.</p>
+<ul>
+<li>Các giá trị: si (có) hoặc no (không).</li>
+<li>Mặc định: <code>no</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Số ngày của mỗi mùa: <code>clasif_temporada_dias</code></h4>
+<p>Số ngày thực tế. Khi hết, mùa tự khép lại.</p>
+<ul>
+<li>Một số nguyên từ 1 đến 365.</li>
+<li>Mặc định: <code>30</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Đại sảnh Danh vọng ở Puerto Bravo: <code>clasif_salon_puerto_bravo</code></h4>
+<p>Nếu chọn có, ở Quảng Trường Lớn của Puerto Bravo, cạnh Đài phun nước Cá Heo, người chơi thấy Đại sảnh Danh vọng của máy chủ này. Nếu chọn không, ở đó không có.</p>
+<ul>
+<li>Các giá trị: si (có) hoặc no (không).</li>
+<li>Mặc định: <code>si</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Đại sảnh Danh vọng ở San Lucero: <code>clasif_salon_san_lucero</code></h4>
+<p>Nếu chọn có, ở quảng trường Đài phun nước Sư tử tại San Lucero có Đại sảnh Danh vọng. Nếu chọn không, ở đó không có.</p>
+<ul>
+<li>Các giá trị: si (có) hoặc no (không).</li>
+<li>Mặc định: <code>si</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Đại sảnh Danh vọng ở Monteferro: <code>clasif_salon_monteferro</code></h4>
+<p>Nếu chọn có, trên bãi đất trống trước Văn phòng Công ty Khai thác Mỏ ở Monteferro có Đại sảnh Danh vọng. Nếu chọn không, ở đó không có.</p>
+<ul>
+<li>Các giá trị: si (có) hoặc no (không).</li>
+<li>Mặc định: <code>si</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h3>Bảng xếp hạng: các bảng</h3>
+<p>Những bảng nào của bảng xếp hạng đang bật. Tắt một bảng không xóa dữ liệu đã lưu của nó.</p>
+<h4>Bảng: cốt truyện: <code>clasif_historia</code></h4>
+<p>Các nhiệm vụ cốt truyện mà máy chủ đã trả tiền cho mỗi người. Nếu bằng nhau, ai đạt con số đó trước sẽ đứng trên.</p>
+<ul>
+<li>Các giá trị: si (có) hoặc no (không).</li>
+<li>Mặc định: <code>si</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Bảng: khám phá: <code>clasif_exploracion</code></h4>
+<p>Các khu phố và địa phương khác nhau mà mỗi nhân vật đã đặt chân tới, trong số những nơi có trong thế giới của máy chủ. Có thể xem theo thành phố. Nếu bằng nhau, ai đạt con số đó trước sẽ đứng trên.</p>
+<ul>
+<li>Các giá trị: si (có) hoặc no (không).</li>
+<li>Mặc định: <code>si</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Bảng: tài sản: <code>clasif_fortuna</code></h4>
+<p>Số tiền máy chủ công nhận cho mỗi người, trong túi và trong ngân hàng. Chỉ khi bật nền kinh tế của máy chủ. Nếu bằng nhau, ai đạt con số đó trước sẽ đứng trên.</p>
+<ul>
+<li>Các giá trị: si (có) hoặc no (không).</li>
+<li>Mặc định: <code>si</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Bảng: bất động sản: <code>clasif_propiedades</code></h4>
+<p>Nhà và cơ sở kinh doanh của mỗi người mà máy chủ thấy đã trả tiền. Có thể xem theo thành phố. Nếu bằng nhau, ai đạt con số đó trước sẽ đứng trên.</p>
+<ul>
+<li>Các giá trị: si (có) hoặc no (không).</li>
+<li>Mặc định: <code>si</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Bảng: đua xe đã thắng: <code>clasif_carreras</code></h4>
+<p>Các cuộc đua và đua đường phố mà phương tiện của mỗi người đỗ trên máy chủ đã thắng (thành tích đua của chúng). Nếu bằng nhau, ai thắng nhiều cuộc đua khác nhau hơn sẽ đứng trên, sau đó là ai đạt được trước.</p>
+<ul>
+<li>Các giá trị: si (có) hoặc no (không).</li>
+<li>Mặc định: <code>si</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Bảng: nhiệm vụ tổ đội: <code>clasif_grupo</code></h4>
+<p>Các nhiệm vụ tổ đội mà máy chủ đã phân chia: tính cho người giúp và nhận phần của mình, và một lần cho người dẫn nhóm. Nếu bằng nhau, ai đạt con số đó trước sẽ đứng trên.</p>
+<ul>
+<li>Các giá trị: si (có) hoặc no (không).</li>
+<li>Mặc định: <code>si</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Bảng: đấu tay đôi giữa người chơi: <code>clasif_duelos</code></h4>
+<p>Số người chơi mà mỗi người đã hạ gục trong các trận đánh do máy chủ phân xử. Nếu bằng nhau, ai bị hạ ít lần hơn sẽ đứng trên.</p>
+<ul>
+<li>Các giá trị: si (có) hoặc no (không).</li>
+<li>Mặc định: <code>si</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
 <!-- OPCIONES:FIN -->

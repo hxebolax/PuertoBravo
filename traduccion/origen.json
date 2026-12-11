@@ -1705,6 +1705,18 @@
 "%s  El panel se cierra para que el juego se pueda actualizar.": [
 "panel_servidor/ventana.py"
 ],
+"%s (%s) %s. No se ha cambiado nada.": [
+"servidor/ajustes.py"
+],
+"%s (%s) queda en %s, ya aplicado.": [
+"servidor/ajustes.py"
+],
+"%s (%s) queda en %s. Necesita reiniciar el servidor: se aplicará en el próximo arranque.": [
+"servidor/ajustes.py"
+],
+"%s (%s) ya tenía ese valor.": [
+"servidor/ajustes.py"
+],
 "%s (%s): %s. Se usa el valor de serie, %s.": [
 "servidor/opciones.py"
 ],
@@ -1719,6 +1731,9 @@
 ],
 "%s cae ante %s: lo dice el servidor, que lleva la cuenta de su salud.": [
 "servidor/seguridad.py"
+],
+"%s cambia los ajustes: %s.": [
+"servidor/ajustes.py"
 ],
 "%s cambió de dueño hace menos de %d días: aún no se le puede quitar.": [
 "servidor/nucleo.py"
@@ -1904,6 +1919,9 @@
 "servidor/nucleo.py",
 "servidor/nucleo.py"
 ],
+"%s vuelve a puntuar %s.": [
+"servidor/clasificaciones.py"
+],
 "%s vuelve al mercado, pero no te da dinero: a este servidor no le consta que la pagaras aquí.": [
 "servidor/nucleo.py"
 ],
@@ -1940,11 +1958,20 @@
 "%s, %s: declara %d, reconocido %d, recortado %d, anomalía %.1f": [
 "servidor/liquidacion.py"
 ],
+"%s, a cero: desde ahora cuenta lo que haga cada uno.": [
+"servidor/clasificaciones.py"
+],
+"%s, descalificado %s: sale aparte y no puntúa.": [
+"servidor/clasificaciones.py"
+],
 "%s, en %s": [
 "servidor/nucleo.py"
 ],
 "%s, expulsado.": [
 "servidor/nucleo.py"
+],
+"%s, oculto %s. Lo suyo se sigue guardando.": [
+"servidor/clasificaciones.py"
 ],
 "%s, por %s": [
 "servidor/nucleo.py"
@@ -1972,6 +1999,9 @@
 ],
 "%s: se le devuelven %d euros retenidos y se le quita la marca.": [
 "servidor/liquidacion.py"
+],
+"%s: todavía no aparece nadie.": [
+"servidor/clasificaciones.py"
 ],
 "&Abrir mod...\tCtrl+O": [
 "editor/ventana.py"
@@ -2273,6 +2303,9 @@
 "(texto privado, no se registra)": [
 "juego/registro.py"
 ],
+"(tras reiniciar, %s)": [
+"servidor/ajustes.py"
+],
 "*sal conmigo|*vente conmigo|*ven conmigo|*acompaname|*te vienes|*vamos a tu casa|*vamos a mi casa|*quedamos": [
 "juego/respuestas_datos2.py"
 ],
@@ -2287,6 +2320,9 @@
 ],
 ", a pie": [
 "editor/esquema.py"
+],
+", a tu alrededor": [
+"juego/menus_clasificaciones.py"
 ],
 ", a {metros}": [
 "juego/online.py"
@@ -3172,6 +3208,9 @@
 ". Eres administrador": [
 "juego/menus_enlinea.py"
 ],
+". Eres tú": [
+"juego/menus_clasificaciones.py"
+],
 ". Es adonde tienes que ir": [
 "juego/vuelo_pantalla.py"
 ],
@@ -3809,6 +3848,9 @@
 ": han acabado {n}": [
 "juego/online.py"
 ],
+": hasta las {hora} no hay nada": [
+"juego/bajos_fondos.py"
+],
 ": hay que seguir el palo y ganar si se puede": [
 "juego/ocio_mesa.py"
 ],
@@ -4023,6 +4065,9 @@
 "A corto o a largo plazo": [
 "editor/esquema_social_foro.py"
 ],
+"A cualquier hora": [
+"editor/esquema_carretera.py"
+],
 "A cubierto tras {que}. Te alcanzan mucho menos, pero apuntas algo peor. Si te mueves, sales.": [
 "juego/partida.py"
 ],
@@ -4112,6 +4157,27 @@
 "A hombres": [
 "editor/esquema_vida_protagonista.py"
 ],
+"A igualdad, va delante la partida guardada antes.": [
+"data/datos/clasificaciones.json",
+"data/datos/clasificaciones.json",
+"data/datos/clasificaciones.json"
+],
+"A igualdad, va delante quien ha caído menos veces.": [
+"data/datos/clasificaciones.json"
+],
+"A igualdad, va delante quien ha ganado más carreras distintas, y después quien llegó antes.": [
+"data/datos/clasificaciones.json"
+],
+"A igualdad, va delante quien ha ido menos veces al hospital.": [
+"data/datos/clasificaciones.json"
+],
+"A igualdad, va delante quien llegó antes a esa cifra.": [
+"data/datos/clasificaciones.json",
+"data/datos/clasificaciones.json",
+"data/datos/clasificaciones.json",
+"data/datos/clasificaciones.json",
+"data/datos/clasificaciones.json"
+],
 "A la caja de la banda.": [
 "juego/sedes_banda.py"
 ],
@@ -4143,6 +4209,40 @@
 "juego/orientacion.py",
 "juego/orientacion.py",
 "data/datos/accesibilidad.json"
+],
+"A la izquierda, el arcén y la autovía; a la derecha, la valla y detrás campos de cereal que se pierden de vista.": [
+"data/datos/carreteras.json"
+],
+"A la izquierda, el arcén y la autovía; a la derecha, un talud con hierba y olivos.": [
+"data/datos/carreteras.json"
+],
+"A la izquierda, el camino de tierra; a la derecha, el campo abierto, con matorral, piedras y polvo.": [
+"data/datos/carreteras.json"
+],
+"A la izquierda, la bajada de tierra; a la derecha, el monte bajo y un barranco seco.": [
+"data/datos/carreteras.json"
+],
+"A la izquierda, la carretera del puerto; a la derecha, la ladera del monte, con pinos, roca y el valle allá abajo.": [
+"data/datos/carreteras.json"
+],
+"A la izquierda, la carretera del puerto; a la derecha, la ladera del monte, con pinos, roca y el viento que baja de la cumbre.": [
+"data/datos/carreteras.json"
+],
+"A la izquierda, la carretera nacional; a la derecha, una cuneta con hierba alta, un prado y unos árboles.": [
+"data/datos/carreteras.json"
+],
+"A la izquierda, la carretera; a la derecha, el campo.": [
+"juego/carretera_a_pie.py",
+"data/datos/carreteras.json"
+],
+"A la izquierda, la carretera; a la derecha, los cerros: lomas de matorral y encinas sueltas.": [
+"data/datos/carreteras.json"
+],
+"A la izquierda, la carretera; a la derecha, los cerros: lomas de matorral, encinas y algún sembrado.": [
+"data/datos/carreteras.json"
+],
+"A la izquierda, la subida de tierra; a la derecha, el monte bajo, con jaras y piedra suelta.": [
+"data/datos/carreteras.json"
 ],
 "A la luz de la mesilla, {n} te ayuda con el botón que siempre se atasca. Tu camisa resbala al suelo. Mucho después, al ir a apagar la luz, te besa en el hombro desnudo, justo donde la almohada te ha dejado una raya.": [
 "data/datos/escenas_privadas.json"
@@ -4258,6 +4358,10 @@
 "A lo lejos, el aparato vacío se estrella.": [
 "data/datos/vida.json"
 ],
+"A lo lejos, una patrulla de tráfico se para junto a tu vehículo y, al no verte, deja una multa en el parabrisas por dejarlo mal parado en el arcén.": [
+"juego/carretera_a_pie.py",
+"data/datos/carreteras.json"
+],
 "A los cinco minutos tienes que sacarlo. Su chulería te pone en peligro a ti también.": [
 "data/datos/evolucion.json"
 ],
@@ -4300,6 +4404,9 @@
 ],
 "A menos de estos metros de ti, no lo tocan": [
 "editor/esquema_foro_banda.py"
+],
+"A mi alrededor: puesto {p}": [
+"juego/menus_clasificaciones.py"
 ],
 "A mi edad, si no te duele algo es que estás muert{o}.": [
 "juego/respuestas_datos1.py"
@@ -4432,10 +4539,18 @@
 "juego/mando_funciones.py",
 "juego/teclado.py",
 "editor/esquema_agenda_ayudas.py",
+"editor/esquema_carretera.py",
 "editor/esquema_ocio.py"
 ],
 "A pie caminas con las flechas: arriba es el norte, derecha el este, abajo el sur e izquierda el oeste. Con Mayúsculas corres.": [
 "data/datos/misiones.json"
+],
+"A pie junto a la carretera: lo que se encuentra": [
+"editor/esquema_carretera.py"
+],
+"A pie junto a la carretera: números y frases": [
+"editor/esquema_carretera.py",
+"editor/esquema_carretera.py"
 ],
 "A pie no hay nada que reparar. Vuelve conduciendo el vehículo y párate en la puerta.": [
 "juego/menus_lugar.py"
@@ -4584,6 +4699,9 @@
 ],
 "A toda prisa: {n} {unidades} en {h} horas, {coste} euros de material": [
 "juego/tactica.py"
+],
+"A toda velocidad. Con cero, no se oye.": [
+"editor/esquema_carretera.py"
 ],
 "A toda velocidad; más despacio, menos.": [
 "editor/esquema_vuelo.py"
@@ -6596,6 +6714,9 @@
 "Agente del traslado": [
 "juego/detenidos.py"
 ],
+"Agente ejemplar": [
+"data/datos/clasificaciones.json"
+],
 "Agente especial de la reserva: {n} encargos cumplidos. {placa}": [
 "juego/reserva_policia.py"
 ],
@@ -7027,6 +7148,9 @@
 "Ahora no tienes sed. La tecla V te dice cómo vas de hambre, de sed y de sueño.": [
 "juego/menus_lugar.py"
 ],
+"Ahora no, decidir más tarde": [
+"juego/menus_clasificaciones.py"
+],
 "Ahora no: estás en mitad de algo.": [
 "juego/dormir_calle.py"
 ],
@@ -7156,6 +7280,10 @@
 ],
 "Ahí apunta cada sobre que ha pagado: a Briggs, a los jueces, a las tres familias. Y lo que el Consorcio le ha pagado a él. Con ese libro, la ciudad entera cambia de dueño.": [
 "data/mods/new_calder.json"
+],
+"Ahí empieza la calzada y pasan vehículos: no la cruzas.": [
+"juego/carretera_a_pie.py",
+"data/datos/carreteras.json"
 ],
 "Ahí está la calle.": [
 "juego/menus_constructor.py"
@@ -7294,6 +7422,10 @@
 ],
 "Ajustes del móvil: {m}, tono {t}. {b}": [
 "juego/movil_vivo.py"
+],
+"Ajustes del servidor": [
+"juego/ajustes_servidor.py",
+"juego/menus_enlinea.py"
 ],
 "Ajá.": [
 "juego/respuestas.py"
@@ -7527,6 +7659,9 @@
 ],
 "Al bajar el alquiler": [
 "editor/esquema_inquilinos.py"
+],
+"Al bajarte": [
+"editor/esquema_carretera.py"
 ],
 "Al cabo de un rato se os cae la chaqueta. Ninguno hace ademán de recogerla. Así, hombro contra hombro, ya habéis entrado en calor.": [
 "data/datos/relatos_privados.json"
@@ -8187,6 +8322,9 @@
 "Al no poder pagarlo": [
 "editor/esquema_constructor.py"
 ],
+"Al otro lado, campos de cereal y un tractor que trabaja a lo lejos.": [
+"data/datos/carreteras.json"
+],
 "Al oír algo se para a escuchar y el juego te avisa: si te quedas quieto en ese tiempo, sigue su ronda.": [
 "editor/esquema.py"
 ],
@@ -8528,6 +8666,9 @@
 "Al sonreír, se te cae un diente. Luego otro.": [
 "data/datos/suenos_noche.json"
 ],
+"Al subir": [
+"editor/esquema_carretera.py"
+],
 "Al subir a él": [
 "juego/partida.py"
 ],
@@ -8687,6 +8828,9 @@
 ],
 "Al volver al presente, lo de la otra época que se queda en el baúl": [
 "editor/esquema_epocas.py"
+],
+"Al volver andando": [
+"editor/esquema_carretera.py"
 ],
 "Al volver en ti": [
 "editor/esquema_suenos_noche.py"
@@ -8945,6 +9089,9 @@
 "Algo que pone el juego, sin un sitio al que ir.": [
 "juego/agenda.py"
 ],
+"Algo que se encuentra a pie junto a la carretera": [
+"editor/esquema_carretera.py"
+],
 "Algo que te ayude a recordar por qué lo guardaste. Puedes dejarlo vacío: Intro lo guarda sin nota. Lo que escribas no se anota en el registro del juego.": [
 "juego/marcadores.py"
 ],
@@ -9186,6 +9333,9 @@
 "Alguien ha forzado tu puerta, pero en casa no había nadie: tu familia sigue fuera.": [
 "juego/familia_peligro.py",
 "data/datos/familia_peligro.json"
+],
+"Alguien ha grabado en ella dos iniciales y un corazón.": [
+"data/datos/carreteras.json"
 ],
 "Alguien ha intentado llevarse {coche}, pero el inmovilizador no le ha dejado arrancarlo. Sigue en su sitio.": [
 "juego/robo_vehiculos.py",
@@ -9846,7 +9996,8 @@
 "juego/catalogo_sonidos.py"
 ],
 "Ambiente de noche": [
-"juego/catalogo_sonidos.py"
+"juego/catalogo_sonidos.py",
+"editor/esquema_carretera.py"
 ],
 "Ambiente de parque": [
 "juego/catalogo_sonidos.py"
@@ -9874,6 +10025,9 @@
 ],
 "Ambiente del pabellón de los combates": [
 "juego/catalogo_sonidos.py"
+],
+"Ambiente del tramo": [
+"editor/esquema_carretera.py"
 ],
 "Ambientes de barrio que cuentan como playa": [
 "editor/esquema_noches.py"
@@ -10589,6 +10743,12 @@
 "Anuncio de un funeral": [
 "editor/esquema_iglesias.py"
 ],
+"Anónimo": [
+"juego/clasificaciones.py"
+],
+"Anónimo. Ha preferido no dar su nombre: solo se sabe lo de esta fila.": [
+"juego/clasificaciones.py"
+],
 "Apaga la voluntad: en lo más fuerte de su efecto, durante unos segundos, tu cuerpo hace lo que quiere y tú solo miras. Antes y después, una calma espesa.": [
 "data/datos/sustancias.json"
 ],
@@ -10728,6 +10888,12 @@
 "Aparecer en otro sitio": [
 "juego/catalogo_sonidos.py"
 ],
+"Apareces en las clasificaciones de este servidor como anónimo.": [
+"juego/clasif_partida.py"
+],
+"Apareces en las clasificaciones de este servidor con tu nombre.": [
+"juego/clasif_partida.py"
+],
 "Apareces en {nombre}.": [
 "juego/menus_trucos.py",
 "juego/trucos.py"
@@ -10752,6 +10918,12 @@
 ],
 "Apartas el lodo y aparece {cosa}.": [
 "data/datos/vida.json"
+],
+"Aparte, sin puntuar: %s": [
+"servidor/clasificaciones.py"
+],
+"Aparte, sin puntuar: {n}": [
+"juego/menus_clasificaciones.py"
 ],
 "Apellido": [
 "juego/menus_vida.py",
@@ -10834,6 +11006,9 @@
 "Aplazas el trabajo y revisas el equipo con calma": [
 "data/datos/evolucion.json"
 ],
+"Aplica lo cambiado y lo escribe en el archivo de configuración del servidor, con una copia del de antes. Lo que necesita reiniciar se aplica en el próximo arranque.": [
+"juego/ajustes_servidor.py"
+],
 "Aplicaciones de tus aparatos": [
 "juego/portatil.py",
 "juego/portatil.py"
@@ -10849,6 +11024,12 @@
 ],
 "Aplicado: %s.": [
 "servidor/nucleo.py"
+],
+"Aplicado: {lista}.": [
+"juego/ajustes_servidor.py"
+],
+"Aplicar los cambios: {n}": [
+"juego/ajustes_servidor.py"
 ],
 "Aplicar un perfil de ayudas": [
 "juego/asistente.py",
@@ -11470,6 +11651,10 @@
 "Aquí no hay hospital al que llevar a los heridos.": [
 "juego/trabajos.py"
 ],
+"Aquí no hay nada a mano. Lo más cerca: {nombre}, a {metros}, {hacia}.": [
+"juego/carretera_a_pie.py",
+"data/datos/carreteras.json"
+],
 "Aquí no hay nada con lo que interactuar. Pulsa Tabulador para explorar con el radar.": [
 "juego/partida.py"
 ],
@@ -11541,6 +11726,9 @@
 ],
 "Aquí no puede venir el helicóptero de la policía.": [
 "juego/trucos.py"
+],
+"Aquí no puede venir nadie a buscarte.": [
+"servidor/arbitro.py"
 ],
 "Aquí no puede venir nadie a llevarte.": [
 "juego/llevar_conocido.py"
@@ -12121,6 +12309,9 @@
 "As del aire": [
 "juego/extras2.py"
 ],
+"As del volante": [
+"data/datos/clasificaciones.json"
+],
 "Asadas en la caña, junto a la arena.": [
 "data/datos/vida.json"
 ],
@@ -12431,6 +12622,9 @@
 "Así no se puede estar: tienes el cuerpo pidiendo a gritos lo que le falta.": [
 "juego/necesidades.py",
 "data/datos/vida.json"
+],
+"Así no. Escribe clasificacion sola, o con ver, ocultar, descalificar, rehabilitar, borrar o temporada cerrar.": [
+"servidor/clasificaciones.py"
 ],
 "Así no. Espera a tener la cabeza despejada.": [
 "data/datos/sustancias.json"
@@ -14145,6 +14339,9 @@
 "Bajarle el precio para que se quede": [
 "juego/menus_taller.py"
 ],
+"Bajarse a explorar en la carretera": [
+"juego/carretera.py"
+],
 "Bajarte aquí": [
 "juego/ferrocarril.py"
 ],
@@ -14156,6 +14353,9 @@
 ],
 "Bajas a tierra en {d}. Son las {hora}.": [
 "juego/faenas.py"
+],
+"Bajas a un sótano a cargar cajas hasta una furgoneta, con calma o deprisa. Deprisa cargas más, pero puede llegar una redada que se lo lleve todo. Al salir te pagan tu parte. En un servidor, es una escena privada para ti y tu grupo.": [
+"juego/bajos_fondos.py"
 ],
 "Bajas a {int} metros. Tan bajo no vuela el piloto automático: pilotas tú.": [
 "juego/vuelo_pantalla.py"
@@ -14266,6 +14466,7 @@
 "data/datos/mundo_cuenta.json"
 ],
 "Bajos fondos": [
+"juego/bajos_fondos.py",
 "juego/bajos_fondos.py",
 "juego/bajos_fondos.py"
 ],
@@ -14705,6 +14906,9 @@
 "Barrios y localidades": [
 "juego/menus_movil.py"
 ],
+"Barrios y localidades distintos pisados": [
+"data/datos/clasificaciones.json"
+],
 "Barrios y localidades visitados: {len} de {sum}": [
 "juego/menus_movil.py"
 ],
@@ -14861,6 +15065,12 @@
 "Beber para olvidar": [
 "juego/mente.py",
 "data/datos/mente_vida.json"
+],
+"Beber, comer, la cámara de fotos... Vacío: ninguno.": [
+"editor/esquema_carretera.py"
+],
+"Bebes a gusto y te mojas la cara y la nuca.": [
+"data/datos/carreteras.json"
 ],
 "Bebes agua fresca de la fuente.": [
 "juego/necesidades.py"
@@ -15666,6 +15876,9 @@
 "Borrar la cuenta de ": [
 "panel_servidor/ventana.py"
 ],
+"Borrar mi historial en este servidor": [
+"juego/menus_clasificaciones.py"
+],
 "Borrar t&odas...": [
 "panel_servidor/ventana.py"
 ],
@@ -16283,6 +16496,7 @@
 "editor/esquema.py"
 ],
 "Buscar pelea con una banda": [
+"juego/menus_extra.py",
 "juego/menus_trucos.py"
 ],
 "Buscar pelea con una banda, en el móvil, Territorios: no hay barrio en juego. Vale con el modo de guerra en la calle apagado.": [
@@ -16901,6 +17115,9 @@
 "Cada favor se gasta una vez, cuando lo necesites. Si ahora no sirve, no se gasta.": [
 "juego/menus_poder.py"
 ],
+"Cada fila: puesto, nombre, puntuación y fecha. Intro abre la ficha": [
+"juego/menus_clasificaciones.py"
+],
 "Cada función puede decir el suyo.": [
 "editor/esquema_foro_183.py"
 ],
@@ -17143,8 +17360,14 @@
 "Cada salto tiene el suyo.": [
 "editor/esquema_vehiculos.py"
 ],
+"Cada semana el panel destaca el primero de otra tabla.": [
+"juego/menus_clasificaciones.py"
+],
 "Cada semana hay que mirar los testigos de yeso de las grietas. Si alguno está roto, la grieta se ha movido. Hoy me duelen las rodillas: hazlo tú.": [
 "data/mods/rocaviva.json"
+],
+"Cada semana se destaca el primero de otra tabla.": [
+"juego/menus_clasificaciones.py"
 ],
 "Cada semana te pasa algo de lo que cobra. Es corrupción: asuntos internos puede enterarse.": [
 "juego/policia_bandas.py"
@@ -17166,6 +17389,12 @@
 ],
 "Cada sustancia tiene su sonido al tomarla, para reconocerla sin mirar.": [
 "juego/catalogo_sonidos.py"
+],
+"Cada tabla con sus tres primeros. Intro abre una tabla; F1 dice qué mide": [
+"juego/menus_clasificaciones.py"
+],
+"Cada tabla mide una sola cosa (la historia, la exploración, la fortuna, las carreras...) y dice cómo se desempata. Cada fila dice el puesto, el nombre, la puntuación y la fecha; Intro abre la ficha de quien sale en ella. Son solo honor: títulos e insignias, nunca dinero ni ventajas. No cuenta el tiempo jugado. En la plaza central de cada ciudad grande está el Salón de la Fama.": [
+"juego/menus_clasificaciones.py"
 ],
 "Cada tanda que fabricas gasta una de material. El material lo vende cualquier proveedor.": [
 "juego/laboratorio.py"
@@ -18175,6 +18404,9 @@
 "Cambia {o} en las frases: perdido o perdida.": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Cambiada, sin aplicar": [
+"juego/ajustes_servidor.py"
+],
 "Cambian las opciones que se ven en esta sección": [
 "juego/opciones_dep.py"
 ],
@@ -18329,6 +18561,9 @@
 "juego/vida_protagonista.py",
 "data/datos/vida_protagonista.json"
 ],
+"Cambias el freno motor con el piloto puesto": [
+"editor/esquema_carretera.py"
+],
 "Cambias el nombre o la voz de un protagonista": [
 "editor/esquema_vida_protagonista.py"
 ],
@@ -18429,6 +18664,9 @@
 ],
 "Cambio manual": [
 "juego/vehiculos_mas.py"
+],
+"Cambios descartados.": [
+"juego/ajustes_servidor.py"
 ],
 "Cambios en el mod, al día con la versión {juego} del juego.": [
 "juego/componentes.py"
@@ -18725,6 +18963,7 @@
 "juego/menus_actualizar.py",
 "juego/menus_actualizar.py",
 "juego/menus_actualizar.py",
+"juego/menus_clasificaciones.py",
 "juego/teclado.py"
 ],
 "Cancelando.": [
@@ -18743,6 +18982,9 @@
 "juego/menus_enlinea.py",
 "juego/menus_online.py",
 "juego/menus_online.py"
+],
+"Cancelar los cambios": [
+"juego/ajustes_servidor.py"
 ],
 "Canciones que todo el mundo se sabe. Público de todas las edades.": [
 "data/datos/vida.json"
@@ -19091,6 +19333,12 @@
 "Cargar unas cajas": [
 "editor/esquema_golpes_oficios.py"
 ],
+"Cargar {cosa} con calma": [
+"juego/bajos_fondos.py"
+],
+"Cargar {cosa} deprisa": [
+"juego/bajos_fondos.py"
+],
 "Cargar, llevar la carga por carretera y descargar.": [
 "juego/menus_carretera.py"
 ],
@@ -19112,11 +19360,17 @@
 "Cargas las baterías, limpias el objetivo y revisas la agenda de encargos. Hoy hay de todo.": [
 "data/datos/evolucion.json"
 ],
+"Cargas más, pero haces ruido y es más fácil que llegue una redada que se lo lleve todo.": [
+"juego/bajos_fondos.py"
+],
 "Cargas que trae la batería externa": [
 "editor/esquema_portatil.py"
 ],
 "Cargas {m} en {v}. Lleva la carga a tu obra y descárgala allí.": [
 "juego/constructor.py"
+],
+"Cargas {n} {cosa} sin que nadie pregunte.": [
+"juego/bajos_fondos.py"
 ],
 "Cargas {n} {unidades} de {mercancia}. Llevas {total} de las {cantidad} que pide {contacto}.": [
 "juego/tactica.py",
@@ -19487,6 +19741,10 @@
 "Carreras deportivas: pruebas, premios y récords": [
 "editor/esquema_ocio.py"
 ],
+"Carreras ganadas": [
+"servidor/clasificaciones.py",
+"data/datos/clasificaciones.json"
+],
 "Carreras ilegales": [
 "juego/golpes_oficios.py"
 ],
@@ -19500,6 +19758,9 @@
 "Carreras ilegales: números y frases": [
 "editor/esquema_golpes_oficios.py",
 "editor/esquema_golpes_oficios.py"
+],
+"Carreras y piques ganados con tus vehículos": [
+"data/datos/clasificaciones.json"
 ],
 "Carreras: brazadas entre respiración y respiración": [
 "editor/esquema_ocio.py"
@@ -19796,6 +20057,9 @@
 ],
 "Casas y negocios en venta": [
 "juego/menus_juego.py"
+],
+"Casas y negocios tuyos": [
+"data/datos/clasificaciones.json"
 ],
 "Casas y negocios, la tienda de campaña, negocios a plazos y que se gestionen solos, barrios y guerras de bandas.": [
 "data/datos/trucos.json"
@@ -21502,6 +21766,9 @@
 "Ciudad del tranvía": [
 "editor/esquema_tren.py"
 ],
+"Ciudad: {c}": [
+"juego/menus_clasificaciones.py"
+],
 "Ciudadan[o|a] ejemplar": [
 "juego/extras2.py"
 ],
@@ -21595,8 +21862,44 @@
 "Clases de {asignatura}: {n} de {total}. Preparación para el examen: {prep}. Son las {hora}.": [
 "juego/universidad.py"
 ],
+"Clasificaciones": [
+"juego/menus_clasificaciones.py",
+"juego/menus_juego.py",
+"juego/menus_movil.py",
+"juego/menus_movil.py"
+],
+"Clasificaciones de este servidor": [
+"juego/menus_enlinea.py"
+],
+"Clasificaciones de los servidores": [
+"juego/menus_clasificaciones.py"
+],
+"Clasificaciones de {nombre}": [
+"juego/menus_clasificaciones.py"
+],
+"Clasificaciones del servidor": [
+"servidor/opciones.py"
+],
+"Clasificaciones encendidas. Tablas: %s. Aparecen %d con su nombre y %d como anónimos; %d no quieren aparecer.": [
+"servidor/clasificaciones.py"
+],
+"Clasificaciones y Salón de la Fama": [
+"servidor/opciones.py"
+],
+"Clasificaciones: las tablas": [
+"servidor/opciones.py"
+],
+"Clasificaciones: se cierra la temporada %d y empieza la %d (%s).": [
+"servidor/clasificaciones.py"
+],
 "Clasificación de {liga}, temporada {t}": [
 "juego/menus_estadio.py"
+],
+"Clasificación local y Salón de la Fama sin conexión": [
+"juego/clasificaciones.py"
+],
+"Clasificación local, sin verificar": [
+"juego/menus_clasificaciones.py"
 ],
 "Clasificación: {v}.": [
 "juego/torneos.py"
@@ -22426,6 +22729,9 @@
 "Coges los libros y la tarjeta. Remedios asiente despacio.": [
 "data/datos/misiones_extra2.json"
 ],
+"Coges un puñado de moras. Te pinchas un poco, pero están dulces.": [
+"data/datos/carreteras.json"
+],
 "Coges y coges, y los billetes tienen tu cara.": [
 "data/datos/suenos_noche.json"
 ],
@@ -22471,10 +22777,14 @@
 "juego/disfraces.py"
 ],
 "Coleccionista": [
-"juego/extras2.py"
+"juego/extras2.py",
+"data/datos/clasificaciones.json"
 ],
 "Coleccionistas": [
 "editor/esquema_epocas.py"
+],
+"Colección": [
+"data/datos/clasificaciones.json"
 ],
 "Colegiata de la Virgen de la Roca": [
 "data/mods/rocaviva.json"
@@ -22564,6 +22874,9 @@
 ],
 "Columnas, ventanillas de latón y una cola de gente que compra acciones con dinero prestado. Todo el mundo se cree rico este otoño.": [
 "data/mods/new_calder.json"
+],
+"Combate": [
+"data/datos/clasificaciones.json"
 ],
 "Combate de boxeo": [
 "juego/extras2.py",
@@ -22762,6 +23075,9 @@
 ],
 "Comes algo: recuperas fuerzas.": [
 "juego/catalogo_sonidos.py"
+],
+"Comes unos cuantos higos, blandos y dulces.": [
+"data/datos/carreteras.json"
 ],
 "Comes y sube tu ánimo.": [
 "data/datos/inquilinos.json"
@@ -22992,6 +23308,9 @@
 "Como mucho": [
 "editor/esquema_poder.py"
 ],
+"Como mucho hasta que acaba el tramo. Con cero, todo el tramo.": [
+"editor/esquema_carretera.py"
+],
 "Como mucho uno al día.": [
 "editor/esquema_golpes_oficios.py"
 ],
@@ -23197,6 +23516,9 @@
 ],
 "Compartís unas palomitas y os reís en el mismo sitio.": [
 "data/datos/adultos.json"
+],
+"Compañero de fiar": [
+"data/datos/clasificaciones.json"
 ],
 "Compañía Minera de Monteferro": [
 "data/datos/vida.json"
@@ -24350,6 +24672,9 @@
 "Con el horario apretado y una paga extra si llegas a la hora a todo.": [
 "editor/esquema_tren.py"
 ],
+"Con el hueco {n}: {n} misiones.": [
+"editor/esquema_clasificaciones.py"
+],
 "Con el identificador de un tipo que ya tiene escenas, las de tu mod las sustituyen.": [
 "editor/esquema.py"
 ],
@@ -24919,6 +25244,10 @@
 "Con la opción a buen precio, la de serie.": [
 "editor/esquema_vida_cotidiana.py"
 ],
+"Con la opción de bajarse en la carretera quitada en Opciones, solo se para en las paradas.": [
+"juego/carretera_a_pie.py",
+"data/datos/carreteras.json"
+],
 "Con la opción de combustible activada, aquí se reposta sin bajarse del vehículo y se compran bidones. Pon al menos una en cada localidad con coches.": [
 "editor/esquema.py"
 ],
@@ -24990,6 +25319,9 @@
 ],
 "Con la opción en siempre, la tercera parte.": [
 "editor/esquema_mente_vida.py"
+],
+"Con la opción quitada": [
+"editor/esquema_carretera.py"
 ],
 "Con la opción «Al despertar, el sueño se nota».": [
 "editor/esquema_suenos_noche.py"
@@ -25231,6 +25563,10 @@
 "Con la vida realista, nunca tienes hambre, sed ni sueño. La suciedad sigue como siempre.": [
 "data/datos/trucos.json"
 ],
+"Con la vida realista.": [
+"editor/esquema_carretera.py",
+"editor/esquema_carretera.py"
+],
 "Con la vida realista: te deja como recién comido, bebido, dormido y duchado.": [
 "data/datos/trucos.json"
 ],
@@ -25257,17 +25593,26 @@
 "Con las de todas las piezas que la tienen, en la Cala del Tuerto sale el sextante.": [
 "editor/esquema_museos.py"
 ],
+"Con las flechas eliges una ciudad o todas, e Intro la pide. Solo cambian las tablas que se reparten por ciudad: {t}.": [
+"juego/menus_clasificaciones.py"
+],
 "Con las flechas izquierda y derecha eliges de dónde se buscan y se descargan las versiones: el servidor del juego, GitHub, las dos o una dirección que escribas tú. Con las dos, se usa la versión más nueva y, si una falla, la otra. Venga de donde venga, solo se instala una versión firmada por quien publica el juego.": [
 "juego/menus_actualizar.py"
 ],
 "Con las flechas izquierda y derecha eliges de qué pack escuchas los sonidos aquí: el que usas en el juego, los de serie o cualquier pack instalado. No cambia el pack del juego, así puedes comparar cómo suena cada sonido en cada pack antes de elegir. Si un pack no trae un sonido, suena el de serie y se dice. Con un pack extendido aparece abajo el grupo de sus sonidos extendidos. Se recuerda para la próxima vez.": [
 "juego/menus_ajustes.py"
 ],
+"Con las flechas izquierda y derecha eliges: la clasificación de siempre, la de la temporada en marcha o la foto de una temporada ya cerrada. Intro la pide.": [
+"juego/menus_clasificaciones.py"
+],
 "Con las flechas izquierda y derecha, de mil a quinientos mil.": [
 "juego/menus_trucos.py"
 ],
 "Con las flechas izquierda y derecha. Solo cambia este vehículo.": [
 "juego/menus_trucos.py"
+],
+"Con las heridas encendidas en el contenido en línea, los destrozos de vehículos y las peleas con las bandas de la calle, que arbitra el servidor.": [
+"servidor/opciones.py"
 ],
 "Con las manos atadas al cabecero, {n} no puede hacer otra cosa que dejarse llevar. Y se deja.": [
 "data/datos/noches.json"
@@ -25303,6 +25648,9 @@
 ],
 "Con las rebajas, la gente compra lo que no necesita.": [
 "juego/respuestas_datos1.py"
+],
+"Con las ventanillas en la carretera quitadas en Opciones, van siempre subidas.": [
+"juego/carretera_viaje.py"
 ],
 "Con las ventanillas subidas, la calle se oye": [
 "juego/ventanillas.py"
@@ -25428,6 +25776,9 @@
 ],
 "Con los viajes reales, por cuánto se alargan los trayectos": [
 "editor/esquema_suenos_noche.py"
+],
+"Con los viajes reales, uno.": [
+"editor/esquema_carretera.py"
 ],
 "Con los vives tú, que es lo de serie, eliges lo que haces en el sueño con las flechas e Intro, y los que pasan en la calle se juegan. Con se sueñan solos, el sueño se cuenta solo, paso a paso, y el juego elige por ti: Espacio lo para. Con preguntar cada vez, al empezar a soñar eliges si vivirlo, dejar que se sueñe solo o despertar sin recordarlo. En cualquier sueño, Escape para y F1 dice las teclas.": [
 "juego/suenos_noche.py"
@@ -25853,6 +26204,9 @@
 "Con si, a quien tiene buen nombre entre los vecinos las tiendas le rebajan un poco, y a quien lo tiene muy malo le recargan, como al jugar sin conexión con el nivel suave. Solo lo nota quien juega con la versión 1.7.1 o posterior. Con no, todos pagan lo mismo.": [
 "servidor/opciones.py"
 ],
+"Con si, además de la clasificación de siempre hay temporadas: cada una dura los días de la opción de abajo y, al acabar, se guarda su foto con los primeros de cada tabla y empieza otra. También se cierra con la orden clasificacion temporada cerrar. Con no, solo la de siempre.": [
+"servidor/opciones.py"
+],
 "Con si, cada jugador puede dejar notas habladas donde está, hechas con frases de una lista (Cuidado: policía, Buen escondite), sin texto libre. Quien pasa cerca las oye y puede valorarlas; las que salen mal paradas desaparecen, y todas caducan. Se ven y se borran desde el panel y con la orden notas. Hace falta la versión 1.8.3 del juego o una posterior. Con no, no se dejan ni se oyen.": [
 "servidor/opciones.py"
 ],
@@ -25868,6 +26222,9 @@
 "Con si, el registro anota la dirección de red de cada conexión y el panel la enseña. De serie, no: el servidor no guarda ningún dato personal.": [
 "servidor/opciones.py"
 ],
+"Con si, el servidor lleva clasificaciones de sus jugadores: las calcula él con lo que guarda y comprueba (las misiones que ha pagado, los barrios que existen en su mundo, el dinero que reconoce, las casas que vio pagar, el palmarés de los vehículos, las misiones en grupo y las bajas entre jugadores), nunca con lo que diga el juego. Solo aparece quien lo autoriza, con su nombre o como anónimo; lo que tiene trucos o va con un juego modificado sale aparte, sin puntuar. Se ven desde el menú principal del juego, sin entrar, desde el móvil y en el Salón de la Fama de cada ciudad. Son solo honor: no dan dinero ni ventajas. Hace falta la versión 1.8.7 del juego o una posterior. Con no, que es lo de serie, no hay clasificaciones; lo guardado se conserva.": [
+"servidor/opciones.py"
+],
 "Con si, el servidor lleva la cuenta del dinero de cada jugador y no da por bueno lo que no puede justificar.": [
 "servidor/opciones.py"
 ],
@@ -25875,6 +26232,15 @@
 "servidor/opciones.py"
 ],
 "Con si, en hospitales, comisarías, casas y dentro de los locales nadie puede herir a nadie.": [
+"servidor/opciones.py"
+],
+"Con si, en la Plaza Mayor de Puerto Bravo, junto a la Fuente de los Delfines, los jugadores ven el Salón de la Fama de este servidor. Con no, allí no hay.": [
+"servidor/opciones.py"
+],
+"Con si, en la explanada de las Oficinas de la Compañía Minera de Monteferro hay Salón de la Fama. Con no, allí no hay.": [
+"servidor/opciones.py"
+],
+"Con si, en la plaza de la Fuente de los Leones de San Lucero hay Salón de la Fama. Con no, allí no hay.": [
 "servidor/opciones.py"
 ],
 "Con si, la búsqueda, la persecución y la detención las lleva el servidor, y las ve y las oye todo el que esté cerca. Con no, las lleva el juego de cada jugador.": [
@@ -25911,6 +26277,12 @@
 "servidor/opciones.py"
 ],
 "Con si, quien firma un contrato fijo en la oficina de empleo cobra su nómina al acabar cada periodo. La paga el servidor: él cuenta los turnos y pone la cifra, que sale de los datos del juego y no gasta la ganancia por hora. Con no, en este servidor no hay contratos fijos. Hace falta que el mundo del servidor sea el de la versión 1.7.1 o posterior.": [
+"servidor/opciones.py"
+],
+"Con si, quien tiene las heridas encendidas (en privado o en común) puede golpear y destrozar los coches del tráfico común, con sus cristales, su alarma, su humo y sus consecuencias. El servidor valida cada golpe: tiene que estar cerca y no pasar del daño de la opción siguiente. Con las heridas en común, además, la reacción de quien conduce sale del dado del servidor y quien está cerca oye los golpes. Con no, destrozar vehículos solo se juega sin conexión. Lo nota quien juega con la versión 1.8.7 o posterior.": [
+"servidor/opciones.py"
+],
+"Con si, quien tiene las heridas encendidas puede buscar pelea con una banda de la calle (en el móvil, en Territorios): vienen a por él en tandas, sin barrio en juego. La empieza su juego y el servidor la apunta, y es el servidor quien da por buena la victoria y paga el premio de los datos. Con las heridas en común, quien está cerca la oye empezar y acabar. Con no, solo sin conexión. Lo nota quien juega con la versión 1.8.7 o posterior.": [
 "servidor/opciones.py"
 ],
 "Con si, quien trabaja de mecánico en un taller puede reparar el coche de otro jugador que llega a ese taller, atender los avisos de avería que piden los demás desde el móvil (arreglarlo en la carretera o remolcarlo a un taller) y unirse a otro mecánico en una reparación grande. El servidor pone el precio, cobra al cliente, paga a los mecánicos según lo que ha hecho cada uno y deja el coche arreglado; comprueba que todos estén en el mismo taller y que el trabajo esté hecho. Si no hay nadie de mecánico, los talleres reparan como siempre. Hace falta la versión 1.8.1 del juego o una posterior. Con no, todo sigue como antes.": [
@@ -26015,6 +26387,9 @@
 ],
 "Con su artículo: los pescadores.": [
 "editor/esquema_alcaldia.py"
+],
+"Con su artículo: un arroyo.": [
+"editor/esquema_carretera.py"
 ],
 "Con su artículo: un camión. Uno por línea.": [
 "editor/esquema_carretera.py"
@@ -26172,6 +26547,9 @@
 "Con sí, después de hablar contigo una persona puede hacer algo por su cuenta, según su carácter y la confianza que te tenga: acompañarte un rato si le has caído bien, darte un puñetazo si insistes después de haberla ofendido, o denunciarte si la insultas. Lo decide el juego, sin inteligencia artificial. Con no, la gente solo habla, como antes. Pedir un favor y proponer a alguien que se una a tu banda están siempre en la conversación, porque eso lo eliges tú.": [
 "juego/menus_opciones.py"
 ],
+"Con sí, el Salón dice sus tres primeros.": [
+"editor/esquema_clasificaciones.py"
+],
 "Con sí, el dinero del armario de esa casa está a salvo de los ladrones.": [
 "editor/esquema.py"
 ],
@@ -26318,6 +26696,9 @@
 ],
 "Con sí, que es lo de serie, cada localidad tiene sus fiestas con fecha: San Juan con hogueras en la playa, la Virgen del Carmen con la procesión de barcos, el Carnaval, la Nochevieja con las campanadas, los Reyes, la feria y la fiesta mayor de cada pueblo, que coincide con la de su iglesia. Se anuncian días antes por la radio o con una carta, están en la agenda del móvil, y durante sus horas suenan alrededor de su sitio, hay más gente, más controles y carteristas, y en algunas puedes montar un puesto desde el móvil, en El tiempo, las estaciones y las fiestas. Con no, no hay fiestas del calendario. En un servidor en línea tampoco.": [
 "juego/menus_opciones.py"
+],
+"Con sí, que es lo de serie, cada medianoche en que el banco te da intereses se dice en el parte de la noche, por ejemplo «El banco te ha dado 60 euros de intereses». Con no, se suman igual pero en silencio. Lo que te dio la última vez lo dice siempre el banco, junto al saldo. También en línea.": [
+"juego/banco_intereses.py"
 ],
 "Con sí, que es lo de serie, cada medianoche sale el Diario de Puerto Bravo con lo que pasó ayer: tus delitos que alguien vio, con tu descripción y nunca tu nombre, los tiroteos, los atracos, las carreras, las bodas y los nacimientos, el fútbol, el día de los comercios, el tiempo, las fiestas y lo que se dice en la calle. A veces exagera o se equivoca de barrio. Se compra en el quiosco del periódico o en el móvil y se lee por secciones. Las noticias tienen efecto: si dice que la policía vigilará un barrio, allí hay más patrullas unos días; unas rebajas llevan más gente a ese barrio. En la redacción pagas para tapar lo tuyo de mañana o airear algo contra otro, y hasta puedes comprar el periódico. Con no, el quiosco es como antes. En un servidor en línea no hay periódico de la mañana.": [
 "juego/menus_opciones.py"
@@ -26505,6 +26886,9 @@
 "Con sí, que es lo de serie, en el menú del perro, con Mayúsculas Y, está Quédate aquí, Ven y Vigila el coche: mientras vigila tu vehículo aparcado, no te lo roban. De vez en cuando se pone malo, menos si está vacunado: enfermo no busca ni defiende hasta que lo lleva el veterinario de la protectora. Allí también se adopta un gato, que vive en tu casa y te sube el ánimo al llegar si lo cuidas. Con no, nada de esto.": [
 "juego/mascotas_mas.py"
 ],
+"Con sí, que es lo de serie, en el menú principal, en Clasificaciones, y en el móvil están las clasificaciones de las partidas guardadas en este ordenador: historia, exploración, colección, fortuna, propiedades, carreras, trabajos, policía y combate, cada una con lo que mide y su desempate. Van marcadas como «Local, sin verificar» y nunca se suben a ningún sitio; una partida con trucos, o con la invulnerabilidad o sin policía, sale aparte. En la plaza central de Puerto Bravo, San Lucero y Monteferro, el Salón de la Fama dice los tres primeros, el récord de la semana y qué mide cada tabla. Son solo honor: no dan dinero ni ventajas. Con no, no hay clasificación local ni Salón sin conexión; las de los servidores se siguen viendo.": [
+"juego/clasificaciones.py"
+],
 "Con sí, que es lo de serie, en el móvil está El Muelle, la red social de la ciudad: cotilleos, pistas de lo que pasa de verdad y lo que se dice de lo que has hecho; publicas, ganas seguidores, fama o prestigio, y presumir de un delito lo lee también la policía. Y Brava Cita, para conocer gente: perfiles, coincidencias, chat y quedar, que acaba en tu vida social (solo si hay relaciones, y lo atrevido solo con el contenido para adultos). Con no, nada de esto. En un servidor en línea El Muelle solo se lee y no hay aplicación de citas.": [
 "juego/menus_opciones.py"
 ],
@@ -26526,6 +26910,9 @@
 "Con sí, que es lo de serie, en el móvil, Dormir aquí, cuando no tienes casa o no llegas: pasas la noche o echas una cabezada donde estés. El sitio sale de lo que tienes cerca: el asiento de atrás de tu coche (parado), el cajero de un banco, un portal, los escalones de una iglesia, la arena de la playa o un banco de la calle; cada uno abriga y deja descansar a su manera, y nunca como una cama. Al despertar, según el sitio, el barrio (los de una banda, más), la hora, el tiempo y el riesgo de la opción, te pueden vaciar los bolsillos, despertar la policía (una multa o que circules; si te buscan, te detienen) o calar la lluvia o el frío del invierno, que bajan la salud y el ánimo; y a veces alguien te deja una manta. Con no, solo se duerme en casa, en un hotel o en la cárcel. En un servidor en línea no se puede: el reloj es de todos.": [
 "juego/menus_opciones.py"
 ],
+"Con sí, que es lo de serie, en el móvil, en Bajos fondos, puedes bajar de vez en cuando a un sótano a cargar cajas de tabaco, teléfonos, relojes o tarjetas hasta una furgoneta: con calma o deprisa, que carga más pero puede traer una redada que se lo lleva todo. Al salir te pagan tu parte. En un servidor es una escena privada para ti y tu grupo, y lo que vale lo cargado lo calcula el servidor. Con no, no sale.": [
+"juego/bajos_fondos.py"
+],
 "Con sí, que es lo de serie, en el móvil, en Bajos fondos, puedes pagar una cara nueva: la policía deja de buscarte y se olvida lo que te vieron hacer estos días. Duele, tarda en curar y no se repite hasta pasado un tiempo. Con no, no sale.": [
 "juego/bajos_fondos.py"
 ],
@@ -26543,6 +26930,12 @@
 ],
 "Con sí, que es lo de serie, en el trabajo de bombero el fuego al que acudes no se apaga solo al llegar: sigue hasta que abres la manguera con la X y lo apagas. Y si vas al volante de un camión de bomberos, los fuegos de la calle son tuyos: te llega el aviso, no se apagan solos y el camión de la calle no sale. Con no, como antes: basta con pararte junto al incendio unos segundos. Solo jugando en solitario.": [
 "juego/menus_opciones.py"
+],
+"Con sí, que es lo de serie, en el viaje por carretera Mayúsculas P sube y baja las ventanillas, como en la ciudad. Bajadas, se oye más el aire, el camino, el tráfico y el campo; subidas, casi nada de fuera. Intro dice cómo van. Con no, van siempre subidas. Si quitas las ventanillas del vehículo en Opciones, tampoco se bajan en la carretera.": [
+"juego/carretera.py"
+],
+"Con sí, que es lo de serie, en el viaje por carretera la F te aparta al arcén y te bajas a explorar a pie: los cerros, el monte o el campo, según el tramo. Hay miradores, arroyos, fuentes, ermitas, animales y fruta silvestre; las flechas te llevan, Intro dice lo que hay cerca, la V dónde queda el vehículo, que suena con las luces de emergencia, y Escape o la F te suben y sigues el viaje. Con el piloto puesto, la F le pide que se aparte y pare. Con no, solo se para en las paradas.": [
+"juego/carretera.py"
 ],
 "Con sí, que es lo de serie, en la Biblioteca Municipal se escuchan audiolibros por capítulos, leídos por el lector de pantalla, que pasan el rato y suben el ánimo; y se estudian libros que se notan en el juego: mecánica, cocina, primeros auxilios, idiomas, pesca y conducción. Con el carné, gratis, te llevas libros en préstamo y los escuchas desde el móvil; si los devuelves tarde, multa. Con no, la biblioteca es un monumento, como antes, y lo aprendido en los libros no cuenta. En un servidor en línea de la versión 1.8.1 o posterior hay carné, préstamos y multas como sin conexión; en uno anterior solo se escucha y se estudia en la sala.": [
 "juego/menus_opciones.py"
@@ -26729,6 +27122,9 @@
 ],
 "Con sí, que es lo de serie, si pulsas la X al volante y lo que buscas queda fuera de tu alcance, se dice a cuántos metros está y hacia dónde, mirando hacia donde va el vehículo: delante, detrás, a la izquierda o a la derecha, y suena un toque hacia allí. Vale para el coche más cercano que puede enganchar la grúa, el herido o urgencias con la ambulancia, el fuego más cercano con la manguera y, de servicio con la grúa, el coche que hay que recoger o el destino. Con no, solo se dice que no hay nada al alcance, como antes.": [
 "juego/menus_opciones.py"
+],
+"Con sí, que es lo de serie, si te alejas mucho del vehículo aparcado en el arcén y tardas en volver, puede pasar una patrulla de tráfico y multarte por dejarlo mal parado. Con no, nunca te multan por eso.": [
+"juego/carretera.py"
 ],
 "Con sí, que es lo de serie, si vas a pie y te buscan mucho, la policía suelta un perro: se le oye ladrar y acercarse. Si te alcanza te muerde, vas más despacio un rato y a veces te tira al suelo. Se le despista subiendo a un vehículo, entrando en un edificio, metiéndote en el agua o corriendo lejos hasta que se cansa; si llevas pienso, a veces se para a comérselo. Herirle es delito. En un servidor con policía común no sale.": [
 "juego/menus_opciones.py"
@@ -27361,7 +27757,7 @@
 "Conduce {nombre}: tú vas de pasajero. ": [
 "juego/misvehiculos.py"
 ],
-"Conduces la carretera hasta {destino}. Flecha arriba acelera y flecha abajo frena; Espacio también frena. Izquierda y derecha cambian de carril: el de la derecha es el lento. En las carreteras de un carril, a la izquierda está el contrario: solo para adelantar, y mirando que no venga nadie. Un pitido que se acelera avisa de que tienes a alguien delante en tu carril. El Tabulador pone y quita el piloto automático, que lleva la velocidad, respeta el límite y adelanta cuando puede; con él, la N acelera el viaje. La P le pide que pare en la próxima parada; tú paras poniéndote en el carril derecho y bajando de {vel} por hora al llegar. La B pone el freno motor, que frena sin calentar los frenos: úsalo en las bajadas largas con carga. La H es la bocina. Intro dice cómo va el viaje, y Escape abre el menú: seguir, dar la vuelta o lo que llevas.": [
+"Conduces la carretera hasta {destino}. Flecha arriba acelera y flecha abajo frena; Espacio también frena. Izquierda y derecha cambian de carril: el de la derecha es el lento. En las carreteras de un carril, a la izquierda está el contrario: solo para adelantar, y mirando que no venga nadie. Un pitido que se acelera avisa de que tienes a alguien delante en tu carril. El Tabulador pone y quita el piloto automático, que lleva la velocidad, respeta el límite y adelanta cuando puede; con él, la N acelera el viaje. La P le pide que pare en la próxima parada; tú paras poniéndote en el carril derecho y bajando de {vel} por hora al llegar. La B pone y quita el freno motor, que frena sin calentar los frenos cuando no aceleras: úsalo en las bajadas largas con carga. Con el piloto puesto, él lo lleva en las bajadas; si lo pones o lo quitas tú, respeta lo que digas hasta que acabe el tramo. La F te aparta al arcén para bajarte a explorar a pie: por el carril derecho y por debajo de {arcen} por hora, o con el piloto, que se aparta solo; Escape te vuelve a subir. Mayúsculas P sube y baja las ventanillas: bajadas, se oyen el aire, el camino y el campo. La H es la bocina. Intro dice cómo va el viaje, y Escape abre el menú: seguir, dar la vuelta o lo que llevas.": [
 "juego/carretera_viaje.py"
 ],
 "Conduces por una carretera de tres carriles. Algo viene de frente y suena en su carril, cada vez más cerca: cámbiate con las flechas izquierda y derecha. Tres choques y se acaba.": [
@@ -28113,6 +28509,9 @@
 ],
 "Contenido en línea: %s.": [
 "servidor/contenido.py"
+],
+"Contenido en línea: combate": [
+"servidor/opciones.py"
 ],
 "Contenido en línea: el de siempre. Este servidor es de una versión anterior": [
 "juego/menus_contenido.py"
@@ -28878,6 +29277,9 @@
 "Cosas que caben en un pedido": [
 "editor/esquema.py"
 ],
+"Cosas que hay en cada parada": [
+"editor/esquema_carretera.py"
+],
 "Cosas que pasan en la travesía": [
 "editor/esquema_trabajos_mundo.py"
 ],
@@ -29044,6 +29446,9 @@
 ],
 "Cristales rotos": [
 "juego/catalogo_sonidos.py"
+],
+"Cronista de la ciudad": [
+"data/datos/clasificaciones.json"
 ],
 "Croquetas caseras": [
 "data/datos/vida.json"
@@ -29812,6 +30217,9 @@
 "Cuelgas. Tu banco nunca te pediría eso por teléfono.": [
 "juego/movil_vivo.py"
 ],
+"Cuenta a quienes has detenido en tu oficio de agente de policía.": [
+"data/datos/clasificaciones.json"
+],
 "Cuenta atrás": [
 "juego/catalogo_sonidos.py"
 ],
@@ -29853,8 +30261,38 @@
 "Cuenta el cambio y se lo guarda. «Gracias, hasta luego».": [
 "data/datos/vida.json"
 ],
+"Cuenta el dinero que llevas encima y el que tienes en el banco. Sin conexión se le resta lo que debes en créditos; en un servidor, cuenta lo que el servidor te reconoce. Las casas y los negocios van en otra tabla.": [
+"data/datos/clasificaciones.json"
+],
+"Cuenta las carreras legales y los piques que han ganado tus vehículos, según su palmarés. Sin conexión cuentan también las carreras callejeras ganadas.": [
+"data/datos/clasificaciones.json"
+],
+"Cuenta las casas y los negocios que son tuyos. En un servidor, solo los que el servidor te vio pagar. Se puede ver por ciudad.": [
+"data/datos/clasificaciones.json"
+],
+"Cuenta las misiones de la historia que has completado, cada una una vez. No cuentan los encargos que se repiten.": [
+"data/datos/clasificaciones.json"
+],
+"Cuenta las misiones en grupo en las que has ayudado y has cobrado tu parte, y las que has llevado tú con ayuda. Solo en un servidor.": [
+"data/datos/clasificaciones.json"
+],
 "Cuenta las monedas antes de hablar. Lo está pasando mal.": [
 "data/datos/mente_vida.json"
+],
+"Cuenta los barrios y las localidades distintas que has recorrido. Se puede ver por ciudad.": [
+"data/datos/clasificaciones.json"
+],
+"Cuenta los enemigos que has abatido en tus peleas y tus misiones.": [
+"data/datos/clasificaciones.json"
+],
+"Cuenta los jugadores que has tumbado en peleas que ha arbitrado el servidor. Solo en un servidor con combate entre jugadores.": [
+"data/datos/clasificaciones.json"
+],
+"Cuenta los objetos de colección que has encontrado por las calles.": [
+"data/datos/clasificaciones.json"
+],
+"Cuenta los servicios de tus trabajos: las carreras de taxi, las pizzas, los repartos, las ambulancias y los demás.": [
+"data/datos/clasificaciones.json"
 ],
 "Cuenta su versión con mil contradicciones. Tu prisa le sale cara a él.": [
 "data/datos/evolucion.json"
@@ -30004,6 +30442,9 @@
 "Cuidado, uno parado a {metros}": [
 "data/datos/accesibilidad.json"
 ],
+"Cuidado: cambias {lista}. Si te equivocas, puedes quedarte fuera del servidor o dejar fuera a otros.": [
+"juego/ajustes_servidor.py"
+],
 "Cuidado: el borde del muelle, a {metros}. Más allá, el agua.": [
 "juego/orientacion.py",
 "data/datos/accesibilidad.json"
@@ -30023,6 +30464,9 @@
 "Cuidado: policía": [
 "juego/social_red.py",
 "data/datos/servidor_social.json"
+],
+"Cuidado: un error aquí puede dejarte fuera del servidor o dejar fuera a otros; se pide confirmación antes de aplicarla.": [
+"juego/ajustes_servidor.py"
 ],
 "Cuidado: viene el tranvía por la vía de delante.": [
 "juego/orientacion.py",
@@ -30305,6 +30749,7 @@
 "editor/esquema_talleres.py"
 ],
 "Cuándo sale": [
+"editor/esquema_carretera.py",
 "editor/esquema_esquiva.py",
 "editor/esquema_mundo_cuenta.py",
 "editor/esquema_mundo_cuenta.py",
@@ -30556,6 +31001,12 @@
 "Cuánto más se gasta con una lesión": [
 "editor/esquema_aliento_motos.py"
 ],
+"Cuánto más se oye el camino con las ventanillas bajadas": [
+"editor/esquema_carretera.py"
+],
+"Cuánto más se oye el tráfico con las ventanillas bajadas": [
+"editor/esquema_carretera.py"
+],
 "Cuánto notan tus negocios la gente de la calle, por ciento": [
 "editor/esquema_evolucion.py"
 ],
@@ -30614,6 +31065,7 @@
 "juego/menus_enlinea.py"
 ],
 "Cuánto sale": [
+"editor/esquema_carretera.py",
 "editor/esquema_carretera.py",
 "editor/esquema_carretera.py",
 "editor/esquema_inquilinos.py",
@@ -30806,6 +31258,9 @@
 ],
 "Cuántos le quedan al avisar": [
 "editor/esquema_evolucion.py"
+],
+"Cuántos minutos de reloj tiene que esperar un jugador para buscar otra pelea con una banda desde que empezó la anterior.": [
+"servidor/opciones.py"
 ],
 "Cuántos minutos reales dura un día entero del juego. Normal, que es lo de serie, {n} minutos; corto, {c}; largo, {l}; muy largo, {m}; o a tu gusto, con los minutos que ": [
 "juego/menus_opciones.py"
@@ -31006,6 +31461,9 @@
 "Cómo acabó el encuentro con un rival": [
 "editor/esquema_crimen_memoria.py"
 ],
+"Cómo apareces en las clasificaciones de este servidor. Cámbialo con las flechas izquierda y derecha: con tu nombre, como anónimo o no aparecer. Se aplica al momento.": [
+"juego/menus_clasificaciones.py"
+],
 "Cómo caminas y cómo conduces.": [
 "juego/menus_opciones.py"
 ],
@@ -31056,6 +31514,7 @@
 "Cómo es": [
 "editor/esquema.py",
 "editor/esquema_banda_propia.py",
+"editor/esquema_carretera.py",
 "editor/esquema_iglesias.py",
 "editor/esquema_iglesias.py",
 "editor/esquema_justicia.py",
@@ -31371,6 +31830,7 @@
 "Cómo se dice": [
 "editor/esquema.py",
 "editor/esquema_carretera.py",
+"editor/esquema_carretera.py",
 "editor/esquema_evolucion.py",
 "editor/esquema_evolucion.py",
 "editor/esquema_inquilinos.py",
@@ -31386,6 +31846,9 @@
 ],
 "Cómo se dice a favor": [
 "editor/esquema_poder.py"
+],
+"Cómo se dice cada mercancía del sótano, una por línea y en este orden: tabaco, teléfonos, relojes y tarjetas.": [
+"editor/esquema_evolucion.py"
 ],
 "Cómo se dice dentro de una frase": [
 "editor/esquema_noches.py"
@@ -31451,6 +31914,9 @@
 "Cómo se dice un hombre de la calle": [
 "editor/esquema_suplantacion.py"
 ],
+"Cómo se dice una": [
+"editor/esquema_clasificaciones.py"
+],
 "Cómo se dice una mujer": [
 "editor/esquema_crimen_memoria.py"
 ],
@@ -31483,6 +31949,9 @@
 ],
 "Cómo se dicen los niveles del presupuesto": [
 "editor/esquema_alcaldia.py"
+],
+"Cómo se dicen varias": [
+"editor/esquema_clasificaciones.py"
 ],
 "Cómo se encuentra": [
 "editor/esquema_talleres.py"
@@ -31576,6 +32045,9 @@
 ],
 "Cómo se mueve uno por los menús con el mando, y los botones de las pantallas aparte: el vuelo, la cabina del tren, el taller, la mina, los juegos, tu casa por dentro y escribir.": [
 "juego/ayuda_teclas.py"
+],
+"Cómo se ordena a quien tiene la misma cifra.": [
+"editor/esquema_clasificaciones.py"
 ],
 "Cómo se ordenan los lugares en la lista del móvil, la L: en orden alfabético, que es como viene, o de más cerca a más lejos, para encontrar enseguida la gasolinera, el taller o el hospital más próximos. Dentro de la lista, el Tabulador, o el botón Vista, Crear o Share del mando, cambia de uno a otro.": [
 "juego/menus_opciones.py"
@@ -32385,6 +32857,9 @@
 "editor/esquema.py",
 "editor/esquema_trucos.py"
 ],
+"Daño a vehículos cada diez segundos": [
+"servidor/opciones.py"
+],
 "Daño al estrellarte contra un puente, por ciento": [
 "editor/esquema_vehiculos.py"
 ],
@@ -33084,6 +33559,9 @@
 "editor/esquema.py",
 "editor/esquema.py"
 ],
+"De dónde salen estas tablas. Las locales comparan tus partidas guardadas; las de un servidor las calcula él.": [
+"juego/menus_clasificaciones.py"
+],
 "De dónde salen sus camiones": [
 "editor/esquema_imperio.py"
 ],
@@ -33222,6 +33700,9 @@
 ],
 "De los que sobraron en el polvorín. Más potente que una granada: aléjate después de lanzarlo.": [
 "data/mods/penas_altas.json"
+],
+"De los servidores": [
+"juego/menus_clasificaciones.py"
 ],
 "De los tres del banco, uno te da la mano y otro no. El tercero mira el reloj.": [
 "data/datos/misiones_extra2.json"
@@ -33885,6 +34366,9 @@
 ],
 "Decir los botones del mando en lugar de las teclas: {v}": [
 "juego/menus_extra.py"
+],
+"Decir los intereses del banco": [
+"juego/banco_intereses.py"
 ],
 "Decir que al final no puedes": [
 "juego/mecanico_mas.py"
@@ -35510,6 +35994,9 @@
 "juego/imperio.py",
 "data/datos/vida.json"
 ],
+"Descarta lo que has cambiado aquí y no has aplicado.": [
+"juego/ajustes_servidor.py"
+],
 "Descartado. Tus partidas guardadas siguen como estaban.": [
 "juego/recuperado.py"
 ],
@@ -36015,6 +36502,9 @@
 "Desembocadura del Cárcavo, desde el mar": [
 "data/mods/rocaviva.json"
 ],
+"Desempate": [
+"editor/esquema_clasificaciones.py"
+],
 "Desertor de {banda_nombre}": [
 "juego/extras3.py"
 ],
@@ -36475,6 +36965,9 @@
 "Destrozas {lugar}: escaparates, estanterías y la caja por el suelo. Salta la alarma.": [
 "juego/imperio.py"
 ],
+"Destrozos de vehículos": [
+"servidor/opciones.py"
+],
 "Destrozos en {lugar}: {empresa} pierde un {pct} por ciento.": [
 "juego/bolsa.py",
 "data/datos/vida.json"
@@ -36507,6 +37000,9 @@
 "Detector: policía {donde}.": [
 "juego/tuneo.py",
 "data/datos/vida.json"
+],
+"Detenciones hechas de agente": [
+"data/datos/clasificaciones.json"
 ],
 "Detención con búsqueda de nivel {max}": [
 "juego/combate.py"
@@ -37298,6 +37794,9 @@
 ],
 "Dinero del premio": [
 "editor/esquema_evolucion.py"
+],
+"Dinero en el bolsillo y en el banco": [
+"data/datos/clasificaciones.json"
 ],
 "Dinero en el suelo": [
 "juego/catalogo_sonidos.py",
@@ -38371,6 +38870,10 @@
 "editor/esquema_golpes_oficios.py",
 "editor/esquema_golpes_oficios.py"
 ],
+"Duelos entre jugadores": [
+"servidor/clasificaciones.py",
+"data/datos/clasificaciones.json"
+],
 "Duerme el cuerpo": [
 "editor/esquema_sustancias.py"
 ],
@@ -38510,6 +39013,7 @@
 ],
 "Duro de pelar": [
 "juego/habilidades_mas.py",
+"data/datos/clasificaciones.json",
 "data/datos/evolucion.json"
 ],
 "Duro en el ring, blando con los perros y con las películas tristes.": [
@@ -38581,6 +39085,7 @@
 "editor/esquema_banda_propia.py",
 "editor/esquema_caos.py",
 "editor/esquema_carretera.py",
+"editor/esquema_clasificaciones.py",
 "editor/esquema_constructor.py",
 "editor/esquema_crimen_memoria.py",
 "editor/esquema_defensa.py",
@@ -38930,6 +39435,9 @@
 ],
 "Días de reconstrucción": [
 "editor/esquema_evolucion.py"
+],
+"Días de reloj. Al pasar, la temporada se cierra sola.": [
+"servidor/opciones.py"
 ],
 "Días de sangre fría": [
 "editor/esquema_mente_vida.py"
@@ -39284,6 +39792,9 @@
 ],
 "Días que dura cada estación": [
 "editor/esquema_mundo_cuenta.py"
+],
+"Días que dura cada temporada": [
+"servidor/opciones.py"
 ],
 "Días que dura el efecto": [
 "editor/esquema_mundo_cuenta.py"
@@ -39711,6 +40222,9 @@
 ],
 "Dónde está el registro de esta sesión": [
 "juego/menus_registro.py"
+],
+"Dónde está el vehículo": [
+"editor/esquema_carretera.py"
 ],
 "Dónde está la policía": [
 "juego/menus_charla.py"
@@ -40647,6 +41161,9 @@
 "El Ribereño te ha llevado hasta su guarida. Recupera la caja.": [
 "data/mods/rocaviva.json"
 ],
+"El Salón de la Fama brilla al sol. Alguien ha dejado flores junto a una placa.": [
+"data/datos/clasificaciones.json"
+],
 "El Sastre": [
 "data/datos/misiones_historias.json",
 "data/datos/misiones_historias.json",
@@ -41404,6 +41921,10 @@
 ],
 "El banco te da un paraguas cuando hace sol y te lo quita cuando llueve.": [
 "juego/respuestas_datos2.py"
+],
+"El banco te ha dado {euros} de intereses.": [
+"juego/banco_intereses.py",
+"data/datos/evolucion.json"
 ],
 "El banco: dejar o coger herramientas": [
 "juego/menus_taller.py"
@@ -42675,6 +43196,9 @@
 "juego/vuelo.py",
 "data/datos/vida.json"
 ],
+"El de la trastienda cuenta los billetes sin levantar la vista: {euros} para ti.": [
+"juego/bajos_fondos.py"
+],
 "El de las once a la isla, ¿no?": [
 "data/datos/golpes_oficios.json"
 ],
@@ -42716,6 +43240,9 @@
 ],
 "El de un barrio de cualquier localidad: playa, torres, sl_campus...": [
 "editor/esquema_tactica.py"
+],
+"El de una medida que el juego sabe contar: historia, exploracion, coleccion, fortuna, propiedades, carreras, trabajos, policia, combate, grupo o duelos. Uno nuevo no cuenta nada.": [
+"editor/esquema_clasificaciones.py"
 ],
 "El de una piedra tallada de calidad media.": [
 "editor/esquema_joyeria.py"
@@ -42929,6 +43456,9 @@
 ],
 "El dinero no tiene memoria, pero la gente sí. Haz con eso algo bonito, que bastante pesó ya en aquel baúl.": [
 "data/mods/new_calder.json"
+],
+"El dinero que el servidor reconoce a cada uno, en el bolsillo y en el banco. Solo con la economía del servidor encendida. Desempata quien llegó antes a la cifra.": [
+"servidor/opciones.py"
 ],
 "El dinero que guardas en el armario de esta casa está a salvo de los ladrones.": [
 "data/datos/vida.json"
@@ -43305,6 +43835,9 @@
 "El faro barre la cala mientras la gente baila.": [
 "juego/fiestas.py",
 "data/datos/mundo_cuenta.json"
+],
+"El faro para volver.": [
+"editor/esquema_carretera.py"
 ],
 "El favor que se le hace": [
 "editor/esquema_crimen_memoria.py"
@@ -44708,6 +45241,9 @@
 "El mismo juego, con todo lo que haces por tu cuenta, misiones, trabajos, casas y negocios, y además jugadores de verdad: se les oye, se habla con ellos, se les da o se les quita dinero, armas y vehículos, se forman bandas, se pelea por los barrios y se hacen misiones en grupo. Tu personaje en línea es distinto de tus partidas de un jugador y se guarda en el servidor. La hora es la del servidor y no se para.": [
 "juego/menus_enlinea.py"
 ],
+"El mismo que la localidad.": [
+"editor/esquema_clasificaciones.py"
+],
 "El mismo tono, bajando: ya no le alcanzas con tu arma.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -45156,6 +45692,15 @@
 "editor/esquema_golpes_oficios.py",
 "editor/esquema_trucos.py"
 ],
+"El nombre de un sonido en bucle: de noche suena en lugar del ambiente del tramo.": [
+"editor/esquema_carretera.py"
+],
+"El nombre de un sonido en bucle: se oye con las ventanillas bajadas y al bajarte a pie.": [
+"editor/esquema_carretera.py"
+],
+"El nombre de un sonido. Vacío: no suena, y se encuentra andando.": [
+"editor/esquema_carretera.py"
+],
 "El nombre del archivo de la versión no es válido.": [
 "juego/actualizador.py"
 ],
@@ -45313,6 +45858,9 @@
 ],
 "El pagaré de Rufino": [
 "data/mods/rocaviva.json"
+],
+"El paisaje, si el tramo no dice el suyo": [
+"editor/esquema_carretera.py"
 ],
 "El palmarés de tus vehículos sube su valor": [
 "juego/palmares.py"
@@ -45666,8 +46214,15 @@
 "juego/conduccion.py",
 "juego/conduccion.py"
 ],
+"El piloto automático sigue puesto.": [
+"juego/carretera_viaje.py"
+],
 "El piloto automático {v} cien metros para dejarle paso. ": [
 "juego/vuelo_pantalla.py"
+],
+"El piloto deja el freno motor como dices hasta que acabe este tramo.": [
+"juego/carretera.py",
+"data/datos/carreteras.json"
 ],
 "El piloto del GPS también en barcos y aeronaves": [
 "juego/piloto_vehiculos.py"
@@ -45684,6 +46239,10 @@
 "El piloto parará en {parada}.": [
 "juego/carretera_viaje.py"
 ],
+"El piloto se aparta al arcén y para; luego te bajas.": [
+"juego/carretera_a_pie.py",
+"data/datos/carreteras.json"
+],
 "El piloto se detiene en {nombre}.": [
 "juego/trucos_mundo.py"
 ],
@@ -45697,11 +46256,25 @@
 "juego/acrobacias.py",
 "data/datos/vida.json"
 ],
+"El piloto sigue el viaje sin pararse.": [
+"juego/carretera_a_pie.py",
+"data/datos/carreteras.json"
+],
 "El piloto sigue hacia {nombre}.": [
 "juego/conduccion.py"
 ],
 "El piloto sigue solo en los trabajos": [
 "editor/esquema_accesibilidad.py"
+],
+"El piloto vuelve a llevar el freno motor": [
+"editor/esquema_carretera.py"
+],
+"El piloto vuelve a llevar el freno motor.": [
+"juego/carretera.py",
+"data/datos/carreteras.json"
+],
+"El piloto y el freno motor": [
+"editor/esquema_carretera.py"
 ],
 "El pirata del Mar de Poniente, entre lo que se cuenta y lo que se sabe. Gusta a los turistas.": [
 "data/datos/museos.json"
@@ -46375,6 +46948,10 @@
 "El récord de la prueba es de {t}, de {q}.": [
 "juego/ocio.py"
 ],
+"El récord de la semana: {tabla}. {nombre}, con {valor}.": [
+"juego/clasificaciones.py",
+"data/datos/clasificaciones.json"
+],
 "El río de la ciudad, que es ahora un camino de arena y piedras. Los críos juegan donde antes se pescaba.": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -46485,6 +47062,9 @@
 "El semáforo se pone en verde.": [
 "juego/ferrocarril.py"
 ],
+"El servidor da por buena la pelea.": [
+"juego/contenido_arbitro.py"
+],
 "El servidor en línea avisa a los jugadores y se cierra. ": [
 "juego/menus_actualizar.py"
 ],
@@ -46537,14 +47117,26 @@
 "El servidor lleva la cuenta del dinero": [
 "servidor/opciones.py"
 ],
+"El servidor lleva temporadas: al cerrarse cada una, sus primeros quedan en la foto.": [
+"juego/menus_clasificaciones.py"
+],
 "El servidor no admite esa apuesta.": [
 "juego/estadio.py"
+],
+"El servidor no da por buena la pelea: ha acabado demasiado deprisa. No cuenta para nada.": [
+"juego/contenido_arbitro.py"
+],
+"El servidor no deja empezar la pelea.": [
+"juego/contenido_arbitro.py"
 ],
 "El servidor no ha aceptado los datos de tu versión del juego, o ha cortado la conexión al recibirlos. Prueba otra vez dentro de un momento.": [
 "juego/enlinea.py"
 ],
 "El servidor no ha arrancado": [
 "panel_servidor/ventana.py"
+],
+"El servidor no ha contestado. Prueba otra vez dentro de un momento.": [
+"juego/menus_clasificaciones.py"
 ],
 "El servidor no ha podido arrancar: %s: %s": [
 "panel_servidor/motor.py"
@@ -46760,6 +47352,9 @@
 "El sonido de ambiente del barrio, uno por línea: amb_playa. De noche, en un barrio así, la noche es en la playa.": [
 "editor/esquema_noches.py"
 ],
+"El sonido es un bucle": [
+"editor/esquema_carretera.py"
+],
 "El sonido que suena en bucle: karaoke_base_1 (rumba, 100), karaoke_base_2 (balada, 76) o karaoke_base_3 (rock, 126), o uno de tu mod.": [
 "editor/esquema_ocio_mesa.py"
 ],
@@ -46837,6 +47432,12 @@
 ],
 "El sótano se llena de vapor de malta. Los alambiques siguen enteros. En el suelo, un bidón de queroseno rueda despacio hasta pararse contra una barrica.": [
 "data/mods/new_calder.json"
+],
+"El sótano. Llevas {llevas}. La furgoneta está llena: toca salir.": [
+"juego/bajos_fondos.py"
+],
+"El sótano. Llevas {llevas}. Te queda tiempo para {n} cargas.": [
+"juego/bajos_fondos.py"
 ],
 "El sótano: {cajas} cajas y {armas} armas, de {tope}": [
 "juego/menus_imperio.py"
@@ -47456,6 +48057,10 @@
 "El vehículo en el que vas, o el último que dejaste, queda como nuevo: apaga el fuego y cambia la rueda pinchada.": [
 "data/datos/trucos.json"
 ],
+"El vehículo está a {metros}, {hacia}.": [
+"juego/carretera_a_pie.py",
+"data/datos/carreteras.json"
+],
 "El vehículo está perfecto.": [
 "juego/menus_lugar.py",
 "juego/taller_red.py"
@@ -47783,6 +48388,9 @@
 "Elegante es poco.": [
 "juego/respuestas_datos2.py"
 ],
+"Elegidas al azar entre las del tramo. Con cero, ninguna.": [
+"editor/esquema_carretera.py"
+],
 "Elegido: {n}.": [
 "juego/menus_trucos.py"
 ],
@@ -47902,6 +48510,9 @@
 ],
 "Elige contra quién y cuánto os jugáis": [
 "juego/ocio.py"
+],
+"Elige cuáles quieres ver. F1 explica cada opción": [
+"juego/menus_clasificaciones.py"
 ],
 "Elige cuántas ayudas quieres para empezar. F1 dice qué pone cada perfil. Luego todo se retoca a mano en Opciones": [
 "juego/asistente.py"
@@ -49742,6 +50353,9 @@
 "En el sueño, eliges: {texto}.": [
 "juego/suenos_noche_escena.py"
 ],
+"En el sótano no hay nada que mover hasta las {hora} del {dia}.": [
+"juego/bajos_fondos.py"
+],
 "En el taller de costura se cosen bolsas de tela. El encargado pasa y te corrige la puntada sin enfadarse.": [
 "juego/justicia.py",
 "data/datos/justicia.json"
@@ -49890,6 +50504,9 @@
 "En este servidor la apuesta la cobra, la apunta y la paga el servidor, con un máximo por apuesta.": [
 "juego/menus_estadio.py"
 ],
+"En este servidor la pelea la apunta el servidor, que es quien la da por buena.": [
+"juego/menus_extra.py"
+],
 "En este servidor la policía la lleva el servidor, y con ella no hay rendición con las manos arriba.": [
 "juego/calle.py"
 ],
@@ -49902,6 +50519,9 @@
 ],
 "En este servidor la universidad abre a cualquier hora; las clases, en su horario. Tu progreso va con tu personaje.": [
 "juego/universidad.py"
+],
+"En este servidor las carreras las sortea el servidor, para que nadie sepa quién gana antes de apostar.": [
+"juego/ocio.py"
 ],
 "En este servidor los canales de rol están apagados: no hay fichas.": [
 "servidor/nucleo.py"
@@ -49919,6 +50539,9 @@
 "juego/enlinea.py"
 ],
 "En este servidor no está {nombre}: es de una versión anterior que no reparte lo que se juega en línea.": [
+"juego/contenido.py"
+],
+"En este servidor no está {nombre}: es de una versión anterior que no sabe llevarlo.": [
 "juego/contenido.py"
 ],
 "En este servidor no está {nombre}: quien lo lleva lo tiene apagado.": [
@@ -49943,6 +50566,9 @@
 "En este servidor no hay nóminas de contratos fijos.": [
 "servidor/nucleo.py"
 ],
+"En este servidor no hay peleas con las bandas de la calle.": [
+"servidor/arbitro.py"
+],
 "En este servidor no hay policía.": [
 "juego/policia_golpes.py"
 ],
@@ -49951,6 +50577,9 @@
 ],
 "En este servidor no hay trucos: su dueño no los permite.": [
 "juego/trucos.py"
+],
+"En este servidor no se apuesta a los caballos con su semilla.": [
+"servidor/arbitro.py"
 ],
 "En este servidor no se apuesta al fútbol.": [
 "servidor/ciudad.py"
@@ -50370,6 +50999,12 @@
 "En la estación te dicen.": [
 "juego/respuestas_datos1.py"
 ],
+"En la explanada de las Oficinas de la Compañía Minera, un tablón de hierro fundido con los nombres de la sierra.": [
+"data/datos/clasificaciones.json"
+],
+"En la fachada aún se lee, borroso, el número del kilómetro. Dentro solo hay ortigas y un nido de golondrinas.": [
+"data/datos/carreteras.json"
+],
 "En la farmacia del barrio faltan cajas cada semana, y la farmacéutica sospecha de alguien de casa.": [
 "data/datos/misiones_extra3.json"
 ],
@@ -50558,6 +51193,9 @@
 ],
 "En la plaza Mayor, una carterista con muchos años de oficio quiere ver si tienes los dedos que dicen.": [
 "data/datos/misiones_historias.json"
+],
+"En la plaza de la Fuente de los Leones, una columna de piedra con placas grabadas a mano.": [
+"data/datos/clasificaciones.json"
 ],
 "En la primera no cuenta. Sin valor, se sacan de la carretera.": [
 "editor/esquema_tren.py"
@@ -51486,6 +52124,9 @@
 "En un servidor con canales de rol: lo que dice tu personaje. Lo oye solo quien está cerca.": [
 "juego/mando.py"
 ],
+"En un servidor con clasificaciones, cómo apareces": [
+"juego/clasificaciones.py"
+],
 "En un servidor con policía común": [
 "editor/esquema_noqueo.py",
 "editor/esquema_policia.py"
@@ -51661,9 +52302,6 @@
 "En un servidor en línea no se puede hacer: la policía la lleva el servidor.": [
 "juego/suplantacion.py",
 "data/datos/policia_golpes.json"
-],
-"En un servidor en línea no se puede: allí las peleas son con los demás jugadores y sus bandas.": [
-"juego/guerra.py"
 ],
 "En un servidor en línea no se pueden intercambiar números para una cita.": [
 "juego/intimidad.py"
@@ -52703,7 +53341,8 @@
 "juego/catalogo_sonidos.py"
 ],
 "Enemigos abatidos": [
-"editor/esquema_mente_vida.py"
+"editor/esquema_mente_vida.py",
+"data/datos/clasificaciones.json"
 ],
 "Enemigos abatidos: {enemigos}": [
 "juego/menus_movil.py"
@@ -53953,6 +54592,9 @@
 "Es el valor del vehículo, el que usa el desguace, no su precio en el concesionario.": [
 "editor/esquema.py"
 ],
+"Es el valor que tiene": [
+"juego/ajustes_servidor.py"
+],
 "Es el vehículo del trabajo.": [
 "juego/partida.py"
 ],
@@ -54369,6 +55011,9 @@
 "Esa apuesta no se entiende.": [
 "servidor/ciudad.py",
 "servidor/ciudad.py"
+],
+"Esa apuesta no vale.": [
+"servidor/arbitro.py"
 ],
 "Esa banda se ha llenado mientras te lo pensabas.": [
 "servidor/nucleo.py"
@@ -54795,6 +55440,9 @@
 "Escribe Narrador para la narración.": [
 "editor/esquema.py"
 ],
+"Escribe ajustes y el nombre de una sección para ver sus opciones, o el de una opción para ver su ayuda.": [
+"servidor/ajustes.py"
+],
 "Escribe antes una orden. La orden ayuda las dice todas.": [
 "panel_servidor/ventana.py"
 ],
@@ -55142,6 +55790,9 @@
 ],
 "Ese barrio ya tiene los {entero} guardias que admite.": [
 "juego/reconquista.py"
+],
+"Ese caballo no corre en esa carrera.": [
+"servidor/arbitro.py"
 ],
 "Ese chico vale más de lo que parece. Síguele al sargento. Quiero saber de dónde saca el dinero un policía que pierde todo al dominó.": [
 "data/mods/new_calder.json"
@@ -55634,6 +56285,9 @@
 "panel_servidor/ventana.py",
 "panel_servidor/ventana.py"
 ],
+"Espera a que se reinicie el servidor": [
+"juego/ajustes_servidor.py"
+],
 "Espera a que termine lo que se está haciendo.": [
 "panel_servidor/ventana.py"
 ],
@@ -55701,6 +56355,9 @@
 "Esperan a que reinicies el servidor: %s.": [
 "servidor/nucleo.py"
 ],
+"Esperan a que se reinicie el servidor: {lista}.": [
+"juego/ajustes_servidor.py"
+],
 "Esperan ascenso": [
 "juego/ascensos.py"
 ],
@@ -55710,8 +56367,14 @@
 "Esperando a que acaben los demás: faltan {n}.": [
 "juego/online.py"
 ],
+"Esperando al servidor. Escape cancela.": [
+"juego/menus_clasificaciones.py"
+],
 "Esperando al servidor...": [
 "juego/comunidad_red.py"
+],
+"Esperando los ajustes del servidor...": [
+"juego/ajustes_servidor.py"
 ],
 "Esperar": [
 "data/datos/suenos_noche.json"
@@ -56136,6 +56799,9 @@
 "Esta sección viene vacía hoy. Escape vuelve al periódico.": [
 "juego/menus_mundo_cuenta.py"
 ],
+"Esta semana el panel destaca {tabla}: {nombre}, con {valor}.": [
+"data/datos/clasificaciones.json"
+],
 "Esta semana no te llega para tu parte de los gastos de {casa}: {euros} euros. {n} lo paga {p:él|ella} y no dice nada, pero se le nota.": [
 "juego/mudanza.py",
 "data/datos/mudanza.json"
@@ -56540,6 +57206,9 @@
 "Este servidor es de una versión anterior y no sabe ceder negocios. Puedes venderlo al mercado.": [
 "juego/ceder.py"
 ],
+"Este servidor es de una versión anterior y no tiene clasificaciones.": [
+"juego/menus_clasificaciones.py"
+],
 "Este servidor es solo para invitados, y ese código de invitación no vale o ya se ha usado.": [
 "servidor/nucleo.py"
 ],
@@ -56549,11 +57218,23 @@
 "Este servidor no cifra la conexión. ": [
 "juego/enlinea.py"
 ],
+"Este servidor no deja cambiar sus ajustes desde el juego, o no lo administras.": [
+"juego/ajustes_servidor.py"
+],
+"Este servidor no enseña clasificaciones ahora. Prueba más tarde, o pregunta a quien lo lleva.": [
+"juego/menus_clasificaciones.py"
+],
+"Este servidor no se arrancó con un archivo de configuración: lo cambiado vale hasta que se pare.": [
+"servidor/ajustes.py"
+],
 "Este servidor no se arrancó con un archivo de configuración: no hay nada que recargar.": [
 "servidor/nucleo.py"
 ],
 "Este servidor no tiene apuntado ningún contrato tuyo.": [
 "servidor/nucleo.py"
+],
+"Este servidor no tiene archivo de configuración: lo cambiado se aplica, pero vale hasta que se pare.": [
+"juego/ajustes_servidor.py"
 ],
 "Este servidor no tiene comunidad de jugadores": [
 "juego/comunidad_red.py"
@@ -56572,6 +57253,13 @@
 ],
 "Este servidor puede poner un tope a lo que ganas por hora, pero su versión no dice cuál": [
 "juego/enlinea.py"
+],
+"Este servidor tiene clasificaciones. ¿Quieres aparecer en ellas?": [
+"juego/menus_clasificaciones.py"
+],
+"Este servidor tiene las clasificaciones apagadas.": [
+"juego/menus_clasificaciones.py",
+"juego/menus_clasificaciones.py"
 ],
 "Este servidor va con la versión %s del juego y la tuya es anterior. Actualiza el juego para entrar.": [
 "servidor/nucleo.py"
@@ -56697,6 +57385,9 @@
 "Esto antes era todo huerta. Ahora, bloques.": [
 "juego/respuestas_datos1.py"
 ],
+"Esto deja %s a cero para todos y no se puede deshacer; las temporadas ya cerradas se quedan. Para hacerlo, repite la orden con confirmar al final: clasificacion borrar %s confirmar": [
+"servidor/clasificaciones.py"
+],
 "Esto dice cómo va vestido otro jugador, cuando juegas con amigos o en un servidor.": [
 "juego/online.py"
 ],
@@ -56746,6 +57437,9 @@
 "Esto no guarda tu partida: esta vida nueva queda en ella cuando la guardes; si sales sin guardar, no.": [
 "juego/vida_protagonista.py"
 ],
+"Esto no lo decide tu juego: lo decide el servidor, igual para todos, si tienes encendido lo que lo usa.": [
+"juego/menus_contenido.py"
+],
 "Esto no lo hemos ganado en un día, ni en un sitio. Lo has ido ganando tú, decisión a decisión.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -56762,6 +57456,9 @@
 "Esto no se hace en el suelo: hace falta un elevador.": [
 "juego/talleres.py",
 "data/datos/talleres.json"
+],
+"Esto no se juega en este servidor.": [
+"juego/contenido.py"
 ],
 "Esto parece el lejano oeste: tiros a plena luz del día.": [
 "juego/periodico.py",
@@ -57749,6 +58446,10 @@
 "Estás junto al embalse de Peñanegra: el agua lame la orilla, la presa zumba a lo lejos y, a veces, suena muy bajito una campana.": [
 "juego/catalogo_sonidos.py"
 ],
+"Estás junto al vehículo. Escape o la F para subir.": [
+"juego/carretera_a_pie.py",
+"data/datos/carreteras.json"
+],
 "Estás lejos de la casa. Sigue el GPS.": [
 "juego/robo_casas.py"
 ],
@@ -58193,7 +58894,9 @@
 "juego/menus_taller.py"
 ],
 "Exploración": [
-"juego/orientacion.py"
+"juego/orientacion.py",
+"servidor/clasificaciones.py",
+"data/datos/clasificaciones.json"
 ],
 "Exploración: ": [
 "juego/menus_movil.py",
@@ -58211,6 +58914,9 @@
 "Explorar el mapa con el cursor": [
 "juego/menus_movil.py",
 "juego/menus_movil.py"
+],
+"Exploras a pie junto a la carretera. El vehículo se ha quedado en el arcén con las luces de emergencia: su tic tac y el motor al ralentí te dicen dónde está. Las flechas andan, y mantenidas siguen andando: arriba, hacia donde ibas; abajo, hacia atrás; derecha, hacia el campo; izquierda, hacia la carretera, que no se cruza. Lo que hay por ahí suena desde donde está. Intro dice lo que tienes cerca y, junto a una cosa, la usas: beber, descansar, mirar, hacer una foto. La V dice a qué distancia y hacia dónde queda el vehículo. Escape o la F te suben y sigues el viaje donde lo dejaste. El tiempo corre y el tráfico sigue pasando; si te alejas mucho y tardas, te pueden multar por dejar el vehículo mal parado.": [
+"juego/carretera_a_pie.py"
 ],
 "Explosivo": [
 "editor/esquema_trucos.py"
@@ -58362,6 +59068,7 @@
 "data/datos/misiones.json"
 ],
 "F1 explica cada opción": [
+"juego/ajustes_servidor.py",
 "juego/comunidad_red.py",
 "juego/menus_contrato.py",
 "juego/menus_enlinea.py",
@@ -59370,6 +60077,9 @@
 "juego/astillero.py",
 "data/datos/foro_183.json"
 ],
+"Ficha de {nombre}": [
+"juego/menus_clasificaciones.py"
+],
 "Ficha de {nombre}: {texto}": [
 "juego/enlinea.py"
 ],
@@ -59466,6 +60176,9 @@
 ],
 "Filas de tragaperras con sus musiquillas.": [
 "juego/sistemas.py"
+],
+"Filas que se enseñan de cada tabla": [
+"editor/esquema_clasificaciones.py"
 ],
 "Filtro: {f}. Se ven {k}. Flechas izquierda y derecha para cambiarlo": [
 "juego/tareas_grupo.py"
@@ -60147,6 +60860,10 @@
 "Fortaleza": [
 "juego/vida.py"
 ],
+"Fortuna": [
+"servidor/clasificaciones.py",
+"data/datos/clasificaciones.json"
+],
 "Forzar el cepillo de los donativos": [
 "juego/menus_iglesia.py"
 ],
@@ -60380,6 +61097,9 @@
 "editor/esquema_ventanillas.py",
 "editor/esquema_vida_185.py",
 "editor/esquema_vida_cotidiana.py"
+],
+"Frases al acercarse a un Salón": [
+"editor/esquema_clasificaciones.py"
 ],
 "Frases como mucho en una nota": [
 "editor/esquema_servidor_social.py"
@@ -60624,6 +61344,9 @@
 "editor/esquema_vuelo.py",
 "editor/esquema_vuelo.py"
 ],
+"Frases del récord de la semana": [
+"editor/esquema_clasificaciones.py"
+],
 "Frases del trabajo": [
 "editor/esquema_honrado.py",
 "editor/esquema_honrado.py",
@@ -60829,7 +61552,7 @@
 "Freno motor puesto.": [
 "juego/carretera_viaje.py"
 ],
-"Freno motor puesto: frena sin calentar los frenos.": [
+"Freno motor puesto: frena sin calentar los frenos cuando no aceleras.": [
 "juego/carretera_viaje.py"
 ],
 "Freno motor quitado.": [
@@ -61960,6 +62683,9 @@
 "Gira hacia el {rumbo}": [
 "juego/destinos.py"
 ],
+"Gira la cabeza hacia ti, te mira un momento y sigue a lo suyo.": [
+"data/datos/carreteras.json"
+],
 "Gira la ruleta del casino.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -62187,6 +62913,9 @@
 ],
 "Golpeas y golpeas, pero tus puños son de gomaespuma.": [
 "data/datos/suenos_noche.json"
+],
+"Golpes con heridas arbitradas %d, destrozos validados %d y rechazados %d, peleas con bandas %d y no dadas por buenas %d, botines valorados %d.": [
+"servidor/contenido.py"
 ],
 "Golpes contra la chapa, que resuena: se saca un bollo o se suelda un doble fondo.": [
 "juego/catalogo_sonidos.py"
@@ -62534,6 +63263,12 @@
 "Gran casino": [
 "juego/negocios_mas.py",
 "data/datos/evolucion.json"
+],
+"Gran fortuna": [
+"data/datos/clasificaciones.json"
+],
+"Gran propietario": [
+"data/datos/clasificaciones.json"
 ],
 "Granadas de mano": [
 "data/datos/armas.json"
@@ -62913,6 +63648,12 @@
 "Guardado automático": [
 "juego/menus_partidas.py"
 ],
+"Guardado en %s.": [
+"servidor/ajustes.py"
+],
+"Guardado en el archivo del servidor.": [
+"juego/ajustes_servidor.py"
+],
 "Guardado final: segundos que se espera al parar": [
 "servidor/opciones.py"
 ],
@@ -63050,6 +63791,9 @@
 ],
 "Guardar {nombre} en el hangar": [
 "juego/vuelo_pantalla.py"
+],
+"Guardar: aplicar y escribir el archivo del servidor": [
+"juego/ajustes_servidor.py"
 ],
 "Guardarla sin abrirla y devolvérsela al día siguiente": [
 "data/datos/vida_cotidiana.json"
@@ -64257,6 +65001,9 @@
 "Haces un par más y cambias de barrio": [
 "data/datos/evolucion.json"
 ],
+"Haces una foto del campo, con todos los girasoles mirando hacia el mismo lado.": [
+"data/datos/carreteras.json"
+],
 "Haces una jornada de trabajo: la sirena de la fábrica y pasan las horas.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -64328,6 +65075,7 @@
 ],
 "Hambre que quita": [
 "editor/esquema.py",
+"editor/esquema_carretera.py",
 "editor/esquema_estadio_universidad.py",
 "editor/esquema_evolucion.py"
 ],
@@ -64360,6 +65108,9 @@
 ],
 "Han cerrado el cine viejo. Ahí vi yo mi primera película.": [
 "juego/respuestas_datos1.py"
+],
+"Han contestado {n} de {total}. Escape cancela.": [
+"juego/menus_clasificaciones.py"
 ],
 "Han cortado la carretera de la costa y no llega género: hoy todo está más caro.": [
 "juego/azar.py"
@@ -65101,6 +65852,9 @@
 "Hasta {get} vehículos del jugador en la calle; seguro a {get2} euros al día por vehículo; chófer de la banda": [
 "editor/esquema.py"
 ],
+"Hasta {n} metros del vehículo": [
+"editor/esquema_carretera.py"
+],
 "Hasta {n} promesas. Cada una gusta a unos grupos y disgusta a otros.": [
 "juego/menus_alcaldia.py"
 ],
@@ -65539,6 +66293,9 @@
 ],
 "Hay {len} misiones nuevas disponibles, algunas en otras localidades. Míralas en el móvil con M.": [
 "juego/misiones.py"
+],
+"Hay {n} ajustes aplicados que aún no están en el archivo.": [
+"juego/ajustes_servidor.py"
 ],
 "Hay {n} coches al alcance de la grúa. Elige cuál enganchas.": [
 "juego/vehiculos_calle.py",
@@ -66093,6 +66850,10 @@
 ],
 "Hipódromo o casa de apuestas de caballos": [
 "editor/esquema_ocio.py"
+],
+"Historia": [
+"servidor/clasificaciones.py",
+"data/datos/clasificaciones.json"
 ],
 "Historia acabada. Te pagan {euros}.": [
 "juego/historia_mas.py"
@@ -68341,6 +69102,10 @@
 "editor/esquema_carretera.py",
 "editor/esquema_carretera.py",
 "editor/esquema_carretera.py",
+"editor/esquema_carretera.py",
+"editor/esquema_clasificaciones.py",
+"editor/esquema_clasificaciones.py",
+"editor/esquema_clasificaciones.py",
 "editor/esquema_constructor.py",
 "editor/esquema_constructor.py",
 "editor/esquema_constructor.py",
@@ -68897,6 +69662,9 @@
 "Inaugurar «{titulo}»": [
 "juego/menus_museo.py"
 ],
+"Incansable": [
+"data/datos/clasificaciones.json"
+],
 "Incendiario": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -69100,6 +69868,9 @@
 "editor/accesibilidad/revision_teclado.py",
 "editor/accesibilidad/revision_teclado.py"
 ],
+"Insignias: {lista}.": [
+"juego/clasificaciones.py"
+],
 "Insiste un poco y se va. El correo de cada uno es inviolable.": [
 "data/datos/evolucion.json"
 ],
@@ -69272,6 +70043,21 @@
 "Intereses del banco": [
 "juego/banco_intereses.py"
 ],
+"Intereses: esta medianoche te ha dado {euros}": [
+"juego/banco_intereses.py"
+],
+"Intereses: este banco no da intereses. Se cambia en Opciones, Vida, reputación y consecuencias": [
+"juego/banco_intereses.py"
+],
+"Intereses: la última vez te dio {euros}, ayer": [
+"juego/banco_intereses.py"
+],
+"Intereses: la última vez te dio {euros}, hace {n} días": [
+"juego/banco_intereses.py"
+],
+"Intereses: todavía no te ha dado ninguno. Los da cada medianoche si tienes dinero en la cuenta": [
+"juego/banco_intereses.py"
+],
 "Interior de manzana": [
 "juego/mundo.py"
 ],
@@ -69430,6 +70216,9 @@
 "Intro abre los componentes de esta categoría: puedes instalar solo esos, todos o uno a uno.": [
 "juego/menus_componentes.py"
 ],
+"Intro abre sus clasificaciones, tal como las calcula el servidor.": [
+"juego/menus_clasificaciones.py"
+],
 "Intro abre todas sus versiones.": [
 "juego/menus_componentes.py"
 ],
@@ -69529,8 +70318,14 @@
 "Intro junto a una entrada abre el sitio sin bajarte, aunque vayas en marcha o volando. Al salir sigues en el mismo vehículo. Las horas, la propiedad y lo demás se respetan.": [
 "data/datos/trucos.json"
 ],
+"Intro la abre entera.": [
+"juego/menus_clasificaciones.py"
+],
 "Intro la añade a tu nota; otra vez, la quita.": [
 "juego/menus_social.py"
+],
+"Intro la cambia.": [
+"juego/ajustes_servidor.py"
 ],
 "Intro la coge. Al moverte suena cada una.": [
 "juego/menus_taller.py"
@@ -69558,6 +70353,9 @@
 ],
 "Intro la saca del baúl: un arma, a tus armas; un objeto, a la mochila si te cabe.": [
 "juego/epocas.py"
+],
+"Intro la usa.": [
+"editor/esquema_carretera.py"
 ],
 "Intro la vuelve a poner en Vida social.": [
 "juego/menus_adultos.py"
@@ -69995,6 +70793,9 @@
 ],
 "Investigar la escena de un crimen": [
 "data/datos/contenido_en_linea.json"
+],
+"Invicto de la plaza": [
+"data/datos/clasificaciones.json"
 ],
 "Invierno": [
 "editor/esquema_mundo_cuenta.py",
@@ -70824,6 +71625,9 @@
 "Jugadores del Atlético": [
 "editor/esquema_estadio_universidad.py"
 ],
+"Jugadores tumbados en peleas arbitradas": [
+"data/datos/clasificaciones.json"
+],
 "Jugadores: {n}": [
 "juego/ocio_mesa.py"
 ],
@@ -71048,6 +71852,9 @@
 "Junto a estos sitios aparecen sus camiones cuando alguien los sabotea.": [
 "editor/esquema_imperio.py"
 ],
+"Junto a la Fuente de los Delfines, un panel de bronce con los nombres que la ciudad no olvida.": [
+"data/datos/clasificaciones.json"
+],
 "Junto a la Roca del Diablo, mar adentro. Los cargueros que no quieren entrar en puerto pasan aquí la mercancía a lanchas rápidas.": [
 "data/datos/mapas/mar.json"
 ],
@@ -71083,6 +71890,10 @@
 "Junto a qué lugar está su casa": [
 "editor/esquema_esquiva.py"
 ],
+"Junto a ti: {nombre}. Pulsa Intro.": [
+"juego/carretera_a_pie.py",
+"data/datos/carreteras.json"
+],
 "Junto a un lugar de este tipo se aparca vigilado: hotel, hospital, comisaria...": [
 "editor/esquema_foro_banda.py"
 ],
@@ -71101,6 +71912,9 @@
 ],
 "Junto al puerto deportivo: mástiles que tintinean y turistas que pagan bien.": [
 "data/datos/constructor.json"
+],
+"Junto al vehículo": [
+"editor/esquema_carretera.py"
 ],
 "Justicia hay. Para el que puede pagarla.": [
 "juego/respuestas_datos2.py"
@@ -71303,20 +72117,33 @@
 "Kilómetros por hora por segundo.": [
 "editor/esquema_carretera.py"
 ],
+"Kilómetros por hora por segundo. Con cero, una cuesta muy dura puede pararte.": [
+"editor/esquema_carretera.py"
+],
 "Kilómetros por hora que hacen falta": [
 "editor/esquema_vehiculos.py"
 ],
 "Kilómetros por hora que sube o baja con Mayúsculas y las flechas": [
 "editor/esquema_agenda_ayudas.py"
 ],
+"Kilómetros por hora, en las bajadas.": [
+"editor/esquema_carretera.py"
+],
 "Kilómetros por hora, en lo que se cruza.": [
 "editor/esquema_carretera.py"
 ],
 "Kilómetros por hora, por el carril derecho.": [
+"editor/esquema_carretera.py",
 "editor/esquema_carretera.py"
 ],
 "Kilómetros por hora.": [
 "editor/esquema_carretera.py",
+"editor/esquema_carretera.py"
+],
+"Kilómetros por hora. Mientras lo lleva, no acelera.": [
+"editor/esquema_carretera.py"
+],
+"Kilómetros por hora: con el acelerador, ninguna cuesta te deja por debajo.": [
 "editor/esquema_carretera.py"
 ],
 "Kilómetros que da un depósito lleno": [
@@ -72448,6 +73275,7 @@
 "juego/menus_crimen.py"
 ],
 "La calle y la policía: lo que se sabe de ti": [
+"juego/menus_crimen.py",
 "juego/menus_crimen.py"
 ],
 "La calle: gente, policía y bandas": [
@@ -72721,6 +73549,15 @@
 "La casa de Rubén": [
 "data/datos/adultos.json"
 ],
+"La casa de apuestas aún no ha confirmado tu apuesta.": [
+"juego/ocio_juegos.py"
+],
+"La casa de apuestas no acepta la apuesta.": [
+"juego/ocio_juegos.py"
+],
+"La casa de apuestas no contesta. No se ha hecho la apuesta ni has pagado nada.": [
+"juego/ocio_juegos.py"
+],
 "La casa de empeños paga una parte: más si es encontrado que si es robado.": [
 "editor/esquema.py"
 ],
@@ -72951,6 +73788,9 @@
 "juego/menus_estadio.py",
 "juego/menus_estadio.py"
 ],
+"La clasificación local está apagada. Se enciende en Opciones, Jugar en línea.": [
+"juego/menus_clasificaciones.py"
+],
 "La clave de la decisión, un igual y el número de la opción: tesoro=2.": [
 "editor/esquema_museos.py"
 ],
@@ -72963,7 +73803,7 @@
 "La clientela de tus negocios, los repartidores y las llamadas de tu plantilla": [
 "editor/esquema_evolucion.py"
 ],
-"La clínica clandestina, quien paga por que cumplas su condena y buscar al infiltrado en tu banda.": [
+"La clínica clandestina, quien paga por que cumplas su condena, buscar al infiltrado en tu banda y mover mercancía en el sótano.": [
 "juego/bajos_fondos.py"
 ],
 "La clínica clandestina: cambiar de cara": [
@@ -75066,6 +75906,12 @@
 "La muestra es el {c}: pintan {p}. Quedan {k} cartas en el mazo.": [
 "juego/ocio_mesa.py"
 ],
+"La multa": [
+"editor/esquema_carretera.py"
+],
+"La multa por dejar el vehículo": [
+"editor/esquema_carretera.py"
+],
 "La multa, en euros": [
 "editor/esquema_social_foro.py"
 ],
@@ -75500,6 +76346,12 @@
 ],
 "La pausa, esta ayuda, aprender las teclas, pregúntale al juego, el volumen de la música y la marca en el registro.": [
 "juego/ayuda_teclas.py"
+],
+"La pelea con una banda de %s ha durado %d segundos: no se da por buena.": [
+"servidor/arbitro.py"
+],
+"La pelea de %s se ha acabado: la banda sale corriendo.": [
+"servidor/arbitro.py"
 ],
 "La pelea se acaba por las buenas": [
 "editor/esquema.py"
@@ -76211,6 +77063,9 @@
 "La publicas en portada, que va todo muy rápido": [
 "data/datos/evolucion.json"
 ],
+"La puede llevar un servidor": [
+"editor/esquema_clasificaciones.py"
+],
 "La puerta de la calle va en la planta baja.": [
 "juego/menus_constructor.py"
 ],
@@ -76238,6 +77093,9 @@
 ],
 "La puerta del conductor tiene un bollo del tamaño de un balón.": [
 "data/datos/talleres.json"
+],
+"La puerta está entornada. Dentro huele a cera y a piedra fría; te sientas en un banco y descansas un rato.": [
+"data/datos/carreteras.json"
 ],
 "La puerta se cierra de un golpe y ya no hay nada más en el mundo que vosotros dos.": [
 "data/datos/noches.json"
@@ -77771,6 +78629,9 @@
 "juego/catalogo_sonidos.py",
 "editor/esquema_banda_propia.py"
 ],
+"Las bandas todavía se lamen las heridas de la última pelea. Prueba dentro de %d minutos.": [
+"servidor/arbitro.py"
+],
 "Las bandas vencidas intentan recuperar tus barrios. La lealtad baja si pasan días sin que pises el barrio; la defensa sube con guardias, refuerzos, lealtad y tu banda; y la amenaza dice si se prepara algo contra él. Todo se maneja más abajo, en Defensa de tus barrios.": [
 "juego/menus_extra.py"
 ],
@@ -77786,6 +78647,9 @@
 "Las butacas crujen un poco, pero tiene un encanto que no tienen los otros.": [
 "data/datos/golpes_oficios.json"
 ],
+"Las cabras te miran sin dejar de rumiar. Una se acerca, te olisquea la mano y vuelve con las demás.": [
+"data/datos/carreteras.json"
+],
 "Las cadenas de la grúa": [
 "juego/catalogo_sonidos.py"
 ],
@@ -77794,6 +78658,9 @@
 ],
 "Las cajas se venden desde el almacén.": [
 "juego/menus_imperio.py"
+],
+"Las calcula el servidor con lo que él guarda; nunca enseña tu dirección ni nada de tu cuenta. Lo puedes cambiar cuando quieras": [
+"juego/menus_clasificaciones.py"
 ],
 "Las calles de Saltmarsh se parecen todas, agente. Ladrillo, chimeneas y olor a malta. Cualquiera se equivoca de puerta.": [
 "data/mods/new_calder.json"
@@ -77842,6 +78709,12 @@
 "Las carreras aéreas necesitan el vuelo real, que tienes apagado en Opciones, Movimiento y conducción.": [
 "juego/escuelas.py"
 ],
+"Las carreras de caballos las sortea el servidor": [
+"juego/menus_contenido.py"
+],
+"Las carreras de este servidor están llegando. Intro para volver a mirarlas": [
+"juego/ocio.py"
+],
 "Las carreras de hoy. F1 dice los caballos de cada una con su cuota": [
 "juego/ocio.py"
 ],
@@ -77854,11 +78727,17 @@
 "Las carreras del día con sus cuotas. Apuestas a ganador o a colocado, entre los dos primeros, y la oyes en directo en el hipódromo o por la radio en la casa de apuestas.": [
 "data/datos/ocio.json"
 ],
+"Las carreras han cambiado. Vuelve a mirarlas.": [
+"servidor/arbitro.py"
+],
 "Las carreras legales y los piques que ha ganado este vehículo, y cuáles. Con la opción del palmarés, suben lo que paga el desguace.": [
 "juego/misvehiculos.py"
 ],
 "Las carreras se ven en directo": [
 "editor/esquema_ocio.py"
+],
+"Las carreras y los piques que han ganado los vehículos de cada uno aparcados en el servidor (su palmarés). Desempata quien ha ganado más carreras distintas, y luego quien llegó antes.": [
+"servidor/opciones.py"
 ],
 "Las carreteras entre localidades": [
 "editor/esquema_carretera.py"
@@ -77903,6 +78782,9 @@
 "Las casas se compran en las inmobiliarias. Hace falta una casa, no un negocio.": [
 "juego/convivencia.py"
 ],
+"Las casas y los negocios de cada uno que el servidor vio pagar. Se puede ver por ciudad. Desempata quien llegó antes a la cifra.": [
+"servidor/opciones.py"
+],
 "Las casas y los negocios que se compran están en otras localidades.": [
 "juego/menus_enlinea.py"
 ],
@@ -77917,6 +78799,28 @@
 ],
 "Las clases se dan en las academias: ve a una.": [
 "juego/menus_honrado.py"
+],
+"Las clasificaciones de tus partidas en este ordenador, sin verificar, y las de los servidores de tu lista, sin entrar en ellos. Cada tabla mide una cosa: la historia, la exploración, la fortuna, las carreras... Son solo honor.": [
+"juego/menus_juego.py"
+],
+"Las clasificaciones enteras, con las que se reparten por ciudad puestas en esta.": [
+"juego/menus_clasificaciones.py"
+],
+"Las clasificaciones están apagadas. Se encienden con la opción clasificaciones.": [
+"servidor/clasificaciones.py"
+],
+"Las clasificaciones y el Salón de la Fama (issue 165). Cada tabla mide una sola cosa y tiene su desempate. «local» dice si sale en la clasificación de esta instalación y «servidor» si la puede llevar un servidor (las del servidor las mide él: no se añaden desde aquí). Solo honor: títulos e insignias, nunca dinero ni ventajas. Los salones son una acción más de un sitio de plaza que ya existe.": [
+"data/datos/clasificaciones.json"
+],
+"Las clasificaciones: las tablas": [
+"editor/esquema_clasificaciones.py"
+],
+"Las clasificaciones: los Salones de la Fama": [
+"editor/esquema_clasificaciones.py"
+],
+"Las clasificaciones: números y frases": [
+"editor/esquema_clasificaciones.py",
+"editor/esquema_clasificaciones.py"
 ],
 "Las condenas que constan en tu ficha, cuándo caducan y cómo atenuarlas. Cierran empleos de confianza, créditos y el ingreso en la policía.": [
 "juego/menus_honrado.py"
@@ -78118,6 +79022,9 @@
 ],
 "Las fiestas, la Nochevieja y las procesiones, por el día del servidor, que es el de todos. Solo cuenta con el perfil a medida. Con no, como siempre; con privado, lo simula el juego de cada jugador y el servidor justifica y audita su dinero; con común, además el servidor dice a todos qué se celebra hoy.": [
 "servidor/opciones.py"
+],
+"Las flechas andan, Intro dice lo que hay cerca, la V dónde queda el vehículo y Escape te sube. F1 lo explica.": [
+"juego/carretera_a_pie.py"
 ],
 "Las flechas recorren el tablero, Intro coge una pieza tuya y la mueve, F1 dice las teclas.": [
 "juego/mesa_ajedrez.py"
@@ -78370,9 +79277,15 @@
 "Las misas de entre semana y las de los domingos. Se puede entrar un rato antes y hasta poco después de que empiecen.": [
 "juego/menus_iglesia.py"
 ],
+"Las misiones de la historia que el servidor ha pagado a cada uno. Desempata quien llegó antes a la cifra.": [
+"servidor/opciones.py"
+],
 "Las misiones de otra época se ven cuando estás en ella. Se cambia en Opciones, Las épocas.": [
 "juego/menus_movil.py",
 "juego/menus_movil.py"
+],
+"Las misiones en grupo que el servidor ha repartido: cuenta a quien ayuda y cobra su parte, y una vez a quien lleva el grupo. Desempata quien llegó antes a la cifra.": [
+"servidor/opciones.py"
 ],
 "Las misiones pagan la mitad. Cada modificador activo te hace ganar experiencia un veinticinco por ciento más deprisa.": [
 "juego/menus_opciones.py"
@@ -78569,6 +79482,9 @@
 ],
 "Las partidas extremas, la muerte definitiva y la duración del día": [
 "data/datos/contenido_en_linea.json"
+],
+"Las partidas guardadas en este ordenador, comparadas entre sí. No se suben a ningún sitio ni las comprueba nadie: por eso son sin verificar. Una partida con trucos, o con reglas que la ponen fácil, sale aparte.": [
+"juego/menus_clasificaciones.py"
 ],
 "Las películas de antes sí que eran buenas.": [
 "juego/respuestas_datos2.py"
@@ -78828,6 +79744,9 @@
 "Las sustancias que quitan la voluntad: números y frases": [
 "editor/esquema_suenos_noche.py"
 ],
+"Las tablas del servidor, tu sitio en ellas (con tu nombre, como anónimo o sin aparecer) y borrar tu historial.": [
+"juego/menus_enlinea.py"
+],
 "Las tallas mínimas existen para que los peces jóvenes lleguen a criar. Si es pequeño, se devuelve al agua con las manos mojadas, sin apretar, y se le da las gracias en voz baja, como hacían los antiguos.": [
 "data/datos/estadio_universidad.json"
 ],
@@ -78897,6 +79816,9 @@
 "Las teclas van por categorías: Intro entra en una y Escape o Volver sale. Cada línea dice tu tecla: la de serie o la que hayas puesto": [
 "juego/ayuda_teclas.py"
 ],
+"Las temporadas están apagadas: enciéndelas con la opción clasif_temporadas.": [
+"servidor/clasificaciones.py"
+],
 "Las tiendas del centro son para turistas.": [
 "juego/respuestas_datos2.py"
 ],
@@ -78964,12 +79886,18 @@
 "Las vendes al precio de hoy y te dice si con ellas ganas o pierdes respecto a lo que te costaron. Si tienes menos de diez, vendes las que tengas.": [
 "juego/menus_extra.py"
 ],
+"Las ventanillas": [
+"editor/esquema_carretera.py"
+],
 "Las ventanillas del vehículo": [
 "juego/ventanillas.py",
 "editor/esquema_ventanillas.py"
 ],
 "Las ventanillas del vehículo: números y frases": [
 "editor/esquema_ventanillas.py"
+],
+"Las ventanillas en la carretera": [
+"juego/carretera.py"
 ],
 "Las ventas del último mes": [
 "data/datos/estadio_universidad.json"
@@ -79344,6 +80272,9 @@
 ],
 "Le das a {get}.": [
 "juego/enlinea.py"
+],
+"Le das a {nombre} en {zona}.": [
+"juego/heridas.py"
 ],
 "Le das a {nombre} {euros} euros, aparte de su parte. No dice nada, pero se le nota.": [
 "juego/golpes.py",
@@ -80589,6 +81520,9 @@
 "Le pides a la niña que llame a su padre, pase lo que pase": [
 "data/datos/evolucion.json"
 ],
+"Le pides al piloto que se aparte": [
+"editor/esquema_carretera.py"
+],
 "Le pides con amabilidad que no la toque y le explicas que la grasa de las manos estropea las telas": [
 "data/datos/evolucion.json"
 ],
@@ -81535,6 +82469,9 @@
 ],
 "Levantan el control": [
 "editor/esquema_policia.py"
+],
+"Levantan la cabeza al verte y vuelven a pastar. Una muge despacio.": [
+"data/datos/carreteras.json"
 ],
 "Levantar el apero": [
 "data/datos/talleres.json"
@@ -82800,6 +83737,9 @@
 "Llegas en un vehículo": [
 "editor/esquema_familia_peligro.py"
 ],
+"Llegas junto a una cosa": [
+"editor/esquema_carretera.py"
+],
 "Llegas junto al {coche} de {cliente}.": [
 "juego/taller_red.py",
 "data/datos/talleres.json"
@@ -83766,6 +84706,9 @@
 "Lo arbitra el servidor.": [
 "editor/esquema_servidor_social.py"
 ],
+"Lo arbitra el servidor: {lista}": [
+"juego/menus_contenido.py"
+],
 "Lo arrancaron ayer con pinzas y hoy otra vez nada.": [
 "data/datos/talleres.json"
 ],
@@ -84696,6 +85639,9 @@
 "Lo más que el servidor reconoce de cada fuente de dinero de lo privado sale de los datos del juego: lo que da como mucho en una hora del juego. Con 100 se reconoce eso; con 50, la mitad; con 200, el doble.": [
 "servidor/opciones.py"
 ],
+"Lo más que paga el servidor por ganar una pelea con una banda de la calle, en euros. El premio sale de los datos del juego (de serie no hay premio); esto es su tope. Con 0, nunca se paga nada.": [
+"servidor/opciones.py"
+],
 "Lo más que paga el servidor por la nómina de un periodo, en euros, diga lo que diga el mundo del juego o un mod.": [
 "servidor/opciones.py"
 ],
@@ -84710,6 +85656,9 @@
 ],
 "Lo más que puede mantener un jefe. Con crece con tus sedes, que es lo de serie, el tope de siempre sube con cada sede de más que tengas; con fijo, como antes, no pasa de ese tope aunque compres sedes; con sin tope, solo te limitan tus barrios, tus sedes y tu fama.": [
 "juego/sedes_banda.py"
+],
+"Lo más que puede quitar un jugador con las heridas encendidas a los vehículos de la calle en diez segundos, sumando todos sus golpes y disparos. Lo que pase de ahí no cuenta.": [
+"servidor/opciones.py"
 ],
 "Lo más que reconoce el servidor en una hora de reloj de todo lo privado junto, sumando todas las fuentes, en euros. Con 0, nada: lo privado se juega pero su dinero cuenta contra la ganancia por hora.": [
 "servidor/opciones.py"
@@ -85296,6 +86245,9 @@
 ],
 "Lo que cuenta un delito en directo": [
 "editor/esquema_evolucion.py"
+],
+"Lo que cuenta, lo que no y cómo se desempata.": [
+"juego/menus_clasificaciones.py"
 ],
 "Lo que cuenta: cotilleos": [
 "editor/esquema_inquilinos.py"
@@ -86264,6 +87216,9 @@
 "Lo que hay": [
 "editor/esquema_locales.py"
 ],
+"Lo que hay a los lados": [
+"editor/esquema_carretera.py"
+],
 "Lo que hay en cada planta y lo que le falta.": [
 "juego/menus_constructor.py"
 ],
@@ -86767,6 +87722,9 @@
 ],
 "Lo que pasa al usar la respuesta": [
 "editor/esquema_mente_vida.py"
+],
+"Lo que pasa al usarlo": [
+"editor/esquema_carretera.py"
 ],
 "Lo que pasa con cada precio, con las cifras de tu partida.": [
 "juego/proteccion_barrios.py"
@@ -87320,6 +88278,9 @@
 "Lo que se dice al acabarla": [
 "editor/esquema_golpes_oficios.py"
 ],
+"Lo que se dice al acercarse": [
+"editor/esquema_clasificaciones.py"
+],
 "Lo que se dice al dar": [
 "editor/esquema_defensa.py"
 ],
@@ -87528,6 +88489,7 @@
 "juego/taller_modelos.py"
 ],
 "Lo que se han dejado en la huida": [
+"juego/contenido_arbitro.py",
 "juego/guerra.py",
 "juego/guerra.py",
 "juego/reconquista.py"
@@ -87592,6 +88554,9 @@
 ],
 "Lo que se oye": [
 "editor/esquema_golpes_oficios.py"
+],
+"Lo que se oye a pie": [
+"editor/esquema_carretera.py"
 ],
 "Lo que se oye al aparecer al otro lado; después se dicen la hora y el lugar.": [
 "editor/esquema.py"
@@ -88218,6 +89183,9 @@
 "Lo que te diga sale de lo que de verdad está pasando en tu partida.": [
 "juego/menus_charla.py"
 ],
+"Lo que te dio el banco la última medianoche por el dinero de tu cuenta. Cuánto da se elige en Opciones, Vida, reputación y consecuencias, en Intereses del banco; y si se dice cada noche, en Decir los intereses del banco.": [
+"juego/menus_lugares.py"
+],
 "Lo que te dirá la agenda a su hora, por ejemplo: ir a por el coche al taller. Lo que escribas no se anota en el registro del juego.": [
 "juego/agenda.py"
 ],
@@ -88384,6 +89352,9 @@
 "Lo que tiene que haber subido, o las veces apuntado.": [
 "editor/esquema_mundo_cuenta.py"
 ],
+"Lo que tiene trucos, va con reglas a medida o un juego modificado, o lo ha descalificado quien administra: se ve, pero no puntúa.": [
+"juego/menus_clasificaciones.py"
+],
 "Lo que tiene y lo que debe en un momento dado": [
 "data/datos/estadio_universidad.json"
 ],
@@ -88418,6 +89389,9 @@
 ],
 "Lo que tira hacia un lado en conducción libre, en grados por segundo": [
 "editor/esquema_policia.py"
+],
+"Lo que tira la marcha corta": [
+"editor/esquema_carretera.py"
 ],
 "Lo que toca por conducir así. Te llevas una parte como gratificación.": [
 "juego/agente.py"
@@ -88823,6 +89797,14 @@
 "Loca": [
 "editor/esquema_evolucion.py"
 ],
+"Local, sin verificar": [
+"juego/clasificaciones.py",
+"juego/menus_clasificaciones.py",
+"juego/menus_clasificaciones.py"
+],
+"Local, sin verificar: las partidas de este ordenador": [
+"juego/menus_clasificaciones.py"
+],
 "Locales": [
 "editor/esquema_acustica.py",
 "editor/esquema_acustica.py",
@@ -88841,6 +89823,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema_carretera.py",
+"editor/esquema_clasificaciones.py",
 "editor/esquema_constructor.py",
 "editor/esquema_constructor.py",
 "editor/esquema_foro_banda.py",
@@ -89261,6 +90244,9 @@
 ],
 "Los barrios que son tuyos, sumando todas las ciudades. Cada uno te paga cada medianoche y te deja mantener a más gente en tu banda.": [
 "juego/menus_extra.py"
+],
+"Los barrios y localidades distintos que ha pisado cada personaje, de los que tiene el mundo del servidor. Se puede ver por ciudad. Desempata quien llegó antes a la cifra.": [
+"servidor/opciones.py"
 ],
 "Los baños siguen cerrados: el agua de {zona} aún baja sucia. Abren en {dias} días, o antes si se limpia.": [
 "juego/limpieza.py",
@@ -90063,6 +91049,9 @@
 "Los jueves sale un furgón con la ropa sucia hacia una lavandería del pueblo. Los cestos son grandes, y el conductor no mira.": [
 "data/datos/justicia.json"
 ],
+"Los jugadores que cada uno ha tumbado en peleas que ha arbitrado el servidor. Desempata quien ha caído menos veces.": [
+"servidor/opciones.py"
+],
 "Los justos. Ni muchos ni pocos.": [
 "juego/respuestas_datos1.py"
 ],
@@ -90471,6 +91460,9 @@
 ],
 "Los que corren por la avenida de noche van a matar a alguien.": [
 "juego/respuestas_datos1.py"
+],
+"Los que corren salen de la semilla del servidor, y la carrera, de otra que da al apostar. Antes de pagarte, la repite.": [
+"juego/menus_contenido.py"
 ],
 "Los que defienden echan un ataque": [
 "editor/esquema_banda_propia.py"
@@ -90893,6 +91885,12 @@
 ],
 "Los tres negocios en los que te metiste quieren sentarse a una mesa. Y solo hay una silla en la cabecera.": [
 "data/datos/misiones_extra2.json"
+],
+"Los tres primeros de esta tabla. Intro la abre entera.": [
+"juego/menus_clasificaciones.py"
+],
+"Los tres primeros de las tablas principales, el récord de la semana y qué mide cada tabla. Sin conexión, la clasificación de las partidas de este ordenador; en un servidor, la del servidor.": [
+"juego/clasif_partida.py"
 ],
 "Los trucos": [
 "juego/catalogo_sonidos.py"
@@ -91900,12 +92898,21 @@
 "Manda al servidor la orden escrita. Es lo mismo que pulsar Intro en el campo.": [
 "panel_servidor/ventana.py"
 ],
+"Manda lo cambiado al servidor y aplica al momento lo que se puede; lo que necesita reiniciar se aplica al guardar y reiniciar. No escribe el archivo de configuración: si el servidor se para, se pierde.": [
+"juego/ajustes_servidor.py"
+],
+"Manda los cambios al servidor y te dice qué se ha aplicado.": [
+"juego/ajustes_servidor.py"
+],
 "Manda sobre un grupo: se ocupa de los que tiene a su cargo para que no se enfríen. Uno por cada seis de la banda, como mucho.": [
 "juego/banda_propia.py",
 "data/datos/banda_propia.json"
 ],
 "Manda {n}, con la alcaldía {programa}. {efectos}": [
 "juego/menus_poder.py"
+],
+"Mandado al servidor...": [
+"juego/ajustes_servidor.py"
 ],
 "Mandan refuerzos": [
 "editor/esquema_policia.py"
@@ -94018,6 +95025,9 @@
 "Metros a la redonda de la zona de búsqueda que marca el GPS al aceptar": [
 "editor/esquema_policia.py"
 ],
+"Metros a los que Intro dice lo que hay": [
+"editor/esquema_carretera.py"
+],
 "Metros a los que afloja del todo": [
 "editor/esquema.py",
 "editor/esquema.py"
@@ -94266,6 +95276,9 @@
 "Metros a los que se nota una rampa sin estar alineado": [
 "editor/esquema_vehiculos.py"
 ],
+"Metros a los que se oye algo": [
+"editor/esquema_carretera.py"
+],
 "Metros a los que se oye la banda de la procesión": [
 "editor/esquema_iglesias.py"
 ],
@@ -94441,6 +95454,9 @@
 "Metros a los que un policía ve la sangre": [
 "editor/esquema_mente_vida.py"
 ],
+"Metros a los que un sonido ya baja a la mitad": [
+"editor/esquema_carretera.py"
+],
 "Metros a los que un tiro gasta el oído": [
 "editor/esquema_evolucion.py"
 ],
@@ -94615,6 +95631,9 @@
 "Metros de ancho": [
 "editor/esquema_vehiculos_calle.py"
 ],
+"Metros de cada paso": [
+"editor/esquema_carretera.py"
+],
 "Metros de cada surco": [
 "editor/esquema_trabajos_mundo.py"
 ],
@@ -94687,6 +95706,9 @@
 "Metros del aparcamiento vigilado": [
 "editor/esquema_foro_banda.py"
 ],
+"Metros del arcén hasta la calzada": [
+"editor/esquema_carretera.py"
+],
 "Metros del canal balizado a la salida y a la llegada": [
 "editor/esquema_trabajos_mundo.py"
 ],
@@ -94743,6 +95765,18 @@
 ],
 "Metros del táser": [
 "editor/esquema_policia_golpes.py"
+],
+"Metros del vehículo a partir de los que te pueden multar": [
+"editor/esquema_carretera.py"
+],
+"Metros del vehículo para subir sin volver andando": [
+"editor/esquema_carretera.py"
+],
+"Metros del vehículo, como mucho": [
+"editor/esquema_carretera.py"
+],
+"Metros del vehículo, como poco": [
+"editor/esquema_carretera.py"
 ],
 "Metros desde el cruce": [
 "editor/esquema_carretera.py",
@@ -94827,6 +95861,9 @@
 "Metros para agarrar a un rehén": [
 "editor/esquema_evolucion.py"
 ],
+"Metros para estar junto a una cosa": [
+"editor/esquema_carretera.py"
+],
 "Metros por debajo de los que alguien de la calle sí se da cuenta": [
 "editor/esquema_suplantacion.py"
 ],
@@ -94859,6 +95896,9 @@
 ],
 "Metros por segundo a los que una lancha cuenta como parada": [
 "editor/esquema_vehiculos.py"
+],
+"Metros por segundo al volver andando con Escape": [
+"editor/esquema_carretera.py"
 ],
 "Metros por segundo con el propulsor": [
 "editor/esquema_vehiculos.py"
@@ -94962,6 +96002,9 @@
 ],
 "Metros que sube por segundo": [
 "editor/esquema_vuelo.py"
+],
+"Metros que te puedes alejar del vehículo": [
+"editor/esquema_carretera.py"
 ],
 "Metros que vuela": [
 "editor/esquema_carretera.py"
@@ -95325,6 +96368,9 @@
 "Mientras nadie lo ha cogido, te lo llevas sin pagar.": [
 "juego/taller_red.py"
 ],
+"Mientras no contestes, no apareces. Lo decides cuando quieras desde el móvil, en Clasificaciones, Tu sitio.": [
+"juego/menus_clasificaciones.py"
+],
 "Mientras no estabas, la banda de tu otra vida, {otro}, te quitó {barrio}.": [
 "juego/foro_183c.py",
 "data/datos/foro_183c.json"
@@ -95632,6 +96678,9 @@
 "Minutos del juego.": [
 "editor/esquema_suplantacion.py"
 ],
+"Minutos del mundo fuera a partir de los que te pueden multar": [
+"editor/esquema_carretera.py"
+],
 "Minutos del reloj del juego.": [
 "editor/esquema_crimen_memoria.py",
 "editor/esquema_foro_banda.py",
@@ -95654,6 +96703,9 @@
 ],
 "Minutos entre dos avisos de sin balas": [
 "editor/esquema_evolucion.py"
+],
+"Minutos entre peleas": [
+"servidor/opciones.py"
 ],
 "Minutos entre una frase al entrar en su zona y la siguiente": [
 "editor/esquema_crimen_memoria.py"
@@ -95735,6 +96787,9 @@
 ],
 "Minutos que pasan al saber de su vida": [
 "editor/esquema_familia_vida.py"
+],
+"Minutos que pasan al usarlo": [
+"editor/esquema_carretera.py"
 ],
 "Minutos que se corre la cita cuando vais tarde en su coche": [
 "editor/esquema_foro_183c.py"
@@ -96167,6 +97222,9 @@
 "Misiones completadas: {len}. Dinero: {dinero} euros en mano y {banco} en el banco": [
 "juego/menus_vida.py"
 ],
+"Misiones de la historia completadas": [
+"data/datos/clasificaciones.json"
+],
 "Misiones de la historia pagadas aparte por hora": [
 "servidor/opciones.py"
 ],
@@ -96174,6 +97232,13 @@
 "juego/menus_movil.py",
 "juego/menus_movil.py",
 "juego/menus_movil.py"
+],
+"Misiones en grupo": [
+"servidor/clasificaciones.py",
+"data/datos/clasificaciones.json"
+],
+"Misiones en grupo completadas en el servidor": [
+"data/datos/clasificaciones.json"
 ],
 "Misiones hechas": [
 "editor/esquema_mente_vida.py"
@@ -96995,6 +98060,13 @@
 "Motín en el módulo: qué haces": [
 "juego/bajos_fondos.py"
 ],
+"Mover mercancía en el sótano": [
+"juego/bajos_fondos.py",
+"juego/bajos_fondos.py"
+],
+"Mover mercancía en el sótano está apagado en Opciones.": [
+"juego/bajos_fondos.py"
+],
 "Moverse": [
 "juego/teclado.py"
 ],
@@ -97326,6 +98398,12 @@
 "Multa por construir sin permiso, por ciento del presupuesto": [
 "editor/esquema_constructor.py"
 ],
+"Multa por dejar el vehículo mal parado": [
+"editor/esquema_carretera.py"
+],
+"Multa por dejar el vehículo mucho rato en el arcén": [
+"juego/carretera.py"
+],
 "Multa por derramar una carga peligrosa": [
 "editor/esquema_carretera.py"
 ],
@@ -97634,6 +98712,8 @@
 "editor/esquema_carretera.py",
 "editor/esquema_carretera.py",
 "editor/esquema_carretera.py",
+"editor/esquema_carretera.py",
+"editor/esquema_carretera.py",
 "editor/esquema_carretera.py"
 ],
 "Multiplicador: 0,35 es un tercio.": [
@@ -97915,6 +98995,9 @@
 "Más allá es rough, o agua si el hoyo la tiene.": [
 "editor/esquema_ocio.py"
 ],
+"Más allá, a la izquierda, no se pasa.": [
+"editor/esquema_carretera.py"
+],
 "Más allá, te has pasado la estación o no has llegado.": [
 "editor/esquema_tren.py"
 ],
@@ -98079,6 +99162,9 @@
 ],
 "Más o menos {n} de cada 100 veces le detienen y te gratifican; si no, se entera de que le vigilas y puede devolvértela.": [
 "juego/policia_bandas.py"
+],
+"Más o menos, con el tráfico del tramo y el de la opción.": [
+"editor/esquema_carretera.py"
 ],
 "Más o menos. Con cero, no hay sucesos.": [
 "editor/esquema_carretera.py"
@@ -99110,6 +100196,8 @@
 "editor/esquema_evolucion.py"
 ],
 "Necesita reiniciar el servidor.": [
+"juego/ajustes_servidor.py",
+"servidor/ajustes.py",
 "servidor/opciones.py"
 ],
 "Necesita una ventana.": [
@@ -99117,6 +100205,9 @@
 ],
 "Necesita ventana": [
 "editor/esquema_constructor.py"
+],
+"Necesitan reiniciar el servidor: {lista}.": [
+"juego/ajustes_servidor.py"
 ],
 "Necesitas al menos un amigo conectado.": [
 "juego/online.py",
@@ -100009,8 +101100,14 @@
 "No ahorra tiempo.": [
 "juego/mecanico_mas.py"
 ],
+"No aparecer": [
+"juego/menus_clasificaciones.py"
+],
 "No apareces": [
 "editor/esquema_social_foro.py"
+],
+"No apareces en las clasificaciones de este servidor.": [
+"juego/clasif_partida.py"
 ],
 "No aprendes nada, pero descansas un poco.": [
 "juego/universidad.py"
@@ -100462,6 +101559,9 @@
 "No habéis acabado de encontraros. Otra vez será mejor si le escuchas.": [
 "juego/laboratorio.py"
 ],
+"No había nada distinto que aplicar.": [
+"juego/ajustes_servidor.py"
+],
 "No había nada que aplicar al momento.": [
 "servidor/nucleo.py"
 ],
@@ -100524,6 +101624,9 @@
 ],
 "No has anunciado la parada": [
 "editor/esquema_tren.py"
+],
+"No has cambiado nada.": [
+"juego/ajustes_servidor.py"
 ],
 "No has cambiado ninguna. Las cambiadas aparecen aquí.": [
 "juego/asistente.py"
@@ -100624,6 +101727,9 @@
 "No hay componentes publicados.": [
 "juego/menus_componentes.py"
 ],
+"No hay conexión con el servidor.": [
+"juego/menus_clasificaciones.py"
+],
 "No hay cámaras a la vista.": [
 "juego/robo_casas.py"
 ],
@@ -100710,6 +101816,9 @@
 "No hay más semáforos": [
 "editor/esquema_tactica.py"
 ],
+"No hay nada a mano": [
+"editor/esquema_carretera.py"
+],
 "No hay nada ardiendo a tu alcance.": [
 "juego/trucos_mundo.py"
 ],
@@ -100733,6 +101842,9 @@
 ],
 "No hay nada que aceptar.": [
 "juego/online.py"
+],
+"No hay nada que descartar.": [
+"juego/ajustes_servidor.py"
 ],
 "No hay nada que enganchar": [
 "editor/esquema_vehiculos_calle.py"
@@ -100786,6 +101898,7 @@
 "juego/combate.py"
 ],
 "No hay nadie con ese nombre.": [
+"servidor/clasificaciones.py",
 "servidor/liquidacion.py",
 "servidor/liquidacion.py",
 "servidor/liquidacion.py",
@@ -100878,8 +101991,15 @@
 "juego/tactica.py",
 "data/datos/tactica.json"
 ],
+"No hay ninguna sección ni opción que se llame %s. Escribe ajustes para ver las secciones.": [
+"servidor/ajustes.py"
+],
 "No hay ninguna sesión guardada en la carpeta data, logs.": [
 "juego/informe_fallo.py"
+],
+"No hay ninguna tabla que se llame %s. Las tablas: %s.": [
+"servidor/clasificaciones.py",
+"servidor/clasificaciones.py"
 ],
 "No hay ninguno": [
 "juego/biblioteca.py",
@@ -101707,6 +102827,9 @@
 "No puede pasar a buscarte": [
 "editor/esquema.py"
 ],
+"No puede tener más de {n} letras.": [
+"juego/ajustes_servidor.py"
+],
 "No puedes aterrizar aquí: debajo hay un edificio. Busca una calle o un espacio abierto; la tecla C te dice sobre qué estás.": [
 "juego/conduccion.py",
 "juego/vuelo.py"
@@ -101788,6 +102911,9 @@
 ],
 "No puedo.": [
 "juego/respuestas_datos2.py"
+],
+"No puntúa: sale aquí para que se vea.": [
+"juego/menus_clasificaciones.py"
 ],
 "No queda combustible.": [
 "juego/vuelo_pantalla.py"
@@ -101933,6 +103059,12 @@
 "No sale el ferry": [
 "editor/esquema_mundo_cuenta.py"
 ],
+"No sales en esta tabla": [
+"juego/menus_clasificaciones.py"
+],
+"No sales en ninguna tabla de este servidor.": [
+"juego/menus_clasificaciones.py"
+],
 "No salgo.": [
 "juego/respuestas_datos2.py"
 ],
@@ -101970,6 +103102,9 @@
 "No se cree el precio": [
 "editor/esquema_talleres.py"
 ],
+"No se cruza la calzada": [
+"editor/esquema_carretera.py"
+],
 "No se da cuenta y paga {dices}. Son {sobra} de más.": [
 "data/datos/vida.json"
 ],
@@ -101996,6 +103131,9 @@
 ],
 "No se ha cambiado nada: sigues con la versión que tenías.": [
 "juego/actualizador.py"
+],
+"No se ha cambiado.": [
+"juego/ajustes_servidor.py"
 ],
 "No se ha dicho nada con lo que buscas. Prueba con otra palabra.": [
 "juego/avisos_juego.py"
@@ -102033,6 +103171,9 @@
 "No se ha podido entregar la solicitud.": [
 "juego/menus_familia.py"
 ],
+"No se ha podido escribir el archivo de configuración. Lo cambiado vale hasta que se pare el servidor.": [
+"servidor/ajustes.py"
+],
 "No se ha podido escribir el archivo en la carpeta data.": [
 "juego/asistente.py"
 ],
@@ -102041,6 +103182,9 @@
 ],
 "No se ha podido guardar el registro.\n%s": [
 "panel_servidor/ventana.py"
+],
+"No se ha podido guardar en el archivo: vale hasta que se pare el servidor.": [
+"servidor/ajustes.py"
 ],
 "No se ha podido guardar la configuración en %s.\n%s": [
 "panel_servidor/ventana.py"
@@ -102087,6 +103231,9 @@
 ],
 "No se habla con su familia desde hace años.": [
 "juego/banda_viva.py"
+],
+"No se han podido guardar los ajustes en %s: %s: %s": [
+"servidor/ajustes.py"
 ],
 "No se irá contento.": [
 "juego/dependiente.py"
@@ -102366,6 +103513,13 @@
 ],
 "No te alcanza a ti": [
 "editor/esquema_defensa.py"
+],
+"No te alejas más": [
+"editor/esquema_carretera.py"
+],
+"No te alejas más: perderías de oído el vehículo.": [
+"juego/carretera_a_pie.py",
+"data/datos/carreteras.json"
 ],
 "No te arriesgas a perder lo que ya tienes. Y en la calle se sabe que cumples tu palabra.": [
 "data/datos/evolucion.json"
@@ -103038,6 +104192,9 @@
 "No tienes plaza de hangar donde quepa. Se alquilan y se compran en los helipuertos, los aeropuertos y los aeródromos": [
 "juego/misvehiculos.py"
 ],
+"No tienes puntuación en ella, o no has dicho que quieras aparecer en este servidor.": [
+"juego/menus_clasificaciones.py"
+],
 "No tienes que hacer nada: cada medianoche te pagan. Es menos de lo que da el local, y con el tiempo se le pasa el rencor antes. Se puede cambiar después, en el local.": [
 "juego/locales.py"
 ],
@@ -103197,7 +104354,8 @@
 "juego/asistente.py",
 "juego/convivencia.py",
 "juego/inquilinos_trato.py",
-"juego/menus_charla.py"
+"juego/menus_charla.py",
+"juego/menus_clasificaciones.py"
 ],
 "No, dejarlo desactivado": [
 "juego/menus_adultos.py"
@@ -103280,6 +104438,9 @@
 ],
 "No, volver a la lista": [
 "juego/tareas_grupo.py"
+],
+"No, volver a los ajustes": [
+"juego/ajustes_servidor.py"
 ],
 "No, volver al menú anterior": [
 "juego/misiones.py"
@@ -103496,6 +104657,8 @@
 "editor/esquema_carretera.py",
 "editor/esquema_carretera.py",
 "editor/esquema_carretera.py",
+"editor/esquema_clasificaciones.py",
+"editor/esquema_clasificaciones.py",
 "editor/esquema_constructor.py",
 "editor/esquema_constructor.py",
 "editor/esquema_constructor.py",
@@ -103914,6 +105077,13 @@
 ],
 "Nombres de quien la pierde": [
 "editor/esquema_vida_protagonista.py"
+],
+"Nombres de sonido, uno por línea.": [
+"editor/esquema_carretera.py",
+"editor/esquema_carretera.py"
+],
+"Nombres de sonido, uno por línea; se van turnando.": [
+"editor/esquema_carretera.py"
 ],
 "Nombres de ventas de carretera": [
 "editor/esquema_carretera.py"
@@ -104617,6 +105787,9 @@
 "Objeto recogido": [
 "juego/catalogo_sonidos.py"
 ],
+"Objetos de colección encontrados": [
+"data/datos/clasificaciones.json"
+],
 "Objetos de colección: {len} de {total_casetes}": [
 "juego/menus_movil.py"
 ],
@@ -104925,6 +106098,9 @@
 "juego/volante.py",
 "data/datos/accesibilidad.json"
 ],
+"Ojo: %s": [
+"servidor/ajustes.py"
+],
 "Ojo: caduca {_junta}": [
 "juego/compra.py",
 "juego/menus_cocina.py"
@@ -105056,6 +106232,9 @@
 ],
 "Opciones con {texto}: {n}": [
 "juego/opciones_dep.py"
+],
+"Opciones de juego que apartan una partida": [
+"editor/esquema_clasificaciones.py"
 ],
 "Opciones entre las que elige": [
 "editor/esquema.py"
@@ -106818,6 +107997,10 @@
 "Para bailar sin parar, con un público fiel.": [
 "data/datos/vida.json"
 ],
+"Para bajarte, ponte en el carril derecho y baja de {vel} por hora; con el piloto puesto, la F le pide que se aparte.": [
+"juego/carretera_a_pie.py",
+"data/datos/carreteras.json"
+],
 "Para bajarte, pulsa {esc}.": [
 "juego/ferrocarril.py"
 ],
@@ -107225,6 +108408,9 @@
 ],
 "Para los que dan algo: euros, balas, botiquines, gente. Sin valor, lo de serie.": [
 "editor/esquema_trucos.py"
+],
+"Para los sonidos que no son un bucle.": [
+"editor/esquema_carretera.py"
 ],
 "Para los vehículos que no dicen su depósito. La línea llamada otros es la de los demás.": [
 "editor/esquema.py"
@@ -108195,6 +109381,9 @@
 ],
 "Pared. Por ahí no hay nada más.": [
 "juego/sistemas.py"
+],
+"Paredes sin tejado y una chimenea de ladrillo.": [
+"data/datos/carreteras.json"
 ],
 "Pareja": [
 "editor/esquema_honrado.py",
@@ -109624,6 +110813,9 @@
 "Pelear por pelear. Si lo que quieres es una pelea con una banda sin conquistar nada, en este menú está Buscar pelea con una banda: vienen a por ti donde estés y no hay barrio en juego.": [
 "juego/menus_extra.py"
 ],
+"Peleas con las bandas de la calle": [
+"servidor/opciones.py"
+],
 "Peleas en serio. Si ganas, el barrio te respeta, pero Tano pierde su apuesta y no lo olvidará.": [
 "data/mods/new_calder.json"
 ],
@@ -110579,6 +111771,9 @@
 "Pidiendo al router que abra el puerto...": [
 "panel_servidor/ventana.py"
 ],
+"Pidiendo las clasificaciones al servidor": [
+"juego/menus_clasificaciones.py"
+],
 "Piedra preciosa, por quilates": [
 "editor/esquema_joyeria.py"
 ],
@@ -111533,6 +112728,9 @@
 "Poco hablador. Mucho mar. Si te mareas, no sigas leyendo.": [
 "data/datos/vida_protagonista.json"
 ],
+"Poco ruido: casi nunca llega nadie. Cada una vale {euros}.": [
+"juego/bajos_fondos.py"
+],
 "Poco tiempo y mucha salud. El pescado no espera: cocínalo pronto.": [
 "juego/compra.py",
 "data/datos/vida.json"
@@ -112051,6 +113249,10 @@
 "Por aire: una avioneta deja la carga en una pista": [
 "editor/esquema_imperio.py"
 ],
+"Por aquí no queda nada más que ver.": [
+"juego/carretera_a_pie.py",
+"data/datos/carreteras.json"
+],
 "Por aquí se sale.": [
 "juego/constructor.py",
 "juego/sistemas.py"
@@ -112517,6 +113719,9 @@
 "Por debajo de la mesa, tu compañero te avisa: {sena}.": [
 "data/datos/ocio_mesa.json"
 ],
+"Por debajo de su velocidad con que el piloto lo quita": [
+"editor/esquema_carretera.py"
+],
 "Por debajo se pierden solo las de fuego, como en cualquier detención.": [
 "editor/esquema.py"
 ],
@@ -112589,6 +113794,9 @@
 "Por ejemplo: la diana de la Plaza Mayor.": [
 "editor/esquema_vehiculos.py"
 ],
+"Por ejemplo: una misión.": [
+"editor/esquema_clasificaciones.py"
+],
 "Por el Camino del Rompeolas hacia el este, junto al mar.": [
 "data/datos/vida.json"
 ],
@@ -112625,6 +113833,9 @@
 ],
 "Por encima de los hombros, recta y con las puntas igualadas. Va con todo.": [
 "data/datos/vida_protagonista.json"
+],
+"Por encima de su velocidad con que el piloto pone el freno motor": [
+"editor/esquema_carretera.py"
 ],
 "Por encima del puente": [
 "editor/esquema_vehiculos.py"
@@ -113595,6 +114806,9 @@
 "Pregunta a dónde": [
 "editor/esquema_social_foro.py"
 ],
+"Pregunta a la vez a cada servidor de tu lista de Jugar en un servidor por sus clasificaciones, sin entrar. Las calcula cada servidor con lo que él guarda y comprueba, y solo salen los jugadores que lo han autorizado. De cada uno se dice si las tiene, si las tiene apagadas, si es de una versión anterior o si no contesta.": [
+"juego/menus_clasificaciones.py"
+],
 "Pregunta a los mayores. Saben más de lo que parece.": [
 "juego/respuestas_datos2.py"
 ],
@@ -113646,6 +114860,13 @@
 "Preguntan por tu hijo": [
 "juego/familia_peligro.py",
 "data/datos/familia_peligro.json"
+],
+"Preguntando a {nombre} por sus clasificaciones": [
+"juego/menus_clasificaciones.py",
+"juego/menus_clasificaciones.py"
+],
+"Preguntando a {n} servidores por sus clasificaciones": [
+"juego/menus_clasificaciones.py"
 ],
 "Preguntando por ahí te enteras de que en {lugar} guardan {mercancia} en la trastienda, con {guardias} vigilantes. Te lo marco en el GPS.": [
 "juego/tactica.py",
@@ -113850,6 +115071,9 @@
 ],
 "Premio de más por cada victoria que lleves": [
 "editor/esquema.py"
+],
+"Premio de una pelea, como mucho": [
+"servidor/opciones.py"
 ],
 "Premio de {a} a {b} euros": [
 "editor/esquema_accesibilidad.py"
@@ -114938,6 +116162,9 @@
 ],
 "Probabilidad de la moción cada día, con la aprobación baja": [
 "editor/esquema_alcaldia.py"
+],
+"Probabilidad de la multa": [
+"editor/esquema_carretera.py"
 ],
 "Probabilidad de lesionarte, por ciento": [
 "editor/esquema_aliento_motos.py"
@@ -116203,7 +117430,9 @@
 ],
 "Propiedades": [
 "juego/menus_movil.py",
-"juego/menus_movil.py"
+"juego/menus_movil.py",
+"servidor/clasificaciones.py",
+"data/datos/clasificaciones.json"
 ],
 "Propiedades, negocios y bandas": [
 "data/datos/trucos.json"
@@ -117055,6 +118284,9 @@
 "Puesto {v}: {nombre}. {int} turnos por periodo, {int2} euros de nómina": [
 "juego/menus_honrado.py"
 ],
+"Puesto, nombre, puntuación y fecha. Intro abre su ficha.": [
+"juego/menus_clasificaciones.py"
+],
 "Puestos de fruta, embutidos y encurtidos bajo una cubierta de hierro.": [
 "data/datos/ciudad.json"
 ],
@@ -117064,8 +118296,14 @@
 "Puestos de trastos: a veces sale un chollo.": [
 "juego/ciudad_mas.py"
 ],
+"Puestos encima y debajo del tuyo en «A mi alrededor»": [
+"editor/esquema_clasificaciones.py"
+],
 "Puestos nuevos, cámaras de frío y un tejado que no gotea.": [
 "data/datos/alcaldia.json"
+],
+"Puestos que dice el Salón de la Fama": [
+"editor/esquema_clasificaciones.py"
 ],
 "Puestos, del primero al más alto": [
 "editor/esquema_honrado.py"
@@ -119031,6 +120269,9 @@
 "Qué cosas.": [
 "juego/respuestas.py"
 ],
+"Qué cuenta y qué no": [
+"editor/esquema_clasificaciones.py"
+],
 "Qué dice": [
 "editor/esquema.py"
 ],
@@ -119119,7 +120360,7 @@
 "Qué hace cada botón, por categorías": [
 "juego/menus_extra.py"
 ],
-"Qué hace el juego cuando el servidor en el que juegas se reinicia o se corta la conexión, lo que se oye de la calle entre jugadores y lo que juegas en un servidor de lo que hay sin conexión.": [
+"Qué hace el juego cuando el servidor en el que juegas se reinicia o se corta la conexión, lo que se oye de la calle entre jugadores, lo que juegas en un servidor de lo que hay sin conexión y las clasificaciones.": [
 "juego/menus_opciones.py"
 ],
 "Qué hace falta": [
@@ -119209,6 +120450,15 @@
 ],
 "Qué mejora": [
 "editor/esquema.py"
+],
+"Qué mide esta tabla": [
+"juego/menus_clasificaciones.py"
+],
+"Qué mide {tabla}": [
+"juego/menus_clasificaciones.py"
+],
+"Qué mide, en pocas palabras": [
+"editor/esquema_clasificaciones.py"
 ],
 "Qué necesita": [
 "editor/esquema_social_foro.py"
@@ -119329,6 +120579,9 @@
 "Qué servidor quitas de la lista": [
 "juego/menus_enlinea.py"
 ],
+"Qué son las clasificaciones": [
+"juego/menus_clasificaciones.py"
+],
 "Qué sucesos callejeros salen": [
 "juego/menus_ajustes.py",
 "juego/menus_opciones.py",
@@ -119339,6 +120592,9 @@
 ],
 "Qué supone": [
 "editor/esquema_evolucion.py"
+],
+"Qué tablas de las clasificaciones están encendidas. Apagar una no borra lo que tiene guardado.": [
+"servidor/opciones.py"
 ],
 "Qué tarea es": [
 "editor/esquema_talleres.py"
@@ -122722,6 +123978,7 @@
 ],
 "Robar en una casa": [
 "juego/robo_casas.py",
+"juego/robo_casas.py",
 "juego/robo_casas.py"
 ],
 "Robar una embarcación amarrada": [
@@ -123782,6 +125039,9 @@
 "juego/reconocimiento.py",
 "data/datos/golpes_oficios.json"
 ],
+"Sacas el móvil y le haces una foto mientras planea. Sale bastante bien.": [
+"data/datos/carreteras.json"
+],
 "Sacas esa cantidad de tu cuenta, si la tienes, y la llevas encima, donde no está a salvo si te detienen o acabas en el hospital.": [
 "juego/menus_lugares.py"
 ],
@@ -124152,6 +125412,9 @@
 "Sale en The Calder Sentinel: Pell cae a la vista de todos y la ciudad se queda sin dueño. Lo que pase después dependerá de quién te acompañe.": [
 "data/mods/new_calder.json"
 ],
+"Sale en el Salón de la Fama": [
+"editor/esquema_clasificaciones.py"
+],
 "Sale en el periódico": [
 "editor/esquema_honrado.py"
 ],
@@ -124167,6 +125430,9 @@
 ],
 "Sale en la Oficina de empleo. Sin nombre, ninguno.": [
 "editor/esquema_estadio_universidad.py"
+],
+"Sale en la clasificación de esta instalación": [
+"editor/esquema_clasificaciones.py"
 ],
 "Sale en la enciclopedia de sustancias y en la ayuda de F1 de cada sustancia de este tipo. Sin dosis ni nada real.": [
 "editor/esquema_sustancias.py"
@@ -124424,6 +125690,9 @@
 "Sales de la zona segura.": [
 "juego/enlinea.py"
 ],
+"Sales de las fotos de las temporadas pasadas y lo tuyo cuenta desde ahora, en todas las tablas. No se puede deshacer.": [
+"juego/menus_clasificaciones.py"
+],
 "Sales de un bar de madrugada y dos rivales te esperan con los puños por delante.": [
 "data/datos/suenos_noche.json"
 ],
@@ -124474,6 +125743,9 @@
 "Sales despacio, como quien no ha encontrado lo que buscaba. Cuela.": [
 "juego/compra.py",
 "data/datos/vida.json"
+],
+"Sales en las tablas, pero con el nombre Anónimo: nadie sabe que eres tú.": [
+"juego/menus_clasificaciones.py"
 ],
 "Sales en silencio.": [
 "juego/menus_iglesia.py"
@@ -124753,6 +126025,12 @@
 ],
 "Salir sin pagar: de cada cien veces, cuántas te ven": [
 "editor/esquema.py"
+],
+"Salir y cobrar tu parte": [
+"juego/bajos_fondos.py"
+],
+"Salones de la Fama: %s.": [
+"servidor/clasificaciones.py"
 ],
 "Salta el automático cada dos por tres.": [
 "data/datos/constructor.json"
@@ -125220,6 +126498,31 @@
 ],
 "Salón Recreativo Galaxia": [
 "data/datos/ciudad.json"
+],
+"Salón de la Fama": [
+"juego/clasif_partida.py",
+"juego/menus_clasificaciones.py"
+],
+"Salón de la Fama de Monteferro": [
+"servidor/opciones.py"
+],
+"Salón de la Fama de Puerto Bravo": [
+"servidor/opciones.py"
+],
+"Salón de la Fama de San Lucero": [
+"servidor/opciones.py"
+],
+"Salón de la Fama de la Fuente de los Leones": [
+"data/datos/clasificaciones.json"
+],
+"Salón de la Fama de la Plaza Mayor": [
+"data/datos/clasificaciones.json"
+],
+"Salón de la Fama de la explanada minera": [
+"data/datos/clasificaciones.json"
+],
+"Salón de la Fama de una ciudad": [
+"editor/esquema_clasificaciones.py"
 ],
 "Salón recreativo": [
 "juego/negocios_mas.py",
@@ -125757,7 +127060,9 @@
 "juego/suplantacion.py"
 ],
 "Se aplica sin reiniciar el servidor.": [
+"juego/ajustes_servidor.py",
 "panel_servidor/configuracion.py",
+"servidor/ajustes.py",
 "servidor/opciones.py"
 ],
 "Se aplica solo cuando te juzguen.": [
@@ -125927,6 +127232,9 @@
 ],
 "Se casa Graziella, la sobrina de don Aurelio. En una boda de los Varrone todo el mundo está invitado, también los que vienen a matar.": [
 "data/mods/new_calder.json"
+],
+"Se cierra una temporada de las clasificaciones y empieza la {n}. Los primeros de la que acaba quedan en el Salón de la Fama.": [
+"juego/clasif_partida.py"
 ],
 "Se cobra a medianoche, en el banco.": [
 "juego/pesca_mas.py"
@@ -126123,6 +127431,9 @@
 "Se devuelve en el armero al acabar el turno, sin tocar lo que sea tuyo.": [
 "juego/agente_servicio.py"
 ],
+"Se dice al bajarte a pie: a la izquierda, la carretera; a la derecha, el campo.": [
+"editor/esquema_carretera.py"
+],
 "Se dice al conseguirlo y en la ayuda: qué puestos o qué mejoras permite.": [
 "editor/esquema_honrado.py"
 ],
@@ -126140,6 +127451,9 @@
 ],
 "Se dice al salir a por la carga.": [
 "editor/esquema_imperio.py"
+],
+"Se dice al usarlo con Intro.": [
+"editor/esquema_carretera.py"
 ],
 "Se dice antes de la frase: La voz de la calle.": [
 "editor/esquema_mente_vida.py"
@@ -126164,6 +127478,9 @@
 ],
 "Se dice en el móvil: zona de fiesta, se paga bien.": [
 "editor/esquema_tactica.py"
+],
+"Se dice en la ayuda de la tabla y en el Salón de la Fama.": [
+"editor/esquema_clasificaciones.py"
 ],
 "Se dice en la lista del móvil.": [
 "editor/esquema_mecanico_mas.py"
@@ -126316,6 +127633,9 @@
 "Se guarda tu personaje en el servidor y vuelves al menú principal.": [
 "juego/menus_enlinea.py"
 ],
+"Se guardan para el próximo arranque.": [
+"juego/ajustes_servidor.py"
+],
 "Se ha abierto {mapa}: ya puedes ir.": [
 "juego/mundo_abierto.py",
 "data/datos/evolucion.json"
@@ -126402,6 +127722,7 @@
 "juego/registro.py"
 ],
 "Se ha perdido la conexión con el servidor.": [
+"juego/contenido_red.py",
 "juego/reconexion.py"
 ],
 "Se ha perdido la conexión con el servidor. Tu personaje se guardó hace menos de un minuto: vuelve a entrar para seguir.": [
@@ -126757,6 +128078,9 @@
 "Se lo vendes por lo que te costó": [
 "data/datos/evolucion.json"
 ],
+"Se lo vuelves a pedir: sigue": [
+"editor/esquema_carretera.py"
+],
 "Se los das, que paga bien": [
 "data/datos/evolucion.json"
 ],
@@ -126986,6 +128310,9 @@
 "Se oye una ambulancia: viene a atender a los heridos.": [
 "juego/calle.py"
 ],
+"Se oyen gritos y tiros cerca: una banda ha salido a pelear en %s.": [
+"servidor/arbitro.py"
+],
 "Se oyen pasos rápidos y {n} abre contento de verte: «Justo estaba pensando en ti.»": [
 "data/datos/inquilinos.json"
 ],
@@ -127121,6 +128448,9 @@
 "Se ponen las opciones de juego que tenía esta partida al guardarla: {texto}.": [
 "juego/opciones_dep.py"
 ],
+"Se pregunta a los servidores por sus clasificaciones, sin entrar en ellos. El tono flojo quiere decir que sigue esperando. Cualquier tecla dice cuántos han contestado. Escape cancela. Como mucho, unos segundos.": [
+"juego/menus_clasificaciones.py"
+],
 "Se premia por las últimas cifras que coinciden con el número que sale: la última, el reintegro, {v} euros; las dos últimas, {v2}; las tres, {v3}; las cuatro, {v4}; y las cinco, el bote, que crece cada día que nadie lo acierta.": [
 "juego/loteria.py"
 ],
@@ -127165,6 +128495,9 @@
 ],
 "Se puede trabajar de empleado": [
 "editor/esquema_locales.py"
+],
+"Se puede ver por ciudad": [
+"editor/esquema_clasificaciones.py"
 ],
 "Se pueden usar {quien}, el apodo del objetivo; {lugar}; {n}, cuántos le acompañan; {modelo}, el vehículo; {objeto}; {persona} y {destino}.": [
 "editor/esquema.py"
@@ -127790,6 +129123,9 @@
 "Secciones propias": [
 "editor/esquema_locales.py"
 ],
+"Secciones: ": [
+"servidor/ajustes.py"
+],
 "Sección": [
 "editor/esquema_locales.py",
 "editor/esquema_mundo_cuenta.py"
@@ -127836,6 +129172,7 @@
 "data/mods/bahia_del_ocaso.json"
 ],
 "Sed que quita": [
+"editor/esquema_carretera.py",
 "editor/esquema_estadio_universidad.py"
 ],
 "Sed que quita beber en una fuente": [
@@ -128316,6 +129653,9 @@
 "Segundos de vuelo que pasan en cada segundo de travesía": [
 "editor/esquema_vuelo.py"
 ],
+"Segundos del mundo por cada segundo a pie": [
+"editor/esquema_carretera.py"
+],
 "Segundos del reloj del juego que pasan por cada segundo en la cabina": [
 "editor/esquema_tren.py"
 ],
@@ -128485,6 +129825,9 @@
 "Segundos entre la baliza y el segundo tono": [
 "editor/esquema_accesibilidad.py"
 ],
+"Segundos entre llamada y llamada de un animal": [
+"editor/esquema_carretera.py"
+],
 "Segundos entre los avisos del megáfono": [
 "editor/esquema_policia_golpes.py"
 ],
@@ -128499,6 +129842,9 @@
 ],
 "Segundos entre mordiscos": [
 "editor/esquema_vida_protagonista.py"
+],
+"Segundos entre paso y paso con la flecha mantenida": [
+"editor/esquema_carretera.py"
 ],
 "Segundos entre perros policía en un golpe": [
 "editor/esquema_policia_golpes.py"
@@ -128659,6 +130005,9 @@
 "Segundos entre uno y otro": [
 "editor/esquema_policia.py"
 ],
+"Segundos entre vehículo y vehículo que pasa": [
+"editor/esquema_carretera.py"
+],
 "Segundos fuera de distancia antes de que salga mal": [
 "editor/esquema_golpes_oficios.py"
 ],
@@ -128791,6 +130140,9 @@
 "Segundos parado hasta que se va solo": [
 "editor/esquema_tren.py"
 ],
+"Segundos por tanda, como poco": [
+"servidor/opciones.py"
+],
 "Segundos que agacha la cabeza": [
 "editor/esquema_evolucion.py"
 ],
@@ -128854,6 +130206,9 @@
 ],
 "Segundos que dura una turbulencia": [
 "editor/esquema_vuelo.py"
+],
+"Segundos que el piloto respeta el freno motor que pones o quitas tú": [
+"editor/esquema_carretera.py"
 ],
 "Segundos que entretiene el vigilante a la policía": [
 "editor/esquema_golpes.py"
@@ -129465,6 +130820,9 @@
 "Servicio de un negocio nuevo": [
 "editor/esquema_evolucion.py"
 ],
+"Servicio en la policía": [
+"data/datos/clasificaciones.json"
+],
 "Servicio hecho. En la parada de taxis puedes comprar tu propio taxi y trabajar cuando quieras.": [
 "data/datos/misiones.json"
 ],
@@ -129479,6 +130837,9 @@
 ],
 "Servicios": [
 "editor/esquema_evolucion.py"
+],
+"Servicios de trabajo hechos": [
+"data/datos/clasificaciones.json"
 ],
 "Servicios por teléfono. Tienes {dinero} euros": [
 "juego/menus_extra.py"
@@ -129969,6 +131330,9 @@
 "Si hay algo, se elige con las flechas e Intro.": [
 "editor/esquema_suenos_noche.py"
 ],
+"Si hay clasificaciones en el servidor, las temporadas y el Salón de la Fama de cada ciudad.": [
+"servidor/opciones.py"
+],
 "Si hay huelga, mejor quedarse en casa.": [
 "juego/respuestas_datos1.py"
 ],
@@ -130243,6 +131607,9 @@
 ],
 "Si no llega nada, este servidor no tiene comunidad de jugadores.": [
 "juego/comunidad_red.py"
+],
+"Si no llegan, el servidor no contesta o ya no administras.": [
+"juego/ajustes_servidor.py"
 ],
 "Si no lo acepta, probabilidad de que se ofenda": [
 "editor/esquema_mejoras.py"
@@ -131070,6 +132437,9 @@
 "Simulation Haven": [
 "data/datos/comunidad.json"
 ],
+"Sin Salones de la Fama.": [
+"servidor/clasificaciones.py"
+],
 "Sin abrir el móvil: la última que te ha llegado, con su hora, y cuántas te quedan sin leer.": [
 "juego/mando.py"
 ],
@@ -131137,6 +132507,9 @@
 ],
 "Sin comisario y sin dinero, a Belmonte solo le queda su libro de cuentas: los nombres de todos los políticos que tiene comprados. Lo guarda en la mansión.": [
 "data/datos/misiones.json"
+],
+"Sin conexión, la clasificación de las partidas de este ordenador, con la de ahora; en un servidor, la del servidor, con tu sitio en ella. Cada tabla con lo que mide y su desempate, y la ficha de cada uno con Intro.": [
+"juego/menus_movil.py"
 ],
 "Sin contar al Atlético Bravo. Juegan todos contra todos, ida y vuelta.": [
 "editor/esquema_estadio_universidad.py"
@@ -131368,6 +132741,9 @@
 ],
 "Sin ninguna, vale para toda la caza; con alguna, hace falta además para esas.": [
 "editor/esquema_ocio.py"
+],
+"Sin nombre": [
+"juego/clasificaciones.py"
 ],
 "Sin noticias.": [
 "juego/menus_trucos.py"
@@ -131728,6 +133104,9 @@
 ],
 "Sitio alto para saltar en paracaídas": [
 "editor/esquema_vehiculos.py"
+],
+"Sitio de la plaza donde está": [
+"editor/esquema_clasificaciones.py"
 ],
 "Sitio de más en la nevera con la cocina equipada": [
 "editor/esquema.py"
@@ -132174,8 +133553,14 @@
 "Solo da nombre al pedido: el taller fabrica armas sin marca.": [
 "editor/esquema_imperio.py"
 ],
+"Solo de día": [
+"editor/esquema_carretera.py"
+],
 "Solo de niño o adolescente.": [
 "editor/esquema_familia_vida.py"
+],
+"Solo de noche": [
+"editor/esquema_carretera.py"
 ],
 "Solo desde esta hora": [
 "editor/esquema_evolucion.py"
@@ -132432,6 +133817,9 @@
 "Solo para pruebas. De serie, no: si alguien entra con su personaje desde otro sitio, la sesión anterior se cierra.": [
 "servidor/opciones.py"
 ],
+"Solo para quien administra: las opciones del servidor por secciones, con su valor y su ayuda. Cámbialas, aplícalas al momento o guárdalas en su archivo, sin tocarlo a mano. También con barra ajustes en el chat.": [
+"juego/menus_enlinea.py"
+],
 "Solo para reconocerla en el editor: en Opciones sale con el suyo.": [
 "editor/esquema_agenda_ayudas.py"
 ],
@@ -132469,6 +133857,9 @@
 ],
 "Solo se alquilan las viviendas tuyas.": [
 "juego/alquiler.py"
+],
+"Solo se aplicarán si guardas y reinicias.": [
+"juego/ajustes_servidor.py"
 ],
 "Solo se cambian el nombre y la voz de un protagonista hecho a tu gusto.": [
 "juego/vida_protagonista.py"
@@ -132616,6 +134007,9 @@
 "Solo uno: el que se usa al darle un puesto.": [
 "editor/esquema_familia_vida.py"
 ],
+"Solo vale en las que mide el servidor.": [
+"editor/esquema_clasificaciones.py"
+],
 "Solo ves a quien te atrae según tus opciones": [
 "juego/menus_vida_prot.py"
 ],
@@ -132704,6 +134098,9 @@
 ],
 "Son cuatro, pero hacen ruido por cuarenta.": [
 "juego/respuestas_datos1.py"
+],
+"Son demasiados cambios para mandarlos de una vez: aplica una parte y luego el resto.": [
+"juego/ajustes_servidor.py"
 ],
 "Son la base de la accesibilidad del juego. Si los cambias, que sigan siendo cortos, claros y fáciles de localizar en el espacio. Los localizadores suenan en bucle desde la posición de un objeto o de una misión.": [
 "juego/catalogo_sonidos.py"
@@ -132884,6 +134281,9 @@
 "Sonido al tomarla": [
 "editor/esquema_suenos_noche.py"
 ],
+"Sonido al usarlo": [
+"editor/esquema_carretera.py"
+],
 "Sonido al varear o cortar": [
 "editor/esquema_trabajos_mundo.py"
 ],
@@ -132946,6 +134346,9 @@
 ],
 "Sonido del síntoma": [
 "editor/esquema_evolucion.py"
+],
+"Sonido desde donde está": [
+"editor/esquema_carretera.py"
 ],
 "Sonido donde está": [
 "editor/esquema_vida_protagonista.py"
@@ -133012,6 +134415,15 @@
 ],
 "Sonidos de los lugares": [
 "juego/catalogo_sonidos.py"
+],
+"Sonidos de los pasos en el arcén": [
+"editor/esquema_carretera.py"
+],
+"Sonidos de los pasos en el campo": [
+"editor/esquema_carretera.py"
+],
+"Sonidos de los pasos junto a un camino de tierra": [
+"editor/esquema_carretera.py"
 ],
 "Sonidos de motor de esta clase": [
 "editor/esquema_vehiculos_calle.py"
@@ -133823,6 +135235,9 @@
 ],
 "Subes {n} más.": [
 "juego/mesa_reglas.py"
+],
+"Subes {n} {cosa} hasta la furgoneta.": [
+"juego/bajos_fondos.py"
 ],
 "Subfusil": [
 "data/datos/armas.json"
@@ -134649,6 +136064,9 @@
 "Sus pruebas": [
 "editor/esquema_esquiva.py"
 ],
+"Sus puestos, sus títulos y sus insignias. Son solo honor.": [
+"juego/menus_clasificaciones.py"
+],
 "Sus puntos": [
 "editor/esquema_vehiculos.py",
 "editor/esquema_vehiculos.py",
@@ -134791,14 +136209,26 @@
 "Sí, anularlo y recuperar el depósito": [
 "juego/menus_social.py"
 ],
+"Sí, aplicar": [
+"juego/ajustes_servidor.py"
+],
 "Sí, bajarlo": [
 "juego/inquilinos_trato.py"
+],
+"Sí, borrarlo": [
+"juego/menus_clasificaciones.py"
 ],
 "Sí, cederlo": [
 "juego/menus_mejoras.py"
 ],
+"Sí, como anónimo": [
+"juego/menus_clasificaciones.py"
+],
 "Sí, comprar otra: {e} euros": [
 "juego/menus_banda.py"
+],
+"Sí, con mi nombre": [
+"juego/menus_clasificaciones.py"
 ],
 "Sí, cruzar el piquete y trabajar para la compañía": [
 "juego/menus_trabajos_mundo.py"
@@ -134836,6 +136266,9 @@
 "Sí, explícame cómo se juega": [
 "juego/menus_juego.py"
 ],
+"Sí, guardar": [
+"juego/ajustes_servidor.py"
+],
 "Sí, guardar y cambiar": [
 "juego/menus_vida_prot.py"
 ],
@@ -134850,6 +136283,9 @@
 ],
 "Sí, me mudo": [
 "juego/mudanza.py"
+],
+"Sí, para el agua o una iglesia; no, para un animal que llama de vez en cuando.": [
+"editor/esquema_carretera.py"
 ],
 "Sí, pedirle que se vaya": [
 "juego/convivencia.py"
@@ -134979,6 +136415,45 @@
 "Símbolos o casillas": [
 "editor/esquema_evolucion.py"
 ],
+"Sótano: búsqueda tras una redada": [
+"editor/esquema_evolucion.py"
+],
+"Sótano: cargas que caben en la furgoneta": [
+"editor/esquema_evolucion.py"
+],
+"Sótano: horas del juego hasta poder volver a bajar": [
+"editor/esquema_evolucion.py"
+],
+"Sótano: lo que cargas de más deprisa, en veces": [
+"editor/esquema_evolucion.py"
+],
+"Sótano: lo que vale un cartón de tabaco": [
+"editor/esquema_evolucion.py"
+],
+"Sótano: lo que vale un reloj": [
+"editor/esquema_evolucion.py"
+],
+"Sótano: lo que vale un teléfono": [
+"editor/esquema_evolucion.py"
+],
+"Sótano: lo que vale una tarjeta clonada": [
+"editor/esquema_evolucion.py"
+],
+"Sótano: probabilidad de una redada en cada carga con calma": [
+"editor/esquema_evolucion.py"
+],
+"Sótano: tu parte de lo que vale lo cargado, por ciento": [
+"editor/esquema_evolucion.py"
+],
+"Sótano: unidades de cada carga, más o menos": [
+"editor/esquema_evolucion.py"
+],
+"Sótano: unidades de cada mercancía, como mucho": [
+"editor/esquema_evolucion.py"
+],
+"Sótano: y en cada carga deprisa": [
+"editor/esquema_evolucion.py"
+],
 "Súbete a un vehículo o fíjalo con la Q.": [
 "juego/trucos.py"
 ],
@@ -135043,6 +136518,30 @@
 ],
 "Taberna del Sindicato": [
 "data/datos/mapas/monteferro.json"
+],
+"Tabla de las clasificaciones": [
+"editor/esquema_clasificaciones.py"
+],
+"Tabla: carreras ganadas": [
+"servidor/opciones.py"
+],
+"Tabla: duelos entre jugadores": [
+"servidor/opciones.py"
+],
+"Tabla: exploración": [
+"servidor/opciones.py"
+],
+"Tabla: fortuna": [
+"servidor/opciones.py"
+],
+"Tabla: historia": [
+"servidor/opciones.py"
+],
+"Tabla: misiones en grupo": [
+"servidor/opciones.py"
+],
+"Tabla: propiedades": [
+"servidor/opciones.py"
 ],
 "Tablas: {m}.": [
 "juego/mesa_ajedrez.py"
@@ -135251,6 +136750,9 @@
 ],
 "También hay una carta reciente, de unos nietos de una familia de New Calder. Dicen que tienen una deuda pendiente con su apellido. Quieren venir a hablar.": [
 "data/mods/new_calder.json"
+],
+"También hay una opción con ese nombre: %s": [
+"servidor/ajustes.py"
 ],
 "También la colecta de los vecinos si echas a los del camión.": [
 "editor/esquema_limpieza.py"
@@ -135746,6 +137248,10 @@
 "Te acercas a {}": [
 "juego/sistemas.py"
 ],
+"Te acercas al Salón de la Fama. Hay gente leyendo los nombres en voz baja.": [
+"juego/clasificaciones.py",
+"data/datos/clasificaciones.json"
+],
 "Te acercas al borde del andén": [
 "editor/esquema_accesibilidad.py"
 ],
@@ -135808,6 +137314,9 @@
 "Te agachas despacio, le hablas bajito y coges a {nombre}. Ya está a salvo.": [
 "juego/mascotas.py",
 "data/datos/vida_protagonista.json"
+],
+"Te agachas en la orilla y bebes del agua fría del arroyo.": [
+"data/datos/carreteras.json"
 ],
 "Te agachas y el golpe pasa por encima.": [
 "juego/amenazas.py",
@@ -135894,6 +137403,10 @@
 "juego/trabajos_mundo.py",
 "data/datos/trabajos_mundo.json"
 ],
+"Te apartas al arcén, dejas el motor al ralentí, pones las luces de emergencia y te bajas en el kilómetro {km}.": [
+"juego/carretera_a_pie.py",
+"data/datos/carreteras.json"
+],
 "Te apartas sin decir nada. {n} se ríe, y otros también.": [
 "juego/justicia.py",
 "data/datos/justicia.json"
@@ -135966,6 +137479,9 @@
 ],
 "Te asomas a la barandilla. Abajo se ve toda la comarca: los pueblos, la costa y el humo de las chimeneas.": [
 "juego/carretera.py",
+"data/datos/carreteras.json"
+],
+"Te asomas al murete. Abajo, el valle, los tejados de un pueblo y la carretera como un hilo gris. Te quedas un rato mirando.": [
 "data/datos/carreteras.json"
 ],
 "Te asomas un rato. Te anima.": [
@@ -137533,6 +139049,9 @@
 "Te he visto salir del jardín. Lo que hayas oído, cuéntaselo a mi familia. Los Varrone pagan bien y tienen memoria larga, para bien y para mal.": [
 "data/mods/new_calder.json"
 ],
+"Te huele, levanta la cabeza y se pierde entre los árboles de dos saltos.": [
+"data/datos/carreteras.json"
+],
 "Te hundes en la almohada y algo empieza a pasar.": [
 "data/datos/suenos_noche.json"
 ],
@@ -138333,6 +139852,9 @@
 "Te pagan por las que no tienen.": [
 "juego/sonido_mas.py"
 ],
+"Te pagan tu parte de lo que vale lo cargado: {pct} por ciento.": [
+"juego/bajos_fondos.py"
+],
 "Te para un control": [
 "editor/esquema_carretera.py"
 ],
@@ -138661,6 +140183,9 @@
 ],
 "Te pregunta antes. La banda desaparece, los barrios quedan libres y la caja te la llevas tú.": [
 "juego/menus_enlinea.py"
+],
+"Te pregunta antes. Lo tuyo vuelve a contar desde cero.": [
+"juego/menus_clasificaciones.py"
 ],
 "Te pregunta antes. Los tuyos se despiden, los barrios vuelven a quien los tenía, te quedas la caja y una parte de lo invertido, y las bandas que iban a por ti tardan unos días en olvidarte. Puedes volver a fundar otra más adelante.": [
 "juego/menus_banda.py"
@@ -139238,6 +140763,10 @@
 "Te subes al coche y el coche te saluda con la voz de tu madre.": [
 "data/datos/suenos_noche.json"
 ],
+"Te subes, quitas las luces de emergencia y sigues el viaje en el kilómetro {km}.": [
+"juego/carretera_a_pie.py",
+"data/datos/carreteras.json"
+],
 "Te suelta tres noticias del puerto en un minuto: un barco que no descarga, un guardia nuevo y una boda. Una es verdad, seguro.": [
 "data/datos/justicia.json"
 ],
@@ -139386,6 +140915,9 @@
 "Te tumbas en {sitio}, con la chaqueta de almohada. Cuesta dormirse.": [
 "data/datos/social_foro.json"
 ],
+"Te tumbas un rato a la sombra. Huele a resina y cantan los pájaros.": [
+"data/datos/carreteras.json"
+],
 "Te unes a la manifestación. Gritos, pancartas y la ciudad mirando.": [
 "juego/mundo_vida.py"
 ],
@@ -139460,8 +140992,14 @@
 "Te vas antes de que acabe. Los tuyos te miran irte sin decir nada.": [
 "juego/funeraria.py"
 ],
+"Te vas antes de que acepten la apuesta: no la has hecho.": [
+"juego/ocio_juegos.py"
+],
 "Te vas con el bolsillo lleno y sin que nadie se acuerde de tu cara. Saber parar es la mitad del oficio.": [
 "data/datos/evolucion.json"
+],
+"Te vas con las manos vacías.": [
+"juego/bajos_fondos.py"
 ],
 "Te vas de su casa": [
 "juego/catalogo_sonidos.py"
@@ -139727,8 +141265,23 @@
 "Temperatura buena: hasta": [
 "editor/esquema_museos.py"
 ],
+"Temporada %d cerrada y guardada. Empieza la %d.": [
+"servidor/clasificaciones.py"
+],
+"Temporada %d, desde el %s, de %d días.": [
+"servidor/clasificaciones.py"
+],
+"Temporada {n} de {nombre}": [
+"juego/menus_clasificaciones.py"
+],
+"Temporada {n}, de {d} días": [
+"juego/menus_clasificaciones.py"
+],
 "Temporada {t}, en {liga}: acabó {puesto}{zona}": [
 "juego/menus_estadio.py"
+],
+"Temporadas": [
+"servidor/opciones.py"
 ],
 "Temporal en la costa": [
 "juego/catalogo_sonidos.py"
@@ -140057,6 +141610,7 @@
 "juego/alcaldia.py",
 "juego/alcaldia.py",
 "juego/atracos.py",
+"juego/bajos_fondos.py",
 "juego/banda_propia.py",
 "juego/contratos.py",
 "juego/contratos.py",
@@ -140486,11 +142040,17 @@
 "Tiene permiso de obra, pero no permiso de uso: pídelo en la oficina de urbanismo.": [
 "juego/constructor.py"
 ],
+"Tiene que estar entre {a} y {b}.": [
+"juego/ajustes_servidor.py"
+],
 "Tiene que ser el de la base, para que las notas vayan a tiempo.": [
 "editor/esquema_ocio_mesa.py"
 ],
 "Tiene que ser un número de hasta {CIFRAS} cifras.": [
 "juego/loteria.py"
+],
+"Tiene que ser un número entero entre {a} y {b}.": [
+"juego/ajustes_servidor.py"
 ],
 "Tiene que ser un tipo con vehículo.": [
 "editor/esquema.py"
@@ -140848,6 +142408,9 @@
 ],
 "Tienes {n} botiquines más. Llevas {t}.": [
 "juego/trucos.py"
+],
+"Tienes {n} cambios sin aplicar: siguen ahí si vuelves a abrir los ajustes.": [
+"juego/ajustes_servidor.py"
 ],
 "Tienes {n} de {t} pistas.": [
 "juego/grabaciones.py"
@@ -141220,6 +142783,9 @@
 "Tipos de tienda de comida": [
 "editor/esquema.py"
 ],
+"Tipos de tramo en que sale": [
+"editor/esquema_carretera.py"
+],
 "Tipos o identificadores de lugar, uno por línea. Se va al más cercano. Vacío, los del plan de pareja.": [
 "editor/esquema_familia_vida.py"
 ],
@@ -141577,6 +143143,9 @@
 "Todavía no": [
 "editor/esquema.py"
 ],
+"Todavía no aparece nadie en esta tabla.": [
+"juego/menus_clasificaciones.py"
+],
 "Todavía no ha aceptado nadie.": [
 "juego/online.py"
 ],
@@ -141625,6 +143194,9 @@
 "Todavía no hay ninguna cuenta.": [
 "servidor/nucleo.py"
 ],
+"Todavía no hay récord de la semana: nadie aparece en las tablas.": [
+"juego/clasificaciones.py"
+],
 "Todavía no quiere quedar": [
 "editor/esquema_vida_protagonista.py"
 ],
@@ -141647,6 +143219,9 @@
 "Todavía no tienes ningún servidor en la lista": [
 "juego/menus_enlinea.py",
 "juego/menus_enlinea.py"
+],
+"Todavía no tienes ningún servidor en la lista. Se añaden en Jugar en un servidor.": [
+"juego/menus_clasificaciones.py"
 ],
 "Todavía no: la cabecera está a {m} metros.": [
 "juego/faenas.py"
@@ -142673,6 +144248,9 @@
 "Trabajo. ": [
 "juego/menus_honrado.py"
 ],
+"Trabajos": [
+"data/datos/clasificaciones.json"
+],
 "Trabajos a dos entre protagonistas": [
 "editor/esquema_vida_protagonista.py"
 ],
@@ -142695,6 +144273,7 @@
 "editor/esquema_mecanico_mas.py"
 ],
 "Trabajos turbios": [
+"juego/oficios_jugados.py",
 "juego/oficios_jugados.py",
 "juego/oficios_jugados.py",
 "juego/oficios_jugados.py"
@@ -142957,6 +144536,9 @@
 ],
 "Tras pedírselo, o tras contestarle.": [
 "editor/esquema_mudanza.py"
+],
+"Tras reiniciar: %s.": [
+"servidor/ajustes.py"
 ],
 "Tras un cierre inesperado o al actualizar, guardar aparte sin pisar tu ranura": [
 "juego/menus_opciones.py"
@@ -143474,7 +145056,8 @@
 "juego/mando.py"
 ],
 "Trotamundos": [
-"juego/extras2.py"
+"juego/extras2.py",
+"data/datos/clasificaciones.json"
 ],
 "Trozos de la ayuda que se le pasan a la IA": [
 "editor/esquema_evolucion.py"
@@ -144263,6 +145846,9 @@
 "juego/historia_mas.py",
 "juego/historia_mas.py"
 ],
+"Tu historial en las clasificaciones de este servidor se ha borrado: lo tuyo cuenta desde ahora.": [
+"juego/clasif_partida.py"
+],
 "Tu historial: {detenciones} detenciones": [
 "juego/menus_lugar.py"
 ],
@@ -144488,6 +146074,9 @@
 ],
 "Tu nombre de jugador": [
 "juego/menus_enlinea.py"
+],
+"Tu nombre de jugador sale en las tablas en las que tengas algo, con tu puesto y tu puntuación.": [
+"juego/menus_clasificaciones.py"
 ],
 "Tu nombre de jugador: {v}": [
 "juego/menus_enlinea.py"
@@ -144862,6 +146451,9 @@
 "juego/vida_protagonista.py",
 "data/datos/vida_protagonista.json"
 ],
+"Tu puesto con los que van justo delante y detrás de ti, sin recorrer la tabla entera.": [
+"juego/menus_clasificaciones.py"
+],
 "Tu puesto en la galería del club de tiro. Al terminar el tutorial vuelves a la puerta del club.": [
 "data/datos/mapas/galeria_tiro.json"
 ],
@@ -144936,6 +146528,9 @@
 ],
 "Tu semana: {lista}.": [
 "juego/metas.py"
+],
+"Tu sitio: {v}": [
+"juego/menus_clasificaciones.py"
 ],
 "Tu situación: ": [
 "juego/menus_honrado.py"
@@ -145629,6 +147224,9 @@
 "Título de hostelería y atención al público": [
 "data/datos/vida.json"
 ],
+"Título de quien va primero": [
+"editor/esquema_clasificaciones.py"
+],
 "Título de socorrismo y primeros auxilios": [
 "data/datos/vida.json"
 ],
@@ -145656,6 +147254,9 @@
 ],
 "Títulos que llevan varias sesiones, una al día, y dinero. Abren puestos mejores en los contratos fijos y mejoras para tus negocios. Se puede estudiar y trabajar el mismo día.": [
 "juego/menus_vida.py"
+],
+"Títulos: {lista}.": [
+"juego/clasificaciones.py"
 ],
 "Tú": [
 "juego/ocio_mesa.py",
@@ -146179,6 +147780,9 @@
 "Un arroyo cruza la calle a mitad de camino. Los poderosos cierran aquí sus tratos.": [
 "data/datos/ocio.json"
 ],
+"Un arroyo de agua clara corre entre piedras con musgo.": [
+"data/datos/carreteras.json"
+],
 "Un asalto de la reconquista o una guerra de barrios en marcha.": [
 "editor/esquema_familia_peligro.py"
 ],
@@ -146428,6 +148032,9 @@
 "Un buen taxista no necesita mirar. La ciudad te va diciendo dónde estás, si la escuchas.": [
 "data/datos/museos.json"
 ],
+"Un búho posado en una rama baja de una encina.": [
+"data/datos/carreteras.json"
+],
 "Un caballo viejo del hipódromo de La Colina, una mozo de cuadra y una carrera que nadie esperaba ganar.": [
 "data/datos/estadio_universidad.json"
 ],
@@ -146470,6 +148077,9 @@
 "Un cambio en su vida cada {a} días": [
 "editor/esquema_familia_vida.py"
 ],
+"Un camino de tierra corre junto a la valla de la autovía.": [
+"data/datos/carreteras.json"
+],
 "Un camión cisterna llega hasta la aeronave y le echa medio depósito, para que puedas despegar y repostar en un campo.": [
 "juego/misvehiculos.py"
 ],
@@ -146503,6 +148113,9 @@
 ],
 "Un camión volquete lento y durísimo. Con la tecla J haces portes entre localidades.": [
 "data/mods/penas_altas.json"
+],
+"Un campo de girasoles enorme; el viento hace sonar sus hojas secas.": [
+"data/datos/carreteras.json"
 ],
 "Un canal para hablar como tu personaje, que oye quien está cerca; otro para hablar fuera de personaje, que oye todo el servidor; una orden para contar lo que hace tu personaje; y una frase de ficha que los demás pueden leer. Depende de que el servidor los tenga.": [
 "juego/menus_enlinea.py"
@@ -146553,6 +148166,9 @@
 ],
 "Un cazador furtivo anda matando los ciervos del valle de Fuentefría.": [
 "data/datos/misiones_extra2.json"
+],
+"Un caño de hierro echa agua fresca en un pilón de piedra.": [
+"data/datos/carreteras.json"
 ],
 "Un caño precioso. La grada, que son cuatro, aplaude.": [
 "juego/deportes.py"
@@ -146646,6 +148262,9 @@
 ],
 "Un ciclomotor pequeño con su caja de reparto atrás. Lento y barato, gasta casi nada y cabe en cualquier sitio.": [
 "data/datos/vehiculos.json"
+],
+"Un ciervo ramonea en el borde del monte.": [
+"data/datos/carreteras.json"
 ],
 "Un cine al aire libre con sillas de tijera.": [
 "data/mods/bahia_del_ocaso.json"
@@ -148180,6 +149799,9 @@
 "Un muelle más, grúas nuevas y sitio para los barcos de pesca.": [
 "data/datos/alcaldia.json"
 ],
+"Un murete de piedra al borde del barranco, con el valle entero a tus pies.": [
+"data/datos/carreteras.json"
+],
 "Un murmullo corto y distorsionado, como por un aparato que cambia la voz: habla quien tiene a tu familiar. Lo que dice lo lee tu lector.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -148257,6 +149879,9 @@
 ],
 "Un número entero entre %d y %d.": [
 "servidor/opciones.py"
+],
+"Un número entero entre {a} y {b}.": [
+"juego/ajustes_servidor.py"
 ],
 "Un número para el dinero, el ánimo, la salud o la búsqueda; un sonido; un lugar para el GPS; una enfermedad.": [
 "editor/esquema_evolucion.py"
@@ -148541,6 +150166,9 @@
 "Un pinchazo en la muñeca. Pegarle a un coche con los puños duele.": [
 "data/datos/caos.json"
 ],
+"Un pino grande con una sombra ancha y el suelo cubierto de agujas.": [
+"data/datos/carreteras.json"
+],
 "Un piso compartido que ahora puede ser solo tuyo. Garaje para tres vehículos.": [
 "data/datos/mapas/san_lucero.json"
 ],
@@ -148744,6 +150372,9 @@
 ],
 "Un rayón largo y profundo en todo el lateral, hasta la chapa.": [
 "data/datos/talleres.json"
+],
+"Un rebaño de cabras pasta en la ladera; suenan los cencerros.": [
+"data/datos/carreteras.json"
 ],
 "Un recibo que se desdobla, unas monedas sobre la mesa y un clic: pagas tu parte de los gastos de la semana en casa de tu pareja.": [
 "juego/catalogo_sonidos.py"
@@ -148950,6 +150581,9 @@
 "Un servidor puede dejar jugar en línea lo que el juego tiene sin conexión: tus negocios, la vida diaria, los oficios, los robos, las historias, las fiestas y más, cada cosa con el dinero que justifica él. Con todo, que es lo de serie, juegas todo lo que tenga encendido el servidor; con lo básico, en cualquier servidor juegas como siempre; con a tu medida, eliges cada cosa en la opción de debajo. Sin conexión no cambia nada.": [
 "juego/menus_opciones.py"
 ],
+"Un servidor puede llevar clasificaciones de sus jugadores, y solo apareces si lo autorizas. Con preguntarme, que es lo de serie, la primera vez que entras en un servidor con clasificaciones te pregunta si quieres aparecer con tu nombre, como anónimo o no aparecer; mientras no contestes, no apareces. Con las otras, se contesta sola en cada servidor nuevo. En cada servidor lo cambias cuando quieras, y pides que se borre tu historial, desde el móvil, en Clasificaciones. El servidor nunca enseña tu dirección ni nada de tu cuenta.": [
+"juego/clasificaciones.py"
+],
 "Un servidor que lleva un jugador, encendido siempre en un equipo dedicado. Su única norma: juega como quieras.": [
 "data/datos/comunidad.json"
 ],
@@ -149014,6 +150648,9 @@
 "Un sitio donde reuniros sin que os vean, con su puerta de atrás.": [
 "juego/banda_propia.py",
 "data/datos/banda_propia.json"
+],
+"Un sitio que ya existe: el Salón es una acción más de su menú.": [
+"editor/esquema_clasificaciones.py"
 ],
 "Un sitio tuyo donde se puede producir. Allí, Intro y Producir.": [
 "juego/tactica.py"
@@ -149257,6 +150894,9 @@
 "Un texto de hasta %d letras. Se guarda tal cual en el archivo: no lo enseñes.": [
 "servidor/opciones.py"
 ],
+"Un texto de hasta {n} letras.": [
+"juego/ajustes_servidor.py"
+],
 "Un tiempo": [
 "editor/esquema_mundo_cuenta.py"
 ],
@@ -149442,6 +151082,9 @@
 "Un táser restalla junto a ti. Por poco.": [
 "juego/policia_golpes.py",
 "data/datos/policia_golpes.json"
+],
+"Un título de honor: no da dinero ni ventajas.": [
+"editor/esquema_clasificaciones.py"
 ],
 "Un título universitario.": [
 "juego/universidad.py"
@@ -149682,6 +151325,9 @@
 ],
 "Un «¡uyyy!» de toda la grada que sube y se apaga de golpe: el balón se ha ido rozando el palo.": [
 "juego/catalogo_sonidos.py"
+],
+"Un águila da vueltas muy alta, sobre la cumbre del cerro.": [
+"data/datos/carreteras.json"
 ],
 "Un ático con terraza sobre los letreros luminosos. Dos plazas de garaje.": [
 "data/mods/noches_de_neon.json"
@@ -150393,6 +152039,9 @@
 "Una cosa más. Me ha llamado la inspectora de San Lucero: lo que declaró el contable del Caimán nombra también a nuestro concejal. Tu nombre sale en los dos sumarios, y en los dos del lado bueno.": [
 "data/datos/misiones_extra2.json"
 ],
+"Una cosa ya usada": [
+"editor/esquema_carretera.py"
+],
 "Una cremallera que se abre despacio, unos pasos que se van corriendo y dos notas que caen: te han robado mientras dormías en la calle.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -150517,6 +152166,9 @@
 ],
 "Una ermita de piedra con una campana que se oye en todo el valle.": [
 "data/datos/mapas/fuentefria.json"
+],
+"Una ermita pequeña de piedra encalada, con una espadaña sin campana.": [
+"data/datos/carreteras.json"
 ],
 "Una es la buena.": [
 "editor/esquema_locales.py"
@@ -150837,6 +152489,9 @@
 ],
 "Una herramienta olvidada dentro del motor": [
 "juego/catalogo_sonidos.py"
+],
+"Una higuera vieja junto a una tapia caída.": [
+"data/datos/carreteras.json"
 ],
 "Una historia con humor sobre el reloj de la plaza, que nunca da la hora, y la niña que se empeñó en arreglarlo.": [
 "data/datos/estadio_universidad.json"
@@ -151802,6 +153457,9 @@
 "Una pelea larga: {len} tandas, de {join}": [
 "juego/menus_extra.py"
 ],
+"Una pelea que se gana en menos de estos segundos por cada tanda de la banda no se da por buena: no se paga y se apunta en el registro.": [
+"servidor/opciones.py"
+],
 "Una pelea sin seguridad": [
 "editor/esquema_imperio.py"
 ],
@@ -151838,6 +153496,9 @@
 ],
 "Una persona única, muy difícil de ganarse. Hoy está aquí, a estas horas; otro día, quién sabe. Piensa lo que haces.": [
 "juego/esquiva.py"
+],
+"Una piedra blanca y roja, gastada, que marcaba los kilómetros cuando la carretera era de tierra.": [
+"data/datos/carreteras.json"
 ],
 "Una piedra en bruto vale poco: tallada, mucho más. La talla la casa, sin riesgo, o tú, si tienes mano, y puede romperse.": [
 "juego/menus_joyeria.py"
@@ -152508,6 +154169,9 @@
 "Una por línea. Huecos: {n} y {o} de quien lo dice; [o|a] de tu protagonista.": [
 "editor/esquema_mente_vida.py"
 ],
+"Una por línea. Huecos: {tabla}, {nombre} y {valor}.": [
+"editor/esquema_clasificaciones.py"
+],
 "Una por línea. Huecos: {tu} y {n}, cuántas veces.": [
 "editor/esquema_vida_protagonista.py"
 ],
@@ -152558,6 +154222,9 @@
 ],
 "Una por línea. Sin valor, las de la ida.": [
 "editor/esquema_trabajos_mundo.py"
+],
+"Una por línea. Una partida guardada con alguna de estas opciones encendida sale aparte, sin puntuar.": [
+"editor/esquema_clasificaciones.py"
 ],
 "Una por línea. Vacío, nada.": [
 "editor/esquema_mundo_cuenta.py"
@@ -152708,6 +154375,7 @@
 "Una por línea; se dice una al azar.": [
 "editor/esquema_accesibilidad.py",
 "editor/esquema_alcaldia.py",
+"editor/esquema_clasificaciones.py",
 "editor/esquema_crimen_memoria.py",
 "editor/esquema_evolucion.py",
 "editor/esquema_foro_banda.py",
@@ -152870,6 +154538,9 @@
 ],
 "Una puerta cerrada. Mejor no preguntar.": [
 "juego/sistemas.py"
+],
+"Una puerta de hierro en un callejón, una escalera que baja y huele a humedad. Abajo, cajas sin etiqueta y una furgoneta esperando en el muelle de atrás.": [
+"juego/bajos_fondos.py"
 ],
 "Una puerta golpea con el viento. ¿Solo el viento?": [
 "data/datos/vida_protagonista.json"
@@ -153294,6 +154965,9 @@
 "Una vez por condena. Días después llega la respuesta: a veces te rebajan la condena.": [
 "juego/bajos_fondos.py"
 ],
+"Una vez por parada. Por ciento, de 0 a 100.": [
+"editor/esquema_carretera.py"
+],
 "Una vez por viaje.": [
 "editor/esquema_social_foro.py"
 ],
@@ -153458,6 +155132,12 @@
 ],
 "Unas tijeras que cortan la cinta y un aplauso: se inaugura una exposición.": [
 "juego/catalogo_sonidos.py"
+],
+"Unas vacas pastan detrás de una cerca de alambre.": [
+"data/datos/carreteras.json"
+],
+"Unas zarzas cargadas de moras maduras junto a la cuneta.": [
+"data/datos/carreteras.json"
 ],
 "Unas {h} horas, con la ida y la vuelta.": [
 "juego/familia_vida.py"
@@ -153977,6 +155657,9 @@
 "Uno por línea: amable, seco, timido, hablador, chulo, o un estilo de ropa como clasico o deportivo.": [
 "editor/esquema_mudanza.py"
 ],
+"Uno por línea: autovia, nacional, puerto, lomas, terraceria, o el identificador de un tipo de tramo. «puerto» vale para puerto_sube y puerto_baja. Vacío: en todos.": [
+"editor/esquema_carretera.py"
+],
 "Uno por línea: banco, casa, tienda...": [
 "editor/esquema_social_foro.py"
 ],
@@ -154187,6 +155870,9 @@
 ],
 "Uno por línea; va detrás del nombre.": [
 "editor/esquema_alcaldia.py"
+],
+"Uno por servidor de tu lista. Intro abre sus tablas": [
+"juego/menus_clasificaciones.py"
 ],
 "Uno quería hacerse el héroe. Ya no quiere.": [
 "juego/golpes.py",
@@ -155002,6 +156688,9 @@
 "Valor": [
 "editor/esquema.py"
 ],
+"Valor actual: %s.": [
+"servidor/ajustes.py"
+],
 "Valor de referencia de una joya regalada, en euros": [
 "editor/esquema_joyeria.py"
 ],
@@ -155067,6 +156756,9 @@
 ],
 "Valores: si o no.": [
 "servidor/opciones.py"
+],
+"Valores: {lista}.": [
+"juego/ajustes_servidor.py"
 ],
 "Vamos a hacer un servicio de prueba. Junto a la oficina hay un taxi abierto. Súbete con la F.": [
 "data/datos/misiones.json"
@@ -155320,6 +157012,9 @@
 ],
 "Vas demasiado deprisa": [
 "editor/esquema_limpieza.py"
+],
+"Vas demasiado deprisa o no vas por la derecha": [
+"editor/esquema_carretera.py"
 ],
 "Vas demasiado deprisa: {velocidad}, con límite {limite}.": [
 "data/datos/ferrocarril.json"
@@ -156134,6 +157829,9 @@
 "Velocidad de la caída perfecta": [
 "editor/esquema_golpes_oficios.py"
 ],
+"Velocidad de la marcha corta": [
+"editor/esquema_carretera.py"
+],
 "Velocidad de la patrulla para calcular lo que tarda, en metros por segundo": [
 "editor/esquema_noqueo.py"
 ],
@@ -156277,6 +157975,9 @@
 ],
 "Velocidad mínima que se puede fijar, en kilómetros por hora": [
 "editor/esquema_agenda_ayudas.py"
+],
+"Velocidad para apartarte al arcén y bajarte": [
+"editor/esquema_carretera.py"
 ],
 "Velocidad para caerte con las caídas leves": [
 "editor/esquema_aliento_motos.py"
@@ -156701,6 +158402,12 @@
 "Ventanas": [
 "editor/esquema_constructor.py"
 ],
+"Ventanillas bajadas: entra el aire de fuera.": [
+"juego/carretera_viaje.py"
+],
+"Ventanillas subidas.": [
+"juego/carretera_viaje.py"
+],
 "Ventas": [
 "editor/esquema.py",
 "editor/esquema.py",
@@ -156736,6 +158443,9 @@
 "Ver la puesta de sol desde el Mirador del Ocaso": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Ver la tabla desde el principio": [
+"juego/menus_clasificaciones.py"
+],
 "Ver la tele te sube el ánimo el doble.": [
 "juego/sistemas.py",
 "data/datos/vida.json"
@@ -156745,6 +158455,9 @@
 ],
 "Ver las obras de {obra}": [
 "juego/alcaldia.py"
+],
+"Ver las tablas de esta ciudad": [
+"juego/menus_clasificaciones.py"
 ],
 "Ver perfiles: {n} nuevos hoy": [
 "juego/menus_vida_prot.py"
@@ -156759,6 +158472,9 @@
 "Ver una película en el cine": [
 "juego/agenda.py",
 "data/datos/agenda_ayudas.json"
+],
+"Ver: {t}": [
+"juego/menus_clasificaciones.py"
 ],
 "Vera": [
 "data/datos/suenos_noche.json",
@@ -157699,11 +159415,17 @@
 "Volumen de las demás balizas": [
 "editor/esquema_accesibilidad.py"
 ],
+"Volumen de las luces de emergencia": [
+"editor/esquema_carretera.py"
+],
 "Volumen de las señales de ayuda": [
 "juego/menus_opciones.py"
 ],
 "Volumen de las señales de orientación: {n} por ciento": [
 "juego/asistente.py"
+],
+"Volumen de lo que hay por ahí": [
+"editor/esquema_carretera.py"
 ],
 "Volumen de lo que se dice en voz baja sin aislar las voces": [
 "editor/esquema_golpes_oficios.py"
@@ -157714,8 +159436,14 @@
 "Volumen de vehículos": [
 "juego/menus_opciones.py"
 ],
+"Volumen del aire con las ventanillas bajadas": [
+"editor/esquema_carretera.py"
+],
 "Volumen del ambiente": [
 "juego/menus_opciones.py"
+],
+"Volumen del ambiente del tramo": [
+"editor/esquema_carretera.py"
 ],
 "Volumen del aviso de que te apuntan": [
 "editor/esquema_accesibilidad.py"
@@ -157726,11 +159454,20 @@
 "Volumen del botín en el suelo": [
 "editor/esquema_accesibilidad.py"
 ],
+"Volumen del campo con las ventanillas bajadas": [
+"editor/esquema_carretera.py"
+],
+"Volumen del campo con las ventanillas subidas": [
+"editor/esquema_carretera.py"
+],
 "Volumen del clic": [
 "editor/esquema_accesibilidad.py"
 ],
 "Volumen del fondo": [
 "editor/esquema_mundo_cuenta.py"
+],
+"Volumen del motor al ralentí": [
+"editor/esquema_carretera.py"
 ],
 "Volumen del mundo con el oído más gastado, en veces": [
 "editor/esquema_evolucion.py"
@@ -157750,6 +159487,9 @@
 "Volumen del toque en cada calle nueva": [
 "editor/esquema_accesibilidad.py"
 ],
+"Volumen del tráfico que pasa": [
+"editor/esquema_carretera.py"
+],
 "Volumen general": [
 "juego/menus_opciones.py"
 ],
@@ -157764,6 +159504,7 @@
 ],
 "Volver": [
 "juego/agenda.py",
+"juego/ajustes_servidor.py",
 "juego/arsenal_banda.py",
 "juego/arsenal_banda.py",
 "juego/arsenal_banda.py",
@@ -158844,6 +160585,10 @@
 "Vuelves al último punto de control de {titulo}.": [
 "juego/misiones.py"
 ],
+"Vuelves andando hasta el vehículo: {metros}.": [
+"juego/carretera_a_pie.py",
+"data/datos/carreteras.json"
+],
 "Vuelves atrás en un menú.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -159892,6 +161637,10 @@
 "Ya has entrenado hoy. Tienes agujetas hasta en las pestañas.": [
 "juego/menus_lugares.py"
 ],
+"Ya has estado aquí. {desc}": [
+"juego/carretera_a_pie.py",
+"data/datos/carreteras.json"
+],
 "Ya has hecho la formación.": [
 "juego/votar.py"
 ],
@@ -160185,6 +161934,9 @@
 ],
 "Ya no queda agua. Vuelve al parque de bomberos a llenar el depósito.": [
 "data/datos/vehiculos_calle.json"
+],
+"Ya no queda nada": [
+"editor/esquema_carretera.py"
 ],
 "Ya no queda nada caducado en este estante.": [
 "juego/dependiente.py"
@@ -161333,6 +163085,7 @@
 "juego/extras3.py"
 ],
 "a la derecha": [
+"juego/carretera_a_pie.py",
 "juego/ocio_juegos.py",
 "juego/ocio_juegos.py",
 "juego/partida.py"
@@ -161341,6 +163094,7 @@
 "juego/agente.py"
 ],
 "a la izquierda": [
+"juego/carretera_a_pie.py",
 "juego/ocio_juegos.py",
 "juego/ocio_juegos.py",
 "juego/partida.py"
@@ -161763,6 +163517,12 @@
 "ajustados": [
 "juego/menus_ajustes.py"
 ],
+"ajustes: %s, de %s a %s": [
+"servidor/ajustes.py"
+],
+"ajustes: guardados en %s": [
+"servidor/ajustes.py"
+],
 "al": [
 "juego/novatos.py"
 ],
@@ -161896,6 +163656,7 @@
 "juego/enlinea.py",
 "juego/enlinea.py",
 "juego/enlinea.py",
+"juego/heridas.py",
 "juego/menus_enlinea.py"
 ],
 "alguien con dinero, que viaja mucho": [
@@ -162050,6 +163811,9 @@
 "anuncios en las redes": [
 "data/datos/vida.json"
 ],
+"anónimo": [
+"servidor/clasificaciones.py"
+],
 "apagada, sin respiración": [
 "juego/menus_opciones.py"
 ],
@@ -162128,6 +163892,7 @@
 "juego/atracos.py"
 ],
 "aquí mismo": [
+"juego/carretera_a_pie.py",
 "juego/menus_social.py"
 ],
 "aquí nadie tiene un duro": [
@@ -162268,6 +164033,9 @@
 ],
 "auto: vehiculo": [
 "juego/novatos.py"
+],
+"automática": [
+"servidor/clasificaciones.py"
 ],
 "automático": [
 "juego/asistente.py"
@@ -162715,6 +164483,9 @@
 "bronce": [
 "juego/escuelas.py"
 ],
+"bronce en {tabla}": [
+"juego/clasificaciones.py"
+],
 "bruta": [
 "juego/ocio.py"
 ],
@@ -163050,6 +164821,9 @@
 ],
 "cartones": [
 "juego/tactica.py"
+],
+"cartones de tabaco": [
+"juego/bajos_fondos.py"
 ],
 "cartones, cajas, sacos...": [
 "editor/esquema_tactica.py"
@@ -163423,6 +165197,10 @@
 "como antes, solo un nombre": [
 "juego/sedes_banda.py"
 ],
+"como anónimo": [
+"juego/clasificaciones.py",
+"juego/menus_clasificaciones.py"
+],
 "como en el mapa": [
 "juego/carretera.py"
 ],
@@ -163654,6 +165432,9 @@
 "con marchas, sin golpe": [
 "juego/asistente.py"
 ],
+"con mi nombre": [
+"juego/clasificaciones.py"
+],
 "con mucha hambre": [
 "juego/extras3.py",
 "juego/necesidades.py"
@@ -163719,6 +165500,9 @@
 "con prisa, pero para en los semáforos": [
 "juego/menus_opciones.py"
 ],
+"con reglas a medida": [
+"juego/clasificaciones.py"
+],
 "con resumen semanal": [
 "juego/metas.py"
 ],
@@ -163759,8 +165543,17 @@
 "con todo": [
 "juego/ocio_poquer.py"
 ],
+"con trucos": [
+"juego/clasificaciones.py"
+],
+"con tu nombre": [
+"juego/menus_clasificaciones.py"
+],
 "con un arma en la mano, atracar al peatón que tengas al lado. Con los puños, intentar quitarle el arma a quien te ataca, si lo tienes a un par de metros": [
 "juego/ayuda.py"
+],
+"con un juego modificado": [
+"juego/clasificaciones.py"
 ],
 "con un pico grande": [
 "juego/mercado_semana.py",
@@ -164412,6 +166205,9 @@
 "de queja fácil": [
 "data/datos/inquilinos.json"
 ],
+"de siempre": [
+"juego/menus_clasificaciones.py"
+],
 "de tarde": [
 "juego/trabajos_mundo.py"
 ],
@@ -164499,6 +166295,9 @@
 "dejar el concurso": [
 "juego/ayuda.py"
 ],
+"dejar el vehículo mal parado en el arcén": [
+"juego/carretera_a_pie.py"
+],
 "dejar entrar a menores": [
 "data/datos/evolucion.json"
 ],
@@ -164581,12 +166380,19 @@
 "juego/acrobacias.py"
 ],
 "delante": [
+"juego/carretera_a_pie.py",
 "juego/faenas.py",
 "juego/mundo.py",
 "juego/ocio_juegos.py"
 ],
 "delante a la ": [
 "juego/mundo.py"
+],
+"delante a la derecha": [
+"juego/carretera_a_pie.py"
+],
+"delante a la izquierda": [
+"juego/carretera_a_pie.py"
 ],
 "delante, derecha, detrás, izquierda": [
 "juego/menus_opciones.py"
@@ -164686,6 +166492,9 @@
 "desarticulada hasta el día {dia}: sus calles están tranquilas": [
 "juego/policia_bandas.py"
 ],
+"descalificada por quien administra": [
+"juego/clasificaciones.py"
+],
 "descansar un momento: baja el cansancio. En la mina y en el campo": [
 "juego/ayuda.py"
 ],
@@ -164751,11 +166560,18 @@
 "juego/golpes.py"
 ],
 "detrás": [
+"juego/carretera_a_pie.py",
 "juego/mundo.py",
 "juego/ocio_juegos.py"
 ],
 "detrás a la ": [
 "juego/mundo.py"
+],
+"detrás a la derecha": [
+"juego/carretera_a_pie.py"
+],
+"detrás a la izquierda": [
+"juego/carretera_a_pie.py"
 ],
 "deuda": [
 "juego/historia_mas.py"
@@ -165058,6 +166874,9 @@
 ],
 "dóberman": [
 "juego/perros.py"
+],
+"dónde cae cada golpe entre jugadores": [
+"juego/menus_contenido.py"
 ],
 "dónde estoy": [
 "juego/mando.py"
@@ -165513,6 +167332,9 @@
 ],
 "el bono de transporte para mayores y jóvenes": [
 "data/datos/alcaldia.json"
+],
+"el botín del sótano de los bajos fondos": [
+"juego/menus_contenido.py"
 ],
 "el botón": [
 "editor/accesibilidad/revision_teclado.py"
@@ -166891,6 +168713,9 @@
 "juego/menus_mundo_cuenta.py",
 "juego/nochevieja.py"
 ],
+"el {fecha}": [
+"juego/clasificaciones.py"
+],
 "el {n}": [
 "juego/ocio_juegos.py"
 ],
@@ -167026,6 +168851,9 @@
 ],
 "en ": [
 "panel_servidor/ventana.py"
+],
+"en %s": [
+"servidor/clasificaciones.py"
 ],
 "en alta mar": [
 "juego/menus_trabajos_mundo.py"
@@ -167300,6 +169128,9 @@
 ],
 "en su pasillo, a {n} de la meta": [
 "juego/parchis.py"
+],
+"en todas las tablas": [
+"servidor/clasificaciones.py"
 ],
 "en todos los juegos": [
 "herramientas/generar_datos.py"
@@ -168223,6 +170054,9 @@
 ],
 "ganas {v}": [
 "juego/ocio_poquer.py"
+],
+"ganó la temporada {n} en {tabla}": [
+"juego/clasificaciones.py"
 ],
 "gasolinera para tráileres": [
 "juego/carretera.py"
@@ -169591,6 +171425,10 @@
 "juego/inquilinos_trato.py",
 "data/datos/inquilinos.json"
 ],
+"la calle": [
+"servidor/arbitro.py",
+"servidor/arbitro.py"
+],
 "la calle de {barrio}": [
 "juego/mercado_semana.py"
 ],
@@ -170690,6 +172528,9 @@
 "la situación: qué tienes delante, la distancia, el viento o lo último que has oído": [
 "juego/ayuda.py"
 ],
+"la sombra de un pino grande": [
+"data/datos/carreteras.json"
+],
 "la subida a la Peña Alta": [
 "data/datos/carreteras.json"
 ],
@@ -170733,8 +172574,14 @@
 "la telaraña": [
 "data/datos/vida_protagonista.json"
 ],
+"la temporada en marcha": [
+"juego/menus_clasificaciones.py"
+],
 "la temporada que viene": [
 "juego/encuentros.py"
+],
+"la temporada {n}, ya cerrada": [
+"juego/menus_clasificaciones.py"
 ],
 "la tensión alta": [
 "juego/vida_mas.py"
@@ -170955,6 +172802,9 @@
 "las ciudades": [
 "juego/menus_extra.py"
 ],
+"las clasificaciones: si están encendidas, sus tablas, la temporada y cuánta gente aparece; clasificacion ver y una tabla dice sus primeros; clasificacion ocultar, descalificar o rehabilitar, un nombre y, si se quiere, una tabla detrás; clasificacion borrar y una tabla la deja a cero (hay que repetirla con confirmar al final); clasificacion temporada cerrar cierra la temporada y guarda su foto": [
+"servidor/clasificaciones.py"
+],
 "las conservas y la despensa": [
 "juego/compra.py",
 "data/datos/vida.json"
@@ -171090,6 +172940,9 @@
 "las once chapas de lámpara": [
 "data/mods/rocaviva.json"
 ],
+"las opciones del servidor sin tocar archivos: sin nada, las secciones; ajustes y una sección, sus opciones con su valor; ajustes y una opción, su ayuda y su valor; ajustes, la opción y el valor la cambia, la aplica si se puede sin reiniciar y la guarda en servidor.conf. Para dejar un texto vacío, dos comillas seguidas": [
+"servidor/ajustes.py"
+],
 "las palabras": [
 "juego/funeraria.py"
 ],
@@ -171099,6 +172952,9 @@
 ],
 "las paredes y el tejado": [
 "data/datos/constructor.json"
+],
+"las peleas con las bandas de la calle": [
+"juego/menus_contenido.py"
 ],
 "las pistas que llevas": [
 "juego/ayuda.py"
@@ -171119,6 +172975,9 @@
 ],
 "las restauraciones a medias: los coches se quedan en el taller y te pagan parte de lo que costaron": [
 "juego/ceder.py"
+],
+"las ruinas de una casa de peones camineros": [
+"data/datos/carreteras.json"
 ],
 "las sustancias, al {pct} por ciento de su precio en la calle": [
 "juego/tactica.py"
@@ -171668,6 +173527,9 @@
 ],
 "los delitos por tu cuenta: robos en casas, trabajos turbios y bajos fondos": [
 "juego/contenido.py"
+],
+"los destrozos de los coches de la calle": [
+"juego/menus_contenido.py"
 ],
 "los dos": [
 "juego/asistente.py"
@@ -172594,6 +174456,7 @@
 "data/datos/gente.json"
 ],
 "nada": [
+"juego/bajos_fondos.py",
 "juego/compra.py",
 "juego/constructor.py",
 "juego/constructor.py",
@@ -172810,6 +174673,8 @@
 ],
 "no": [
 "juego/accesibilidad.py",
+"juego/ajustes_servidor.py",
+"juego/ajustes_servidor.py",
 "juego/alcaldia.py",
 "juego/asistente.py",
 "juego/asistente.py",
@@ -172915,6 +174780,12 @@
 "servidor/opciones.py",
 "servidor/opciones.py"
 ],
+"no aparecer": [
+"juego/clasificaciones.py"
+],
+"no apareces": [
+"juego/menus_clasificaciones.py"
+],
 "no caduca": [
 "juego/compra.py"
 ],
@@ -172960,6 +174831,7 @@
 "juego/pruebas_crimen.py"
 ],
 "no existe ninguna opción con ese nombre": [
+"servidor/ajustes.py",
 "servidor/opciones.py"
 ],
 "no ha contestado": [
@@ -173453,6 +175325,12 @@
 "operari[o|a]": [
 "data/datos/vida.json"
 ],
+"orden de administración": [
+"servidor/clasificaciones.py"
+],
+"orden de administración sin permiso: %s": [
+"servidor/ajustes.py"
+],
 "orejas=en las orejas": [
 "juego/joyas_puestas.py",
 "data/datos/evolucion.json"
@@ -173943,6 +175821,9 @@
 "juego/escuelas.py",
 "juego/joyeria.py"
 ],
+"plata en {tabla}": [
+"juego/clasificaciones.py"
+],
 "playa=de playa": [
 "juego/vestuario.py",
 "data/datos/vida.json"
@@ -174236,6 +176117,9 @@
 "preguntar si la haces o solo entras": [
 "juego/mision_al_entrar.py"
 ],
+"preguntarme en cada servidor": [
+"juego/clasificaciones.py"
+],
 "pregúntale al juego: escribes lo que quieres saber y te lo dice, buscando en la ayuda": [
 "juego/ayuda.py"
 ],
@@ -174376,6 +176260,9 @@
 ],
 "puerto": [
 "juego/menus_movil.py"
+],
+"puesta": [
+"juego/ajustes_servidor.py"
 ],
 "pulsa Intro para averiguar tu dirección de internet": [
 "juego/menus_online.py"
@@ -174803,6 +176690,9 @@
 ],
 "reloj de lujo": [
 "data/datos/joyeria.json"
+],
+"relojes de imitación": [
+"juego/bajos_fondos.py"
 ],
 "relojes y bolsos de imitación": [
 "data/datos/vida.json"
@@ -175568,6 +177458,9 @@
 "sin cifrado": [
 "servidor/nucleo.py"
 ],
+"sin contestar: no apareces": [
+"juego/menus_clasificaciones.py"
+],
 "sin contraseña": [
 "juego/online.py"
 ],
@@ -176116,6 +178009,8 @@
 ],
 "sí": [
 "juego/accesibilidad.py",
+"juego/ajustes_servidor.py",
+"juego/ajustes_servidor.py",
 "juego/asistente.py",
 "juego/asistente.py",
 "juego/asistente.py",
@@ -176279,6 +178174,9 @@
 "tarifas normales": [
 "juego/negocios_mas.py",
 "data/datos/evolucion.json"
+],
+"tarjetas clonadas": [
+"juego/bajos_fondos.py"
 ],
 "tasaciones": [
 "juego/menus_honrado.py"
@@ -176478,6 +178376,9 @@
 ],
 "teléfono antiguo": [
 "juego/movil_vivo.py"
+],
+"teléfonos sin dueño": [
+"juego/bajos_fondos.py"
 ],
 "temerario": [
 "juego/asistente.py"
@@ -176701,6 +178602,7 @@
 "todas": [
 "juego/banda_viva.py",
 "juego/clientela.py",
+"juego/menus_clasificaciones.py",
 "juego/menus_componentes.py",
 "juego/menus_opciones.py"
 ],
@@ -177417,6 +179319,9 @@
 "un arma|las armas|una pistola|llevas arma|una navaja|sabes pelear|te pegas|una pelea|pegarme|te pego|disparar|un tiro": [
 "juego/respuestas_datos2.py"
 ],
+"un arroyo": [
+"data/datos/carreteras.json"
+],
 "un asunto": [
 "juego/menus_alcaldia.py"
 ],
@@ -177472,6 +179377,9 @@
 "un barrendero de verdad": [
 "data/datos/golpes_oficios.json"
 ],
+"un barrio": [
+"data/datos/clasificaciones.json"
+],
 "un barrio de viviendas asequibles": [
 "data/datos/alcaldia.json"
 ],
@@ -177513,6 +179421,9 @@
 "juego/ropa_hijos.py",
 "data/datos/evolucion.json"
 ],
+"un búho en una encina": [
+"data/datos/carreteras.json"
+],
 "un caballo escapado": [
 "data/datos/ferrocarril.json"
 ],
@@ -177535,6 +179446,9 @@
 "un camino": [
 "juego/ferrocarril.py"
 ],
+"un camino de servicio junto a la valla": [
+"data/datos/carreteras.json"
+],
 "un camionero que pasa media semana fuera": [
 "juego/alquiler.py",
 "data/datos/inquilinos.json",
@@ -177550,6 +179464,9 @@
 ],
 "un camión de bomberos": [
 "juego/menus_vida.py"
+],
+"un campo de girasoles": [
+"data/datos/carreteras.json"
 ],
 "un cangrejo de río": [
 "data/datos/armas.json"
@@ -177588,6 +179505,9 @@
 "un chándal de equipo": [
 "juego/ropa_hijos.py",
 "data/datos/evolucion.json"
+],
+"un ciervo en el linde del monte": [
+"data/datos/carreteras.json"
 ],
 "un clásico restaurado que ruge como un barco": [
 "data/datos/golpes_oficios.json"
@@ -177712,6 +179632,9 @@
 "juego/mochila.py",
 "data/datos/vida.json"
 ],
+"un duelo": [
+"data/datos/clasificaciones.json"
+],
 "un día": [
 "juego/atracos.py",
 "juego/contrato_boda.py",
@@ -177735,6 +179658,9 @@
 "un enchufe que echa chispas": [
 "data/datos/constructor.json"
 ],
+"un enemigo": [
+"data/datos/clasificaciones.json"
+],
 "un enemigo abatido": [
 "data/datos/crimen_memoria.json"
 ],
@@ -177747,6 +179673,9 @@
 "un estudiante con su gato": [
 "juego/constructor.py",
 "data/datos/constructor.json"
+],
+"un euro": [
+"data/datos/clasificaciones.json"
 ],
 "un expediente del Consejo": [
 "juego/poder.py",
@@ -177926,6 +179855,12 @@
 "un minuto y {s} segundos": [
 "juego/misiones.py"
 ],
+"un mirador de piedra": [
+"data/datos/carreteras.json"
+],
+"un mojón viejo": [
+"data/datos/carreteras.json"
+],
 "un momento": [
 "juego/menus_opciones.py"
 ],
@@ -177961,7 +179896,8 @@
 "juego/familia.py"
 ],
 "un objeto": [
-"juego/capo.py"
+"juego/capo.py",
+"data/datos/clasificaciones.json"
 ],
 "un objeto en la mochila": [
 "juego/epocas.py"
@@ -178096,6 +180032,9 @@
 "un rato antes y a la hora": [
 "juego/menus_opciones.py"
 ],
+"un rebaño de cabras": [
+"data/datos/carreteras.json"
+],
 "un reloj caro": [
 "juego/robo_casas.py"
 ],
@@ -178157,6 +180096,9 @@
 ],
 "un secreto|te cuento un secreto|no se lo digas a nadie|entre tu y yo|guardame un secreto|sabes guardar|un cotilleo|cotilleos": [
 "juego/respuestas_datos2.py"
+],
+"un servicio": [
+"data/datos/clasificaciones.json"
 ],
 "un señor": [
 "juego/suplantacion.py",
@@ -178271,6 +180213,9 @@
 ],
 "un {lower}": [
 "juego/atracos.py"
+],
+"un águila sobre el cerro": [
+"data/datos/carreteras.json"
 ],
 "una": [
 "juego/novatos.py"
@@ -178444,7 +180389,8 @@
 "data/mods/rocaviva.json"
 ],
 "una carrera": [
-"juego/palmares.py"
+"juego/palmares.py",
+"data/datos/clasificaciones.json"
 ],
 "una cartera de piel": [
 "juego/mochila.py",
@@ -178534,6 +180480,9 @@
 "una denuncia falsa": [
 "juego/policia_bandas.py"
 ],
+"una detención": [
+"data/datos/clasificaciones.json"
+],
 "una dirección personalizada": [
 "juego/actualizador.py",
 "juego/menus_actualizar.py"
@@ -178562,6 +180511,9 @@
 "juego/alquiler.py",
 "data/datos/inquilinos.json",
 "data/datos/vida.json"
+],
+"una ermita": [
+"data/datos/carreteras.json"
 ],
 "una escopeta": [
 "juego/robo_vehiculos.py"
@@ -178601,6 +180553,9 @@
 ],
 "una forastera": [
 "data/datos/crimen_memoria.json"
+],
+"una fuente de caño": [
+"data/datos/carreteras.json"
 ],
 "una furgoneta": [
 "juego/vehiculos_calle.py",
@@ -178647,6 +180602,9 @@
 ],
 "una habitación del hotel": [
 "data/datos/constructor.json"
+],
+"una higuera silvestre": [
+"data/datos/carreteras.json"
 ],
 "una hora": [
 "juego/reconquista.py"
@@ -178696,7 +180654,11 @@
 "data/datos/mejoras_foro.json"
 ],
 "una misión": [
-"juego/ceder.py"
+"juego/ceder.py",
+"data/datos/clasificaciones.json"
+],
+"una misión en grupo": [
+"data/datos/clasificaciones.json"
 ],
 "una morena": [
 "data/mods/isla_de_los_vientos.json"
@@ -178837,7 +180799,8 @@
 "data/datos/constructor.json"
 ],
 "una propiedad": [
-"juego/enlinea.py"
+"juego/enlinea.py",
+"data/datos/clasificaciones.json"
 ],
 "una prueba corta por la calle": [
 "juego/menus_taller.py"
@@ -179012,6 +180975,9 @@
 "unas sales de rehidratación": [
 "juego/salud.py"
 ],
+"unas vacas en un prado": [
+"data/datos/carreteras.json"
+],
 "unas veces a las buenas y otras a las malas": [
 "juego/menus_opciones.py"
 ],
@@ -179036,6 +181002,9 @@
 "unas zapatillas nuevas": [
 "juego/convivencia.py",
 "data/datos/vida.json"
+],
+"unas zarzas con moras": [
+"data/datos/carreteras.json"
 ],
 "unas=las uñas estropeadas": [
 "juego/vida_protagonista.py",
@@ -179204,20 +181173,24 @@
 "juego/capo.py"
 ],
 "vacía": [
+"juego/ajustes_servidor.py",
 "juego/compra.py",
 "juego/mecanico_mas.py",
 "juego/menus_lugar.py",
-"juego/menus_taller.py"
+"juego/menus_taller.py",
+"servidor/opciones.py"
 ],
 "vacía de las {a} a las {b}": [
 "juego/robo_casas.py"
 ],
 "vacío": [
+"juego/ajustes_servidor.py",
 "juego/combate.py",
 "juego/combate.py",
 "juego/menus_constructor.py",
 "editor/formulario.py",
 "panel_servidor/configuracion.py",
+"servidor/opciones.py",
 "servidor/opciones.py",
 "servidor/opciones.py",
 "servidor/opciones.py"
@@ -181574,6 +183547,9 @@
 "{etapa}, de {a} años": [
 "juego/familia.py"
 ],
+"{etiqueta}: {valor}": [
+"juego/ajustes_servidor.py"
+],
 "{euros} de menos.": [
 "juego/negocios_mas.py"
 ],
@@ -183558,6 +185534,9 @@
 "{nombre}, a {metros} en línea recta, {direccion}.": [
 "juego/partida.py"
 ],
+"{nombre}, a {metros}, {hacia}.": [
+"juego/carretera_a_pie.py"
+],
 "{nombre}, aparcado aquí al lado. ": [
 "juego/menus_lugar.py"
 ],
@@ -183635,11 +185614,17 @@
 "{nombre}, la de esta partida": [
 "juego/menus_partidas.py"
 ],
+"{nombre}, la partida de ahora": [
+"juego/clasificaciones.py"
+],
 "{nombre}, localidad {mapa}": [
 "juego/mundo.py"
 ],
 "{nombre}, para {para}": [
 "juego/mecanico_mas.py"
+],
+"{nombre}, partida {r}": [
+"juego/clasificaciones.py"
 ],
 "{nombre}, perro policía": [
 "juego/persecucion.py"
@@ -183668,6 +185653,9 @@
 ],
 "{nombre}, salida de las {hora}: {n}": [
 "juego/ferrocarril.py"
+],
+"{nombre}, tal como lo calcula el servidor": [
+"juego/menus_clasificaciones.py"
 ],
 "{nombre}, todavía sin situar": [
 "juego/online.py"
@@ -183720,8 +185708,17 @@
 "{nombre}, {oficio}, de {v}. Os conocisteis el día {dia}": [
 "juego/menus_charla.py"
 ],
+"{nombre}, {ranura}": [
+"juego/clasificaciones.py"
+],
 "{nombre}, {rareza}. Pagan unos {euros} euros si llega entero. Caduca en {dias}. {desc}": [
 "juego/menus_imperio.py"
+],
+"{nombre}, {valor}, {motivo}": [
+"juego/menus_clasificaciones.py"
+],
+"{nombre}.": [
+"juego/clasificaciones.py"
 ],
 "{nombre}. A bordo de {nombre2}. Tienes {dinero} euros": [
 "juego/vuelo_pantalla.py"
@@ -184080,6 +186077,9 @@
 "{nombre}: en regla hasta el día {d}": [
 "juego/ocio.py"
 ],
+"{nombre}: es de una versión anterior, sin clasificaciones.": [
+"juego/menus_clasificaciones.py"
+],
 "{nombre}: es para cocinar. Guárdalo en la cocina de una casa tuya.": [
 "juego/menus_cocina.py"
 ],
@@ -184114,6 +186114,10 @@
 "{nombre}: nivel {n}": [
 "juego/menus_trucos.py",
 "juego/menus_trucos.py"
+],
+"{nombre}: no contesta.": [
+"juego/menus_clasificaciones.py",
+"juego/menus_clasificaciones.py"
 ],
 "{nombre}: no la tienes": [
 "juego/ocio.py"
@@ -184157,8 +186161,14 @@
 "{nombre}: te guío hasta su entrada. Hace falta ir a {v} por hora. {pista}": [
 "juego/parque_rampas.py"
 ],
+"{nombre}: tiene las clasificaciones apagadas.": [
+"juego/menus_clasificaciones.py"
+],
 "{nombre}: tu mejor marca, {n} puntos": [
 "juego/menus_lugar.py"
+],
+"{nombre}: una tabla": [
+"juego/menus_clasificaciones.py"
 ],
 "{nombre}: vacía": [
 "juego/menus_partidas.py"
@@ -184279,6 +186289,9 @@
 ],
 "{nombre}: {n} puestos": [
 "juego/menus_trucos.py"
+],
+"{nombre}: {n} tablas": [
+"juego/menus_clasificaciones.py"
 ],
 "{nombre}: {pct} por ciento de lo de siempre. {desc}": [
 "juego/proteccion_barrios.py"
@@ -184618,6 +186631,9 @@
 "{n} balas de {arma}": [
 "juego/arsenal_banda.py"
 ],
+"{n} barrios": [
+"data/datos/clasificaciones.json"
+],
 "{n} barrios más son tuyos.": [
 "juego/trucos.py"
 ],
@@ -184647,6 +186663,9 @@
 "{n} calienta un plato de guiso para ti: «Come, que estás en los huesos.»": [
 "data/datos/inquilinos.json"
 ],
+"{n} cambiadas": [
+"juego/ajustes_servidor.py"
+],
 "{n} cambiados": [
 "juego/asistente.py"
 ],
@@ -184665,7 +186684,8 @@
 "data/datos/vida_protagonista.json"
 ],
 "{n} carreras": [
-"juego/palmares.py"
+"juego/palmares.py",
+"data/datos/clasificaciones.json"
 ],
 "{n} carriles por sentido": [
 "juego/carretera.py"
@@ -184958,7 +186978,8 @@
 "juego/menus_trucos.py"
 ],
 "{n} detenciones": [
-"juego/metas.py"
+"juego/metas.py",
+"data/datos/clasificaciones.json"
 ],
 "{n} dibuja un mapa de memoria y marca el banco donde se sentaba de adolescente.": [
 "data/datos/escenas_privadas.json"
@@ -184993,6 +187014,9 @@
 ],
 "{n} duda, pero recuerda lo que hiciste por su bien y te deja pasar. Pasan {horas} horas sin que nadie llame.": [
 "data/datos/inquilinos.json"
+],
+"{n} duelos": [
+"data/datos/clasificaciones.json"
 ],
 "{n} días": [
 "juego/atracos.py",
@@ -185029,6 +187053,9 @@
 ],
 "{n} encuentra una baraja a la que le falta un rey. Os inventáis una regla para sustituirlo.": [
 "data/datos/escenas_privadas.json"
+],
+"{n} enemigos": [
+"data/datos/clasificaciones.json"
 ],
 "{n} enemigos abatidos": [
 "juego/metas.py"
@@ -185176,7 +187203,8 @@
 "juego/iglesias.py",
 "juego/justicia.py",
 "juego/menus_trucos.py",
-"juego/trabajos_mundo.py"
+"juego/trabajos_mundo.py",
+"data/datos/clasificaciones.json"
 ],
 "{n} euros de las arcas": [
 "juego/menus_alcaldia.py"
@@ -185189,6 +187217,9 @@
 ],
 "{n} euros para ti": [
 "juego/menus_alcaldia.py"
+],
+"{n} filas por tabla": [
+"editor/esquema_clasificaciones.py"
 ],
 "{n} finge aburrirse en las dos primeras salas. En la tercera, te arrastra a ver algo que le ha llamado la atención.": [
 "data/datos/familia_vida.json"
@@ -185623,7 +187654,11 @@
 "data/datos/evolucion.json"
 ],
 "{n} misiones": [
-"juego/metas.py"
+"juego/metas.py",
+"data/datos/clasificaciones.json"
+],
+"{n} misiones en grupo": [
+"data/datos/clasificaciones.json"
 ],
 "{n} montones de escombros": [
 "editor/esquema_golpes_oficios.py"
@@ -185907,7 +187942,8 @@
 "data/datos/vida.json"
 ],
 "{n} objetos": [
-"juego/capo.py"
+"juego/capo.py",
+"data/datos/clasificaciones.json"
 ],
 "{n} objetos en la mochila": [
 "juego/epocas.py"
@@ -186083,6 +188119,9 @@
 ],
 "{n} pregunta por la protección antes de decidir. «Sin preservativo, otro día.»": [
 "data/datos/escenas_privadas.json"
+],
+"{n} propiedades": [
+"data/datos/clasificaciones.json"
 ],
 "{n} protege tu casa": [
 "juego/familia_peligro.py"
@@ -186867,6 +188906,9 @@
 ],
 "{n} seguirá a {o}.": [
 "juego/banda_tareas.py"
+],
+"{n} servicios": [
+"data/datos/clasificaciones.json"
 ],
 "{n} señala tu camisa: «Se te ha caído tomate, ¿eh?».": [
 "data/datos/mente_vida.json"
@@ -189052,6 +191094,9 @@
 "{oficio}{m}": [
 "juego/oficios_jugados.py"
 ],
+"{opcion}: no se ha cambiado, {error}.": [
+"juego/ajustes_servidor.py"
+],
 "{origen}, {destino}, {km}, {rumbo} y {viento}": [
 "editor/esquema_vuelo.py"
 ],
@@ -189920,8 +191965,14 @@
 "{p} por ciento tras un turno": [
 "editor/esquema_golpes_oficios.py"
 ],
+"{p}, {nombre} con {valor}": [
+"juego/clasificaciones.py"
+],
 "{p}. Apunta a la bandera.": [
 "juego/ocio_juegos.py"
+],
+"{p}. {nombre}, {valor}": [
+"juego/clasificaciones.py"
 ],
 "{p}: quedan {n}": [
 "juego/menus_taller.py"
@@ -189979,6 +192030,9 @@
 "{que}, {fase}. Participantes: {len}": [
 "juego/online.py"
 ],
+"{que}. Escape cancela.": [
+"juego/menus_clasificaciones.py"
+],
 "{que}. Están al caer. No salgas del barrio.": [
 "juego/guerra.py"
 ],
@@ -189993,6 +192047,9 @@
 ],
 "{que}. Vienen {total} oleadas: la primera está al caer. No salgas del barrio.": [
 "juego/guerra.py"
+],
+"{que}: no se juega en este servidor": [
+"juego/contenido.py"
 ],
 "{que}: parada {v} de {len}, {nombre}.": [
 "juego/trabajos.py"
@@ -190481,6 +192538,18 @@
 "{s}: {euros}": [
 "juego/mundo_vida.py"
 ],
+"{tabla}: aparte, sin puntuar": [
+"juego/menus_clasificaciones.py"
+],
+"{tabla}: puesto {p}, con {valor}.": [
+"juego/clasificaciones.py"
+],
+"{tabla}: todavía no aparece nadie.": [
+"juego/clasificaciones.py"
+],
+"{tabla}: {lista}.": [
+"juego/clasificaciones.py"
+],
 "{taller}, tu taller": [
 "juego/menus_taller.py"
 ],
@@ -190561,6 +192630,9 @@
 ],
 "{titulo}, hasta el {dia}": [
 "juego/biblioteca.py"
+],
+"{titulo}, por ir primero en {tabla}": [
+"juego/clasificaciones.py"
 ],
 "{titulo}, {genero}": [
 "juego/espectaculos.py"
@@ -191827,6 +193899,9 @@
 "¡Los tengo detrás! Disparo.": [
 "juego/golpes.py",
 "data/datos/vida.json"
+],
+"¡Luces azules en el callejón! Sueltas las cajas y sales corriendo por el muelle. Lo cargado se queda allí.": [
+"juego/bajos_fondos.py"
 ],
 "¡Manos arriba! {quien} vacía la caja sin rechistar: {botin} euros. ¡Ha pulsado la alarma, lárgate!": [
 "juego/atracos.py",
@@ -194289,6 +196364,9 @@
 "¿Borrar todas las notas de los jugadores? No se puede deshacer.": [
 "panel_servidor/ventana.py"
 ],
+"¿Borrar tu historial en las clasificaciones de este servidor?": [
+"juego/menus_clasificaciones.py"
+],
 "¿Borrar «{resumen}»?": [
 "editor/formulario.py"
 ],
@@ -195023,6 +197101,9 @@
 "¿Siempre eres así, o es que hoy te has levantado con suerte?": [
 "juego/intimidad.py"
 ],
+"¿Sigues?": [
+"juego/ajustes_servidor.py"
+],
 "¿Subes el alquiler de {r} a {n} euros al día?": [
 "juego/inquilinos_trato.py"
 ],
@@ -195333,6 +197414,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema_carretera.py",
 "editor/esquema_estadio_universidad.py",
 "editor/esquema_evolucion.py",
 "editor/esquema_foro_183.py",

@@ -407,6 +407,8 @@ a { color: #9fd0ff; }
 <li><code>release (liberar) imię</code>: oddaje mu to, co serwer zatrzymał za dziwne zyski, i zdejmuje oznaczenie.</li>
 <li><code>revert (revertir) nazwa euro</code>: zabiera te euro z tego, co ma przy sobie, co najwyżej tyle, ile ma; nigdy nie rusza domów, interesów ani pojazdów.</li>
 <li><code>instances (instancias)</code>: sceny prywatne w toku i te, które można odzyskać.</li>
+<li><code>settings (ajustes)</code>: opcje serwera bez grzebania w plikach: bez niczego, sekcje; ajustes i sekcja, jej opcje z wartościami; ajustes i opcja, jej pomoc i wartość; ajustes, opcja i wartość zmienia ją, stosuje, jeśli się da bez restartu, i zapisuje w servidor.conf. Żeby zostawić pusty tekst, dwa cudzysłowy jeden po drugim.</li>
+<li><code>leaderboard (clasificacion)</code>: rankingi: czy są włączone, ich tabele, sezon i ile osób się pojawia; clasificacion ver i tabela podaje jej czołówkę; clasificacion ocultar, descalificar albo rehabilitar, nazwa i, jeśli trzeba, tabela na końcu; clasificacion borrar i tabela ją zeruje (trzeba to powtórzyć z confirmar na końcu); clasificacion temporada cerrar zamyka sezon i zapisuje jego zdjęcie.</li>
 </ul>
 <!-- ORDENES:FIN -->
 <p>Nazwy graczy wpisuje się dokładnie tak, jak brzmią, ze spacjami. Na przykład <code>expulsar Ana la Rápida</code> albo <code>decir Ana la Rápida: baja la música</code>.</p>
@@ -1758,6 +1760,145 @@ a { color: #9fd0ff; }
 <ul>
 <li>Liczba całkowita od 1 do 16.</li>
 <li>Domyślnie: <code>4</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h3>Treści online: walka</h3>
+<p>Przy włączonych ranach w treściach online: zniszczenia pojazdów i bójki z ulicznymi gangami, które sędziuje serwer.</p>
+<h4>Zniszczenia pojazdów: <code>destrozos_en_linea</code></h4>
+<p>Przy tak ten, kto ma włączone rany (prywatnie albo we wspólnym), może uderzać i niszczyć samochody ze wspólnego ruchu, z ich szybami, alarmem, dymem i konsekwencjami. Serwer zatwierdza każde uderzenie: trzeba być blisko i nie przekroczyć obrażeń z następnej opcji. Przy ranach we wspólnym dodatkowo reakcja osoby za kierownicą wynika z rzutu kością serwera, a ci, którzy są blisko, słyszą uderzenia. Przy nie niszczenie pojazdów jest tylko offline. Odczuwa to ten, kto gra w wersji 1.8.7 lub nowszej.</p>
+<ul>
+<li>Wartości: si albo no.</li>
+<li>Domyślnie: <code>si</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Obrażenia pojazdów co dziesięć sekund: <code>destrozos_dano_max</code></h4>
+<p>Najwięcej, ile gracz z włączonymi ranami może odebrać pojazdom na ulicy w ciągu dziesięciu sekund, licząc wszystkie ciosy i strzały. To, co ponad, się nie liczy.</p>
+<ul>
+<li>Liczba całkowita od 50 do 100000.</li>
+<li>Domyślnie: <code>600</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Bójki z ulicznymi gangami: <code>guerras_en_linea</code></h4>
+<p>Przy tak ten, kto ma włączone rany, może szukać bójki z ulicznym gangiem (w telefonie, w Terytoria): przychodzą po niego falami, bez dzielnicy do zdobycia. Zaczyna ją jego gra, a serwer ją zapisuje, i to serwer uznaje zwycięstwo i wypłaca nagrodę z danych. Przy ranach we wspólnym ci, którzy są blisko, słyszą jej początek i koniec. Przy nie tylko offline. Odczuwa to ten, kto gra w wersji 1.8.7 lub nowszej.</p>
+<ul>
+<li>Wartości: si albo no.</li>
+<li>Domyślnie: <code>si</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Nagroda za bójkę, najwyżej: <code>guerra_calle_premio</code></h4>
+<p>Najwięcej, ile serwer płaci za wygraną bójkę z ulicznym gangiem, w euro. Nagroda wynika z danych gry (domyślnie nie ma nagrody); to jest jej górna granica. Przy 0 nigdy nic się nie płaci.</p>
+<ul>
+<li>Liczba całkowita od 0 do 1000000.</li>
+<li>Domyślnie: <code>2000</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Minuty między bójkami: <code>guerra_calle_espera</code></h4>
+<p>Ile minut według zegara gracz musi odczekać od początku poprzedniej bójki z gangiem, żeby szukać następnej.</p>
+<ul>
+<li>Liczba całkowita od 0 do 1440.</li>
+<li>Domyślnie: <code>5</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Sekundy na falę, najmniej: <code>guerra_calle_segundos</code></h4>
+<p>Bójka wygrana w czasie krótszym niż tyle sekund na każdą falę gangu nie zostaje uznana: nie jest wypłacana i trafia do dziennika.</p>
+<ul>
+<li>Liczba całkowita od 0 do 600.</li>
+<li>Domyślnie: <code>8</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h3>Rankingi i Galeria Sław</h3>
+<p>Jeśli na serwerze są rankingi: sezony i Galeria Sław w każdym mieście.</p>
+<h4>Rankingi serwera: <code>clasificaciones</code></h4>
+<p>Przy tak serwer prowadzi rankingi swoich graczy: liczy je na podstawie tego, co sam przechowuje i sprawdza (misje, za które zapłacił, dzielnice istniejące w jego świecie, pieniądze, które uznaje, domy, za które widział, że płacono, dorobek pojazdów, misje grupowe i graczy powalonych przez graczy), nigdy na podstawie tego, co mówi gra. Pojawia się tylko ten, kto się zgodzi, pod swoją nazwą albo jako anonim; to, co ma kody albo działa na zmodyfikowanej grze, trafia na bok i nie jest punktowane. Można je oglądać z menu głównego gry bez wchodzenia na serwer, z telefonu i w Galerii Sław w każdym mieście. To tylko honor: nie dają pieniędzy ani korzyści. Potrzebna jest gra w wersji 1.8.7 lub nowszej. Przy nie, czyli domyślnie, nie ma rankingów; to, co zapisane, zostaje zachowane.</p>
+<ul>
+<li>Wartości: si albo no.</li>
+<li>Domyślnie: <code>no</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Sezony: <code>clasif_temporadas</code></h4>
+<p>Przy tak oprócz rankingu ogólnego są sezony: każdy trwa tyle dni, ile podaje opcja poniżej, a na koniec zapisuje się jego zdjęcie z czołówką każdej tabeli i zaczyna się kolejny. Zamyka się go też poleceniem clasificacion temporada cerrar. Przy nie jest tylko ranking ogólny.</p>
+<ul>
+<li>Wartości: si albo no.</li>
+<li>Domyślnie: <code>no</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Ile dni trwa każdy sezon: <code>clasif_temporada_dias</code></h4>
+<p>Dni według zegara. Gdy miną, sezon zamyka się sam.</p>
+<ul>
+<li>Liczba całkowita od 1 do 365.</li>
+<li>Domyślnie: <code>30</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Galeria Sław w Puerto Bravo: <code>clasif_salon_puerto_bravo</code></h4>
+<p>Przy tak na Plaza Mayor w Puerto Bravo, przy Fontannie Delfinów, gracze widzą Galerię Sław tego serwera. Przy nie nie ma jej tam.</p>
+<ul>
+<li>Wartości: si albo no.</li>
+<li>Domyślnie: <code>si</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Galeria Sław w San Lucero: <code>clasif_salon_san_lucero</code></h4>
+<p>Przy tak na placu przy Fontannie Lwów w San Lucero jest Galeria Sław. Przy nie nie ma jej tam.</p>
+<ul>
+<li>Wartości: si albo no.</li>
+<li>Domyślnie: <code>si</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Galeria Sław w Monteferro: <code>clasif_salon_monteferro</code></h4>
+<p>Przy tak na placu przed Biurami Kompanii Górniczej w Monteferro jest Galeria Sław. Przy nie nie ma jej tam.</p>
+<ul>
+<li>Wartości: si albo no.</li>
+<li>Domyślnie: <code>si</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h3>Rankingi: tabele</h3>
+<p>Które tabele rankingów są włączone. Wyłączenie tabeli nie usuwa tego, co ma zapisane.</p>
+<h4>Tabela: historia: <code>clasif_historia</code></h4>
+<p>Misje fabularne, za które serwer zapłacił każdemu. Przy remisie wyżej jest ten, kto pierwszy osiągnął ten wynik.</p>
+<ul>
+<li>Wartości: si albo no.</li>
+<li>Domyślnie: <code>si</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Tabela: eksploracja: <code>clasif_exploracion</code></h4>
+<p>Różne dzielnice i miejscowości odwiedzone przez każdą postać spośród tych, które ma świat serwera. Można je oglądać według miasta. Przy remisie wyżej jest ten, kto pierwszy osiągnął ten wynik.</p>
+<ul>
+<li>Wartości: si albo no.</li>
+<li>Domyślnie: <code>si</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Tabela: fortuna: <code>clasif_fortuna</code></h4>
+<p>Pieniądze, które serwer uznaje każdemu, przy sobie i w banku. Tylko przy włączonej ekonomii serwera. Przy remisie wyżej jest ten, kto pierwszy osiągnął ten wynik.</p>
+<ul>
+<li>Wartości: si albo no.</li>
+<li>Domyślnie: <code>si</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Tabela: nieruchomości: <code>clasif_propiedades</code></h4>
+<p>Domy i firmy każdego gracza, za które serwer widział, że płacono. Można je oglądać według miasta. Przy remisie wyżej jest ten, kto pierwszy osiągnął ten wynik.</p>
+<ul>
+<li>Wartości: si albo no.</li>
+<li>Domyślnie: <code>si</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Tabela: wygrane wyścigi: <code>clasif_carreras</code></h4>
+<p>Wyścigi i pojedynki uliczne wygrane przez pojazdy każdego gracza zaparkowane na serwerze (ich dorobek). Przy remisie wyżej jest ten, kto wygrał więcej różnych wyścigów, a potem ten, kto był pierwszy.</p>
+<ul>
+<li>Wartości: si albo no.</li>
+<li>Domyślnie: <code>si</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Tabela: misje grupowe: <code>clasif_grupo</code></h4>
+<p>Misje grupowe rozdzielone przez serwer: liczy tego, kto pomaga i dostaje swoją część, i raz tego, kto prowadzi grupę. Przy remisie wyżej jest ten, kto pierwszy osiągnął ten wynik.</p>
+<ul>
+<li>Wartości: si albo no.</li>
+<li>Domyślnie: <code>si</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Tabela: pojedynki między graczami: <code>clasif_duelos</code></h4>
+<p>Gracze powaleni przez każdego w bójkach sędziowanych przez serwer. Przy remisie wyżej jest ten, kto padł mniej razy.</p>
+<ul>
+<li>Wartości: si albo no.</li>
+<li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <!-- OPCIONES:FIN -->
