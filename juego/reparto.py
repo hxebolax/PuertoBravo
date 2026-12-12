@@ -44,6 +44,7 @@ _ID = re.compile(r"[a-z0-9_]+\Z")
 _TOKEN = re.compile(r"\{([a-z0-9_]+)\}")
 _MARCA_PAPEL = re.compile(r"\[([a-z0-9_]+):([^\[\]|]*)\|([^\[\]|]*)\]")
 _DANI = re.compile(r"\bDani\b")
+_ROCA = re.compile(r"(?<!Dani )\bRoca\b")                     # el apellido de serie suelto: un protagonista fijo no lo cambia
 
 
 def _primera(d, claves):
@@ -325,6 +326,10 @@ def problemas(m, datos=None):
             errores.append(tr("{donde}: el protagonista «{p}» no está en el reparto. Pon jugador, narrador o el rol de un papel.").format(donde=lugar, p=pv))
         elif e.prota is not None and not e.prota["genero_dicho"]:
             avisos.append(tr("{donde}: el protagonista «{p}» no dice su género; se le hablará en masculino.").format(donde=lugar, p=e.vista))
+        if e.prota is not None and any(isinstance(t, str) and _ROCA.search(t) for t in [paso.get("texto")] + [t for _, t in _lineas(paso)]):
+            avisos.append(tr("{donde}: dice Roca, el apellido del protagonista de serie, y la misión tiene el suyo, «{p}». El juego cambia Dani y "
+                             "Dani Roca por {nombre}, pero no un Roca suelto, que se oiría tal cual: escribe {{apellido}}.").format(
+                donde=aqui, p=e.vista, nombre=e.prota.get("nombre", "")))
         if paso.get("tipo") != "dialogo":
             continue
         for k, (q, t) in enumerate(_lineas(paso), 1):

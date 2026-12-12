@@ -140,7 +140,12 @@ class PanelElementos(wx.Panel):
             dlg.Destroy()
 
     def anadir(self):
-        nuevo = self._formulario(modelo.nuevo_elemento(self.nombre_esq), tr("Nuevo: ") + ESQUEMAS[self.nombre_esq]["titulo"].lower())
+        datos = modelo.nuevo_elemento(self.nombre_esq)
+        if self.mod is not None and any(self.elementos is v for v in self.mod.secciones.values()) and not datos.get("id"):
+            ident = modelo.proponer_id(self.mod, self.nombre_esq, self.elementos)      # con el prefijo del mod, para que no choque
+            if ident:
+                datos["id"] = ident
+        nuevo = self._formulario(datos, tr("Nuevo: ") + ESQUEMAS[self.nombre_esq]["titulo"].lower())
         if nuevo is not None:
             self.elementos.append(nuevo)
             self._cambio(len(self.elementos) - 1)

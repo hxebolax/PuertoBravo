@@ -337,6 +337,15 @@ def guia_llegada(p, mapa):
     return quien_es(tr(texto))
 
 
+def vale_aqui(p, x):
+    """¿Vale aquí una entrada que dice dónde («mapas», «epocas», «perfil»: ambito.py), como una misión de un mod que solo se
+    ofrece en sus localidades? Se mira la localidad donde estás, su época y su perfil. Sin nada de eso, vale en todas."""
+    if not ambito.tiene(x):
+        return True
+    m = getattr(p, "mundo", None)
+    return ambito.encaja(x, getattr(m, "id", None), actual(p), getattr(m, "perfil", None))
+
+
 def situar(p):
     """La partida está en una localidad (al empezar, al cargarla y al cambiar): las bandas de su época y los datos con
     ámbito (ambito.py) que valen allí, con su localidad, su época y su perfil."""
