@@ -2,7 +2,7 @@
 (issues 173, 174 y 176). Lo llama modelo.comprobar."""
 import os
 
-from juego import ambito, cifrado, rutas, tipos_lugar
+from juego import ambito, choques_mods, cifrado, ficha_mod, rutas, tipos_lugar
 from juego.i18n import tr
 
 from .esquema_ambito import secciones_con_ambito
@@ -79,6 +79,53 @@ def choques(mod, secciones, avisos, ruta_propia=None):
             if any(isinstance(x, dict) and x.get("id") == ident and not ambito.tiene(x) for x in datos.get(clave) or []):
                 avisos.append(tr("{titulo}, «{ident}»: el mod {otro} también lo cambia para todo el juego, y con los dos activos solo vale el que se carga el último. "
                                  "Si cada uno es de su localidad o su época, ponlo en la pestaña Dónde vale.").format(titulo=titulo, ident=ident, otro=nombre))
+
+
+def _ids_contenido(secciones, adultos, mapas, capitulos):
+    """{(sección, id)} de las cosas que un mod sustituye enteras con el mismo identificador (choques_mods.CONTENIDO)."""
+    out = set()
+    for clave in choques_mods.CONTENIDO - {"capitulos", "lugares"}:
+        fuente = adultos if clave in choques_mods.ADULTOS else secciones
+        out |= {(clave, str(x["id"])) for x in fuente.get(clave) or [] if isinstance(x, dict) and x.get("id")}
+    out |= {("lugares", str(x["id"])) for x in secciones.get("lugares") or [] if isinstance(x, dict) and x.get("id")}
+    out |= {("lugares", str(l["id"])) for m in mapas or [] if isinstance(m, dict) for l in m.get("lugares") or [] if isinstance(l, dict) and l.get("id")}
+    out |= {("capitulos", str(k)) for k in capitulos if str(k) not in ("", "None")}
+    return out
+
+
+def _lista(cosas):
+    dichas = [tr("{seccion} «{ident}»").format(seccion=s, ident=i) for s, i in sorted(cosas)]
+    texto = ", ".join(dichas[:choques_mods.MAX_DICHAS])
+    if len(dichas) > choques_mods.MAX_DICHAS:
+        texto = tr("{lista} y {n} más").format(lista=texto, n=len(dichas) - choques_mods.MAX_DICHAS)
+    return texto
+
+
+def pisadas(mod, cat, avisos, ruta_propia=None):
+    """Las misiones, armas, vehículos, lugares, personajes y capítulos del mod con el identificador de una cosa del juego o de
+    otro mod de la carpeta: al cargarlos, uno sustituye al otro (issues 180 y 182). Lo del juego no se dice si el mod lo
+    declara a propósito; lo de un mod que este necesita, tampoco (es un parche suyo)."""
+    sec = mod.secciones
+    propios = _ids_contenido(sec, sec, sec.get("mapas"), [x.get("clave") for x in sec.get("capitulos") or [] if x.get("clave") not in (None, "")])
+    if not propios:
+        return
+    info = mod.info or {}
+    necesita = {str(r).strip().lower() for r in info.get("requiere") or []}
+    if not info.get("sustituye_a_proposito"):
+        b = cat.base
+        del_juego = propios & _ids_contenido(b, b.get("adultos") or {}, b.get("mapas"), b.get("capitulos") or {})
+        if del_juego:
+            avisos.append(tr("Tu mod sustituye cosas del juego con el mismo identificador: {lista}. Al cargarlo vale lo tuyo y el juego lo avisa. "
+                             "Si es a propósito, marca Cambia a propósito cosas del juego en los datos del mod; si no, cambia esos identificadores.").format(lista=_lista(del_juego)))
+    for nombre, datos in otros_mods(ruta_propia):
+        info_otro = datos.get("info") if isinstance(datos.get("info"), dict) else {}
+        if {ficha_mod.archivo(nombre), ficha_mod.ident(datos, nombre)} & necesita:
+            continue
+        comunes = propios & _ids_contenido(datos, datos, datos.get("mapas"), datos.get("capitulos") if isinstance(datos.get("capitulos"), dict) else {})
+        if comunes:
+            avisos.append(tr("El mod {otro} pone también {lista}: con los dos activos, solo vale el que se carga el último, por orden del nombre del archivo. "
+                             "Cambia esos identificadores (mejor con el prefijo de tu mod) o, si tu mod completa al otro, ponlo en Mods que necesita.").format(
+                otro=info_otro.get("nombre") or nombre, lista=_lista(comunes)))
 
 
 def tipos(mod, cat, empaquetar, avisos):

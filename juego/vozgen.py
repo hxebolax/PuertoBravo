@@ -558,6 +558,8 @@ def _voz_de_frase(rep, pj, quien, escena=None):
             return rep["protagonista"].get(f"{voz}_{gen}")
         if voz and os.path.exists(os.path.join(carpeta_voces_motor(), voz + ".safetensors")):
             return voz
+        if quien == PROTA and not escena.del_jugador:
+            return None                                          # un protagonista fijo o un narrador sin voz: nunca la de quien juega
         quien = escena.quien(quien) if escena.rol(quien) not in (None, reparto_mision.PROTAGONISTA) else quien
     if quien == PROTA or i18n.original(quien) == "Dani":
         return rep["protagonista"].get(f"{pj.voz}_{pj.genero}")

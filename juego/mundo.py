@@ -11,7 +11,7 @@ import math
 import os
 import random
 
-from . import ambito, campos_mods, categorias_lugar, formato, policia_mapa, registro, reparto, rutas, tipos_lugar, venta_lugares
+from . import ambito, campos_mods, categorias_lugar, choques_mods, ficha_mod, formato, policia_mapa, registro, reparto, rutas, tipos_lugar, venta_lugares
 
 B = 90.0          # separación entre vías
 CALZADA = 6.0     # media anchura de la calzada
@@ -818,13 +818,16 @@ def cargar_datos(con_mods=True, traducir=True):
     for c in d["mapas"]:
         if isinstance(c, dict) and "bloques" in c:
             c["bloques"] = normalizar_bloques(c["bloques"], d["errores_mods"], c.get("id", "?"))
+    cargados = []                                                # la ficha de cada mod cargado: va en las partidas guardadas (ficha_mod.py)
     if con_mods and os.path.isdir(rutas.MODS):
         from . import cifrado
         secciones_mod = ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES + SECCIONES_TACTICA + SECCIONES_BANDA_PROPIA + SECCIONES_VEHICULOS_CALLE + SECCIONES_VIDA_PROT + SECCIONES_MEJORAS + SECCIONES_TRUCOS + SECCIONES_FORO_183 + SECCIONES_ALIENTO_MOTOS + SECCIONES_SERVIDOR_SOCIAL + SECCIONES_MENTE_VIDA + SECCIONES_ACCESIBILIDAD + SECCIONES_FORO_183C + SECCIONES_AGENDA_AYUDAS + SECCIONES_FAMILIA + SECCIONES_OCIO_MESA + SECCIONES_CRIMEN_MEMORIA + SECCIONES_MUNDO_CUENTA + SECCIONES_PODER + SECCIONES_GOLPES_OFICIOS + SECCIONES_MUDANZA + SECCIONES_FAMILIA_PELIGRO + SECCIONES_FAMILIA_VIDA + SECCIONES_SOCIAL_FORO + SECCIONES_FORO_BANDA + SECCIONES_JOYERIA + SECCIONES_CONSTRUCTOR + SECCIONES_ALCALDIA +SECCIONES_PORTATIL + SECCIONES_CAOS + SECCIONES_POLICIA_GOLPES + SECCIONES_VIDA_COTIDIANA + SECCIONES_INQUILINOS + SECCIONES_EVOLUCION + SECCIONES_CARRETERA + SECCIONES_CONTENIDO_EN_LINEA
         secciones_mod += SECCIONES_CLASIFICACIONES
         secciones_mod += SECCIONES_SUENOS_NOCHE
         nombres = sorted(os.listdir(rutas.MODS))
-        origen_mods = {}                                         # (sección, id, ámbito): el mod que la puso, para avisar si otro la pisa
+        choques = choques_mods.Choques()                         # de dónde viene cada entrada, para avisar de lo que se pisa (issues 180 y 182)
+        choques.juego(d)
+        leidos = []
         for nombre in nombres:
             if not nombre.lower().endswith((".json", rutas.EXT_MOD)):
                 continue
@@ -850,14 +853,20 @@ def cargar_datos(con_mods=True, traducir=True):
             except (OSError, ValueError) as e:
                 d["errores_mods"].append(f"{nombre}: {e}")
                 continue
+            leidos.append((nombre, mod))
+        ids = {ficha_mod.ident(mod, nombre) for nombre, mod in leidos}      # «requiere» e «incompatible» valen con el id de la ficha
+        for nombre, mod in leidos:
             problema = problema_de_forma(mod, nombre, secciones_mod) or mundo_abierto.problema_mod(
-                mod, nombre, nombres, VERSION)       # la forma (issue 122, B8g) y su ficha: requiere, incompatible, juego_min (1.8.5)
+                mod, nombre, nombres, VERSION, ids)       # la forma (issue 122, B8g) y su ficha: requiere, incompatible, juego_min (1.8.5)
             if problema:
                 d["errores_mods"].append(problema)
                 continue
             for mi in mod.get("misiones", []):                  # el reparto de sus misiones (issue 175): se avisa y se juega igual
                 d["errores_mods"] += [f"{nombre}: {e}" for e in reparto.problemas(mi, d)[0]]
             d["errores_mods"] += campos_mods.sin_uso(nombre, mod)   # lo que el mod trae y el juego no lee (issue 176)
+            d["errores_mods"] += [e for e in (ficha_mod.problema_id(mod, nombre),) if e]
+            choques.empezar(nombre, mod, ficha_mod.ident(mod, nombre))
+            cargados.append(ficha_mod.ficha(mod, nombre))
             if isinstance(mod.get("info"), dict) and (mod["info"].get("sin_conexion") or mod["info"].get("capacidades")):
                 apuntar_sin_conexion(d, mod)
                 apuntar_capacidades(d, mod, mod["info"].get("capacidades"))
@@ -865,10 +874,11 @@ def cargar_datos(con_mods=True, traducir=True):
                 ambito.poner_gente(d["gente"], nuevo, gente.fusionar_gente)      # con «mapas», «epocas» o «perfil», aparte (ambito.py)
             for clave in secciones_mod:                          # cada entrada sustituye a la de su id y su ámbito, o se añade (ambito.py)
                 for nuevo in mod.get(clave, []):
-                    ambito.poner(d[clave], nuevo, clave, nombre, origen_mods, d["errores_mods"])
+                    ambito.poner(d[clave], nuevo, clave, choques)
             for clave in ("personas", "actividades", "regalos", "sustancias"):
                 for nuevo in mod.get(clave, []):
                     lista = d["adultos"].setdefault(clave, [])
+                    choques.anotar(clave, nuevo.get("id"))
                     pos = next((k for k, x in enumerate(lista) if x.get("id") == nuevo.get("id")), None)
                     if pos is None:
                         lista.append(nuevo)
@@ -883,6 +893,8 @@ def cargar_datos(con_mods=True, traducir=True):
                 if "bloques" in nuevo:
                     nuevo["bloques"] = normalizar_bloques(nuevo["bloques"], d["errores_mods"], tr('{nombre}, localidad {mapa}').format(nombre=nombre, mapa=nuevo.get("id", "?")))
                 pos = next((k for k, x in enumerate(d["mapas"]) if x.get("id") == nuevo.get("id")), None)
+                for l in nuevo["lugares"] if isinstance(nuevo["lugares"], list) else []:
+                    choques.lugar(nuevo.get("id"), l.get("id") if isinstance(l, dict) else None)
                 if pos is None:
                     d["mapas"].append(nuevo)
                 elif "avenidas" not in nuevo and "islas" not in nuevo:
@@ -891,6 +903,8 @@ def cargar_datos(con_mods=True, traducir=True):
                     d["mapas"][pos] = nuevo
             for nuevo in mod.get("lugares", []):
                 pendientes.append((nombre, nuevo))               # al final: su localidad puede venir en un mod que se lee después
+            for k in mod.get("capitulos", {}):
+                choques.anotar("capitulos", k)
             d["capitulos"].update(mod.get("capitulos", {}))
         for nombre, nuevo in pendientes:
             destino = next((x for x in d["mapas"] if x.get("id") == nuevo.get("mapa")), None)
@@ -901,11 +915,13 @@ def cargar_datos(con_mods=True, traducir=True):
                 # Puerto Bravo, tal como esté ahora: si un mod la ha cambiado, la suya (antes iba a la de serie, que ya no se usa)
                 destino = next((x for x in d["mapas"] if x.get("id") == "puerto_bravo"), d["ciudad"])
             lista = destino.setdefault("lugares", [])
+            choques.lugar(destino.get("id"), nuevo["id"], nombre)
             pos = next((k for k, x in enumerate(lista) if x["id"] == nuevo["id"]), None)
             if pos is None:
                 lista.append(nuevo)
             else:
                 lista[pos] = nuevo
+        d["errores_mods"] += choques.frases(d["mapas"])
     for c in d["mapas"]:
         if isinstance(c, dict) and c.get("tipo") != "mar" and c.get("bloques"):
             revisar_bloques(c, d["errores_mods"], tr('Localidad {mapa}').format(mapa=c.get("nombre") or c.get("id", "?")))
@@ -920,6 +936,7 @@ def cargar_datos(con_mods=True, traducir=True):
     global _ULTIMOS_DEL_JUEGO
     if traducir:
         _ULTIMOS_DEL_JUEGO = d
+        ficha_mod.apuntar(cargados)
     return d
 
 

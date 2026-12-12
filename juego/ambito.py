@@ -24,7 +24,6 @@ enteras de las secciones con ámbito y deja en los datos solo lo que vale aquí;
 (los Ajustes, cada configurar() y lo que mira p.datos al jugar: jornadas, tarifas, buenas acciones...) ve ya lo de aquí.
 Sin entradas con ámbito no se hace nada: el juego de serie va igual y no gasta nada al cambiar de localidad.
 """
-from .i18n import tr
 
 CAMPOS = ("mapas", "epocas", "perfil")
 SUSTITUIR = "sustituir"
@@ -73,10 +72,10 @@ def tiene(x):
 
 
 def clave(x, seccion=None):
-    """Lo que distingue dos entradas con el mismo identificador: su ámbito. En las secciones que miran «mapas» a su manera,
-    nada (una entrada nueva sustituye a la vieja, como siempre)."""
-    if seccion in PROPIAS:
-        return ()
+    """Lo que distingue dos entradas con el mismo identificador: su ámbito. En las secciones que miran «mapas» a su manera
+    y en las fijas (las misiones, las armas, los personajes...), nada: una entrada nueva sustituye a la vieja, como siempre."""
+    if seccion in PROPIAS or seccion in FIJAS:
+        return ()                                # una misión, un arma o un personaje con el mismo id es el mismo: se sustituye
     m, e, p = de(x)
     return tuple(sorted(m)), tuple(sorted(e)), p
 
@@ -198,23 +197,17 @@ def reiniciar():
     _REG["datos"], _REG["completas"] = None, {}
 
 
-def poner(lista, nuevo, seccion, mod, origen, avisos):
+def poner(lista, nuevo, seccion, choques):
     """Pone una entrada de un mod en su sección: sustituye a la que tiene el mismo identificador y el mismo ámbito, o se
-    añade. Si dos mods cambian la misma entrada para todo el juego, se avisa: gana el último y el otro no cuenta."""
+    añade. Lo que sustituye lo apunta choques (choques_mods.py), que al acabar dice lo que se ha pisado sin querer."""
     ident = nuevo.get("id")
     c = clave(nuevo, seccion)
     pos = next((k for k, x in enumerate(lista) if ident and isinstance(x, dict) and x.get("id") == ident and clave(x, seccion) == c), None)
     if pos is None:
         lista.append(nuevo)
     else:
-        otro = origen.get((seccion, ident, c))
-        if otro and otro != mod and not any(c):
-            avisos.append(tr("{mod} y {otro} cambian los dos «{ident}» de la sección {seccion} para todo el juego: vale la de {mod} y la de {otro} "
-                             "no cuenta. Si cada mod es de su localidad o su época, poned en cada entrada «mapas» o «epocas».").format(
-                mod=mod, otro=otro, ident=ident, seccion=seccion))
         lista[pos] = nuevo
-    if ident:
-        origen[(seccion, ident, c)] = mod
+    choques.anotar(seccion, ident, c)
 
 
 def poner_gente(lista, nuevo, fusion):

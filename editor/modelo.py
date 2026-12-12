@@ -4,6 +4,7 @@ import copy
 import json
 import os
 import re
+import unicodedata
 
 from juego import mundo as M
 from juego import policia_mapa, reparto
@@ -112,6 +113,34 @@ def nuevo_elemento(nombre_esq):
         if "defecto" in cp:
             d[cp["k"]] = copy.deepcopy(cp["defecto"])
     return d
+
+
+def prefijo(mod):
+    """El prefijo de los identificadores de lo nuevo de un mod: su identificador, o el nombre de su archivo, o su nombre, en
+    minúsculas, sin acentos y con guiones bajos. Vacío si no hay nada de eso."""
+    info = (mod.info if mod is not None else None) or {}
+    archivo = os.path.basename(mod.ruta).split(".")[0] if mod is not None and mod.ruta else ""
+    for fuente in (info.get("id"), archivo, info.get("nombre")):
+        limpio = unicodedata.normalize("NFKD", str(fuente or "")).encode("ascii", "ignore").decode().lower()
+        limpio = re.sub(r"[^a-z0-9]+", "_", limpio).strip("_")
+        if limpio:
+            return limpio
+    return ""
+
+
+def proponer_id(mod, nombre_esq, elementos=()):
+    """El identificador que el editor propone para una entrada nueva de una sección: el prefijo del mod, lo que es y un
+    número que no tenga otra (mimod_mision_1). None si esa sección no tiene identificador o el mod no da prefijo."""
+    if not any(cp["k"] == "id" for cp in ESQUEMAS[nombre_esq]["campos"]):
+        return None
+    pre = prefijo(mod)
+    if not pre:
+        return None
+    usados = {str(x.get("id")) for x in elementos if isinstance(x, dict)}
+    n = 1
+    while f"{pre}_{nombre_esq}_{n}" in usados:
+        n += 1
+    return f"{pre}_{nombre_esq}_{n}"
 
 
 def resumen(nombre_esq, d):
@@ -683,6 +712,7 @@ def comprobar(mod, cat):
     _comprobar_reglas(mod, cat, errores, avisos)
     comprobar_ambito.campos_sin_uso(mod, SECCIONES, avisos)     # lo que el juego no lee (issue 176)
     comprobar_ambito.choques(mod, SECCIONES, avisos, mod.ruta)  # lo que otro mod también cambia para todo el juego (issue 173)
+    comprobar_ambito.pisadas(mod, cat, avisos, mod.ruta)        # lo que sustituye del juego o pone también otro mod (issues 180 y 182)
     comprobar_ambito.tipos(mod, cat, empaquetar, avisos)        # los tipos de lugar del mod (issue 174)
     for k in sorted(mod.extra):
         avisos.append(tr("La sección {seccion} no la conoce el juego: lo que tenga no hará nada.").format(seccion=k))

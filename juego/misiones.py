@@ -12,7 +12,7 @@ from . import destinos as D
 from .entidades import Objeto, Persona
 from .menus import Dialogo, Menu, Opcion
 from . import registro, reparto
-from . import contenido
+from . import contenido, epocas
 
 
 KARMA_MAX = 100                  # «karma» de una recompensa: cuánto cambia tu prestigio entre los vecinos, de -100 a 100
@@ -79,7 +79,7 @@ class Misiones:
         return [m for m in self.datos["misiones"]
                 if m["id"] not in hechas and (self.cfg["adultos"] or not m.get("adultos")) and all(r in hechas for r in m.get("requiere", []))
                 and all(any(r in hechas for r in grupo) for grupo in grupos_alguna(m.get("requiere_alguna")))
-                and m.get("lugar") in self.lugares and self.cumple_decision(m) and self.cumple_vida(m)
+                and m.get("lugar") in self.lugares and self.cumple_decision(m) and self.cumple_vida(m) and epocas.vale_aqui(self, m)
                 and not (self.en_servidor and m["id"] in M.solo_sin_conexion(self.datos, "misiones") and not contenido.permite_ids(self, m["id"]))]
 
     def cumple_decision(self, cosa):
