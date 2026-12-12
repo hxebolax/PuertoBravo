@@ -1363,7 +1363,7 @@ class EnLinea:
     # --------------------------------------------- la policía que lleva el servidor
     def sv_policia_comun(self):
         """¿La búsqueda, la persecución y la detención las lleva el servidor? Entonces tu juego no pone su policía."""
-        return self.en_servidor and bool(self.sv["info"].get("policia"))
+        return self.en_servidor and bool((self.sv.get("info") or {}).get("policia"))      # sin saludo del servidor aún: tu policía
 
     def sv_delito(self, puntos):
         if self.sv_policia_comun() and puntos > 0:
@@ -2608,7 +2608,7 @@ class EnLinea:
             self.sv["territorios"] = m["territorios"]
 
     def sv_dueno_barrio(self, mapa, barrio):
-        return next((t for t in self.sv["territorios"].get("barrios", []) if t["mapa"] == mapa and t["barrio"] == barrio), None)
+        return next((t for t in (self.sv.get("territorios") or {}).get("barrios", []) if t["mapa"] == mapa and t["barrio"] == barrio), None)
 
     def sv_relacion(self, r):
         """Qué es para ti otro jugador: de tu banda, del grupo, o nada."""
