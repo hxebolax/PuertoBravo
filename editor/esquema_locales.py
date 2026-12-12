@@ -246,14 +246,18 @@ ESQUEMAS = {
         c("sitio", tr("Cómo se llama el mostrador"), ayuda=tr("Vacío: el mostrador. En un bar, la barra.")),
         c("pide_pista", tr("Los clientes dicen lo que les pasa, no lo que quieren"), "si_no", tr("Como en un taller: cuentan la avería y tú sabes qué arreglo hace falta.")),
         c("clientes", tr("Clientes que vienen"), "textos", tr("Uno por línea: clases o identificadores. Vacío, todos.")),
-        c("secciones", tr("Secciones propias"), "lista", tr("Sin ninguna, las de la tienda de comida."), sub="seccion_mostrador")]},
+        c("secciones", tr("Secciones propias"), "lista", tr("Sin ninguna, las de la tienda de comida."), sub="seccion_mostrador"),
+        c("genero_coste", tr("Lo que cuesta el género al por mayor, por ciento"), "entero", tr("Lo que le cuesta al dueño el género que encarga, por ciento de su precio de venta: con 45, lo que se vende a 10 se compra a 4,50, y el resto es el margen. 0: el general de Trabajar detrás del mostrador (45)."), minimo=0, maximo=100, defecto=0)]},
     "seccion_mostrador": {"titulo": tr("Sección"), "resumen": lambda d: f"{d.get('nombre', '?')}: {len(d.get('articulos') or [])}", "campos": [
         c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True, ayuda=tr("Como se dice: las camisetas.")),
-        c("desc", tr("Cómo es"), "largo"), c("articulos", tr("Lo que hay"), "lista", sub="articulo_mostrador", req=True)]},
+        c("desc", tr("Cómo es"), "largo"), c("articulos", tr("Lo que hay"), "lista", sub="articulo_mostrador", req=True),
+        c("genero_coste", tr("Lo que cuesta el género al por mayor, por ciento"), "entero", tr("Solo en esta sección. 0: el del mostrador."), minimo=0, maximo=100, defecto=0)]},
     "articulo_mostrador": {"titulo": tr("Artículo"), "resumen": lambda d: f"{d.get('nombre', '?')}: {d.get('precio', '?')}", "campos": [
         c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True),
         c("precio", tr("Precio"), "entero", req=True, minimo=1, maximo=1000000, defecto=5),
-        c("pista", tr("Lo que dice el cliente que lo necesita"), ayuda=tr("En un mostrador de averías: «le chirría al frenar».") )]},
+        c("pista", tr("Lo que dice el cliente que lo necesita"), ayuda=tr("En un mostrador de averías: «le chirría al frenar».") ),
+        c("coste", tr("Lo que le cuesta al dueño, al por mayor"), "entero", tr("El precio de compra de cada unidad: el margen es el precio menos esto. 0: el por ciento de la sección o del mostrador."),
+          minimo=0, maximo=1000000, defecto=0)]},
     "local_propio": {"titulo": tr("Clase de local que se puede tomar y llevar"), "resumen": lambda d: f"{d.get('nombre', '?')}: {d.get('ingresos', '?')}", "campos": [
         c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True, ayuda=tr("En minúscula: tienda de ropa.")),
         c("tipos_lugar", tr("Tipos de lugar"), "textos", tr("Uno por línea: tienda, ropa, bar, taberna, club, taller, concesionario...")),

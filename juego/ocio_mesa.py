@@ -18,6 +18,7 @@ from .i18n import tr
 import random
 
 from .ajustes import Ajustes
+from .formato import euros
 from . import mesa_reglas as R
 from . import parchis as PA
 from .menus import Menu, Opcion, SALIDAS
@@ -178,11 +179,6 @@ def rival_txt(p, r):
         partes.append(c)
     partes.append(tr("nivel {n}").format(n=NOMBRE_NIVEL[nivel_de(p, r)]))
     return ", ".join(partes)
-
-
-def euros(n):
-    from .ocio import euros as e
-    return e(n)
 
 
 # ===================================================================== en los lugares y en casa

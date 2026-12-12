@@ -733,6 +733,18 @@ ESQUEMAS["venta_lugar"] = {"titulo": tr("Lo que le hace falta a un lugar de comp
     c("ingresos", tr("Hace falta lo que da al día, mayor que cero"), "si_no", tr("Para los negocios: sin lo que dan cada medianoche, no se venden."), defecto=False),
     c("cero_no_se_vende", tr("Un precio cero escrito a propósito quiere decir que no se vende"), "si_no",
       tr("Sin aviso: es lo que se hace con la casa del principio, que ya es tuya. Sin precio escrito, en cambio, sí se avisa."), defecto=False)]}
+ESQUEMAS["moneda"] = {"titulo": tr("La moneda"), "resumen": lambda d: "{n}, {p}".format(n=d.get("nombre", "?"), p=d.get("plural", "?")), "campos": [
+    c("id", tr("Identificador"), req=True, defecto="moneda", ayuda=tr("Déjalo en moneda: la de un mod, con el mismo identificador y lo que diga en Dónde vale, "
+                                                                       "sustituye a la del juego solo allí.")),
+    c("nombre", tr("Cómo se dice una"), req=True, ayuda=tr("En singular y en minúscula: euro, doblón, dólar.")),
+    c("plural", tr("Y varias"), ayuda=tr("En plural: euros, doblones, dólares. Vacío: lo mismo que una.")),
+    c("simbolo", tr("Símbolo"), ayuda=tr("El que se pone en las cantidades escritas con símbolo: €, $. Vacío: ninguno; donde una frase traía el símbolo, se dice el nombre.")),
+    c("decimales", tr("Decimales que se dicen"), "entero", tr("El dinero del juego va en unidades enteras: con 2, 15 se dice 15,00. 0: sin decimales, como el euro de serie."),
+      minimo=0, maximo=3, defecto=0),
+    c("separador_decimal", tr("Separador de los decimales"), ayuda=tr("Vacío: la coma.")),
+    c("separador_miles", tr("Separador de los miles"), ayuda=tr("Un punto, un espacio... Vacío: ninguno, como siempre: 1500.")),
+    c("formato", tr("Cómo se dice una cantidad"), ayuda=tr("Con {n}, la cifra; {nombre}, el nombre (una o varias, según la cifra), y {simbolo}, el símbolo: "
+                                                             "{simbolo}{n} dice $15. Vacío: la cifra y el nombre, 15 doblones."))]}
 ESQUEMAS["tipo_negocio_mas"] = {"titulo": tr("Clase de negocio nuevo"), "resumen": lambda d: d.get("nombre", d.get("id", "?")), "campos": [
     c("id", tr("Identificador"), req=True, ayuda=tr("Lo que pone en «especial» el lugar del mapa que es de esta clase.")), c("nombre", tr("Nombre de la clase"), req=True),
     c("desc", tr("Qué es")), c("ilegal", tr("Del lado oscuro"), "si_no", defecto=False),
@@ -747,6 +759,14 @@ ESQUEMAS["tipo_negocio_mas"] = {"titulo": tr("Clase de negocio nuevo"), "resumen
     c("produccion_riesgo_pct", tr("Producción: probabilidad de redada cada noche"), "decimal", _PCT, minimo=0, maximo=100, defecto=0, grupo=tr("Producción")),
     c("produccion_multa", tr("Producción: multa de la redada"), "entero", minimo=0, maximo=10000000, defecto=0, grupo=tr("Producción")),
     c("produccion_sonido", tr("Producción: sonido"), "texto", _SON, grupo=tr("Producción")),
+    c("produccion_coste_noche", tr("Producción: lo que cuesta cada noche"), "entero", tr("Sueldos, luz, alquiler: se resta de lo que da cada noche, y si cuesta más de lo que da, "
+                                                                                       "se pierde dinero. 0: no cuesta nada, como los de serie."), minimo=0, maximo=10000000, defecto=0, grupo=tr("Producción")),
+    c("produccion_material", tr("Producción: el material que gasta"), "texto", tr("Cómo se dice: papel y tinta, piezas. Se compra en el menú del negocio, al por mayor."), grupo=tr("Producción")),
+    c("produccion_material_noche", tr("Producción: unidades de material cada noche"), "entero", tr("Sin ellas en el almacén, esa noche no se produce. 0: no gasta material."),
+      minimo=0, maximo=100000, defecto=0, grupo=tr("Producción")),
+    c("produccion_material_precio", tr("Producción: precio de cada unidad de material"), "entero", tr("Lo que cuesta al por mayor: lo que deja cada noche es lo que da menos el material y los gastos."),
+      minimo=0, maximo=1000000, defecto=0, grupo=tr("Producción")),
+    c("produccion_material_tope", tr("Producción: unidades que caben en el almacén"), "entero", tr("0: las de diez noches."), minimo=0, maximo=1000000, defecto=0, grupo=tr("Producción")),
     c("juegos", tr("Juegos del sitio"), "textos", tr("Uno por línea: tragaperras, ruleta, blackjack o poquer.")),
     c("servicios", tr("Servicios"), "lista", tr("Lo que se compra como cliente, o lo que hace el dueño."), sub="servicio_negocio_mas"),
     c("programas", tr("Formas de llevarlo"), "lista", tr("La primera es la de serie."), sub="programa_negocio_mas"),
@@ -795,6 +815,7 @@ SECCIONES = [("joyas_puestas", _TITULOS["joyas_puestas"], "ajuste_joyas_puestas"
              ("eventos_mercado", tr("El mercado: los sucesos que mueven los precios"), "evento_mercado"),
              ("distritos_mercado", tr("El mercado: lo que vale cada distrito"), "distrito_mercado"),
              ("negocios_mas", _TITULOS["negocios_mas"], "ajuste_negocios_mas"), ("tipos_negocio_mas", tr("Los negocios nuevos: cada clase"), "tipo_negocio_mas"),
+             ("moneda", tr("La moneda: cómo se dice el dinero en cada localidad o época"), "moneda"),
              ("venta_lugares", tr("Lo que les hace falta a las casas y los negocios para venderse"), "venta_lugar"),
              ("banda_negocios", _TITULOS["banda_negocios"], "ajuste_banda_negocios"),
              ("banda_viva", _TITULOS["banda_viva"], "ajuste_banda_viva"), ("banda_tareas", _TITULOS["banda_tareas"], "ajuste_banda_tareas"),

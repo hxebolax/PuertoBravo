@@ -132,7 +132,7 @@ def catalogo(p, l, mo):
                 continue
             arts = [dict(a, precio=max(1, int(_n(a, "precio", 1)))) for a in s.get("articulos") or [] if isinstance(a, dict) and a.get("id") and a.get("nombre")]
             if arts:
-                out.append(({"id": s["id"], "nombre": s.get("nombre") or s["id"], "desc": s.get("desc", "")}, arts))
+                out.append(({"id": s["id"], "nombre": s.get("nombre") or s["id"], "desc": s.get("desc", ""), **({"genero_coste": s["genero_coste"]} if s.get("genero_coste") else {})}, arts))
         return out
     for pa, genero in p.surtido(l):
         arts = [{"id": x["id"], "nombre": x["nombre"], "precio": p.precio_producto(l, x)} for x in genero]
