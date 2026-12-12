@@ -118,6 +118,7 @@ class App:
         self.radio = Radio(self.mez, rutas.carpeta_data("radio"))
         self.ambiente = MusicaAmbiente(self.mez, rutas.carpeta_data("musica"))
         self.datos = mundo.cargar_datos()
+        mundo.Lugar.cambiado = None                             # aún no hay partida que diga de quién es cada barrio
         self.mapas = mundo.crear_mapas(self.datos)
         self.mundo = self.mapas.get("puerto_bravo") or next(iter(self.mapas.values()))
         self.aplicar_adultos()

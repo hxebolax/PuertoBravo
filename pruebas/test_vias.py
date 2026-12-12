@@ -358,7 +358,7 @@ def test_el_transporte_esta_escrito_en_los_datos_y_se_puede_editar(robot):
     campos_mapa = [cp["k"] for cp in esquema.ESQUEMAS["mapa"]["campos"]]
     campos_lugar = [cp["k"] for cp in esquema.ESQUEMAS["lugar"]["campos"]]
     assert "vias" in campos_mapa and "transporte" in campos_mapa and "orden" in campos_lugar and "cruce_via" in esquema.ESQUEMAS
-    mod = modelo.Mod.desde_crudo(json.load(open(os.path.join(rutas.MODS, "bahia_del_ocaso.json"), encoding="utf-8")))
+    mod = modelo.Mod.cargar(os.path.join(rutas.MODS, "bahia_del_ocaso.json"))      # como lo abre el editor: sabe cuál es y no choca consigo
     errores, avisos = modelo.comprobar(mod, modelo.Catalogo())
     assert not errores and not avisos, (errores, avisos)
     mapa = mod.secciones["mapas"][0]

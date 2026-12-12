@@ -323,7 +323,7 @@ class Extras3:
         barrio y de sus lugares) para no seguir diciendo que manda quien ya no manda."""
         j = self.j
         if self.en_servidor:
-            return any(t.get("barrio") == bid for t in self.sv["territorios"].get("barrios", []))
+            return any(t.get("barrio") == bid for t in (self.sv.get("territorios") or {}).get("barrios", []))      # sin la lista del servidor aún, no ha cambiado
         if bid in j.territorios:
             return True
         ahora = j.barrios_banda.get(bid)

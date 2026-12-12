@@ -770,6 +770,10 @@ def test_veinte_minutos_junto_a_las_vias_en_cada_ciudad(robot):
                 x, y = mapa.via_punto(mapa.via_marca(linea[0]) + 30)
                 ax, ay = mapa.fuera_de_la_via(x, y)
                 j.x, j.y = ax, ay
+                # lo que se prueba es que se oyen las vías al pisarlas: el tráfico de la calle se aparta del cruce, para que un
+                # coche que pasa o espera justo ahí (eso es juego, y al azar) no tape el aviso
+                for v in [v for v in p.vehiculos if v.ia in ("trafico", "policia", "aparcado") and v is not j.veh and math.hypot(v.x - ax, v.y - ay) < 40]:
+                    p.quitar_vehiculo(v)
                 n0 = len(app.voz.registro)
                 robot.frames(200, mantener=(pygame.K_UP if abs(ay - y) > abs(ax - x) and ay < y else pygame.K_DOWN if abs(ay - y) > abs(ax - x) else
                                             pygame.K_RIGHT if ax < x else pygame.K_LEFT,))

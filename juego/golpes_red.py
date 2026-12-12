@@ -266,7 +266,7 @@ class GolpesRed(Subsistema):
             frase = {"control": tr("Radio: dentro, controlando a la gente."), "caja": tr("Radio: vamos a por la caja."),
                      "huida": tr("Radio: ¡ya tenemos la caja! Huida, todos fuera.")}.get(m.get("fase"))
             if frase:
-                p.son("radio" if "radio" in p.mez.sonidos else "notificacion", cat="interfaz", vol=0.6)
+                p.son("emisora", cat="interfaz", vol=0.6)
                 p.decir(frase)
         elif que == "golpe_pausa":
             p.decir(tr("{q} se ha desconectado en mitad del golpe. La escena le espera {n} minutos; si no vuelve, se da por perdido.").format(
