@@ -91,6 +91,7 @@ POR_DEFECTO = {
     "detalle_voz": "normal",       # cuánto explica el juego al hablar: mucho, normal o poco
     "opciones_todas": False,       # en Opciones, ver también las opciones que ahora no tienen efecto (1.8.3, opciones_dep.py)
     "opciones_partida": "avisar",  # al cargar una partida, sus opciones de juego: avisar | recuperar (ponerlas) | no (1.8.3, opciones_dep.py)
+    "opciones_propias": False,     # cada partida con sus propias opciones de juego, sin tocar las generales (opciones_propias.py)
     "guardado_por_ranura": True,
     "guardado_emergencia_aparte": True,      # el guardado de un cierre inesperado o de antes de actualizar va aparte, sin pisar la ranura (1.8.3, recuperado.py)
     "orden_lugares": "alfabetico", # la lista de lugares del móvil: alfabetico | cercania (de lo más cerca a lo más lejos)
@@ -833,6 +834,7 @@ class Config:
         self.archivo = archivo or rutas.archivo_config("config")
         self.v = {k: (dict(v) if isinstance(v, dict) else v) for k, v in POR_DEFECTO.items()}
         self.aviso = None                                 # lo que hay que decir al jugador al arrancar (un archivo dañado)
+        self.generales = None                             # con opciones propias de cada partida, las de juego generales (opciones_propias.py)
         self.cargar()
 
     def cargar(self):
@@ -881,6 +883,7 @@ class Config:
             from . import cifrado
             v = dict(self.v)
             v.update(getattr(self, "temporales", {}))            # lo que se ha cambiado solo para esta sesión no se guarda
+            v.update(getattr(self, "generales", None) or {})     # jugando con opciones propias, al archivo van las generales (opciones_propias.py)
             cifrado.escribir_json(self.archivo, v, sangria=2)          # protegido en el juego compilado
             return True
         except OSError:
@@ -897,6 +900,7 @@ class Config:
         guardado = {k: self.v[k] for k in self.CONSERVAR if k in self.v}
         self.v = {k: (dict(v) if isinstance(v, dict) else list(v) if isinstance(v, list) else v) for k, v in POR_DEFECTO.items()}
         self.v.update(guardado)
+        self.generales = None                     # las de juego de la partida que juegas, también de serie (opciones_propias.py)
 
     def __getitem__(self, k):
         return self.v[k]
