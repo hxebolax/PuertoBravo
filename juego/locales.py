@@ -746,16 +746,39 @@ def secciones_genero(p, l, e=None):
     return [(s, arts) for s, arts in dependiente.catalogo(p, l, mo) if e is None or e.get("vendes") is None or s["id"] in e["vendes"]]
 
 
-def coste_unidad(arts):
-    """Lo que cuesta encargar una unidad de género de una sección: su precio medio por lo que cuesta el género."""
-    return sum(a["precio"] for a in arts) / max(1, len(arts)) * dependiente.AJ("genero_coste") / 100.0
+def _positivo(x, k):
+    try:
+        v = float((x or {}).get(k) or 0)
+    except (TypeError, ValueError, AttributeError):
+        return 0.0
+    return v if v > 0 else 0.0
+
+
+def pct_genero(p, l, s=None):
+    """Lo que cuesta el género al por mayor, por ciento de su precio de venta (issue 187): el de la sección, el del
+    mostrador, el de la clase de tienda o, si ninguno lo dice, el general de dependiente. Con ámbito, el de cada localidad."""
+    tt = p.tipo_tienda(l) if l is not None and getattr(l, "tipo", None) == "tienda" else None
+    for x in (s, mostrador_local(p, l), tt):
+        v = _positivo(x, "genero_coste")
+        if v:
+            return v
+    return dependiente.AJ("genero_coste")
+
+
+def coste_unidad(arts, pct=None):
+    """Lo que cuesta encargar una unidad de género de una sección: su precio medio por lo que cuesta el género. Un artículo
+    con su precio al por mayor («coste») cuenta ese."""
+    pct = dependiente.AJ("genero_coste") if pct is None else pct
+    if not any(_positivo(a, "coste") for a in arts):
+        return sum(a["precio"] for a in arts) / max(1, len(arts)) * pct / 100.0
+    return sum(_positivo(a, "coste") or a["precio"] * pct / 100.0 for a in arts) / max(1, len(arts))
 
 
 def coste_unidades(p, l, sid, n):
     """Lo que cuestan n unidades de género de una sección del local (el menú del local, las llamadas de la plantilla y el móvil)."""
     for s, arts in secciones_genero(p, l):
         if s["id"] == sid:
-            return int(round(max(0, n) * coste_unidad(arts)))
+            return int(round(max(0, n) * coste_unidad(arts, pct_genero(p, l, s))))
     return 0
 
 
@@ -763,7 +786,7 @@ def coste_genero(p, l, e):
     tope = dependiente.AJ.entero("genero_tope")
     total = 0.0
     for s, arts in secciones_genero(p, l, e):
-        total += max(0, tope - int((e.get("genero") or {}).get(s["id"], 0))) * coste_unidad(arts)
+        total += max(0, tope - int((e.get("genero") or {}).get(s["id"], 0))) * coste_unidad(arts, pct_genero(p, l, s))
     return int(round(total))
 
 

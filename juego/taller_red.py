@@ -23,6 +23,7 @@ import math
 import random
 
 from .ajustes import Ajustes
+from .formato import euros
 from .menus import Menu, Opcion
 
 # Los números los usa sobre todo el servidor: le llegan con el mundo del juego («talleres»), y este juego los usa para
@@ -67,11 +68,6 @@ LOS_DE_SERVIDOR = ("metros_taller", "tarifa_base", "tarifa_punto", "tarifa_grand
 MENSAJES = ("no", "mecanicos", "fuera_turno", "en_cola", "cogido", "diagnostico", "paso", "listo", "ayuda", "espera", "cancelado", "coche", "fuera",
             "acabado", "partes", "solo", "aviso_enviado", "aceptado", "bajate", "remolcado", "nadie", "auxilio_fin", "aviso", "aviso_fuera", "tuyo",
             "enganchado")
-
-
-def euros(n):
-    from .talleres import euros as e
-    return e(n)
 
 
 def para_servidor(datos):

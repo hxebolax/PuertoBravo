@@ -855,7 +855,8 @@ ESQUEMAS = {
         c("recargo", tr("Precios, en tanto por ciento"), "entero", tr("Con 100, el precio de cada producto; con 130, un treinta por ciento más caro; con 90, un diez por ciento más barato."), minimo=10, maximo=500, defecto=100),
         c("lugares", tr("Tiendas que son de este tipo"), "refs", tr("Lo primero que mira el juego, después del campo Surtido del propio lugar."), ref="lugar"),
         c("palabras", tr("O las que lleven en el nombre una de estas palabras"), "textos", tr("Una por línea, en minúsculas: súper, mercado, gasolinera. Gana el primer tipo de la lista que encaje.")),
-        c("resto", tr("Y todas las tiendas que no encajen en ningún otro tipo"), "si_no", tr("Márcalo en un solo tipo."))]},
+        c("resto", tr("Y todas las tiendas que no encajen en ningún otro tipo"), "si_no", tr("Márcalo en un solo tipo.")),
+        c("genero_coste", tr("Lo que cuesta el género al por mayor, por ciento"), "entero", tr("Lo que le cuesta al dueño el género que encarga, por ciento de su precio de venta: con 45, lo que se vende a 10 se compra a 4,50, y el resto es el margen. 0: el general de Trabajar detrás del mostrador (45)."), minimo=0, maximo=100, defecto=0)]},
     "receta": {"titulo": tr("Receta de cocina"), "resumen": lambda d: tr('{get}: {get2} raciones, {get3} minutos').format(get=(d.get('nombre', '?')), get2=(d.get('raciones', '?')), get3=(d.get('minutos', '?'))), "campos": [
         c("id", tr("Identificador"), req=True, ayuda=tr("Si coincide con una del juego, la cambia; si es nueva, se añade al recetario.")),
         c("nombre", tr("Nombre"), req=True),

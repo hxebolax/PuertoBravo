@@ -1731,6 +1731,12 @@
       ],
       "frases_multa": [
         "{local}: una multa de {euros} por {programa}."
+      ],
+      "frases_sin_material": [
+        "{local} no produce esta noche: no queda {material}."
+      ],
+      "frases_produccion_perdida": [
+        "{local} pierde esta noche {euros}: lo que se saca no llega para pagar lo que cuesta hacerlo."
       ]
     }
   ],
@@ -10845,6 +10851,15 @@
       "frases_apagado": [
         "Tu propia funeraria está apagada en Opciones, en Vida, reputación y consecuencias."
       ]
+    }
+  ],
+  "moneda": [
+    {
+      "id": "moneda",
+      "nombre": "euro",
+      "plural": "euros",
+      "simbolo": "€",
+      "decimales": 0
     }
   ],
   "venta_lugares": [

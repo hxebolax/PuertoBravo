@@ -23,6 +23,7 @@ from .i18n import tr
 from . import tipos_lugar
 
 from .ajustes import Ajustes
+from .formato import euros
 from . import registro
 
 AJ = Ajustes("vida_biblioteca", {
@@ -95,10 +96,6 @@ def es_biblioteca(p, l):
 
 def libro(ident):
     return _POR_ID.get(ident)
-
-
-def euros(n):
-    return tr("1 euro") if int(n) == 1 else tr("{n} euros").format(n=int(n))
 
 
 # ---------------------------------------------------------------------- lo que se aprende, con efecto en el juego
