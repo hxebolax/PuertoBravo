@@ -31,9 +31,12 @@ ESQUEMAS = {
         c("contrato", tr("Contrato con el servidor"), "opcion", ops=_CONTRATOS, defecto="estado"),
         c("sistemas", tr("Puertas del juego"), "textos", tr("Las mecánicas que abre, una por línea: las de juego/contenido.py, SISTEMAS.")),
         c("ya", tr("Ya se jugaba en línea"), "si_no", tr("Con sí, no tenía puerta: se juega en cualquier servidor."), defecto=False),
-        c("motivo", tr("Motivo"), "largo", tr("Por qué no se juega en línea, para los de clase F. Se dice en el móvil."))]},
+        c("modulo", tr("Módulo del servidor"), "texto", tr("Si un servidor puede encenderlo aparte (alcaldia), su módulo; vacío si no hay.")),
+        c("motivo", tr("Motivo"), "largo", tr("Por qué no se juega en línea, para los de clase F. Se dice en el móvil y, con módulo, en cada sitio donde "
+                                              "se juega sin conexión cuando el servidor no lo tiene encendido."))]},
     "nunca_en_linea": {"titulo": tr("Lo que nunca se juega en línea"), "resumen": lambda d: d.get("nombre", "?"), "campos": [
         c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True),
+        c("modulo", tr("Módulo del servidor"), "texto", tr("Si un servidor puede encenderlo aparte (alcaldia): entonces se dice si lo tiene.")),
         c("motivo", tr("Motivo"), "largo", tr("Por qué. Se dice en el móvil, en En línea."), req=True)]},
 }
 SECCIONES = [("contenido_en_linea", tr("Lo que se juega en línea: los sistemas"), "sistema_en_linea"),

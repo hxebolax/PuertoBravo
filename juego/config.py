@@ -290,6 +290,7 @@ POR_DEFECTO = {
     "palmares_policia": True,      # los piques ganados hacen más reconocible un coche robado (palmares.py)
     "clasificaciones": True,       # la clasificación local y el Salón de la Fama sin conexión (clasificaciones.py, issue 165)
     "clasif_permiso": "preguntar", # cómo apareces en las clasificaciones de un servidor nuevo: preguntar | nombre | anonimo | no
+    "alcaldia_red_noticias": "todas",  # las noticias de la alcaldía de un servidor: todas | importantes | no (alcaldia_red.py, issue 171)
     "rehenes": True,               # rehenes y escudo humano (combate_mas.py, issue 143)
     "remates": True,               # remates contra lo que hay alrededor (combate_mas.py)
     "aturdidoras": True,           # la pistola aturdidora en la armería (defensa.py, issue 143)
@@ -625,6 +626,7 @@ OPCIONES = {
     "respiracion_frecuencia": ["normal", "lenta", "rapida"],
     "caidas_moto": ["normal", "leve", "realista", "sin"],
     "clasif_permiso": ["preguntar", "nombre", "anonimo", "no"],
+    "alcaldia_red_noticias": ["todas", "importantes", "no"],
     "opciones_partida": ["avisar", "recuperar", "no"],
     "aliados_policia": ["defensa", "nunca", "siempre"],
     "policia_tope": ["expulsion", "suspension", "curso"],

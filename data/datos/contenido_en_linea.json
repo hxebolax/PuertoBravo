@@ -540,7 +540,8 @@
    "capacidad": "ciudad",
    "contrato": "ninguno",
    "sistemas": [],
-   "motivo": "mandar en la ciudad de todos no es de un solo jugador: en un servidor la ciudad la lleva quien lo administra. Votar en las elecciones de tu barrio sí se juega, con la vida de la ciudad."
+   "modulo": "alcaldia",
+   "motivo": "en este servidor la alcaldía solo se juega sin conexión: la ciudad de todos la lleva quien administra el servidor, y no ha encendido la alcaldía en línea. Presentarte, gobernar y las obras se juegan en tu partida, sin conexión."
   },
   {
    "id": "banda_viva",
@@ -682,7 +683,8 @@
   {
    "id": "alcaldia",
    "nombre": "La alcaldía y la política",
-   "motivo": "la ciudad de todos la lleva quien administra el servidor."
+   "modulo": "alcaldia",
+   "motivo": "la ciudad de todos la lleva quien administra el servidor; solo hay alcaldía en línea si la enciende."
   },
   {
    "id": "clima",

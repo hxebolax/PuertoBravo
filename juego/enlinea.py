@@ -38,8 +38,8 @@ SABE = ("rol", "radio", "pasajeros", "mis_vehiculos", "topes", "encargos",
         "talleres",
         # 1.8.3: la calle entre jugadores: notas y ecos, la lonja de encargos, el boletín económico y los sucesos de temporada
         "social",
-        # 1.8.6: lo que se juega en línea de lo que hay sin conexión, por perfiles (contenido.py; issues 154 y 155)
-        "contenido")
+        # 1.8.6: lo que se juega en línea de lo que hay sin conexión, por perfiles (contenido.py; issues 154 y 155); y la alcaldía del servidor (alcaldia_red.py)
+        "contenido", "alcaldia")
 CANALES_ROL = {"ic": (tr("en personaje"), "chat_personaje"), "ooc": (tr("fuera de personaje"), "chat_fuera"), "yo": (tr("acción"), "chat_accion")}
 ORDENES_ROL = {"yo": "yo", "me": "yo", "ep": "ic", "ic": "ic", "fp": "ooc", "ooc": "ooc"}
 MAX_FICHA = 200
@@ -1151,6 +1151,9 @@ class EnLinea:
 
     def _svm_clasif(self, m):                    # las clasificaciones del servidor: clasif_partida.py
         self.sis.clasif.mensaje(m)
+
+    def _svm_alcaldia(self, m):                  # la alcaldía del servidor: alcaldia_red.py
+        self.sis.alcaldia_red.mensaje(m)
 
     def _svm_aviso(self, m):
         if m.get("son") and m["son"] in self.mez.sonidos:
