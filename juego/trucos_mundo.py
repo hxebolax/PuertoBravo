@@ -13,7 +13,7 @@ import math
 import random
 
 from .trucos import AJ, ARMAS, _num
-from . import piloto_vehiculos
+from . import piloto_vehiculos, vehiculo_ajustado
 
 
 # ====================================================================== noticias
@@ -162,6 +162,7 @@ def volar_sincronizar(p):
                 p.decir(tr("Sin el truco, el vehículo baja a tierra."), True)
             return
         viejo.modelo = getattr(viejo, "_truco_modelo", viejo.modelo)
+        vehiculo_ajustado.aplicar(viejo, vehiculo_ajustado.ajuste(viejo))      # lo ajustado mientras volaba no se pierde
         viejo.alt, viejo.fase = 0.0, "tierra"
         p.tr_volador = None
         if viejo is v:

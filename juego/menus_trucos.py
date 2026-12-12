@@ -6,7 +6,7 @@ import math
 import random
 
 from .menus import Menu, Opcion
-from . import trucos as T
+from . import sistemas, trucos as T, vehiculo_ajustado
 
 
 # ====================================================================== Opciones
@@ -511,28 +511,26 @@ def _ajustar_vehiculo(p, t):
         p.app.decir(tr("Súbete antes al vehículo que quieras ajustar."), True)
         return
 
-    def propio():
-        if not getattr(v, "_truco_modelo_propio", False):
-            v.modelo = dict(v.modelo)                            # solo este vehículo: los demás del modelo no cambian
-            v._truco_modelo_propio = True
+    # Solo este vehículo, en una copia de su modelo, y se guarda con él (vehiculo_ajustado.py). La resistencia es la de serie
+    # y el blindaje del taller se suma encima.
+    def valor(clave):
+        return round(float(v.salud_max)) if clave == "salud" else v.modelo.get(clave)
 
-    def op(clave, nombre, paso, lo, hi):
+    def op(clave, nombre, paso):
         def aj(d):
-            propio()
+            vehiculo_ajustado.cambiar(v, clave, paso * d)
             if clave == "salud":
-                v.salud_max = max(lo, min(hi, float(v.salud_max) + paso * d))
+                sistemas.poner(v, getattr(v, "mejoras", None))
                 v.salud = min(float(v.salud_max), max(float(v.salud), 1.0))
-                valor = v.salud_max
-            else:
-                v.modelo[clave] = round(max(lo, min(hi, float(v.modelo.get(clave, 1)) + paso * d)), 1)
-                valor = v.modelo[clave]
+            suyo = not p.es_mio(v) and p.hacer_mio(v, callar=True)      # lo ajustado es tuyo: no se pierde en la calle
             p.trucos_usar()
-            p.app.decir("{n}: {v}".format(n=nombre, v=valor), True)
-        return Opcion(lambda: "{n}: {v}".format(n=nombre, v=v.salud_max if clave == "salud" else v.modelo.get(clave)), ajuste=aj,
-                      ayuda=tr("Con las flechas izquierda y derecha. Solo cambia este vehículo."))
+            p.app.decir("{n}: {v}".format(n=nombre, v=valor(clave))
+                        + (" " + tr("{nombre} queda a tu nombre: se guarda así y lo tienes en Mis vehículos.").format(nombre=v.nombre) if suyo else ""), True)
+        return Opcion(lambda: "{n}: {v}".format(n=nombre, v=valor(clave)), ajuste=aj,
+                      ayuda=tr("Con las flechas izquierda y derecha. Solo cambia este vehículo, que queda a tu nombre y se guarda así con la partida."))
     _lista(p, tr("Ajustar {nombre}").format(nombre=v.nombre), [
-        op("vel_max", tr("Velocidad máxima, en metros por segundo"), 5, 5, 200), op("acel", tr("Aceleración"), 0.5, 0.5, 60),
-        op("freno", tr("Frenada"), 1, 1, 80), op("salud", tr("Resistencia"), 50, 50, 5000)], intro=tr("Cambia cada valor con las flechas izquierda y derecha"))
+        op("vel_max", tr("Velocidad máxima, en metros por segundo"), 5), op("acel", tr("Aceleración"), 0.5),
+        op("freno", tr("Frenada"), 1), op("salud", tr("Resistencia"), 50)], intro=tr("Cambia cada valor con las flechas izquierda y derecha"))
 
 
 def _ir_a_lugar(p, t):
