@@ -1136,14 +1136,16 @@ def empezar_paseo(p, pers, plan=None):
     p.acompanante = {"pid": pers["id"], "nombre": pers["nombre"], "lugar": pers["lugar"], "x": x, "y": y, "t_paso": 0.0, "metros": 0.0, "puntos": 0,
                      "px": x, "py": y, "hasta": p.dia * 1440 + p.reloj + 180, "sitios": [], "plan": plan["id"] if plan else None}
     p.app.son("llegada")
+    from . import encuentros
+    cumplida = encuentros.ya_juntos(p, pers["id"], decir=False)  # la quedada que teníais para más tarde ya está hecha
+    cumplida = " " + cumplida if cumplida else ""
     if plan is not None:
-        from . import encuentros
         sitio = encuentros.sitio_para(p, plan, p.lugar_cercano(16) or p.lug(pers["lugar"]))
         if sitio is not None and encuentros.sitios_de(plan):
             p.gps_a_lugar(sitio)
-            p.decir(tr('{nombre} se viene contigo: {lower}. El GPS te lleva a {nombre2}; también vale otro sitio parecido. El plan pasa al llegar.').format(nombre=(pers['nombre']), lower=(plan['nombre'].lower()), nombre2=(sitio.nombre)), True)
+            p.decir(tr('{nombre} se viene contigo: {lower}. El GPS te lleva a {nombre2}; también vale otro sitio parecido. El plan pasa al llegar.').format(nombre=(pers['nombre']), lower=(plan['nombre'].lower()), nombre2=(sitio.nombre)) + cumplida, True)
             return True
-    p.decir(tr('{nombre} se viene contigo. Te sigue a pie y sube al vehículo que cojas. Llévale a dar una vuelta, a comer o al cine; para despedirte, vuelve a dejarle donde estaba o díselo desde su ficha.').format(nombre=(pers['nombre'])), True)
+    p.decir(tr('{nombre} se viene contigo. Te sigue a pie y sube al vehículo que cojas. Llévale a dar una vuelta, a comer o al cine; para despedirte, vuelve a dejarle donde estaba o díselo desde su ficha.').format(nombre=(pers['nombre'])) + cumplida, True)
     return True
 
 
