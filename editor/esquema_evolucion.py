@@ -725,6 +725,14 @@ ESQUEMAS["evento_mercado"] = {"titulo": tr("Suceso que mueve el mercado"), "resu
 ESQUEMAS["distrito_mercado"] = {"titulo": tr("Lo que vale un distrito"), "resumen": lambda d: "{i}: {p}".format(i=d.get("id", "?"), p=d.get("pct", 100)), "campos": [
     c("id", tr("Identificador del barrio"), req=True, ayuda=tr("El del barrio en el mapa: centro, colina, sl_marina.")),
     c("pct", tr("Precios allí, por ciento de lo normal"), "entero", tr("100: lo normal. 135: un 35 por ciento más caro."), minimo=10, maximo=1000, defecto=100)]}
+ESQUEMAS["venta_lugar"] = {"titulo": tr("Lo que le hace falta a un lugar de compra"), "resumen": lambda d: d.get("id", "?"), "campos": [
+    c("id", tr("Tipo de lugar"), req=True, ayuda=tr("El tipo de los lugares que se compran: casa, negocio, taller_armas, exportacion o contrabando. "
+                                                     "Un tipo que no esté en esta lista no se vende.")),
+    c("precio", tr("Hace falta un precio mayor que cero"), "si_no", tr("Sin precio, o con cero o menos, el lugar no se vende: su menú dice que no está en venta y por qué, "
+                                                                        "y al cargar el mod se avisa con la localidad y el lugar. Nunca se vende gratis."), defecto=True),
+    c("ingresos", tr("Hace falta lo que da al día, mayor que cero"), "si_no", tr("Para los negocios: sin lo que dan cada medianoche, no se venden."), defecto=False),
+    c("cero_no_se_vende", tr("Un precio cero escrito a propósito quiere decir que no se vende"), "si_no",
+      tr("Sin aviso: es lo que se hace con la casa del principio, que ya es tuya. Sin precio escrito, en cambio, sí se avisa."), defecto=False)]}
 ESQUEMAS["tipo_negocio_mas"] = {"titulo": tr("Clase de negocio nuevo"), "resumen": lambda d: d.get("nombre", d.get("id", "?")), "campos": [
     c("id", tr("Identificador"), req=True, ayuda=tr("Lo que pone en «especial» el lugar del mapa que es de esta clase.")), c("nombre", tr("Nombre de la clase"), req=True),
     c("desc", tr("Qué es")), c("ilegal", tr("Del lado oscuro"), "si_no", defecto=False),
@@ -787,6 +795,7 @@ SECCIONES = [("joyas_puestas", _TITULOS["joyas_puestas"], "ajuste_joyas_puestas"
              ("eventos_mercado", tr("El mercado: los sucesos que mueven los precios"), "evento_mercado"),
              ("distritos_mercado", tr("El mercado: lo que vale cada distrito"), "distrito_mercado"),
              ("negocios_mas", _TITULOS["negocios_mas"], "ajuste_negocios_mas"), ("tipos_negocio_mas", tr("Los negocios nuevos: cada clase"), "tipo_negocio_mas"),
+             ("venta_lugares", tr("Lo que les hace falta a las casas y los negocios para venderse"), "venta_lugar"),
              ("banda_negocios", _TITULOS["banda_negocios"], "ajuste_banda_negocios"),
              ("banda_viva", _TITULOS["banda_viva"], "ajuste_banda_viva"), ("banda_tareas", _TITULOS["banda_tareas"], "ajuste_banda_tareas"),
              ("banda_romance", _TITULOS["banda_romance"], "ajuste_banda_romance"), ("banda_chofer", _TITULOS["banda_chofer"], "ajuste_banda_chofer"),

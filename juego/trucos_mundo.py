@@ -13,7 +13,7 @@ import math
 import random
 
 from .trucos import AJ, ARMAS, _num
-from . import piloto_vehiculos, vehiculo_ajustado
+from . import piloto_vehiculos, vehiculo_ajustado, venta_lugares
 
 
 # ====================================================================== noticias
@@ -671,7 +671,7 @@ def _guerra_pendiente(p):
 # ====================================================================== los negocios
 def opciones_negocio(p, l, Opcion, cerrar):
     """En un negocio en venta, con el truco: comprarlo a plazos y sin entrada."""
-    if not p.truco("negocios_a_plazos") or l.id in p.j.propiedades:
+    if not p.truco("negocios_a_plazos") or l.id in p.j.propiedades or not venta_lugares.se_vende(l):
         return []
     precio = int(_num(l.get("precio"), 0))
     total = int(precio * (100 + AJ("plazos_recargo")) / 100.0)

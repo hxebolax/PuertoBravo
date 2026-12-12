@@ -10846,5 +10846,29 @@
         "Tu propia funeraria está apagada en Opciones, en Vida, reputación y consecuencias."
       ]
     }
+  ],
+  "venta_lugares": [
+    {
+      "id": "casa",
+      "precio": true,
+      "cero_no_se_vende": true
+    },
+    {
+      "id": "negocio",
+      "precio": true,
+      "ingresos": true
+    },
+    {
+      "id": "taller_armas",
+      "precio": true
+    },
+    {
+      "id": "exportacion",
+      "precio": true
+    },
+    {
+      "id": "contrabando",
+      "precio": true
+    }
   ]
 }

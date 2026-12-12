@@ -31,6 +31,7 @@ import random
 
 from . import gente as G
 from . import taller_modelos
+from . import venta_lugares
 from .ajustes import Ajustes
 
 TIPOS = ("exportacion", "contrabando", "taller_armas")           # los locales del crimen que se compran
@@ -223,7 +224,9 @@ class Imperio:
             return False, self.imp_motivo()
         if self.imp_tuyo(l):
             return False, tr("Ya es tuyo.")
-        precio = int(l.get("precio", 0) or 0)
+        if not venta_lugares.se_vende(l):                        # nunca por cero: sin precio, no está en venta (issue 178)
+            return False, venta_lugares.no_en_venta_txt(l)
+        precio = venta_lugares.precio_valido(l)
         if not self.pagar(precio):
             return False, ""
         self.imp()["locales"].append(l.id)
