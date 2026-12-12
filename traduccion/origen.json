@@ -36,6 +36,9 @@
 "  {arch}{suf}{v}: con {capitalize}, {v2}": [
 "juego/voces.py"
 ],
+"  {rol}: {nombre}, {trato}{actor}.": [
+"juego/voces.py"
+],
 " (administra)": [
 "servidor/nucleo.py"
 ],
@@ -330,7 +333,7 @@
 " El seguro tiene {pend} {v} en reparación.": [
 "juego/misvehiculos.py"
 ],
-" El sueño se cuenta solo: Espacio lo para, Escape te despierta y F1 dice las teclas.": [
+" El sueño se cuenta solo: Espacio lo para, Escape lo pone en pausa, donde puedes despertarte, y F1 dice las teclas.": [
 "juego/suenos_noche_escena.py"
 ],
 " Elígela con la coma o con la tecla I.": [
@@ -366,6 +369,9 @@
 ],
 " En tu casa, la dirección es {deletrear}. Para amigos de fuera, mira en este menú Cómo invitar a un amigo.": [
 "juego/menus_online.py"
+],
+" En un paso de diálogo, manda sobre lo de la misión solo en esta escena.": [
+"editor/esquema_reparto.py"
 ],
 " Encarado.": [
 "juego/vuelo_pantalla.py"
@@ -1546,6 +1552,7 @@
 "juego/misvehiculos.py",
 "juego/mochila.py",
 "juego/mudanza.py",
+"juego/negocios_mas.py",
 "juego/pruebas_crimen.py",
 "juego/reconquista.py",
 "juego/reconquista.py",
@@ -1609,6 +1616,9 @@
 ],
 " y {normas}": [
 "editor/esquema_mudanza.py"
+],
+" y {n} más": [
+"juego/campos_mods.py"
 ],
 " y {opcion}.": [
 "editor/esquema_familia.py",
@@ -2798,6 +2808,9 @@
 ", listo para cosechar": [
 "juego/trabajos_mundo.py"
 ],
+", lo graba {actor}": [
+"juego/voces.py"
+],
 ", lo llevas puesto": [
 "juego/vestuario.py",
 "juego/vestuario.py"
@@ -3684,6 +3697,9 @@
 "0,5 es la mitad.": [
 "editor/esquema_mente_vida.py"
 ],
+"0: las de diez noches.": [
+"editor/esquema_evolucion.py"
+],
 "0=aprendiz": [
 "juego/habilidades_mas.py"
 ],
@@ -3722,6 +3738,9 @@
 "1 es la normal.": [
 "editor/esquema_mente_vida.py"
 ],
+"1 es lo de serie; 0,5, la mitad; 2, el doble. Vale para las que te persiguen y para las que hacen la ronda. Siempre sale al menos una.": [
+"editor/esquema.py"
+],
 "1 es lo mismo que dentro.": [
 "editor/esquema_crimen_memoria.py"
 ],
@@ -3757,11 +3776,10 @@
 ],
 "1 euro": [
 "juego/astillero.py",
-"juego/biblioteca.py",
-"juego/compra.py",
 "juego/constructor.py",
 "juego/detenidos.py",
 "juego/espectaculos.py",
+"juego/formato.py",
 "juego/formato.py",
 "juego/funeraria.py",
 "juego/iglesias.py",
@@ -4772,6 +4790,9 @@
 ],
 "A quién se lo vas a contar. Llevo en pie desde las seis.": [
 "juego/respuestas_datos1.py"
+],
+"A quién sigue la escena. Jugador, lo de siempre: quien juega, con su nombre, su trato y su voz. Un papel del reparto: un protagonista fijo; los textos escritos para Dani llevan su nombre y nada depende de cómo se haya hecho su personaje quien juega. Narrador: la escena la cuenta un narrador y tampoco depende de quien juega. Sin valor, el jugador.": [
+"editor/esquema_reparto.py"
 ],
 "A qué apuestas: {que}, se paga {cuota}": [
 "juego/menus_estadio.py"
@@ -7888,6 +7909,9 @@
 "Al cargar": [
 "editor/esquema_carretera.py"
 ],
+"Al cargar los mods, el juego avisa cuando uno sustituye una misión, un arma, un vehículo, un lugar, un personaje o un capítulo del juego con su mismo identificador, por si fue sin querer. Con sí, tu mod dice que lo hace a propósito y no se avisa. Los choques con otros mods se avisan siempre.": [
+"editor/esquema_ficha_mod.py"
+],
 "Al cargar una partida anterior": [
 "editor/esquema.py"
 ],
@@ -8007,6 +8031,9 @@
 ],
 "Al cortar con tu títere": [
 "editor/esquema_alcaldia.py"
+],
+"Al crear una entrada nueva, el editor propone un identificador que empieza por el de tu mod (por ejemplo, mimod_mision_1), para que no choque con el juego ni con otros mods; puedes cambiarlo. Los identificadores que ya tienes no se tocan.": [
+"editor/esquema_ficha_mod.py"
 ],
 "Al cuadrar la caja faltan {euros}. Salen de tu sueldo.": [
 "data/datos/vida.json"
@@ -8329,6 +8356,9 @@
 "Al final de la cuesta hay un muro.": [
 "data/datos/suenos_noche.json"
 ],
+"Al final de la lista salen los tipos que declara tu mod en la sección Tipos de lugar de los mods.": [
+"editor/esquema_ambito.py"
+],
 "Al final la lanza un compañero. El ferry queda amarrado.": [
 "juego/faenas.py"
 ],
@@ -8598,6 +8628,10 @@
 ],
 "Al pasar a pie o despacio junto a dos personas, a veces se oye lo que van diciendo: una frase suelta y, a veces, la respuesta. Nunca en mitad de una persecución, de una pelea o de una escena. Elige cuánto: nunca, pocas veces, que es una cada dos o tres minutos como mucho, de vez en cuando, o a menudo.": [
 "juego/menus_opciones.py"
+],
+"Al pasar a {destino}, {origen} se queda atrás: los has perdido en la frontera.": [
+"juego/persecucion.py",
+"data/datos/vida.json"
 ],
 "Al pasar el sobre al funcionario, si sale bien": [
 "editor/esquema_constructor.py"
@@ -11220,7 +11254,8 @@
 ],
 "Apellido": [
 "juego/menus_vida.py",
-"editor/esquema.py"
+"editor/esquema.py",
+"editor/esquema_reparto.py"
 ],
 "Apellido: {v}": [
 "juego/menus_vida.py"
@@ -11957,6 +11992,10 @@
 "Aquí no hay nada con lo que interactuar. Pulsa Tabulador para explorar con el radar.": [
 "juego/partida.py"
 ],
+"Aquí no hay nada que comprar. Si es de un mod, a quien lo hizo le falta ponerle precio.": [
+"juego/menus_imperio.py",
+"juego/menus_lugar.py"
+],
 "Aquí no hay nada tras lo que cubrirte. Pégate a una pared o a un vehículo parado.": [
 "juego/partida.py"
 ],
@@ -11991,6 +12030,10 @@
 ],
 "Aquí no hay policía": [
 "editor/esquema_noqueo.py"
+],
+"Aquí no hay policía que pueda seguirte: te has ido de su jurisdicción. Ya no te buscan.": [
+"juego/persecucion.py",
+"data/datos/vida.json"
 ],
 "Aquí no hay policía.": [
 "juego/trucos.py"
@@ -12408,7 +12451,7 @@
 "data/datos/vida.json"
 ],
 "Armerías": [
-"juego/menus_juego.py"
+"data/datos/vida.json"
 ],
 "Arpones, remos, bengalas y lo que haga falta en la mar.": [
 "data/mods/costa_dorada.json"
@@ -13912,6 +13955,10 @@
 "Aviso de una mezcla peligrosa": [
 "editor/esquema_sustancias.py"
 ],
+"Aviso de {origen}: el sospechoso ha pasado a esta localidad. Lo vieron por última vez allí, en {calle}. Unidades de {jurisdiccion}, atentas.": [
+"juego/persecucion.py",
+"data/datos/vida.json"
+],
 "Aviso de última hora: están atracando a alguien cerca de aquí.": [
 "juego/sistemas.py"
 ],
@@ -14879,6 +14926,9 @@
 "juego/bajos_fondos.py",
 "juego/bajos_fondos.py"
 ],
+"Bajos fondos: escondites, trastiendas y bandas": [
+"data/datos/vida.json"
+],
 "Bajos, normales o altos. Con precios altos se gana más en cada venta, pero entra menos gente; con bajos, al revés.": [
 "juego/llamar_encargado.py"
 ],
@@ -15043,7 +15093,7 @@
 "juego/sistemas.py"
 ],
 "Bancos, gimnasios, cines y otros servicios": [
-"juego/menus_juego.py"
+"data/datos/vida.json"
 ],
 "Bancos, taquillas y duchas.": [
 "juego/sistemas.py"
@@ -15620,6 +15670,9 @@
 ],
 "Biblioteca. ": [
 "juego/ciudad_viva.py"
+],
+"Biblioteca: préstamos, audiolibros y estudiar": [
+"editor/esquema_ambito.py"
 ],
 "Biblioteca: tus libros": [
 "juego/biblioteca.py"
@@ -17671,6 +17724,9 @@
 "Cada noche el taller fabrica hasta {n} armas, si tiene material. Cuanto más vendes, más se habla, y más fácil es una redada.": [
 "juego/menus_imperio.py"
 ],
+"Cada noche gasta {lista}: deja {euros}.": [
+"juego/negocios_mas.py"
+],
 "Cada noche hay una posibilidad; un día llega la noticia. Luego, las visitas al hospital y el parto.": [
 "juego/menus_familia.py"
 ],
@@ -18774,6 +18830,9 @@
 "Camas duras, sábanas limpias y nadie hace preguntas.": [
 "data/datos/ciudad.json"
 ],
+"Cambia a propósito cosas del juego": [
+"editor/esquema_ficha_mod.py"
+],
 "Cambia cada día y en cada sitio.": [
 "editor/esquema_tactica.py"
 ],
@@ -19002,6 +19061,15 @@
 ],
 "Cambias de emisora en la radio de un vehículo, o la apagas.": [
 "juego/catalogo_sonidos.py"
+],
+"Cambias de localidad y la policía de allí toma el relevo": [
+"editor/esquema_policia.py"
+],
+"Cambias de localidad y los pierdes en la frontera": [
+"editor/esquema_policia.py"
+],
+"Cambias de localidad y te espera un control en la entrada": [
+"editor/esquema_policia.py"
 ],
 "Cambias de mesa": [
 "data/datos/evolucion.json"
@@ -19404,6 +19472,9 @@
 ],
 "Campo: {nombre}": [
 "juego/vuelo_pantalla.py"
+],
+"Campos que tiene que tener cada lugar de este tipo": [
+"editor/esquema_ambito.py"
 ],
 "Canal Bravo emitió en directo una persecución por {barrio}.": [
 "juego/trucos.py",
@@ -20311,6 +20382,9 @@
 "Carta de recomendación": [
 "editor/esquema_honrado.py"
 ],
+"Carta de sus lugares": [
+"editor/esquema_ambito.py"
+],
 "Carta de un local de comida": [
 "editor/esquema.py"
 ],
@@ -20526,7 +20600,10 @@
 "juego/menus_enlinea.py"
 ],
 "Casas y negocios en venta": [
-"juego/menus_juego.py"
+"data/datos/vida.json"
+],
+"Casas y negocios en venta, que no son tuyos": [
+"editor/esquema_categorias_lugar.py"
 ],
 "Casas y negocios tuyos": [
 "data/datos/clasificaciones.json"
@@ -21076,6 +21153,10 @@
 "juego/persecucion.py",
 "data/datos/vida.json"
 ],
+"Central a todas las unidades: el sospechoso está en {localidad}, donde no tenemos unidades. Nadie puede seguirle.": [
+"juego/persecucion.py",
+"data/datos/vida.json"
+],
 "Central a todas las unidades: se suspende la búsqueda. El sospechoso se nos ha escapado.": [
 "juego/persecucion.py",
 "data/datos/vida.json"
@@ -21114,6 +21195,10 @@
 "data/datos/vida.json"
 ],
 "Central: el helicóptero despega. Rumbo a {calle}.": [
+"juego/persecucion.py",
+"data/datos/vida.json"
+],
+"Central: el sospechoso ha cruzado desde {origen}. Último avistamiento allí, en {calle}. Las unidades de {jurisdiccion} toman el relevo.": [
 "juego/persecucion.py",
 "data/datos/vida.json"
 ],
@@ -21183,6 +21268,10 @@
 ],
 "Central: no hay más unidades libres para este aviso. Ya ha pedido refuerzos {n} veces.": [
 "juego/agente.py",
+"data/datos/vida.json"
+],
+"Central: no hay unidades en esta jurisdicción. El sospechoso queda fuera de nuestro alcance.": [
+"juego/persecucion.py",
 "data/datos/vida.json"
 ],
 "Central: no tiene ningún aviso en curso. Los refuerzos se piden durante un aviso.": [
@@ -22336,6 +22425,9 @@
 ],
 "Clase de suelo": [
 "editor/esquema_constructor.py"
+],
+"Clase de tienda de comida de sus lugares": [
+"editor/esquema_ambito.py"
 ],
 "Clase de trabajo": [
 "editor/esquema_talleres.py"
@@ -24380,6 +24472,9 @@
 "Comprar {b} balas de {arma} para el armero: {e} euros": [
 "juego/arsenal_banda.py"
 ],
+"Comprar {material}: {euros}. Tienes {n} de {m}": [
+"juego/negocios_mas.py"
+],
 "Comprar {mercancia} para el encargo: {precio} euros cada {unidad}": [
 "juego/tactica.py"
 ],
@@ -24524,6 +24619,9 @@
 ],
 "Compras {n} de {lower} por {v} euros. Llevas {v2}.": [
 "juego/menus_adultos.py"
+],
+"Compras {n} de {material} por {euros}: el almacén queda lleno, para {noches} noches.": [
+"juego/negocios_mas.py"
 ],
 "Compras {n} fichas más.": [
 "juego/ocio_poquer.py"
@@ -26523,6 +26621,9 @@
 "Con nivel, lo que haces se vende.": [
 "juego/vida_mas.py"
 ],
+"Con no, aquí no sale ninguna patrulla, la radio de la policía no cuenta ninguna persecución y, si te buscan aquí, al poco la búsqueda se pierde porque te has ido de su jurisdicción. Cómo es esta policía se dice abajo, en «Cómo es la policía de aquí».": [
+"editor/esquema.py"
+],
 "Con no, aunque el servidor lo tenga, en línea juegas sin ello. Solo cuenta con «a tu medida».": [
 "juego/menus_contenido.py"
 ],
@@ -26540,6 +26641,9 @@
 ],
 "Con no, habla tu lector de pantalla, y si no tienes ninguno abierto, la voz de Windows. Con sí, siempre la voz de Windows. Se cambia con las flechas izquierda y derecha.": [
 "juego/asistente.py"
+],
+"Con no, lo normal, las listas de esta entrada (frases, lugares, modelos...) se suman a las de la entrada sin localidad ni época. Con sí, ocupan su sitio. Los números y los textos de la entrada más concreta mandan siempre: localidad y época, luego localidad, luego perfil, luego época, y por último la general.": [
+"editor/esquema_ambito.py"
 ],
 "Con no, los de la banda no os podéis herir entre vosotros.": [
 "juego/menus_enlinea.py"
@@ -26740,6 +26844,9 @@
 ],
 "Con qué voz habla el juego.": [
 "juego/menus_opciones.py"
+],
+"Con qué voz se le generan las frases que nombran al jugador: la de un protagonista de la historia o la de un personaje de las historias. Las grabaciones de tu mod llevan una sola versión de cada frase de este papel.": [
+"editor/esquema_reparto.py"
 ],
 "Con rango, de vez en cuando una banda te ofrece dinero por mirar hacia otro lado: arriba del móvil lo aceptas, y asuntos internos se puede enterar, o lo denuncias, y te gratifican. Más arriba en el escalafón puedes descubrir a un compañero corrupto que avisa a una banda antes de tus redadas: en la unidad contra las bandas le denuncias, le sigues para reunir pruebas o te callas y cobras tu parte. Con normal, que es lo de serie, pasa de vez en cuando; con pocos, menos; con muchos, más; con nunca, no pasa. Solo jugando en solitario.": [
 "juego/menus_opciones.py"
@@ -27183,6 +27290,12 @@
 "Con sí, el dinero del armario de esa casa está a salvo de los ladrones.": [
 "editor/esquema.py"
 ],
+"Con sí, el grupo no sale. Sirve, junto con Dónde vale, para quitar un grupo del juego en tu localidad o tu época, como los aviones en 1929: pon su identificador, marca esto y elige la localidad o la época.": [
+"editor/esquema_categorias_lugar.py"
+],
+"Con sí, el grupo solo sale en la lista cuando tiene algún lugar en esa localidad. Con no, sale siempre, como los del juego, y vacío dice que no hay ninguno.": [
+"editor/esquema_categorias_lugar.py"
+],
 "Con sí, el juego habla con la voz de Windows, que se ajusta justo debajo. Con no, habla tu lector de pantalla, y si no tienes ninguno abierto, la voz de Windows. Se aplica al momento.": [
 "juego/menus_opciones.py"
 ],
@@ -27190,6 +27303,9 @@
 "juego/menus_enlinea.py"
 ],
 "Con sí, en la ficha de tu pareja aparece la opción de pedirle que se mude a una de tus casas. Cada persona decide: unas aceptan cuando la relación va bien, y otras no dejan su casa por nadie. Si acepta, te la encuentras en casa, cocina para los dos o te pide que cocines tú, te pide cosas de vez en cuando y nota si no apareces. Puedes pedirle que se vaya. Con no, que es como viene, cada uno sigue en su casa. Los planes nuevos en pareja no dependen de esta opción. Solo jugando en solitario.": [
+"juego/menus_opciones.py"
+],
+"Con sí, en la lista de lugares, la L, cada grupo dice detrás cuántos lugares tiene: Tiendas y comida, 12. Con no, que es como viene, solo su nombre.": [
 "juego/menus_opciones.py"
 ],
 "Con sí, en las comisarías puedes ingresar en la policía y, ya de agente, empezar un turno: te dan un coche patrulla y la emisora te pasa avisos de robos, peleas, conductores temerarios y persecuciones. Los resuelves dando el alto, reduciendo, deteniendo o multando, cobras por cada uno y asciendes. De servicio, la fuerza contra los sospechosos no es delito; cualquier otro delito te cuesta un apercibimiento o la placa. Con no, que es lo de siempre, nada de esto aparece. Solo jugando en solitario.": [
@@ -27394,6 +27510,9 @@
 "juego/menus_opciones.py"
 ],
 "Con sí, que es lo de serie, cuando te buscan mucho y vas en un vehículo la policía se adelanta mirando hacia dónde vas: corta la calle por delante con patrullas cruzadas, y lo avisa el juego con los metros y el nombre de la calle; el control suena desde donde está. Puedes desviarte antes de llegar o romperlo a toda velocidad, pero te hace daño y sube la búsqueda. Otras veces una patrulla tira una banda de pinchos en tu carril: cámbiate de carril o gira; si la pisas, revienta una rueda, el coche frena peor y no pasa de media velocidad. Los neumáticos reforzados del taller aguantan mejor. Con no, nada de esto. En un servidor con policía común no sale.": [
+"juego/menus_opciones.py"
+],
+"Con sí, que es lo de serie, cuando te buscan oyes la radio de la policía, pero solo si llevas un escáner de frecuencias, que se compra en algunas tiendas y bazares, o si vas en un vehículo de la policía robado, un coche patrulla o un furgón de sus unidades: en ese caso no hace falta el escáner. Sin ninguna de las dos cosas no se oye. Suena un chasquido de la emisora y el lector dice lo que hablan. Describen tu vehículo y su color o tu ropa, hacia dónde vas y por qué calle, y avisan de los controles, los pinchos, los refuerzos y de cuando te pierden. En una localidad sin policía la radio no cuenta ninguna persecución: dice una vez que allí no hay unidades y calla. Al cruzar a otra localidad con la policía detrás, si allí te siguen buscando, dice que el último avistamiento fue en la que dejas. Funciona también en un servidor en línea, salvo lo que lleva allí el servidor.": [
 "juego/menus_opciones.py"
 ],
 "Con sí, que es lo de serie, cuando tienes muchos seguidores en El Muelle hay gente que te para por la calle para hacerse una foto o pedirte un autógrafo, y la prensa del corazón publica en El Muelle titulares de tus citas. Con no, nada de esto. Necesita la red social del móvil. En un servidor en línea no hay fans.": [
@@ -27753,9 +27872,6 @@
 "Con sí, que es lo de serie, si estás dentro de un local y fuera hay tiros o una explosión, suenan con su versión oída a través del muro y la ventana: graves, apagados y con el eco corto de la habitación. Con no, suenan como en la calle.": [
 "juego/menus_opciones.py"
 ],
-"Con sí, que es lo de serie, si llevas un escáner de frecuencias, que se compra en algunas tiendas y bazares, o vas en un coche de la policía robado, cuando te buscan oyes la radio de la policía: un chasquido de la emisora y el lector dice lo que hablan. Describen tu vehículo y su color o tu ropa, hacia dónde vas y por qué calle, y avisan de los controles, los pinchos, los refuerzos y de cuando te pierden. Sirve para saber dónde te buscan. Funciona también en un servidor en línea, salvo lo que lleva allí el servidor.": [
-"juego/menus_opciones.py"
-],
 "Con sí, que es lo de serie, si llevas una escopeta, un fusil o una ametralladora y pasas a pie cerca de la policía, te pueden dar el alto. Si eres agente, tus compañeros no te lo dan. Con no, nadie las ve.": [
 "juego/heridas.py"
 ],
@@ -27770,6 +27886,9 @@
 ],
 "Con sí, que es lo de serie, si te alejas mucho del vehículo aparcado en el arcén y tardas en volver, puede pasar una patrulla de tráfico y multarte por dejarlo mal parado. Con no, nunca te multan por eso.": [
 "juego/carretera.py"
+],
+"Con sí, que es lo de serie, si te buscan en una localidad sin policía, o en el mar sin que te persigan lanchas, al cabo de unos segundos el juego dice que te has ido de su jurisdicción y la búsqueda se acaba: allí no hay nadie que te persiga. Así una misión que espera a que despistes a la policía, como el atraco a un banco, siempre termina. Con no, la búsqueda se pierde como en cualquier otro sitio, despistando, aunque nadie te persiga. Cada localidad dice en sus datos si tiene policía y cómo es. En un servidor con policía común lo lleva el servidor.": [
+"juego/menus_opciones.py"
 ],
 "Con sí, que es lo de serie, si vas a pie y te buscan mucho, la policía suelta un perro: se le oye ladrar y acercarse. Si te alcanza te muerde, vas más despacio un rato y a veces te tira al suelo. Se le despista subiendo a un vehículo, entrando en un edificio, metiéndote en el agua o corriendo lejos hasta que se cansa; si llevas pienso, a veces se para a comérselo. Herirle es delito. En un servidor con policía común no sale.": [
 "juego/menus_opciones.py"
@@ -28202,6 +28321,9 @@
 ],
 "Con {n}, el nombre de la otra persona.": [
 "editor/esquema.py"
+],
+"Con {n}, la cifra; {nombre}, el nombre (una o varias, según la cifra), y {simbolo}, el símbolo: {simbolo}{n} dice $15. Vacío: la cifra y el nombre, 15 doblones.": [
+"editor/esquema_evolucion.py"
 ],
 "Con {n}, o con su nombre si es de una persona concreta.": [
 "editor/esquema.py"
@@ -29544,6 +29666,9 @@
 "juego/ventanillas.py",
 "data/datos/vida_cotidiana.json"
 ],
+"Control: además, te espera un control en la entrada": [
+"editor/esquema.py"
+],
 "Controles": [
 "editor/esquema_policia.py"
 ],
@@ -30184,6 +30309,10 @@
 ],
 "Cruzar el piquete como esquirol": [
 "juego/menus_trabajos_mundo.py"
+],
+"Cruzas a {destino} y la policía de {origen} se queda en la frontera: los has perdido. Ya no te buscan.": [
+"juego/persecucion.py",
+"data/datos/vida.json"
 ],
 "Cruzas el paso a nivel de {nombre} sin tocar la bocina.": [
 "juego/ferrocarril.py"
@@ -31540,6 +31669,9 @@
 "Cuántas no quiere": [
 "editor/esquema_noches.py"
 ],
+"Cuántas patrullas, por uno": [
+"editor/esquema.py"
+],
 "Cuántas pensiones se pagan": [
 "editor/esquema_mejoras.py"
 ],
@@ -31908,6 +32040,7 @@
 ],
 "Cuántos": [
 "editor/esquema.py",
+"editor/esquema_ambito.py",
 "editor/esquema_crimen_memoria.py"
 ],
 "Cuántos a la vez como mucho": [
@@ -32305,6 +32438,9 @@
 "Cómo es la casa.": [
 "juego/alquiler.py"
 ],
+"Cómo es la policía de aquí": [
+"editor/esquema.py"
+],
 "Cómo es su casa": [
 "editor/esquema_esquiva.py",
 "editor/esquema_mudanza.py"
@@ -32661,7 +32797,11 @@
 "editor/esquema_suplantacion.py"
 ],
 "Cómo se dice una": [
-"editor/esquema_clasificaciones.py"
+"editor/esquema_clasificaciones.py",
+"editor/esquema_evolucion.py"
+],
+"Cómo se dice una cantidad": [
+"editor/esquema_evolucion.py"
 ],
 "Cómo se dice una mujer": [
 "editor/esquema_crimen_memoria.py"
@@ -32680,6 +32820,9 @@
 ],
 "Cómo se dice, en plural": [
 "editor/esquema_servidor_social.py"
+],
+"Cómo se dice: papel y tinta, piezas. Se compra en el menú del negocio, al por mayor.": [
+"editor/esquema_evolucion.py"
 ],
 "Cómo se dicen las direcciones del radar y del GPS.": [
 "juego/menus_opciones.py"
@@ -32735,6 +32878,9 @@
 "editor/esquema_ocio.py",
 "editor/esquema_ocio_mesa.py"
 ],
+"Cómo se le llama y cómo se anuncia cuando habla. Si lo dejas vacío, el del personaje o la persona de los que sale. El cambio de nombre del jugador nunca lo toca.": [
+"editor/esquema_reparto.py"
+],
 "Cómo se le nombra: «Un cliente de siempre».": [
 "editor/esquema_locales.py"
 ],
@@ -32768,6 +32914,9 @@
 "Cómo se llama en el radar": [
 "editor/esquema_crimen_memoria.py"
 ],
+"Cómo se llama esta policía": [
+"editor/esquema.py"
+],
 "Cómo se llama la opción en el sitio": [
 "editor/esquema_mundo_cuenta.py"
 ],
@@ -32776,6 +32925,9 @@
 ],
 "Cómo se llama, con su artículo": [
 "editor/esquema_justicia.py"
+],
+"Cómo se llama, para reconocerlo en el editor. El juego no lo dice.": [
+"editor/esquema_ambito.py"
 ],
 "Cómo se llaman": [
 "editor/esquema_suenos_noche.py"
@@ -33838,6 +33990,9 @@
 "editor/esquema_crimen_memoria.py",
 "editor/esquema_crimen_memoria.py"
 ],
+"De -100 a 100. Con más de cero, los vecinos te aprecian más al acabarla; con menos, te evitan más. El prestigio va de 0 a 100 y no pasa de ahí. Vacío o cero: no cambia.": [
+"editor/esquema_ambito.py"
+],
 "De 0 a 1, antes de lo que da cada nivel.": [
 "editor/esquema_vehiculos.py"
 ],
@@ -34051,6 +34206,9 @@
 ],
 "De 1 a 5. Solo yendo en un vehículo por la calle.": [
 "editor/esquema_policia.py"
+],
+"De 1 a 5. Un pueblo con un cuartelillo puede quedarse en el 2: por mucho que hagas, aquí la búsqueda no pasa de ese nivel.": [
+"editor/esquema.py"
 ],
 "De 1 a 5; 0 para los de clase F.": [
 "editor/esquema_contenido.py"
@@ -34276,7 +34434,7 @@
 "De cero, el centro, a uno, la mesa.": [
 "editor/esquema_ocio.py"
 ],
-"De compra en casas y negocios; del billete o del vuelo en estaciones y helipuertos.": [
+"De compra en casas, negocios y negocios del crimen; del billete o del vuelo en estaciones y helipuertos. Una casa o un negocio sin precio, o con cero o menos, no se vende: su menú dice que no está en venta, y el editor y el juego lo avisan.": [
 "editor/esquema.py"
 ],
 "De costa a costa": [
@@ -35141,7 +35299,13 @@
 "Decidís que lo gestes tú, con un tratamiento de fertilidad. Id al hospital cuando queráis intentarlo.": [
 "juego/familia.py"
 ],
+"Decimales que se dicen": [
+"editor/esquema_evolucion.py"
+],
 "Decir cuándo la gente huye o se aparta": [
+"juego/menus_opciones.py"
+],
+"Decir cuántos lugares hay en cada grupo de la lista de lugares": [
 "juego/menus_opciones.py"
 ],
 "Decir cómo va el enemigo fijado": [
@@ -36253,6 +36417,9 @@
 "Del más cercano al más lejano.": [
 "editor/esquema_vehiculos_calle.py"
 ],
+"Del objeto de tienda: cuántos se encuentran. De 1 a 99.": [
+"editor/esquema_ambito.py"
+],
 "Del puesto de la puerta. Sube el ánimo, una vez al día.": [
 "juego/menus_museo.py"
 ],
@@ -36894,6 +37061,8 @@
 "Descripción": [
 "juego/alquiler.py",
 "juego/menus_extra.py",
+"juego/menus_lugar.py",
+"juego/menus_lugar.py",
 "juego/menus_lugar.py",
 "juego/menus_lugar.py",
 "juego/menus_lugar.py",
@@ -38245,6 +38414,8 @@
 "data/datos/evolucion.json"
 ],
 "Dice cómo es este sitio.": [
+"juego/menus_lugar.py",
+"juego/menus_lugar.py",
 "juego/menus_lugar.py",
 "juego/menus_lugar.py",
 "juego/menus_lugar.py",
@@ -40033,6 +40204,9 @@
 "Déjalo en la puerta de un taller.": [
 "servidor/talleres.py"
 ],
+"Déjalo en moneda: la de un mod, con el mismo identificador y lo que diga en Dónde vale, sustituye a la del juego solo allí.": [
+"editor/esquema_evolucion.py"
+],
 "Déjalo vacío si no es de ninguna. El nombre tal cual: Los Calaveras, Los Lagartos, Los Barrenos, Los Tiburones o Los Cuervos, o el de una banda de la sección Bandas. El juego dice solo de quién es el barrio en cada momento: de esa banda, del jugador si lo conquista, o en guerra.": [
 "editor/esquema.py"
 ],
@@ -41233,7 +41407,11 @@
 "Dónde va cada clase de joya, una por línea, como clase=sitios: anillo=mano_derecha,mano_izquierda.": [
 "editor/esquema_evolucion.py"
 ],
+"Dónde va en la lista: los de menos, antes. Los del juego van de 10 en 10, de Todos los lugares (10) a Trabajo, estudios y ayuda (180); Otros lugares, en 900. Para ponerlo entre dos, usa un número intermedio.": [
+"editor/esquema_categorias_lugar.py"
+],
 "Dónde vale": [
+"editor/esquema_ambito.py",
 "editor/esquema_trucos.py"
 ],
 "Dónde vives": [
@@ -42397,6 +42575,9 @@
 ],
 "El almacén es nuestro, el Consorcio ha salido corriendo y Pell te ha pagado. Esto en Puerto Bravo se llama echar la red y pescar a dos mareas.": [
 "data/mods/new_calder.json"
+],
+"El almacén está lleno: {n} de {m}.": [
+"juego/negocios_mas.py"
 ],
 "El almacén está precintado por la policía. Vuelve dentro de {dias}.": [
 "juego/imperio.py"
@@ -44434,6 +44615,9 @@
 "El dinero del banco no se pierde si te detienen o acabas en el hospital, y da un pequeño interés cada día.": [
 "juego/menus_lugares.py"
 ],
+"El dinero del juego va en unidades enteras: con 2, 15 se dice 15,00. 0: sin decimales, como el euro de serie.": [
+"editor/esquema_evolucion.py"
+],
 "El dinero es tuyo. Para eso te has jugado el cuello.": [
 "data/datos/misiones_extra.json"
 ],
@@ -45216,6 +45400,12 @@
 ],
 "El grupo bosteza en el museo. Llevas un rato largo hablando de fechas. ¿Qué haces?": [
 "data/datos/evolucion.json"
+],
+"El grupo de la lista de lugares, la L, donde sale este lugar, en vez del de su tipo. Vacío, lo normal: el de su tipo. Los grupos que no son de tipos, como Sin visitar, siguen valiendo.": [
+"editor/esquema_categorias_lugar.py"
+],
+"El grupo de la lista de lugares, la L, donde salen los lugares de este tipo. Vacío: el del tipo de su menú (una biblioteca de un mod, en Monumentos y en Trabajo, estudios y ayuda, como las del juego).": [
+"editor/esquema_categorias_lugar.py"
 ],
 "El grupo de misión está otra vez completo.": [
 "juego/enlinea.py"
@@ -46111,6 +46301,21 @@
 "El lugar que ya está en el mapa: un monumento con campana. Al entrar, abre la iglesia.": [
 "editor/esquema_iglesias.py"
 ],
+"El lugar «{ident}» está en varias localidades a la vez: {sitios}. La partida busca los lugares por su identificador y solo encontrará uno; cambia el de los otros.": [
+"juego/choques_mods.py"
+],
+"El lugar «{lugar}» dice que va en el grupo «{grupo}», que no está en los grupos de la lista de lugares: va en el de su tipo.": [
+"juego/categorias_lugar.py"
+],
+"El lugar «{lugar}» es de tipo «{tipo}», pero ninguna entrada de Tipos de lugar vale en su localidad o su época: solo dirá su descripción.": [
+"juego/tipos_lugar.py"
+],
+"El lugar «{lugar}» es de tipo «{tipo}», que el juego no conoce y ningún mod declara en Tipos de lugar: solo dirá su descripción.": [
+"juego/tipos_lugar.py"
+],
+"El lugar «{lugar}», de tipo «{tipo}», no tiene {campos}, que su tipo pide.": [
+"juego/tipos_lugar.py"
+],
 "El lunes de la ocupación de la fundición.": [
 "data/mods/rocaviva.json"
 ],
@@ -46257,6 +46462,9 @@
 "El menú de los camioneros.": [
 "juego/carretera_viaje.py"
 ],
+"El menú del juego que abren los lugares de este tipo. Un lugar de este tipo se comporta en todo como uno de ese tipo del juego: lo que vende, su sonido, si se puede atracar. Si eliges biblioteca, universidad o estadio, abre el de ese servicio.": [
+"editor/esquema_ambito.py"
+],
 "El menú «{titulo}» de la barra de menús no tiene letra de acceso (&).": [
 "editor/accesibilidad/revision_teclado.py"
 ],
@@ -46334,6 +46542,9 @@
 ],
 "El mod se ha guardado protegido, con extensión pbm, que es la que usa el juego.\n\nEl archivo escrito a mano se conserva como {basename} y el juego ya no lo carga.": [
 "editor/ventana.py"
+],
+"El mod {otro} pone también {lista}: con los dos activos, solo vale el que se carga el último, por orden del nombre del archivo. Cambia esos identificadores (mejor con el prefijo de tu mod) o, si tu mod completa al otro, ponlo en Mods que necesita.": [
+"editor/comprobar_ambito.py"
 ],
 "El modelo de cada plaza se sortea cada día entre los vehículos del barrio, así que la calle cambia de un día a otro.": [
 "editor/esquema.py"
@@ -46792,6 +47003,9 @@
 "El nombre del archivo de la versión no es válido.": [
 "juego/actualizador.py"
 ],
+"El nombre del tipo, como lo escribes en el campo Tipo de tus lugares: minúsculas, números y guiones bajos, por ejemplo biblioteca_1937. Puede ser también un tipo del juego, para que en tu localidad abra otro menú.": [
+"editor/esquema_ambito.py"
+],
 "El nombre lo guarda el servidor, y lo ven también los demás jugadores.": [
 "juego/misvehiculos.py"
 ],
@@ -47138,8 +47352,17 @@
 "El perdón": [
 "data/datos/iglesias.json"
 ],
+"El perfil de la localidad del lugar. Vacío: en todas.": [
+"editor/esquema_ambito.py"
+],
+"El perfil de la localidad donde estás (su campo Perfil). Vacío: en todas.": [
+"editor/esquema_ambito.py"
+],
 "El perfil de servidor más sencillo en que se juega. Lo comprueban las pruebas con los perfiles del servidor.": [
 "editor/esquema_contenido.py"
+],
+"El perfil que ponen en su campo Perfil las localidades de tu conversión. Vacío: en todas.": [
+"editor/esquema_ficha_mod.py"
 ],
 "El periodista calla por dinero": [
 "editor/esquema_alcaldia.py"
@@ -47554,6 +47777,9 @@
 "El precio de cada caja cambia cada día.": [
 "editor/esquema_imperio.py"
 ],
+"El precio de compra de cada unidad: el margen es el precio menos esto. 0: el por ciento de la sección o del mostrador.": [
+"editor/esquema_locales.py"
+],
 "El precio de la protección en tus barrios": [
 "juego/proteccion_barrios.py"
 ],
@@ -47843,6 +48069,9 @@
 ],
 "El que se hace en casa al afeitarte es el primero así.": [
 "editor/esquema_vida_protagonista.py"
+],
+"El que se pone en las cantidades escritas con símbolo: €, $. Vacío: ninguno; donde una frase traía el símbolo, se dice el nombre.": [
+"editor/esquema_evolucion.py"
 ],
 "El que se pone en los sueños de una persona. Con el de uno que ya existe, el de tu mod lo sustituye.": [
 "editor/esquema_social_foro.py"
@@ -48968,6 +49197,9 @@
 ],
 "El tipo de local que la vende. Sin valor, en las armerías. La munición se compra también en las armerías, se venda donde se venda el arma.": [
 "editor/esquema.py"
+],
+"El tipo de los lugares que se compran: casa, negocio, taller_armas, exportacion o contrabando. Un tipo que no esté en esta lista no se vende.": [
+"editor/esquema_evolucion.py"
 ],
 "El tipo de lugar: tienda, bar, banco, cine... Los tipos que no tengan horario abren siempre.": [
 "editor/esquema.py"
@@ -52128,7 +52360,8 @@
 "editor/esquema.py",
 "editor/esquema_golpes_oficios.py",
 "editor/esquema_ocio.py",
-"editor/esquema_ocio_mesa.py"
+"editor/esquema_ocio_mesa.py",
+"editor/esquema_reparto.py"
 ],
 "En fiestas no duerme nadie. Ni quien quiere.": [
 "juego/respuestas_datos1.py"
@@ -52445,6 +52678,10 @@
 ],
 "En la despensa": [
 "editor/esquema.py"
+],
+"En la entrada de {destino} te espera {jurisdiccion}, con las patrullas cruzadas. Nivel de búsqueda {nivel} de 5.": [
+"juego/persecucion.py",
+"data/datos/vida.json"
 ],
 "En la entrevista de trabajo, al saber que vienes de la cárcel": [
 "editor/esquema_justicia.py"
@@ -53038,7 +53275,8 @@
 "editor/esquema.py",
 "editor/esquema_golpes_oficios.py",
 "editor/esquema_ocio.py",
-"editor/esquema_ocio_mesa.py"
+"editor/esquema_ocio_mesa.py",
+"editor/esquema_reparto.py"
 ],
 "En media hora la entrada está libre, y sin una mala palabra.": [
 "data/datos/evolucion.json"
@@ -53355,6 +53593,9 @@
 "En plural y sin artículo: sacos de cemento.": [
 "editor/esquema_constructor.py"
 ],
+"En plural: euros, doblones, dólares. Vacío: lo mismo que una.": [
+"editor/esquema_evolucion.py"
+],
 "En pocas islas, y una es Isla Tortuga.": [
 "data/datos/museos.json"
 ],
@@ -53438,6 +53679,9 @@
 ],
 "En servidor.conf se llama %s.": [
 "panel_servidor/configuracion.py"
+],
+"En singular y en minúscula: euro, doblón, dólar.": [
+"editor/esquema_evolucion.py"
 ],
 "En singular y en minúsculas: «un jabalí».": [
 "editor/esquema_ocio.py"
@@ -54094,6 +54338,9 @@
 "En una esquina, alguien pide unas monedas. {n} te mira, esperando a ver qué haces.": [
 "data/datos/familia_vida.json"
 ],
+"En una localidad sin policía, o en el mar sin lanchas detrás, nadie te persigue: pasado este tiempo el juego dice que te has ido de su jurisdicción y la búsqueda se acaba, y con ella el paso de la misión que esperaba a que despistaras a la policía. Se quita con la opción «La búsqueda se pierde donde no hay policía».": [
+"editor/esquema_policia.py"
+],
 "En una nave de la fábrica abandonada, una pancarta de tela: «Comunidad del Alba Serena. Puertas abiertas». Dentro, sillas plegables, un altar de madera contrachapada y un ordenador con muchas cuentas.": [
 "data/datos/iglesias.json"
 ],
@@ -54281,6 +54528,10 @@
 "En {c} no hay ninguna pieza tuya.": [
 "juego/mesa_ajedrez.py"
 ],
+"En {destino} te siguen buscando: {jurisdiccion} ya sabe que vienes. Nivel de búsqueda {nivel} de 5.": [
+"juego/persecucion.py",
+"data/datos/vida.json"
+],
 "En {donde} alguien la tomó con un coche aparcado. Dicen que fue {tu}.": [
 "data/datos/crimen_memoria.json"
 ],
@@ -54358,6 +54609,10 @@
 ],
 "En {iglesia}.": [
 "juego/iglesias.py"
+],
+"En {localidad} no hay nadie que te persiga: estás fuera de su jurisdicción. La búsqueda se acaba.": [
+"juego/persecucion.py",
+"data/datos/vida.json"
 ],
 "En {local} falta dinero en la caja: {euros}. Alguien de la plantilla tiene la mano larga.": [
 "juego/negocios_vivos.py"
@@ -57117,6 +57372,9 @@
 "Escribe decir, el nombre de alguien que esté dentro, dos puntos y el mensaje.": [
 "servidor/nucleo.py"
 ],
+"Escribe el nombre de quien habla, o elige un papel del reparto de la misión: se anuncia con su nombre y habla con su voz. Protagonista es quien protagoniza la escena; Narrador, la narración.": [
+"editor/esquema_reparto.py"
+],
 "Escribe el nombre y pulsa Intro. Tabulador propone nombres de perro. Escape lo deja como estaba.": [
 "juego/menus_extra.py"
 ],
@@ -58316,6 +58574,9 @@
 "Esta copia del juego no trae el generador de voces.": [
 "juego/vozgen.py"
 ],
+"Esta entrada vale solo cuando juegas en una de estas localidades. Sin marcar ninguna, vale en todas. Sirve para que varios mods de conversión total convivan: cada uno pone sus sueldos, precios, frases y listas para su localidad, con el mismo identificador (por ejemplo, general), y donde no dice nada vale lo del juego.": [
+"editor/esquema_ambito.py"
+],
 "Esta es la única parada de la línea": [
 "juego/menus_lugares.py"
 ],
@@ -58492,6 +58753,12 @@
 "Esta partida se guardó con {n} opciones de juego distintas de las de ahora: {texto}.": [
 "juego/opciones_dep.py"
 ],
+"Esta partida se jugó con el mod {lista}, que ahora no está o está desactivado. Lo que venía de él no estará: sus localidades, sus misiones o sus cosas. La partida se carga igual; para tenerlo, actívalo en Opciones, Mods: activar o desactivar, vuelve a abrir el juego y cárgala otra vez.": [
+"juego/ficha_mod.py"
+],
+"Esta partida se jugó con estos mods, que ahora no están o están desactivados: {lista}. Lo que venía de ellos no estará: sus localidades, sus misiones o sus cosas. La partida se carga igual; para tenerlos, actívalos en Opciones, Mods: activar o desactivar, vuelve a abrir el juego y cárgala otra vez.": [
+"juego/ficha_mod.py"
+],
 "Esta pieza lleva {n} gramos.": [
 "juego/menus_joyeria.py"
 ],
@@ -58587,6 +58854,9 @@
 ],
 "Esta vivienda está en venta": [
 "juego/menus_lugar.py"
+],
+"Esta vivienda no está en venta.": [
+"juego/venta_lugares.py"
 ],
 "Esta zona de {barrio} no es buena para dejar el coche en la calle. Piénsalo, o móntale una alarma en el taller.": [
 "juego/robo_vehiculos.py",
@@ -58696,6 +58966,9 @@
 ],
 "Estadio, teatro, conciertos, universidad y biblioteca": [
 "juego/catalogo_sonidos.py"
+],
+"Estadio: el equipo, los partidos y las entradas": [
+"editor/esquema_ambito.py"
 ],
 "Estado": [
 "panel_servidor/ventana.py"
@@ -58854,6 +59127,9 @@
 "Este es el de la lonja, ese el del hielo y aquella, la del reparto. Ya saben quién eres. Cuando tengas tu local, te servirán como me servían a mí.": [
 "data/datos/misiones_honrada.json"
 ],
+"Este grupo, o este cambio de un grupo, vale en la lista de lugares de estas localidades: la tuya, o la que eliges en Otras localidades. Sin marcar ninguna, en todas.": [
+"editor/esquema_categorias_lugar.py"
+],
 "Este ha ganado {carreras} y {piques}, y eso se paga.": [
 "juego/desguace.py",
 "data/datos/vida.json"
@@ -58871,6 +59147,9 @@
 ],
 "Este local es de {n}: se lo regalaste para su sueño": [
 "juego/locales.py"
+],
+"Este local no está en venta.": [
+"juego/venta_lugares.py"
 ],
 "Este local no lo puedes traspasar desde aquí.": [
 "juego/negocios_vivos.py"
@@ -58899,6 +59178,9 @@
 "Este negocio no es de otro jugador.": [
 "servidor/nucleo.py",
 "servidor/nucleo.py"
+],
+"Este negocio no está en venta.": [
+"juego/venta_lugares.py"
 ],
 "Este negocio solo se lleva jugando sin conexión: en un servidor, los negocios son los del mundo común.": [
 "juego/menus_lugar.py"
@@ -60608,6 +60890,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema_categorias_lugar.py",
 "editor/esquema_honrado.py",
 "editor/esquema_honrado.py"
 ],
@@ -61961,6 +62244,9 @@
 ],
 "Filas que se enseñan de cada tabla": [
 "editor/esquema_clasificaciones.py"
+],
+"Filtro": [
+"editor/esquema_categorias_lugar.py"
 ],
 "Filtro: {f}. Se ven {k}. Flechas izquierda y derecha para cambiarlo": [
 "juego/tareas_grupo.py"
@@ -63393,6 +63679,9 @@
 ],
 "Fritura de pescado": [
 "data/datos/vida.json"
+],
+"Frontera: los pierdes al cruzar, y se dice": [
+"editor/esquema.py"
 ],
 "Frontón Cubierto": [
 "data/mods/penas_altas.json"
@@ -65319,6 +65608,9 @@
 "Grupo de la ciudad con el que se lleva": [
 "editor/esquema_alcaldia.py"
 ],
+"Grupo de la lista de lugares": [
+"editor/esquema_categorias_lugar.py"
+],
 "Grupo de la mezcla": [
 "editor/esquema_acustica.py"
 ],
@@ -65341,6 +65633,9 @@
 "Grupo de visitantes": [
 "editor/esquema_museos.py"
 ],
+"Grupo en la lista de lugares": [
+"editor/esquema_categorias_lugar.py"
+],
 "Grupo rival": [
 "editor/esquema_crimen_memoria.py"
 ],
@@ -65357,6 +65652,18 @@
 "juego/menus_crimen.py",
 "juego/menus_crimen.py",
 "juego/menus_opciones.py"
+],
+"Grupos de la lista de lugares": [
+"editor/esquema_categorias_lugar.py"
+],
+"Grupos de la lista de lugares, «{id}»: el filtro «{filtro}» no existe; los que hay son todos, propio, nuevo, venta y otros.": [
+"juego/categorias_lugar.py"
+],
+"Grupos de la lista de lugares, «{id}»: no tiene tipos ni filtro, así que solo llevará los lugares que lo digan en su campo Grupo en la lista de lugares.": [
+"juego/categorias_lugar.py"
+],
+"Grupos de la lista de lugares: hay una entrada sin identificador, y no sale en la lista.": [
+"juego/categorias_lugar.py"
 ],
 "Grupos de la mezcla": [
 "editor/esquema_acustica.py"
@@ -66453,6 +66760,9 @@
 "Hace falta fama en la calle. Si se asusta, se retracta; si no, te denuncia y te buscan. En el juicio pueden notarlo. Baja tu prestigio.": [
 "juego/menus_justicia.py"
 ],
+"Hace falta lo que da al día, mayor que cero": [
+"editor/esquema_evolucion.py"
+],
 "Hace falta mucha química. Tener pareja sube tu ánimo cada día, pero hay que cuidarla.": [
 "juego/menus_adultos.py"
 ],
@@ -66482,6 +66792,9 @@
 ],
 "Hace falta un nombre de al menos dos letras para entrar en un servidor.": [
 "juego/menus_enlinea.py"
+],
+"Hace falta un precio mayor que cero": [
+"editor/esquema_evolucion.py"
 ],
 "Hace falta un uniforme que pegue en el sitio": [
 "editor/esquema_golpes_oficios.py"
@@ -71121,6 +71434,7 @@
 "editor/esquema_carretera.py",
 "editor/esquema_carretera.py",
 "editor/esquema_carretera.py",
+"editor/esquema_categorias_lugar.py",
 "editor/esquema_clasificaciones.py",
 "editor/esquema_clasificaciones.py",
 "editor/esquema_clasificaciones.py",
@@ -71150,6 +71464,7 @@
 "editor/esquema_estadio_universidad.py",
 "editor/esquema_estadio_universidad.py",
 "editor/esquema_estadio_universidad.py",
+"editor/esquema_evolucion.py",
 "editor/esquema_evolucion.py",
 "editor/esquema_evolucion.py",
 "editor/esquema_evolucion.py",
@@ -71430,6 +71745,9 @@
 ],
 "Identificador del mapa: puerto_bravo, villaseca... Vacío, en todas.": [
 "editor/esquema_mundo_cuenta.py"
+],
+"Identificador del mod": [
+"editor/esquema_ficha_mod.py"
 ],
 "Identificador del objeto o de la mercancía": [
 "editor/esquema_servidor_social.py"
@@ -73706,6 +74024,9 @@
 "Jugador {n}": [
 "juego/mesa_reglas.py"
 ],
+"Jugador, quien juega": [
+"editor/formulario.py"
+],
 "Jugadores": [
 "panel_servidor/ventana.py"
 ],
@@ -74003,6 +74324,9 @@
 "Junto al vehículo": [
 "editor/esquema_carretera.py"
 ],
+"Jurisdicción": [
+"editor/esquema_policia.py"
+],
 "Justicia hay. Para el que puede pagarla.": [
 "juego/respuestas_datos2.py"
 ],
@@ -74088,6 +74412,9 @@
 "Karaoke: números, frases y dónde hay": [
 "editor/esquema_ocio_mesa.py",
 "editor/esquema_ocio_mesa.py"
+],
+"Karma: cambia tu prestigio entre los vecinos": [
+"editor/esquema_ambito.py"
 ],
 "Katana": [
 "data/datos/armas.json"
@@ -75232,6 +75559,9 @@
 "juego/suplantacion.py",
 "data/datos/policia_golpes.json"
 ],
+"La búsqueda se pierde donde no hay policía": [
+"juego/menus_opciones.py"
+],
 "La búsqueda, las estrellas, que no te detengan, los antecedentes, las patrullas, el helicóptero y los vetos de los locales.": [
 "data/datos/trucos.json"
 ],
@@ -76250,6 +76580,9 @@
 ],
 "La cuenta elegida puede volver a entrar.": [
 "panel_servidor/ventana.py"
+],
+"La cuenta un narrador.": [
+"juego/voces.py"
 ],
 "La cuota se cobra cada semana.": [
 "juego/vida_mas.py"
@@ -78025,6 +78358,9 @@
 "La misión seguirá esperándote aquí.": [
 "juego/honrado.py"
 ],
+"La misión solo se ofrece, en el móvil, en su lugar y en las charlas, cuando juegas en una de estas localidades. Sirve para que la historia de tu mundo no salga en los de otros mods. Sin marcar ninguna, en todas, como siempre.": [
+"editor/esquema_ficha_mod.py"
+],
 "La misma ronda, sin cobrar: cada pieza sube tu prestigio con los vecinos, y la ronda completa, más.": [
 "juego/limpieza.py"
 ],
@@ -78061,8 +78397,14 @@
 "La moción y el títere": [
 "editor/esquema_alcaldia.py"
 ],
+"La moneda": [
+"editor/esquema_evolucion.py"
+],
 "La moneda de los rituales": [
 "juego/catalogo_sonidos.py"
+],
+"La moneda: cómo se dice el dinero en cada localidad o época": [
+"editor/esquema_evolucion.py"
 ],
 "La montas tú, paso a paso.": [
 "juego/menus_taller.py"
@@ -79691,6 +80033,9 @@
 ],
 "La sección Comunidad de jugadores del menú principal: grupos, foros, servidores y otros recursos que crean y llevan los propios jugadores. No es oficial. Para apuntar uno, la issue 25 de GitHub. Cada cambio sube «revision» y se publica con herramientas/publicar_comunidad.py: así le llega al juego sin esperar a una versión nueva.": [
 "data/datos/comunidad.json"
+],
+"La sección {seccion} no la conoce el juego: lo que tenga no hará nada.": [
+"editor/modelo.py"
 ],
 "La secretaria lo apunta todo y avisa al jefe, que conoce bien a su proveedor. Te han calado.": [
 "data/datos/evolucion.json"
@@ -83575,7 +83920,8 @@
 "data/datos/policia_golpes.json"
 ],
 "Le hablan": [
-"editor/esquema.py"
+"editor/esquema.py",
+"editor/esquema_reparto.py"
 ],
 "Le hablas": [
 "editor/esquema_museos.py"
@@ -86016,6 +86362,10 @@
 ],
 "Llegas a un sitio con gente": [
 "editor/esquema_defensa.py"
+],
+"Llegas a {destino} con la policía detrás: {jurisdiccion} toma el relevo. Nivel de búsqueda {nivel} de 5.": [
+"juego/persecucion.py",
+"data/datos/vida.json"
 ],
 "Llegas a {estacion} a la hora.": [
 "juego/ferrocarril.py",
@@ -88767,6 +89117,9 @@
 "Lo que cuesta aceptarle, por ciento de lo que cuesta reclutar": [
 "editor/esquema_banda_propia.py"
 ],
+"Lo que cuesta al por mayor: lo que deja cada noche es lo que da menos el material y los gastos.": [
+"editor/esquema_evolucion.py"
+],
 "Lo que cuesta al proveedor": [
 "editor/esquema_funeraria.py"
 ],
@@ -88860,6 +89213,11 @@
 ],
 "Lo que cuesta el favor": [
 "editor/esquema_crimen_memoria.py"
+],
+"Lo que cuesta el género al por mayor, por ciento": [
+"editor/esquema.py",
+"editor/esquema_locales.py",
+"editor/esquema_locales.py"
 ],
 "Lo que cuesta el género, por ciento de su precio de venta": [
 "editor/esquema_locales.py"
@@ -89006,6 +89364,9 @@
 "Lo que da al día abierto": [
 "editor/esquema_golpes_oficios.py"
 ],
+"Lo que da cada medianoche. Un negocio sin ingresos, o con cero o menos, no se vende.": [
+"editor/esquema.py"
+],
 "Lo que da con temporal, en veces": [
 "editor/esquema_evolucion.py"
 ],
@@ -89145,6 +89506,9 @@
 "Lo que dice F1": [
 "editor/esquema_trucos.py",
 "editor/esquema_trucos.py"
+],
+"Lo que dice F1 sobre el grupo en la lista. Sin ella, la explicación general de los grupos.": [
+"editor/esquema_categorias_lugar.py"
 ],
 "Lo que dice al darle el presupuesto": [
 "editor/esquema_talleres.py"
@@ -89335,6 +89699,9 @@
 "Lo que dicen de ti como manitas: {f} de 100. A domicilio llevas {d}, y {c} chapuzas.": [
 "juego/mecanico_mas.py"
 ],
+"Lo que dicen la voz y la radio: por ejemplo, la guardia rural de Valdeolmos. Vacío, «la policía de» y el nombre de la localidad.": [
+"editor/esquema.py"
+],
 "Lo que dicen los aficionados": [
 "editor/esquema_estadio_universidad.py"
 ],
@@ -89518,6 +89885,9 @@
 ],
 "Lo que gasta al día en comer": [
 "editor/esquema_trucos.py"
+],
+"Lo que gasta la producción, comprado al por mayor a {euros} cada unidad: cada noche se gastan {n}, y sin ello no se produce. Se llena el almacén entero.": [
+"juego/negocios_mas.py"
 ],
 "Lo que gasta un tiro": [
 "editor/esquema_evolucion.py"
@@ -89808,6 +90178,13 @@
 "Lo que le contestas. Cuenta para su lealtad.": [
 "juego/banda_viva.py"
 ],
+"Lo que le cuesta al dueño el género que encarga, por ciento de su precio de venta: con 45, lo que se vende a 10 se compra a 4,50, y el resto es el margen. 0: el general de Trabajar detrás del mostrador (45).": [
+"editor/esquema.py",
+"editor/esquema_locales.py"
+],
+"Lo que le cuesta al dueño, al por mayor": [
+"editor/esquema_locales.py"
+],
 "Lo que le cuesta un día de estudio": [
 "editor/esquema_trucos.py"
 ],
@@ -89842,6 +90219,9 @@
 ],
 "Lo que le gusta y lo que no": [
 "editor/esquema_crimen_memoria.py"
+],
+"Lo que le hace falta a un lugar de compra": [
+"editor/esquema_evolucion.py"
 ],
 "Lo que le hiciste": [
 "editor/esquema_crimen_memoria.py"
@@ -89881,6 +90261,9 @@
 ],
 "Lo que les cuesta aceptar tu ayuda": [
 "juego/menus_opciones.py"
+],
+"Lo que les hace falta a las casas y los negocios para venderse": [
+"editor/esquema_evolucion.py"
 ],
 "Lo que les mandas tú te cuenta entero.": [
 "editor/esquema_foro_183c.py"
@@ -90267,6 +90650,9 @@
 ],
 "Lo que pasa a medianoche: lo que dan tus negocios, tu banda, el banco, la familia, los pedidos... Con todo junto, que es lo de serie, se dice seguido y sin repetir lo mismo; con solo cuántas cosas, se dice cuántas y las oyes en el móvil, en Parte de la noche; con uno a uno, cada cosa por su lado, como antes. Siempre se pueden volver a oír en el móvil.": [
 "juego/avisos_juego.py"
+],
+"Lo que pasa al llegar aquí desde otra localidad buscado, o al salir de aquí si la otra no dice nada. Sin valor, lo de siempre: la búsqueda se acaba al cambiar de localidad, sin aviso. Si adonde llegas no hay policía, siempre se pierden en la frontera.": [
+"editor/esquema.py"
 ],
 "Lo que pasa al usar la respuesta": [
 "editor/esquema_mente_vida.py"
@@ -91015,6 +91401,9 @@
 "Lo que se encarece una pieza pedida con urgencia, por ciento": [
 "editor/esquema_talleres.py"
 ],
+"Lo que se encuentra, de verdad": [
+"editor/esquema_ambito.py"
+],
 "Lo que se enfría cada día": [
 "editor/esquema_funeraria.py"
 ],
@@ -91168,6 +91557,9 @@
 ],
 "Lo que se oye en el asistente y en Opciones.": [
 "editor/esquema_accesibilidad.py"
+],
+"Lo que se oye en la lista de lugares. Empieza por la palabra que lo distingue, para saltar a él con su letra.": [
+"editor/esquema_categorias_lugar.py"
 ],
 "Lo que se paga cuando el seguro devuelve reparado un vehículo que ha explotado: este tanto por ciento de lo que cuesta el modelo en el concesionario.": [
 "editor/esquema.py"
@@ -92499,6 +92891,18 @@
 "Localidad {mapa}": [
 "juego/mundo.py"
 ],
+"Localidad {mapa}, lugar {lugar}, de tipo {tipo}: {motivo} No se vende: ponle un precio mayor que cero, y en un negocio también lo que da al día.": [
+"juego/venta_lugares.py"
+],
+"Localidad {mapa}: {n} lugares de compra no se venden porque les falta el precio o lo que dan al día: {lista} y {resto} más. La lista entera está en el registro.": [
+"juego/venta_lugares.py"
+],
+"Localidad {mapa}: {n} lugares de compra no se venden porque les falta el precio o lo que dan al día: {lista}.": [
+"juego/venta_lugares.py"
+],
+"Localidad «{nombre}»: no tiene policía, pero tiene sitios cuyo atraco pone a la policía a buscarte: {sitios}. Allí nadie te persigue y la búsqueda se pierde enseguida, porque te has ido de su jurisdicción. Si no es lo que quieres, ponle policía o un perfil de policía pequeño, por ejemplo con un nivel de búsqueda más alto de 2.": [
+"juego/policia_mapa.py"
+],
 "Localidades y mapas": [
 "editor/esquema.py"
 ],
@@ -93574,6 +93978,9 @@
 "juego/nochevieja.py",
 "data/datos/mundo_cuenta.json"
 ],
+"Los furgones blindados del nivel más alto.": [
+"editor/esquema.py"
+],
 "Los garajes vienen con algunas casas. Compra una que lo tenga y podrás guardar allí tus vehículos.": [
 "juego/misvehiculos.py"
 ],
@@ -94004,6 +94411,9 @@
 "Los pantalanes de Playa Dorada, en Puerto Bravo.": [
 "data/datos/mapas/mar.json"
 ],
+"Los papeles de la misión: quién sale, cómo se llama, cómo le hablan y con qué voz. Así una historia tiene su propio protagonista y su propia gente. Al cerrarlo, el campo Protagonista ofrece los papeles que hayas puesto.": [
+"editor/esquema_reparto.py"
+],
 "Los papeles del ayuntamiento: contratos, facturas y actas": [
 "juego/alcaldia.py"
 ],
@@ -94163,6 +94573,9 @@
 "Los que aparento, ni uno más.": [
 "juego/respuestas_datos1.py"
 ],
+"Los que aún no has visitado": [
+"editor/esquema_categorias_lugar.py"
+],
 "Los que caducan antes van primero.": [
 "editor/esquema_servidor_social.py"
 ],
@@ -94195,6 +94608,9 @@
 ],
 "Los que más se oyen y más ayudan a orientarse, en el orden en que conviene aprenderlos.": [
 "juego/menus_ajustes.py"
+],
+"Los que no salen en ningún grupo de tipos": [
+"editor/esquema_categorias_lugar.py"
 ],
 "Los que no te delatan": [
 "editor/esquema_policia_golpes.py"
@@ -94725,6 +95141,9 @@
 ],
 "Los tuyos ya han salido hoy con la carpeta.": [
 "juego/alcaldia.py"
+],
+"Los tuyos: tus casas y negocios, y la casa de tu pareja": [
+"editor/esquema_categorias_lugar.py"
 ],
 "Los títulos que tienes y los que estás sacando. Se estudian en las academias, una sesión al día, y abren puestos mejores y mejoras para tus negocios.": [
 "juego/menus_honrado.py"
@@ -97480,6 +97899,9 @@
 "Menú del taller": [
 "juego/menus_taller.py"
 ],
+"Menú que abre": [
+"editor/esquema_ambito.py"
+],
 "Menú, cambiar un valor": [
 "juego/catalogo_sonidos.py"
 ],
@@ -99867,7 +100289,7 @@
 "juego/respuestas_datos1.py"
 ],
 "Mis casas y negocios": [
-"juego/menus_juego.py"
+"data/datos/vida.json"
 ],
 "Mis chicos dicen que el carguero no se ha ido. Esta noche manda las cajas en botes a la Cala del Contrabando, donde atracan nuestras goletas.": [
 "data/mods/new_calder.json"
@@ -99877,6 +100299,9 @@
 ],
 "Mis estibadores están en huelga. Ni un saco se mueve hasta que paguen lo justo. Y esta mañana ha atracado un carguero con hombres de fuera para descargarlo.": [
 "data/mods/new_calder.json"
+],
+"Mis listas sustituyen a las de la entrada general": [
+"editor/esquema_ambito.py"
 ],
 "Mis listas sustituyen a las del juego": [
 "editor/esquema.py"
@@ -100131,6 +100556,9 @@
 "Misión {titulo}. {get}": [
 "juego/misiones.py"
 ],
+"Misión «{id}»": [
+"juego/reparto.py"
+],
 "Misión: {titulo}.": [
 "juego/misiones.py"
 ],
@@ -100358,8 +100786,14 @@
 "Mods (*.pbm;*.json;*.desactivado)|*.pbm;*.json;*.desactivado|Todos los archivos|*.*": [
 "editor/ventana.py"
 ],
+"Mods con los que choca": [
+"editor/esquema_ficha_mod.py"
+],
 "Mods protegidos (*.pbm)|*.pbm": [
 "editor/ventana.py"
+],
+"Mods que necesita": [
+"editor/esquema_ficha_mod.py"
 ],
 "Mods: activar o desactivar": [
 "juego/gestor_mods.py",
@@ -100613,7 +101047,7 @@
 "editor/esquema.py"
 ],
 "Monumentos y sitios de interés": [
-"juego/menus_juego.py"
+"data/datos/vida.json"
 ],
 "Moqueta gruesa, recepcionista discreto y desayuno hasta las doce.": [
 "data/mods/noches_de_neon.json"
@@ -102643,6 +103077,9 @@
 "juego/noches.py",
 "juego/policia_golpes.py",
 "juego/policia_golpes.py",
+"juego/reparto.py",
+"juego/reparto.py",
+"juego/reparto.py",
 "juego/suenos_noche.py",
 "juego/suenos_noche.py",
 "juego/vida_sigue.py",
@@ -102655,6 +103092,8 @@
 "juego/vida_sigue.py",
 "juego/vida_sigue.py",
 "editor/esquema.py",
+"editor/formulario.py",
+"editor/formulario.py",
 "data/datos/misiones.json",
 "data/datos/misiones.json",
 "data/datos/misiones.json",
@@ -102962,6 +103401,9 @@
 "Narrador de los sucesos": [
 "editor/esquema_mundo_cuenta.py"
 ],
+"Narrador, sin protagonista": [
+"editor/formulario.py"
+],
 "Nasas de langosta": [
 "data/datos/misiones_extra.json"
 ],
@@ -103258,7 +103700,7 @@
 "editor/esquema_social_foro.py"
 ],
 "Negocios del crimen: nave, almacén y taller": [
-"juego/menus_juego.py"
+"data/datos/vida.json"
 ],
 "Negocios por jugador": [
 "servidor/opciones.py"
@@ -103616,6 +104058,9 @@
 "Ninguno para.": [
 "juego/sonido_mas.py"
 ],
+"Ninguno: los lugares de sus tipos": [
+"editor/esquema_categorias_lugar.py"
+],
 "Ningún banco ni ninguna promoción de verdad te pide tus claves por teléfono.": [
 "juego/movil_vivo.py"
 ],
@@ -103756,6 +104201,9 @@
 ],
 "Nivel de búsqueda en un control": [
 "editor/esquema_imperio.py"
+],
+"Nivel de búsqueda más alto que alcanza": [
+"editor/esquema.py"
 ],
 "Nivel de búsqueda máximo solo por disparar": [
 "editor/esquema.py"
@@ -104137,6 +104585,9 @@
 ],
 "No descansas como en una cama, y según el sitio, el barrio, la hora y el tiempo te pueden robar, despertar la policía o calar la lluvia. Alguien amable, a veces, te deja una manta.": [
 "juego/social_foro.py"
+],
+"No dice cuánto da al día, así que no daría nada.": [
+"juego/venta_lugares.py"
 ],
 "No dice nada": [
 "editor/esquema_golpes.py"
@@ -105971,6 +106422,9 @@
 "No sale el ferry": [
 "editor/esquema_mundo_cuenta.py"
 ],
+"No sale si no tiene lugares": [
+"editor/esquema_categorias_lugar.py"
+],
 "No sales en esta tabla": [
 "juego/menus_clasificaciones.py"
 ],
@@ -106824,6 +107278,9 @@
 "No tiene ningún problema": [
 "editor/esquema_familia_vida.py"
 ],
+"No tiene precio de venta.": [
+"juego/venta_lugares.py"
+],
 "No tiene ropa de su edad: cómprasela en una tienda de ropa": [
 "juego/ropa_hijos.py"
 ],
@@ -107603,11 +108060,13 @@
 "editor/esquema_alcaldia.py",
 "editor/esquema_alcaldia.py",
 "editor/esquema_alcaldia.py",
+"editor/esquema_ambito.py",
 "editor/esquema_banda_propia.py",
 "editor/esquema_carretera.py",
 "editor/esquema_carretera.py",
 "editor/esquema_carretera.py",
 "editor/esquema_carretera.py",
+"editor/esquema_categorias_lugar.py",
 "editor/esquema_clasificaciones.py",
 "editor/esquema_clasificaciones.py",
 "editor/esquema_constructor.py",
@@ -107709,6 +108168,7 @@
 "editor/esquema_poder.py",
 "editor/esquema_poder.py",
 "editor/esquema_portatil.py",
+"editor/esquema_reparto.py",
 "editor/esquema_servidor_social.py",
 "editor/esquema_suenos_noche.py",
 "editor/esquema_sustancias.py",
@@ -108836,7 +109296,7 @@
 "data/datos/carreteras.json"
 ],
 "Obras: parcelas, urbanismo y materiales": [
-"juego/menus_juego.py"
+"data/datos/vida.json"
 ],
 "Obras: un carril cortado": [
 "editor/esquema_carretera.py"
@@ -108902,8 +109362,8 @@
 "Ocho, quince, dieciséis, veintitrés. La combinación de la caja fuerte del bingo. Todo el efectivo de El Caimán está ahí dentro.": [
 "data/datos/misiones_extra.json"
 ],
-"Ocio: casino y carreras": [
-"juego/menus_juego.py"
+"Ocio: casino, carreras, ferias y clubes": [
+"data/datos/vida.json"
 ],
 "Octavillas": [
 "data/mods/rocaviva.json"
@@ -109201,11 +109661,29 @@
 "Opcional. Con cem_taxi, la primera frase suena con cem_taxi_1.ogg, la segunda con cem_taxi_2.ogg..., en cualquier carpeta de data/voces del idioma del juego. Sin archivos, la lee el lector.": [
 "editor/esquema_museos.py"
 ],
+"Opcional. Con el nombre, es lo que dice {protagonista} si este papel protagoniza la escena.": [
+"editor/esquema_reparto.py"
+],
 "Opcional. Firmas con una empresa: te pide unos turnos cada periodo, te evalúa, te paga una nómina además de cada turno y te asciende si cumples. Si faltas o lo haces mal, avisos y despido. Sin contrato, todo sigue como siempre.": [
 "juego/menus_vida.py"
 ],
+"Opcional. Vacío, la policía de siempre. Con algo puesto, la localidad lleva un perfil de policía: cuántas patrullas, hasta qué nivel de búsqueda llega, lo que tarda, qué medios tiene, cómo se llama y qué pasa al cruzar a otra localidad con ella detrás. En el archivo del mod se guarda dentro de «policia», junto con si la hay.": [
+"editor/esquema.py"
+],
+"Opcional: Dani, Álex, Sam, Cris o uno de tu mod. De él toma el nombre, el apellido, el género y la voz que no escribas aquí. Si es de los cuatro de la historia, sus frases grabadas le sirven.": [
+"editor/esquema_reparto.py"
+],
+"Opcional: el identificador de su retrato, para quien haga los gráficos de tu mod. El juego no muestra retratos: solo se guarda con el mod, como nota para tu equipo.": [
+"editor/esquema_reparto.py"
+],
+"Opcional: quien pone la voz. Sale en el guion de voces, junto al papel.": [
+"editor/esquema_reparto.py"
+],
 "Opcional: su salud y su puntería salen de su ficha. El arma de abajo manda sobre la de la ficha.": [
 "editor/esquema_policia.py"
+],
+"Opcional: una persona del contenido para adultos. De ella toma el nombre y el género que no escribas aquí.": [
+"editor/esquema_reparto.py"
 ],
 "Opciones": [
 "juego/asistente.py",
@@ -109360,6 +109838,9 @@
 ],
 "Opioide": [
 "data/datos/sustancias.json"
+],
+"Orden": [
+"editor/esquema_categorias_lugar.py"
 ],
 "Orden a pie: disparad a los enemigos": [
 "editor/esquema_foro_183c.py"
@@ -109928,6 +110409,9 @@
 ],
 "Otros le imitan. El vigilante llama la atención a todo el grupo.": [
 "data/datos/evolucion.json"
+],
+"Otros lugares": [
+"data/datos/vida.json"
 ],
 "Otros nombres": [
 "editor/esquema.py",
@@ -110888,11 +111372,17 @@
 "Papel de {n}. {ficha_banda_txt}": [
 "juego/golpes.py"
 ],
+"Papel del reparto": [
+"editor/esquema_reparto.py"
+],
 "Papel que roza la madera y se desliza: alguien ha dejado un sobre bajo tu puerta. Un aviso.": [
 "juego/catalogo_sonidos.py"
 ],
 "Papeles con trabajos, sujetos con chinchetas. Intro para leerlo.": [
 "juego/sistemas.py"
+],
+"Papeles de esta misión: {lista}.": [
+"editor/formulario.py"
 ],
 "Papeles de un golpe": [
 "editor/esquema_golpes.py"
@@ -111115,6 +111605,9 @@
 ],
 "Para el día o para la noche. Dura lo que queda del día; en casa también te maquillas, gratis.": [
 "juego/menus_vida_prot.py"
+],
+"Para el estadio, la universidad y la biblioteca: los lugares de este tipo son ese servicio (sus partidos, sus clases, sus préstamos) sin tener que apuntarlos en la lista de lugares de su sección. Sin valor, el del menú si es uno de estos tres.": [
+"editor/esquema_ambito.py"
 ],
 "Para el paseo marítimo.": [
 "data/datos/vida.json"
@@ -111368,6 +111861,9 @@
 "Para las localidades de otra época, como New Calder en 1929: lo que llevas encima al cruzar, lo que dice la gente de lo que no es de su época, lo que pagan los coleccionistas en el presente y lo que te cuenta el diario al llegar.": [
 "juego/menus_opciones.py"
 ],
+"Para las marcas de género de este papel, [rol:o|a], y, si protagoniza la escena, para las de siempre, [o|a]. Sin valor, el del personaje o la persona de los que sale, o en masculino.": [
+"editor/esquema_reparto.py"
+],
 "Para las misiones de sigilo en las que llegas sin que te oigan hasta algo que vigilan y lo coges. Con no, que es lo de serie, al cogerlo el paso queda hecho y los vigilantes siguen con su ronda, como siempre: estas misiones están pensadas para no pelear, y la historia de algunas lo cuenta así. Con sí, al cogerlo suena la alarma y los vigilantes que quedan van a por ti, armados: el paso no se da por hecho hasta que les das esquinazo, alejándote de todos, o no queda ninguno en pie. Tabulador te dice cuántos te persiguen y a qué distancia.": [
 "juego/menus_opciones.py"
 ],
@@ -111414,8 +111910,14 @@
 "Para los equipos en los que el juego se cierra de golpe al leer el teclado o el mando. Con el modo compatible, el juego busca los mandos solo por las vías clásicas de Windows, XInput y DirectInput, y no por las más nuevas, que en algún equipo chocan con el controlador de un aparato o con un antivirus. Los mandos de Xbox y de PlayStation siguen funcionando. Con automático, que es lo de serie, se pone solo si la última vez el juego se cerró justo al leer el teclado o el mando, y se queda puesto. Con sí, siempre; con no, nunca. Se cambia con las flechas izquierda y derecha y se nota al volver a abrir el juego.": [
 "juego/menus_registro.py"
 ],
+"Para los grupos que no son de tipos, como Sin visitar o Mis casas y negocios. Con filtro y tipos a la vez, el lugar tiene que cumplir los dos: por ejemplo, el filtro de los tuyos con el tipo negocio da tus negocios.": [
+"editor/esquema_categorias_lugar.py"
+],
 "Para los locales que no estén en la lista de tiempos.": [
 "editor/esquema_golpes.py"
+],
+"Para los negocios: sin lo que dan cada medianoche, no se venden.": [
+"editor/esquema_evolucion.py"
 ],
 "Para los puños de una camisa de vestir.": [
 "data/datos/joyeria.json"
@@ -111822,11 +112324,20 @@
 "Para un pueblo tranquilo: marca solo los que pegan, como el maletín perdido. Sin marcar ninguno, salen todos. Cada jugador puede quitar además los que no quiera, en Opciones, La calle.": [
 "editor/esquema.py"
 ],
+"Para un sitio apartado: da tiempo a irse antes de que llegue nadie.": [
+"editor/esquema.py"
+],
 "Para un suceso propio de tu pueblo. Sin marcar ninguna, sale en todas las que lo admitan.": [
 "editor/esquema.py"
 ],
 "Para un taller de Marsella que los vende de segunda mano.": [
 "data/datos/vida.json"
+],
+"Para un tipo que abre el menú de tienda: sus pasillos y lo cara que es, si el lugar no dice la suya.": [
+"editor/esquema_ambito.py"
+],
+"Para un tipo que abre un menú de comida o de bar: lo que se sirve, si el lugar no dice la suya.": [
+"editor/esquema_ambito.py"
 ],
 "Para un tutorial: sus pasos en el lugar donde empieza se juegan en este lugar cerrado, como la galería del club de tiro, sin nadie de la calle. Al acabar se vuelve a la puerta. En un servidor se juega a la puerta, como antes.": [
 "editor/esquema.py"
@@ -114155,6 +114666,9 @@
 "Perfil de la aplicación de citas": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Perfil de los datos": [
+"editor/esquema_ambito.py"
+],
 "Perfil de servidor más sencillo en que se juega: {p}.": [
 "juego/paridad.py"
 ],
@@ -115884,6 +116398,8 @@
 "juego/entidades.py",
 "juego/gente.py",
 "juego/menus_trucos.py",
+"editor/esquema.py",
+"editor/esquema.py",
 "data/datos/gente.json"
 ],
 "Policía abatido.": [
@@ -115906,6 +116422,9 @@
 ],
 "Policía de Briggs": [
 "data/mods/new_calder.json"
+],
+"Policía de la localidad": [
+"editor/esquema.py"
 ],
 "Policía de paisano": [
 "juego/catalogo_sonidos.py"
@@ -119168,6 +119687,7 @@
 ],
 "Prioridad": [
 "editor/esquema_agenda_ayudas.py",
+"editor/esquema_ambito.py",
 "editor/esquema_mundo_cuenta.py"
 ],
 "Prisión": [
@@ -120572,12 +121092,26 @@
 "editor/esquema_evolucion.py",
 "editor/esquema_evolucion.py",
 "editor/esquema_evolucion.py",
+"editor/esquema_evolucion.py",
+"editor/esquema_evolucion.py",
+"editor/esquema_evolucion.py",
+"editor/esquema_evolucion.py",
+"editor/esquema_evolucion.py",
+"editor/esquema_evolucion.py"
+],
+"Producción: el material que gasta": [
 "editor/esquema_evolucion.py"
 ],
 "Producción: euros en negro cada noche": [
 "editor/esquema_evolucion.py"
 ],
+"Producción: lo que cuesta cada noche": [
+"editor/esquema_evolucion.py"
+],
 "Producción: multa de la redada": [
+"editor/esquema_evolucion.py"
+],
+"Producción: precio de cada unidad de material": [
 "editor/esquema_evolucion.py"
 ],
 "Producción: probabilidad de redada cada noche": [
@@ -120587,6 +121121,12 @@
 "editor/esquema_evolucion.py"
 ],
 "Producción: sonido": [
+"editor/esquema_evolucion.py"
+],
+"Producción: unidades de material cada noche": [
+"editor/esquema_evolucion.py"
+],
+"Producción: unidades que caben en el almacén": [
 "editor/esquema_evolucion.py"
 ],
 "Produces mercancía": [
@@ -120835,6 +121375,19 @@
 "Prospera la moción de censura en {loc}, con {votos} votos. Nuev{o} {cargo}: {n}.": [
 "juego/alcaldia.py",
 "data/datos/alcaldia.json"
+],
+"Protagonista de la escena": [
+"editor/esquema_reparto.py",
+"editor/formulario.py"
+],
+"Protagonista fijo: {nombre}.": [
+"juego/voces.py"
+],
+"Protagonista, {voz}": [
+"editor/modelo.py"
+],
+"Protagonista: quien juega.": [
+"juego/voces.py"
 ],
 "Protagonistas": [
 "juego/menus_vida_prot.py"
@@ -121237,6 +121790,9 @@
 "Puedes denunciarlo a la policía o buscarlo por tu cuenta: en el móvil, arriba del todo o en Mis vehículos, o en cualquier comisaría.": [
 "juego/robo_vehiculos.py",
 "data/datos/foro_banda.json"
+],
+"Puedes entrar como cliente, pero no comprarlo. Si es de un mod, a quien lo hizo le falta ponerle precio y lo que da al día.": [
+"juego/menus_lugar.py"
 ],
 "Puedes firmarlo tal como está, o intentar una vez al día que acepte casarse sin él. También puedes romper la relación.": [
 "juego/menus_contrato.py"
@@ -123242,6 +123798,9 @@
 "Quitar esta vida de la partida": [
 "juego/menus_vida_prot.py"
 ],
+"Quitar este grupo": [
+"editor/esquema_categorias_lugar.py"
+],
 "Quitar la brida y sacar la batería vieja": [
 "data/datos/talleres.json"
 ],
@@ -123501,6 +124060,9 @@
 ],
 "Quién lo dirige, con su artículo": [
 "editor/esquema_museos.py"
+],
+"Quién lo graba": [
+"editor/esquema_reparto.py"
 ],
 "Quién lo lee": [
 "editor/esquema_estadio_universidad.py"
@@ -124288,10 +124850,14 @@
 "servidor/social.py"
 ],
 "Radio: ": [
+"juego/persecucion.py",
 "juego/persecucion.py"
 ],
 "Radio: dentro, controlando a la gente.": [
 "juego/golpes_red.py"
+],
+"Radio: donde no hay policía, no hay unidades": [
+"editor/esquema_policia.py"
 ],
 "Radio: el dueño de {donde} nos ha dado la grabación de la cámara. Se le ve la cara.": [
 "juego/pruebas_crimen.py",
@@ -124299,6 +124865,9 @@
 ],
 "Radio: el próximo partido": [
 "editor/esquema_estadio_universidad.py"
+],
+"Radio: el sospechoso llega de otra localidad": [
+"editor/esquema_policia.py"
 ],
 "Radio: empató": [
 "editor/esquema_estadio_universidad.py"
@@ -126454,6 +127023,9 @@
 "Repartir paquetes en dos coches": [
 "data/datos/vida_protagonista.json"
 ],
+"Reparto": [
+"editor/esquema_reparto.py"
+],
 "Reparto de la cooperativa": [
 "data/mods/valdeolmos.json"
 ],
@@ -126478,6 +127050,9 @@
 ],
 "Reparto en equipo: quedan {len} entregas": [
 "juego/online.py"
+],
+"Reparto propio de esta escena": [
+"editor/esquema_reparto.py"
 ],
 "Reparto recomendado: aplicaciones que van al móvil": [
 "editor/esquema_portatil.py"
@@ -127100,6 +127675,9 @@
 "Retraso en el andén: recuperar tiempo": [
 "editor/esquema_tren.py"
 ],
+"Retrato": [
+"editor/esquema_reparto.py"
+],
 "Retro": [
 "data/sonidos/retro/pack.json"
 ],
@@ -127667,6 +128245,9 @@
 ],
 "Rol y convivencia": [
 "servidor/opciones.py"
+],
+"Rol, su identificador": [
+"editor/esquema_reparto.py"
 ],
 "Rol: este servidor no tiene canales de rol": [
 "juego/menus_enlinea.py"
@@ -128885,6 +129466,12 @@
 "Sale de tus armas y vuelve al armero, con las balas de reserva que te queden.": [
 "juego/arsenal_red.py"
 ],
+"Sale de un personaje para elegir": [
+"editor/esquema_reparto.py"
+],
+"Sale de una persona": [
+"editor/esquema_reparto.py"
+],
 "Sale del dinero que espera en la caja del local.": [
 "juego/llamar_encargado.py"
 ],
@@ -129905,6 +130492,9 @@
 ],
 "Salud, cuerpo y habilidades": [
 "data/datos/trucos.json"
+],
+"Salud: hospitales y farmacias": [
+"data/datos/vida.json"
 ],
 "Salud: {s}.": [
 "juego/faenas.py"
@@ -133091,6 +133681,9 @@
 "Segundos antes del golpe a los que suena el aviso": [
 "editor/esquema_accesibilidad.py"
 ],
+"Segundos buscado donde no hay policía hasta que la búsqueda se pierde": [
+"editor/esquema_policia.py"
+],
 "Segundos casi parados para que comente el atasco": [
 "editor/esquema_foro_183c.py"
 ],
@@ -133235,6 +133828,9 @@
 ],
 "Segundos de más que gana el conductor si aún no han llegado": [
 "editor/esquema_golpes.py"
+],
+"Segundos de más que tarda en llegar la primera patrulla": [
+"editor/esquema.py"
 ],
 "Segundos de parada en cada estación, en el horario": [
 "editor/esquema_tren.py"
@@ -134432,6 +135028,12 @@
 "Separación y divorcio realistas": [
 "juego/menus_opciones.py"
 ],
+"Separador de los decimales": [
+"editor/esquema_evolucion.py"
+],
+"Separador de los miles": [
+"editor/esquema_evolucion.py"
+],
 "Ser alcalde o alcaldesa": [
 "juego/metas.py"
 ],
@@ -134489,6 +135091,9 @@
 "Servicio que abarata la decisión": [
 "editor/esquema_alcaldia.py"
 ],
+"Servicio que es": [
+"editor/esquema_ambito.py"
+],
 "Servicio terminado, pero entre quejas y sanciones no te queda nada que cobrar.": [
 "data/datos/ferrocarril.json"
 ],
@@ -134515,7 +135120,7 @@
 "juego/menus_familia.py"
 ],
 "Servicios: hospital, comisaría y taxi": [
-"juego/menus_juego.py"
+"data/datos/vida.json"
 ],
 "Servicios: vehículo, chófer, guardaespaldas, ambulancia y taxi": [
 "juego/menus_movil.py",
@@ -134771,6 +135376,9 @@
 ],
 "Si cambia de manos el barrio, que sea para bien.": [
 "juego/respuestas_datos1.py"
+],
+"Si cambias de localidad con la policía detrás": [
+"editor/esquema.py"
 ],
 "Si cazas sin licencia, en veda o una especie protegida.": [
 "editor/esquema_ocio.py"
@@ -135363,6 +135971,9 @@
 "Si os buscan, pisa a fondo. Cuanto mejor conduce, antes les da esquinazo.": [
 "juego/banda_chofer.py"
 ],
+"Si otro mod declara el mismo tipo y los dos valen en la localidad, manda el de más prioridad. A igualdad, el de localidad y época más concretas, y luego el último que se carga.": [
+"editor/esquema_ambito.py"
+],
 "Si oyes la sirena de una ambulancia detrás...|Te apartas y le dejas paso|Aceleras para no estorbar|Te paras en seco en mitad del carril": [
 "juego/carnes.py"
 ],
@@ -135898,6 +136509,9 @@
 "Sigue.": [
 "juego/grabaciones.py"
 ],
+"Sigue: la policía de allí toma el relevo con el mismo nivel": [
+"editor/esquema.py"
+],
 "Siguen los robos de vehículos en la comarca.": [
 "data/datos/vida_protagonista.json"
 ],
@@ -136152,6 +136766,9 @@
 "Sin arriesgar nada.": [
 "data/datos/vida.json"
 ],
+"Sin aviso: es lo que se hace con la casa del principio, que ya es tuya. Sin precio escrito, en cambio, sí se avisa.": [
+"editor/esquema_evolucion.py"
+],
 "Sin balas": [
 "juego/catalogo_sonidos.py"
 ],
@@ -136246,6 +136863,9 @@
 ],
 "Sin el truco, el vehículo baja a tierra.": [
 "juego/trucos_mundo.py"
+],
+"Sin ellas en el almacén, esa noche no se produce. 0: no gasta material.": [
+"editor/esquema_evolucion.py"
 ],
 "Sin ellas, a unos 26.": [
 "editor/esquema_ventanillas.py"
@@ -136487,6 +137107,9 @@
 "Sin precio suyo: sigue el que pongas para todos.": [
 "juego/proteccion_barrios.py"
 ],
+"Sin precio, o con cero o menos, el lugar no se vende: su menú dice que no está en venta y por qué, y al cargar el mod se avisa con la localidad y el lugar. Nunca se vende gratis.": [
+"editor/esquema_evolucion.py"
+],
 "Sin prisa y respetando el tráfico.": [
 "juego/banda_chofer.py"
 ],
@@ -136707,7 +137330,7 @@
 "juego/menus_constructor.py"
 ],
 "Sin visitar": [
-"juego/menus_juego.py"
+"data/datos/vida.json"
 ],
 "Sin voluntad": [
 "juego/catalogo_sonidos.py"
@@ -137176,6 +137799,11 @@
 "Solo con esta opción": [
 "editor/esquema_defensa.py"
 ],
+"Solo con este perfil": [
+"editor/esquema_ambito.py",
+"editor/esquema_ambito.py",
+"editor/esquema_ambito.py"
+],
 "Solo con estos perfiles": [
 "editor/esquema_inquilinos.py"
 ],
@@ -137344,14 +137972,24 @@
 "Solo en esta localidad": [
 "editor/esquema_servidor_social.py"
 ],
+"Solo en esta sección. 0: el del mostrador.": [
+"editor/esquema_locales.py"
+],
 "Solo en estas iglesias": [
 "editor/esquema_iglesias.py"
 ],
 "Solo en estas localidades": [
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema_ambito.py",
+"editor/esquema_ambito.py",
 "editor/esquema_mecanico_mas.py",
 "editor/esquema_ocio.py"
+],
+"Solo en estas épocas": [
+"editor/esquema_ambito.py",
+"editor/esquema_ambito.py",
+"editor/esquema_ambito.py"
 ],
 "Solo en este firme": [
 "editor/esquema_carretera.py"
@@ -137619,6 +138257,15 @@
 ],
 "Solo se llega": [
 "editor/esquema_foro_banda.py"
+],
+"Solo se ofrece con este perfil": [
+"editor/esquema_ficha_mod.py"
+],
+"Solo se ofrece en estas localidades": [
+"editor/esquema_ficha_mod.py"
+],
+"Solo se ofrece en estas épocas": [
+"editor/esquema_ficha_mod.py"
 ],
 "Solo se puede bajar: lo que el juego deja solo sin conexión no pasa a valer en un servidor.": [
 "editor/esquema_trucos.py"
@@ -139304,6 +139951,9 @@
 "Sueldos públicos para los tuyos, que siguen haciendo lo de siempre.": [
 "data/datos/alcaldia.json"
 ],
+"Sueldos, luz, alquiler: se resta de lo que da cada noche, y si cuesta más de lo que da, se pierde dinero. 0: no cuesta nada, como los de serie.": [
+"editor/esquema_evolucion.py"
+],
 "Suele bastar para que huya.": [
 "juego/menus_museo.py"
 ],
@@ -139819,6 +140469,11 @@
 "Sus locales y sus bancos": [
 "editor/esquema_imperio.py"
 ],
+"Sus lugares": [
+"editor/esquema_ambito.py",
+"editor/esquema_ambito.py",
+"editor/esquema_ambito.py"
+],
 "Sus normas de la casa": [
 "editor/esquema_mudanza.py"
 ],
@@ -140200,6 +140855,9 @@
 "juego/gente.py",
 "data/datos/gente.json"
 ],
+"Símbolo": [
+"editor/esquema_evolucion.py"
+],
 "Símbolo o casilla de una tragaperras": [
 "editor/esquema_evolucion.py"
 ],
@@ -140501,7 +141159,7 @@
 "editor/esquema_mecanico_mas.py"
 ],
 "Talleres y desguace": [
-"juego/menus_juego.py"
+"data/datos/vida.json"
 ],
 "Tamaño": [
 "editor/esquema_ocio.py"
@@ -141400,6 +142058,9 @@
 "editor/esquema_social_foro.py"
 ],
 "Te buscan a ti": [
+"editor/esquema_policia.py"
+],
+"Te buscan donde no hay policía y la búsqueda se pierde": [
 "editor/esquema_policia.py"
 ],
 "Te buscan pero no te ven: sigue así unos segundos y los despistarás. Más agudo, es el helicóptero el que no te ve.": [
@@ -143513,6 +144174,9 @@
 ],
 "Te lo quedas todo, a ver si los papeles valen algo": [
 "data/datos/evolucion.json"
+],
+"Te lo quedas: {nombre}. Tienes {n}.": [
+"juego/extras2.py"
 ],
 "Te lo quitas de encima con un amago y sigues.": [
 "juego/deportes.py"
@@ -145798,7 +146462,7 @@
 "juego/mundo_vida.py"
 ],
 "Tiempo libre: bolera, deporte, apuestas y caza": [
-"juego/menus_juego.py"
+"data/datos/vida.json"
 ],
 "Tiempo libre: números y frases": [
 "editor/esquema_ocio.py",
@@ -145889,7 +146553,7 @@
 "data/datos/vida.json"
 ],
 "Tiendas y comida": [
-"juego/menus_juego.py"
+"data/datos/vida.json"
 ],
 "Tiendas, dinero y objetos": [
 "juego/catalogo_sonidos.py"
@@ -145909,6 +146573,9 @@
 "Tiene casa que ofrecerte": [
 "editor/esquema_mudanza.py"
 ],
+"Tiene controles de carretera y bandas de pinchos": [
+"editor/esquema.py"
+],
 "Tiene cámara de seguridad": [
 "editor/esquema_crimen_memoria.py"
 ],
@@ -145919,6 +146586,9 @@
 "editor/esquema_esquiva.py"
 ],
 "Tiene enemigos": [
+"editor/esquema.py"
+],
+"Tiene helicóptero": [
 "editor/esquema.py"
 ],
 "Tiene karaoke": [
@@ -145936,6 +146606,9 @@
 "Tiene la tienda de Villaseca. Nunca le gustaron las carreras.": [
 "juego/familia_prota.py"
 ],
+"Tiene lanchas para perseguirte si huyes por mar": [
+"editor/esquema.py"
+],
 "Tiene mesas y máquinas de casino": [
 "editor/esquema.py"
 ],
@@ -145950,6 +146623,9 @@
 ],
 "Tiene permiso de obra, pero no permiso de uso: pídelo en la oficina de urbanismo.": [
 "juego/constructor.py"
+],
+"Tiene perros policía": [
+"editor/esquema.py"
 ],
 "Tiene que estar entre {a} y {b}.": [
 "juego/ajustes_servidor.py"
@@ -146023,6 +146699,9 @@
 ],
 "Tiene una ventana.": [
 "juego/constructor.py"
+],
+"Tiene unidades especiales": [
+"editor/esquema.py"
 ],
 "Tiene {n} avisos esperando tu respuesta": [
 "juego/llamar_encargado.py"
@@ -146438,6 +147117,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema_alcaldia.py",
+"editor/esquema_ambito.py",
 "editor/esquema_estadio_universidad.py",
 "editor/esquema_foro_183.py",
 "editor/esquema_golpes_oficios.py",
@@ -146488,7 +147168,11 @@
 ],
 "Tipo de lugar": [
 "editor/esquema.py",
+"editor/esquema_evolucion.py",
 "editor/esquema_foro_banda.py"
+],
+"Tipo de lugar de un mod": [
+"editor/esquema_ambito.py"
 ],
 "Tipo de lugar que tiene que haber en la localidad": [
 "editor/esquema.py"
@@ -146592,6 +147276,9 @@
 "Tipos de lugar con reto a navaja": [
 "editor/esquema_golpes_oficios.py"
 ],
+"Tipos de lugar de los mods": [
+"editor/esquema_ambito.py"
+],
 "Tipos de lugar del puerto que tienen cámara si lo decide el ayuntamiento": [
 "editor/esquema_poder.py"
 ],
@@ -146670,6 +147357,9 @@
 "Tipos de lugar que la guardan, para asaltarlos": [
 "editor/esquema_tactica.py"
 ],
+"Tipos de lugar que lleva": [
+"editor/esquema_categorias_lugar.py"
+],
 "Tipos de lugar que lo tienen": [
 "editor/esquema_locales.py"
 ],
@@ -146696,6 +147386,18 @@
 ],
 "Tipos de lugar, uno por línea.": [
 "editor/esquema_golpes_oficios.py"
+],
+"Tipos de lugar, «{tipo}»: el grupo «{grupo}» no está en los grupos de la lista de lugares; sus lugares van en el de su menú.": [
+"juego/categorias_lugar.py"
+],
+"Tipos de lugar, «{tipo}»: el menú «{menu}» no existe en el juego, así que sus lugares solo dirían su descripción. Elige un tipo del juego o un servicio (biblioteca, universidad o estadio).": [
+"juego/tipos_lugar.py"
+],
+"Tipos de lugar, «{tipo}»: el servicio «{servicio}» no existe; los que hay son biblioteca, universidad y estadio.": [
+"juego/tipos_lugar.py"
+],
+"Tipos de lugar: hay una entrada sin tipo, y no vale para ningún lugar.": [
+"juego/tipos_lugar.py"
 ],
 "Tipos de mapa que tienen alcaldía": [
 "editor/esquema_alcaldia.py"
@@ -146996,6 +147698,9 @@
 ],
 "Todas las casas y negocios del juego pasan a ser tuyos.": [
 "data/datos/trucos.json"
+],
+"Todas las casas y negocios, tuyos o no": [
+"data/datos/vida.json"
 ],
 "Todas las cuentas que han entrado alguna vez: si administran, si están vetadas y cuándo se las vio. La tecla Aplicaciones abre las acciones sobre la cuenta elegida. Con el servidor parado no se pueden ver.": [
 "panel_servidor/ventana.py"
@@ -147406,7 +148111,11 @@
 "juego/familia_vida.py"
 ],
 "Todos los lugares": [
-"juego/menus_juego.py"
+"juego/categorias_lugar.py",
+"data/datos/vida.json"
+],
+"Todos los lugares de la localidad": [
+"editor/esquema_categorias_lugar.py"
 ],
 "Todos los lugares de la localidad, por grupos y con dónde está cada uno. Intro sobre uno lo marca en el GPS.": [
 "juego/menus_movil.py"
@@ -148206,6 +148915,9 @@
 ],
 "Trabajo suelto en {taller}: cobras {euros}. Son las {hora}.": [
 "juego/mecanico_mas.py"
+],
+"Trabajo, estudios y ayuda: empleo, academias, ONG y protectoras": [
+"data/datos/vida.json"
 ],
 "Trabajo, que es más de lo que haces tú, por lo que veo.": [
 "juego/respuestas_datos1.py"
@@ -150029,6 +150741,9 @@
 ],
 "Tu mitad. Y un consejo: esto no se hace dos veces en la misma plaza el mismo día.": [
 "data/datos/misiones_historias.json"
+],
+"Tu mod sustituye cosas del juego con el mismo identificador: {lista}. Al cargarlo vale lo tuyo y el juego lo avisa. Si es a propósito, marca Cambia a propósito cosas del juego en los datos del mod; si no, cambia esos identificadores.": [
+"editor/comprobar_ambito.py"
 ],
 "Tu mote como jefe, de hasta treinta letras: los de tu banda te llaman así, y quien se une a ella también. Vacío, te llaman por tu nombre.": [
 "juego/sistemas.py"
@@ -151866,6 +152581,18 @@
 ],
 "Un aviso tuyo a una hora y un día del juego, con el texto que quieras, que se puede repetir cada día o cada semana.": [
 "juego/agenda.py"
+],
+"Un año por línea, como 1929; la palabra presente es la época de hoy. La época es la de la localidad donde estás. Vacío: en todas.": [
+"editor/esquema_ficha_mod.py"
+],
+"Un año por línea, como 1929; la palabra presente es la época de hoy. La época es la de la localidad donde estás. Vacío: en todas. Con localidad y época a la vez, hacen falta las dos.": [
+"editor/esquema_ambito.py"
+],
+"Un año por línea, o presente. La época de la localidad donde estás. Vacío: en todas.": [
+"editor/esquema_ambito.py"
+],
+"Un año por línea, o presente: la época de la localidad del lugar. Vacío: en todas.": [
+"editor/esquema_ambito.py"
 ],
 "Un año sin antecedentes": [
 "juego/metas.py"
@@ -153906,11 +154633,20 @@
 "Un no también vale para ti: se lo dices y no pasa nada. Podéis elegir otra cosa para esta noche.": [
 "juego/noches.py"
 ],
+"Un nombre corto, en minúsculas y sin espacios, que no cambia aunque cambie el nombre: viajes, salud... Con uno nuevo, añades un grupo. Con el de un grupo del juego y sin Dónde vale, tu entrada ocupa su sitio (copia el del juego y cámbialo); con Dónde vale, solo en esa localidad o esa época, y sus tipos se suman a los del grupo del juego.": [
+"editor/esquema_categorias_lugar.py"
+],
+"Un nombre fijo para tu mod, en minúsculas, sin espacios ni acentos (puede llevar puntos y guiones), como autor.mipueblo. Los otros mods lo usan en Mods que necesita y Mods con los que choca, y vale aunque cambies el nombre del archivo; el editor lo usa también para proponer los identificadores de lo nuevo. Vacío: tu mod se conoce por el nombre de su archivo.": [
+"editor/esquema_ficha_mod.py"
+],
 "Un nombre libre de la lista del servidor.": [
 "juego/comunidad_red.py"
 ],
 "Un nombre o un mensaje por dentro, por {e}. Un regalo con su nombre grabado le llega más.": [
 "juego/menus_joyeria.py"
+],
+"Un nombre para las entradas con perfil: en esta localidad valen las que lo llevan, y las de su localidad y su época. Sirve para que varias localidades de una misma conversión compartan sueldos, precios y frases sin repetirlos. Vacío: ninguno.": [
+"editor/esquema_ambito.py"
 ],
 "Un nombre por línea.": [
 "editor/esquema_golpes_oficios.py"
@@ -153920,6 +154656,9 @@
 ],
 "Un nombre por línea. Van de sur a norte y están separadas 90 metros.": [
 "editor/esquema.py"
+],
+"Un nombre que alguna localidad pone en su campo Perfil, para agrupar varias localidades que comparten lo mismo (por ejemplo, las de una misma conversión). Vacío: en todas.": [
+"editor/esquema_ambito.py"
 ],
 "Un nombre, una fecha o un mensaje corto: hasta cuarenta letras. Si lleva el nombre de quien lo recibe, el regalo le llega más.": [
 "juego/menus_joyeria.py"
@@ -153950,6 +154689,9 @@
 ],
 "Un objeto de los que se llevan encima, o una mercancía de las de la táctica.": [
 "editor/esquema_servidor_social.py"
+],
+"Un objeto de tienda (un botiquín, una ganzúa...) o un objeto de valor que va a la mochila. Quien lo recoge se lo queda. Sin valor, o si no existe, se encuentra dinero, el premio.": [
+"editor/esquema_ambito.py"
 ],
 "Un olmo centenario y un caño de agua helada.": [
 "data/mods/valdeolmos.json"
@@ -154325,6 +155067,9 @@
 "Un prado largo y llano al fondo del valle, escondido entre pinos. Una avioneta puede tomar tierra aquí sin que la vea nadie desde el pueblo.": [
 "data/datos/mapas/fuentefria.json"
 ],
+"Un precio cero escrito a propósito quiere decir que no se vende": [
+"editor/esquema_evolucion.py"
+],
 "Un precio que baja": [
 "editor/esquema_servidor_social.py"
 ],
@@ -154378,6 +155123,9 @@
 ],
 "Un punto que guardaste.": [
 "juego/marcadores.py"
+],
+"Un punto, un espacio... Vacío: ninguno, como siempre: 1500.": [
+"editor/esquema_evolucion.py"
 ],
 "Un puñetazo en la mesa que hace saltar los vasos y un acorde grave: alguien echa un órdago, la partida entera a un lance.": [
 "juego/catalogo_sonidos.py"
@@ -157383,6 +158131,9 @@
 "Una palabra por línea: atraco (al atracar a un peatón), guantera (al forzar un coche), caido (del bolsillo de alguien que cae) o buceo (del fondo del mar). Lo que sale buceando cuenta como encontrado; lo demás, como robado.": [
 "editor/esquema.py"
 ],
+"Una palabra que identifica el papel, en minúsculas, sin acentos ni espacios: jefa, hermano, inspector_ruiz. En las frases del diálogo, quien habla puede ser este rol, y en los textos {rol} se cambia por su nombre y [rol:o|a] por la forma de su género. No vale jugador, narrador, protagonista, nombre ni apellido, que ya significan otra cosa.": [
+"editor/esquema_reparto.py"
+],
 "Una palabra que la identifica, sin espacios: concejal, traicion. Con ella, otras misiones y otros pasos pueden depender de lo que se eligió.": [
 "editor/esquema.py"
 ],
@@ -159402,6 +160153,9 @@
 "Universidad. ": [
 "juego/ciudad_viva.py"
 ],
+"Universidad: carreras, clases y exámenes": [
+"editor/esquema_ambito.py"
+],
 "Unión Bahía Azul": [
 "data/datos/estadio_universidad.json"
 ],
@@ -159579,6 +160333,9 @@
 "Uno por línea, como comida, cine o banco: el más cercano que esté abierto. «mision» propone la misión de la historia más cercana.": [
 "editor/esquema_agenda_ayudas.py"
 ],
+"Uno por línea, como en el campo Tipo de los lugares: tienda, hospital, tren... También los tipos de tu mod (los de Tipos de lugar de los mods) y los servicios biblioteca, universidad y estadio. Un tipo puede ir en varios grupos. Los lugares de un tipo que no esté en ningún grupo salen en Otros lugares.": [
+"editor/esquema_categorias_lugar.py"
+],
 "Uno por línea, como lugar@desde-hasta: mirador@19-23 es el lugar mirador de siete a once de la noche. Hasta las 24 como mucho.": [
 "editor/esquema_esquiva.py"
 ],
@@ -159663,6 +160420,9 @@
 "Uno por línea, con su identificador: billar, dardos, pulsos, poquer, bolos, golf, tenis o pruebas. Sin ninguno, a todos.": [
 "editor/esquema_ocio.py"
 ],
+"Uno por línea, con su nombre en el archivo (por ejemplo, precio_noche). Al cargar el mod, el juego avisa de cada lugar de este tipo al que le falte alguno.": [
+"editor/esquema_ambito.py"
+],
 "Uno por línea, cuatro: nada, poco, patrullas y coche camuflado. Pueden llevar [o|a].": [
 "editor/esquema_crimen_memoria.py"
 ],
@@ -159680,6 +160440,9 @@
 ],
 "Uno por línea, hasta cuatro: el coche rojo, la furgoneta blanca.": [
 "editor/esquema.py"
+],
+"Uno por línea, igual que los que necesita. Si alguno está activo, tu mod no se carga y el juego lo dice.": [
+"editor/esquema_ficha_mod.py"
 ],
 "Uno por línea, si no tienes hijos.": [
 "editor/esquema_suenos_noche.py",
@@ -159840,6 +160603,9 @@
 ],
 "Uno por línea: el estilo, un signo igual y el número.": [
 "editor/esquema_vida_protagonista.py"
+],
+"Uno por línea: el identificador de cada mod que hace falta, o el nombre de su archivo sin la extensión. Si falta alguno, tu mod no se carga y el juego dice cuál. Lo que tu mod cambie de estos no se avisa como un choque: es un parche suyo.": [
+"editor/esquema_ficha_mod.py"
 ],
 "Uno por línea: el identificador del lugar, un igual y la misión tras la que se queda sin dueño. Por ejemplo, sl_bingo=s06. Sin misión, desde el principio.": [
 "editor/esquema_locales.py"
@@ -160534,6 +161300,9 @@
 "Vacío o cero, nadie.": [
 "editor/esquema.py"
 ],
+"Vacío o sí, los tiene. También los controles en las salidas de la localidad.": [
+"editor/esquema.py"
+],
 "Vacío si no ha cambiado desde que llegó.": [
 "editor/esquema_contenido.py"
 ],
@@ -160661,6 +161430,9 @@
 "Vacío: el mostrador. En un bar, la barra.": [
 "editor/esquema_locales.py"
 ],
+"Vacío: la coma.": [
+"editor/esquema_evolucion.py"
+],
 "Vacío: lo del espray. Huecos: {nombre}, {n}.": [
 "editor/esquema_defensa.py"
 ],
@@ -160736,6 +161508,9 @@
 ],
 "Vale para los dos sentidos: a la vuelta, los tramos van al revés.": [
 "editor/esquema_carretera.py"
+],
+"Vale para los lugares de estas localidades. Sin marcar ninguna, en todas.": [
+"editor/esquema_ambito.py"
 ],
 "Vale para todas las emisoras y para Mi música. En pausa: al bajarte, la canción se detiene, y al subir a cualquier vehículo sigue justo donde se quedó; cada emisora recuerda la suya, así que al volver a una que dejaste, sigue con su canción. Sin pausa: la emisora sigue su curso aunque no la oigas, y al volver te la encuentras más adelante. Las canciones de menos de un minuto y medio empiezan siempre desde el principio.": [
 "juego/menus_opciones.py"
@@ -162862,8 +163637,8 @@
 "Viajes, la granja, salidas, manifestaciones, el sindicato y lo que pasa cuando golpea una catástrofe.": [
 "juego/mundo_vida.py"
 ],
-"Viajes: carreteras, autobuses y embarcaderos": [
-"juego/menus_juego.py"
+"Viajes: carreteras, autobuses, trenes, tranvías, aviones y embarcaderos": [
+"data/datos/vida.json"
 ],
 "Viandantes normales alrededor de ti.": [
 "juego/menus_trucos.py"
@@ -162891,7 +163666,6 @@
 "editor/esquema.py"
 ],
 "Vida": [
-"editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
@@ -164170,7 +164944,8 @@
 "Voz": [
 "juego/menus_opciones.py",
 "juego/registro.py",
-"editor/esquema.py"
+"editor/esquema.py",
+"editor/esquema_reparto.py"
 ],
 "Voz grabada: nombre base de los archivos": [
 "editor/esquema_museos.py"
@@ -165585,6 +166360,9 @@
 ],
 "Y va a pagar, Tano. Pero el que lo debe, no el que te queda más cerca. Briggs está ahora mismo en las cocheras, cobrando su ronda de los jueves.": [
 "data/mods/new_calder.json"
+],
+"Y varias": [
+"editor/esquema_evolucion.py"
 ],
 "Y viene a por ti": [
 "editor/esquema_caos.py"
@@ -172478,6 +173256,7 @@
 "data/datos/golpes_oficios.json"
 ],
 "el juego": [
+"juego/choques_mods.py",
 "juego/mesa_reglas.py"
 ],
 "el juez de guardia": [
@@ -172781,7 +173560,8 @@
 "data/datos/constructor.json"
 ],
 "el presente": [
-"juego/epocas.py"
+"juego/epocas.py",
+"juego/menus_juego.py"
 ],
 "el prestamista": [
 "data/datos/misiones_extra2.json"
@@ -174252,6 +175032,14 @@
 ],
 "están": [
 "juego/misvehiculos.py"
+],
+"euro": [
+"juego/formato.py",
+"juego/formato.py",
+"juego/formato.py"
+],
+"euros": [
+"juego/formato.py"
 ],
 "euskera": [
 "juego/i18n.py"
@@ -176881,6 +177669,9 @@
 "la policía aún no la ha encontrado": [
 "juego/menus_crimen.py"
 ],
+"la policía de {localidad}": [
+"juego/policia_mapa.py"
+],
 "la policía detrás": [
 "juego/familia_peligro.py"
 ],
@@ -177100,6 +177891,9 @@
 ],
 "la sanidad": [
 "juego/mundo_vida.py"
+],
+"la sección {seccion}": [
+"juego/campos_mods.py"
 ],
 "la secretaría": [
 "juego/sistemas.py"
@@ -178578,6 +179372,9 @@
 ],
 "mataste a su jefe y ahora manda él": [
 "data/datos/crimen_memoria.json"
+],
+"material": [
+"juego/negocios_mas.py"
 ],
 "material del taller": [
 "servidor/arsenal_bandas.py"
@@ -182312,6 +183109,9 @@
 "sin medalla": [
 "juego/escuelas.py"
 ],
+"sin menú": [
+"juego/tipos_lugar.py"
+],
 "sin modelo": [
 "juego/ia.py"
 ],
@@ -182323,7 +183123,10 @@
 ],
 "sin nombre": [
 "juego/menus_extra.py",
+"juego/reparto.py",
 "juego/sistemas.py",
+"editor/comprobar_ambito.py",
+"editor/modelo.py",
 "editor/modelo.py",
 "editor/modelo.py",
 "editor/modelo.py",
@@ -187862,6 +188665,27 @@
 "{cosa}{g}. Cuesta {e}": [
 "juego/menus_joyeria.py"
 ],
+"{cual}: el género tiene que ser h (le hablan en masculino) o m (en femenino).": [
+"juego/reparto.py"
+],
+"{cual}: el identificador solo puede llevar minúsculas sin acentos, números y guiones bajos.": [
+"juego/reparto.py"
+],
+"{cual}: ese identificador está reservado; elige otro.": [
+"juego/reparto.py"
+],
+"{cual}: falta el nombre, o el personaje o la persona de los que sale.": [
+"juego/reparto.py"
+],
+"{cual}: hay dos papeles con el mismo identificador.": [
+"juego/reparto.py"
+],
+"{cual}: no existe el personaje o la persona de los que saca el nombre.": [
+"juego/reparto.py"
+],
+"{cual}: «{k}» tiene que ser un texto.": [
+"juego/reparto.py"
+],
 "{cuando} a las {hora}": [
 "juego/agenda.py",
 "juego/espectaculos.py",
@@ -188152,6 +188976,18 @@
 "{donde}, dónde empezó lo vuestro.": [
 "editor/esquema_familia_peligro.py"
 ],
+"{donde}, en la localidad {mapa}, de tipo {tipo}: {motivo} No se venderá: ponle un precio mayor que cero, y en un negocio también los ingresos diarios.": [
+"editor/modelo.py"
+],
+"{donde}, frase {k}": [
+"juego/reparto.py"
+],
+"{donde}, papel «{rol}»": [
+"juego/reparto.py"
+],
+"{donde}, paso {n}": [
+"juego/reparto.py"
+],
 "{donde}, paso {n}, grupo de enemigos {k}: elige un tipo de enemigo, o escribe su nombre y su arma.": [
 "editor/modelo.py"
 ],
@@ -188209,6 +189045,9 @@
 "{donde}: conviene que el identificador solo tenga minúsculas, números y guiones bajos.": [
 "editor/modelo.py"
 ],
+"{donde}: dice Roca, el apellido del protagonista de serie, y la misión tiene el suyo, «{p}». El juego cambia Dani y Dani Roca por {nombre}, pero no un Roca suelto, que se oiría tal cual: escribe {{apellido}}.": [
+"juego/reparto.py"
+],
 "{donde}: el cruce {n} de las vías no tiene avenida y calle.": [
 "editor/modelo.py"
 ],
@@ -188218,8 +189057,23 @@
 "{donde}: el evento «{e}» no existe y ninguna regla lo lanza: no se cumplirá nunca.": [
 "editor/modelo.py"
 ],
-"{donde}: el identificador está repetido dentro del mod.": [
+"{donde}: el identificador está repetido dentro del mod, con el mismo ámbito.": [
 "editor/modelo.py"
+],
+"{donde}: el papel {n} del reparto no es una ficha entre llaves.": [
+"juego/reparto.py"
+],
+"{donde}: el papel {n} del reparto no tiene identificador (rol).": [
+"juego/reparto.py"
+],
+"{donde}: el protagonista «{p}» no dice su género; se le hablará en masculino.": [
+"juego/reparto.py"
+],
+"{donde}: el protagonista «{p}» no está en el reparto. Pon jugador, narrador o el rol de un papel.": [
+"juego/reparto.py"
+],
+"{donde}: el reparto tiene que ser una lista de papeles.": [
+"juego/reparto.py"
 ],
 "{donde}: el sitio «{l}» del GPS no existe.": [
 "editor/modelo.py"
@@ -188524,6 +189378,9 @@
 "{etiqueta}: {valor}": [
 "juego/ajustes_servidor.py"
 ],
+"{euros} de gastos": [
+"juego/negocios_mas.py"
+],
 "{euros} de menos.": [
 "juego/negocios_mas.py"
 ],
@@ -188591,6 +189448,24 @@
 ],
 "{frase} {nombre} sigue siendo tuyo.": [
 "juego/guerra.py"
+],
+"{frase}: con narrador no hay protagonista; pon delante el papel de quien depende la marca de género, como [rol:o|a].": [
+"juego/reparto.py"
+],
+"{frase}: el hueco {{{t}}} no es ningún papel del reparto.": [
+"juego/reparto.py"
+],
+"{frase}: la dice el protagonista, pero la escena la cuenta un narrador y no tiene protagonista.": [
+"juego/reparto.py"
+],
+"{frase}: la dice «{q}», que no está en el reparto.": [
+"juego/reparto.py"
+],
+"{frase}: la marca de género de «{rol}» no es de ningún papel del reparto.": [
+"juego/reparto.py"
+],
+"{frase}: {{{t}}} es el protagonista, y una escena con narrador no tiene.": [
+"juego/reparto.py"
 ],
 "{ganador} se ha quedado con {banda}. Dicen que lo primero que ha preguntado es por ti.": [
 "data/datos/crimen_memoria.json"
@@ -188864,6 +189739,9 @@
 ],
 "{group} {_frase} para": [
 "juego/mando.py"
+],
+"{grupo}, {n}": [
+"juego/menus_juego.py"
 ],
 "{grupo}: {que}": [
 "juego/grupos_ciudad.py"
@@ -189375,6 +190253,12 @@
 "juego/nochevieja.py",
 "data/datos/mundo_cuenta.json"
 ],
+"{lista} y {n} más": [
+"editor/comprobar_ambito.py"
+],
+"{lista} y {n} más (la lista entera está en el registro)": [
+"juego/choques_mods.py"
+],
 "{llegada} Son las {hora_txt}. Estás en {lugar}.": [
 "juego/menus_lugares.py"
 ],
@@ -189407,8 +190291,16 @@
 "{local} lleva muchos días perdiendo. Si no levanta, piensa en traspasarlo.": [
 "juego/negocios_vivos.py"
 ],
+"{local} no produce esta noche: no queda {material}.": [
+"juego/negocios_mas.py",
+"data/datos/evolucion.json"
+],
 "{local} pasa por su caja {euros} euros de tu dinero sin justificar.": [
 "data/datos/vida.json"
+],
+"{local} pierde esta noche {euros}: lo que se saca no llega para pagar lo que cuesta hacerlo.": [
+"juego/negocios_mas.py",
+"data/datos/evolucion.json"
 ],
 "{local} sigue precintada por la policía: hoy no viene nadie.": [
 "juego/funeraria_propia.py",
@@ -189581,6 +190473,9 @@
 "{madera}: {desc}": [
 "juego/carpinteria_ataudes.py"
 ],
+"{mapa} ({fuente})": [
+"juego/choques_mods.py"
+],
 "{marca}{nombre}: {estado}": [
 "juego/metas.py"
 ],
@@ -189681,6 +190576,12 @@
 ],
 "{modo}: quedan {q} metros. Llevas {t}. Fuerzas {a} por ciento.": [
 "juego/ocio_juegos.py"
+],
+"{mod} sustituye cosas del juego con el mismo identificador: {lista}. Vale lo del mod. Si es a propósito, marca «Cambia a propósito cosas del juego» en los datos del mod, con el editor, y no se avisará más.": [
+"juego/choques_mods.py"
+],
+"{mod} y {otro} ponen los dos lo mismo para todo el juego: {lista}. Vale lo de {mod}, que se carga después, y lo de {otro} no cuenta. Si cada mod es de su localidad o su época, poned en cada entrada «mapas» o «epocas»; si uno completa al otro, que lo diga en «Mods que necesita».": [
+"juego/choques_mods.py"
 ],
 "{motivo} La policía cambia de actitud: ahora disparan a matar.": [
 "juego/policia_golpes.py",
@@ -190627,6 +191528,9 @@
 "{nombre}, en {empresa}: empiezas de {nombre2}, con {int} euros de nómina por periodo": [
 "juego/menus_honrado.py"
 ],
+"{nombre}, en {epoca}": [
+"juego/menus_juego.py"
+],
 "{nombre}, en {idioma}": [
 "juego/comunidad.py",
 "juego/comunidad.py"
@@ -190658,6 +191562,10 @@
 ],
 "{nombre}, localidad {mapa}": [
 "juego/mundo.py"
+],
+"{nombre}, papel {rol}": [
+"editor/formulario.py",
+"editor/formulario.py"
 ],
 "{nombre}, para {para}": [
 "juego/mecanico_mas.py"
@@ -190695,6 +191603,9 @@
 ],
 "{nombre}, tal como lo calcula el servidor": [
 "juego/menus_clasificaciones.py"
+],
+"{nombre}, tipo de un mod que abre el menú {menu}": [
+"editor/esquema_ambito.py"
 ],
 "{nombre}, todavía sin situar": [
 "juego/online.py"
@@ -191107,6 +192018,12 @@
 "{nombre}: discoteca con fama de {fama} sobre 100": [
 "juego/imperio.py"
 ],
+"{nombre}: el identificador de su ficha, «{id}», solo puede llevar letras sin acentos, números, puntos, guiones y guiones bajos; se usa el nombre del archivo.": [
+"juego/ficha_mod.py"
+],
+"{nombre}: el juego no usa estos campos, así que no harán nada: {campos}. Ábrelo con el editor de mods para ver cada uno.": [
+"juego/campos_mods.py"
+],
 "{nombre}: el lugar {lugar} es de la localidad {mapa}, que no está en ningún mod activo. Se ha puesto en Puerto Bravo.": [
 "juego/mundo.py"
 ],
@@ -191133,6 +192050,9 @@
 ],
 "{nombre}: estás en el destino.": [
 "juego/partida.py"
+],
+"{nombre}: filtro {filtro}": [
+"editor/esquema_categorias_lugar.py"
 ],
 "{nombre}: hoy no queda": [
 "juego/compra.py",
@@ -191343,6 +192263,9 @@
 ],
 "{nombre}: {n} tablas": [
 "juego/menus_clasificaciones.py"
+],
+"{nombre}: {n} tipos": [
+"editor/esquema_categorias_lugar.py"
 ],
 "{nombre}: {pct} por ciento de lo de siempre. {desc}": [
 "juego/proteccion_barrios.py"
@@ -191969,6 +192892,9 @@
 "{n} de {lower}": [
 "juego/atracos.py"
 ],
+"{n} de {material}": [
+"juego/negocios_mas.py"
+],
 "{n} de {modelo} pasan al armero de tu banda.": [
 "juego/taller_modelos.py",
 "data/datos/evolucion.json"
@@ -192250,12 +193176,11 @@
 "{n} euros": [
 "juego/astillero.py",
 "juego/baja_vision.py",
-"juego/biblioteca.py",
-"juego/compra.py",
 "juego/constructor.py",
 "juego/dependiente.py",
 "juego/detenidos.py",
 "juego/espectaculos.py",
+"juego/formato.py",
 "juego/formato.py",
 "juego/funeraria.py",
 "juego/iglesias.py",
@@ -195178,6 +196103,9 @@
 "{n} ya vive en la ciudad{casa}. Desde el móvil, en Protagonistas, puedes cambiar a su vida cuando quieras.": [
 "juego/vida_protagonista.py"
 ],
+"{n} {moneda}": [
+"juego/formato.py"
+],
 "{n} {m}": [
 "juego/constructor.py"
 ],
@@ -197542,6 +198470,9 @@
 "juego/sedes_banda.py",
 "data/datos/evolucion.json"
 ],
+"{rol}: {nombre}": [
+"editor/esquema_reparto.py"
+],
 "{ruido} Abres los ojos y el sueño se esfuma.": [
 "data/datos/suenos_noche.json"
 ],
@@ -197615,6 +198546,10 @@
 "{salida}: un control de la policía corta la carretera. Rómpelo a toda velocidad o despístalos primero.": [
 "juego/persecucion.py",
 "data/datos/vida.json"
+],
+"{seccion} «{ident}»": [
+"juego/choques_mods.py",
+"editor/comprobar_ambito.py"
 ],
 "{seccion}: quedan {n} de {tope}": [
 "juego/llamar_encargado.py"
@@ -197756,6 +198691,9 @@
 "{tipo}, en {barrio}: {pl} plazas. Aguante de la puerta: {r} de {m}. Vigilantes: {v}.": [
 "juego/sedes_banda.py"
 ],
+"{tipo}: menú {menu}": [
+"editor/esquema_ambito.py"
+],
 "{tipo}: no": [
 "juego/menus_componentes.py",
 "juego/menus_componentes.py"
@@ -197799,6 +198737,12 @@
 ],
 "{titulo}, {genero}": [
 "juego/espectaculos.py"
+],
+"{titulo}, «{ident}»: el juego no usa {campos}. Lo que pongas ahí no hará nada; si es un error al escribirlo, corrígelo.": [
+"editor/comprobar_ambito.py"
+],
+"{titulo}, «{ident}»: el mod {otro} también lo cambia para todo el juego, y con los dos activos solo vale el que se carga el último. Si cada uno es de su localidad o su época, ponlo en la pestaña Dónde vale.": [
+"editor/comprobar_ambito.py"
 ],
 "{titulo}.": [
 "juego/cronica.py"
@@ -198120,6 +199064,9 @@
 ],
 "{via}, hacia el {v}.": [
 "juego/conduccion.py"
+],
+"{voz}, la de {quien}": [
+"editor/modelo.py"
 ],
 "{voz}, por dentro: {frase}": [
 "juego/mente.py",
@@ -198612,6 +199559,10 @@
 "data/datos/vida.json"
 ],
 "¡Control de la policía a {metros}, en {calle}, {tramo}! Patrullas cruzadas cortan la calle. Desvíate antes de llegar o intenta romperlo a toda velocidad.": [
+"juego/persecucion.py",
+"data/datos/vida.json"
+],
+"¡Control de {jurisdiccion} en la entrada de {destino}! Te estaban esperando. Nivel de búsqueda {nivel} de 5.": [
 "juego/persecucion.py",
 "data/datos/vida.json"
 ],
