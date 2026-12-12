@@ -191,7 +191,9 @@ _NUMEROS["banda_viva"] = {
     "propia_lealtad": (tr("Lealtad por debajo de la cual puede irse a montar su banda"), "", 0, 100), "propia_pct": (tr("Probabilidad, por diez días"), _PCT, 0, 100),
     "cena_precio": (tr("Cena, por cabeza"), "", 0, 100000), "futbol_precio": (tr("Fútbol, por cabeza"), "", 0, 100000), "disco_precio": (tr("Discoteca, por cabeza"), "", 0, 100000),
     "momento_lealtad": (tr("Lealtad por un momento juntos"), "", 0, 100), "momento_relacion": (tr("Lo que se acercan entre ellos"), "", 0, 100),
-    "momento_dias": (tr("Días entre un momento juntos y otro"), "", 0, 60), "vida_cada": (tr("Segundos entre una escena y otra en la sede"), "", 1, 600)}
+    "momento_dias": (tr("Días entre un momento juntos y otro"), "", 0, 60), "vida_cada": (tr("Segundos entre una escena y otra en la sede"), "", 1, 600),
+    "tiempo_horas": (tr("Horas de más al pedirle tiempo"), "", 1, 168), "tiempo_lealtad": (tr("Lealtad que pierde al pedirle tiempo"), "", 0, 100),
+    "arregla_pct": (tr("Probabilidad cada día de que su problema se arregle solo y ya no necesite la ayuda"), _PCT, 0, 100)}
 _NUMEROS["banda_tareas"] = {
     "robar_prob": (tr("Probabilidad de traer un coche"), _PCT, 0, 100), "robar_min": (tr("Lo que da un coche, como poco"), "", 0, 1000000), "robar_max": (tr("Y como mucho"), "", 0, 1000000),
     "robar_detencion": (tr("Probabilidad de que le detengan robando"), _PCT, 0, 100), "seguir_prob": (tr("Probabilidad de sacar algo siguiendo"), _PCT, 0, 100),
@@ -481,6 +483,7 @@ _LISTAS = {
     "familias": tr("Su familia, una por línea."), "miedos": tr("Lo que le da miedo, una por línea."), "suenos": tr("Con qué sueña, una por línea."),
     "problemas": tr("Los problemas por los que te piden ayuda, uno por línea, en minúscula y con su punto."),
     "dudas": tr("Las dudas por las que te piden consejo, una por línea."),
+    "arreglos": tr("Cómo se arregla solo cada problema, en el mismo orden que los problemas, uno por línea, en minúscula y con su punto."),
     "noticias": tr("Lo que te cuentan por teléfono, una por línea."),
     "jugadas": tr("Las jugadas de un partido, una por línea."), "rivales_liga": tr("Los equipos rivales de la liga, uno por línea."),
     "preguntas_conducir": tr("Las preguntas del examen teórico, una por línea, como pregunta|respuesta buena|mala|mala."),

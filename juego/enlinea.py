@@ -18,7 +18,7 @@ import socket
 import threading
 import time
 
-from . import ajustes_servidor, contenido, contenido_techos, ed25519, palmares, red, registro, rutas
+from . import ajustes_servidor, contenido, contenido_techos, ed25519, palmares, piloto_vehiculos, red, registro, rutas
 from . import mundo as M
 from .entidades import Persona
 from .online import Remoto
@@ -772,6 +772,7 @@ class EnLinea:
                   + (tr(', al volante de tu {nombre}').format(nombre=(self.j.veh.nombre)) if self.j.veh is not None else "") + "."]
         if espera.get("pasajero"):
             partes.append(tr('Ibas de pasajero con {pasajero}: te has quedado a pie donde estabais.').format(pasajero=(espera['pasajero'])))
+        partes.append(piloto_vehiculos.al_volver(self))          # el piloto del barco o del aparato: sigue desde un punto seguro, o se quita
         g = espera.get("grupo")
         if g and g.get("otros"):
             self.sv["regrupo"] = dict(g, hasta=self.t + 180.0, invitados=set())
@@ -785,7 +786,7 @@ class EnLinea:
         if quienes:
             partes.append(tr('Están: {quienes}.').format(quienes=(quienes)))
         registro.info("red", "De vuelta en el servidor con la partida que había en memoria")
-        return " ".join(partes)
+        return " ".join(t for t in partes if t)
 
     def _sv_regrupo_paso(self):
         """Rehacer el grupo de misión tras volver: quien lo llevaba invita otra vez, por su nombre, a quienes iban con él

@@ -132,6 +132,13 @@ class FamiliaProta(Subsistema):
             return []
         return [Opcion_(tr("Tu familia"), self.menu, ayuda=tr("Tu madre, tus hermanos o tus primos: llamarles, saber cómo están y lo que te piden."))]
 
+    def abrir_peticion(self, ref, al_resolver=None):
+        """Desde la notificación del móvil: el favor que te pide tu familia, en Tu familia. False si ya no espera respuesta."""
+        if not self.st().favor or str(self.st().favor.get("uid", "")) != str(ref):
+            return False
+        self.menu()
+        return True
+
     def menu(self):
         p, st = self.p, self.st()
 
@@ -145,16 +152,25 @@ class FamiliaProta(Subsistema):
             def f():
                 x = next((y for y in self.miembros() if y["id"] == st.favor.get("id")), None)
                 n = int(st.favor.get("euros", 0))
-                st.favor = {}
+                ref = str(st.favor.get("uid", ""))
                 if x is None:
+                    st.favor = {}
+                    p.sis.movil.resuelta(self.nombre, ref, tr("Ya no espera respuesta."))
                     return
+                if dar and p.j.dinero < n:                       # sin dinero encima no se manda: el favor sigue esperando
+                    p.app.son("error")
+                    p.app.decir(tr("No llevas {e} encima para mandárselo. Sácalo del banco y vuelve a intentarlo, o dile que ahora no puedes.").format(e=euros(n)), True)
+                    return
+                st.favor = {}
                 r = self.reg(x)
                 if dar and p.pagar(n):
                     r["carino"] = min(100, int(r["carino"]) + 10)
-                    p.app.decir(tr("Le mandas {e} a {n}. Te lo agradece de corazón.").format(e=euros(n), n=x["nombre"]), True)
+                    texto = tr("Le mandas {e} a {n}. Te lo agradece de corazón.").format(e=euros(n), n=x["nombre"])
                 else:
                     r["carino"] = max(0, int(r["carino"]) - 5)
-                    p.app.decir(tr("Le dices a {n} que ahora no puedes.").format(n=x["nombre"]), True)
+                    texto = tr("Le dices a {n} que ahora no puedes.").format(n=x["nombre"])
+                p.app.decir(texto, True)
+                p.sis.movil.resuelta(self.nombre, ref, texto)
                 m.refrescar(False)
             return f
 
@@ -190,9 +206,11 @@ class FamiliaProta(Subsistema):
             return
         if not st.favor and azar.random() * 100 < AJ("favor_pct"):
             x = azar.choice(gente)
-            st.favor = {"id": x["id"], "euros": azar.randint(*sorted((AJ.entero("favor_min"), AJ.entero("favor_max"))))}
+            st.favor = {"id": x["id"], "euros": azar.randint(*sorted((AJ.entero("favor_min"), AJ.entero("favor_max")))), "uid": "{d}.{i}".format(d=dia, i=x["id"])}
             p.son("movil", cat="interfaz", vol=0.5)
-            p.decir(AJ.frase("frases_favor", n=x["nombre"], euros=euros(st.favor["euros"])))
+            texto = AJ.frase("frases_favor", n=x["nombre"], euros=euros(st.favor["euros"]))
+            p.decir(texto)
+            p.sis.movil.peticion(texto, self.nombre, st.favor["uid"])      # Intro en Notificaciones abre Tu familia
             return
         for x in gente:
             r = self.reg(x)

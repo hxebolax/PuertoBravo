@@ -7,6 +7,8 @@
 - Interior de las casas: en una casa tuya puedes recorrer las habitaciones y hacer en cada una lo suyo.
 """
 from .i18n import tr
+from .formato import euros
+from . import robo_vehiculos
 import random
 
 import pygame
@@ -190,9 +192,33 @@ def resumen(v):
     return tr("Mejoras: ") + ", ".join(partes) if partes else tr("Sin mejoras")
 
 
+def es_seguridad(cual):
+    """¿Es una mejora que protege del robo (la alarma, el inmovilizador, el localizador)? Esas se instalan una vez y luego,
+    si tienen más niveles, se suben: la misma pulsación repetida no instala otra (ver opciones_taller)."""
+    return cual in MEJORAS and MEJORAS[cual]["efecto"] in robo_vehiculos.SEGURIDAD
+
+
+AYUDA_SEGURIDAD = tr("Se instala una vez: si ya la lleva, el taller lo dice y no cobra nada, y si tiene otro nivel, se sube aparte. Va con el vehículo: "
+                     "en el garaje, si la policía lo recupera y en un servidor en línea. Se pierde si lo vendes, lo despiezas o queda destrozado; el seguro te "
+                     "lo devuelve sin las mejoras del taller, salvo que tu póliza las cubra, y entonces se vuelve a instalar.")
+
+
+def texto_seguridad(v, cual):
+    """Cómo se dice en el taller una mejora de seguridad: sin instalar, instalada con su nivel, o al máximo."""
+    n, tope, nombre = nivel(v, cual), niveles(cual), tr(MEJORAS[cual]["nombre"]).lower()
+    if n <= 0:
+        return tr("Instalar {nombre}: {e}").format(nombre=nombre, e=euros(precio(v, cual)))
+    if n < tope:
+        return tr("Ya lleva {nombre}, nivel {n} de {tope}. Subir al nivel {m}: {e}").format(nombre=nombre, n=n, tope=tope, m=n + 1, e=euros(precio(v, cual)))
+    return tr("Ya lleva {nombre}, nivel {n} de {tope}: al máximo").format(nombre=nombre, n=n, tope=tope)
+
+
 def opciones_taller(p, v, Opcion):
-    """Las opciones de mejora que se añaden al menú del taller."""
+    """Las opciones de mejora que se añaden al menú del taller. Las de seguridad son una compra que no se repite sin
+    querer: lo que se cobra es el nivel siguiente al que se ha dicho en el menú, y si ya lo lleva (una pulsación de más,
+    el menú que se quedó abierto), lo dice y no cobra nada."""
     app = p.app
+    oido = {}                                                    # el nivel de cada mejora de seguridad que se ha dicho en el menú
 
     def comprar(cual):
         def f():
@@ -201,8 +227,14 @@ def opciones_taller(p, v, Opcion):
                 app.son("error")
                 app.decir(p.motivo_ajeno(v), True)
             elif n >= niveles(cual):
-                app.decir(tr('{nombre} ya está al máximo.').format(nombre=(tr(MEJORAS[cual]['nombre']))), True)
+                app.decir(tr('{nombre} ya está al máximo.').format(nombre=(tr(MEJORAS[cual]['nombre']))) + " " + tr("No se te cobra nada."), True)
+            elif es_seguridad(cual) and n > oido.get(cual, n):
+                oido[cual] = n                                   # dicho: otro Intro sí la sube
+                app.son("error")
+                app.decir(tr("{coche} ya lleva {nombre}, nivel {n} de {tope}: no se te cobra nada. Para subir al nivel {m}, por {e}, pulsa Intro otra vez.").format(
+                    coche=v.nombre, nombre=tr(MEJORAS[cual]["nombre"]).lower(), n=n, tope=niveles(cual), m=n + 1, e=euros(precio(v, cual))), True)
             elif p.pagar(precio(v, cual)):
+                oido[cual] = n
                 m = dict(getattr(v, "mejoras", {}))
                 m[cual] = n + 1
                 poner(v, m)
@@ -218,9 +250,12 @@ def opciones_taller(p, v, Opcion):
     def texto(cual):
         def f():
             n = nivel(v, cual)
+            if es_seguridad(cual):
+                oido[cual] = n
+                return texto_seguridad(v, cual)
             return tr('Mejorar {lower}: nivel {n} de {niveles}').format(lower=(tr(MEJORAS[cual]['nombre']).lower()), n=(n), niveles=(niveles(cual))) + (tr('. Subir cuesta {precio} euros').format(precio=(precio(v, cual))) if n < niveles(cual) else tr(". Al máximo"))
         return f
-    from . import robo_vehiculos, tuneo
+    from . import tuneo
     ops = []
     for k in MEJORAS:
         if v.modelo.get("vuela") and not MEJORAS[k].get("aeronaves"):         # a un helicóptero, nada de neumáticos ni frenos (foro, 1.7.6)
@@ -231,7 +266,8 @@ def opciones_taller(p, v, Opcion):
             ops += tuneo.opciones_taller(p, v, k, Opcion, comprar(k), texto(k))
             continue
         ops.append(Opcion(texto(k), comprar(k), ayuda=tr(MEJORAS[k]["desc"]) + tr(" Las mejoras van con este vehículo, que desde la primera queda a tu nombre: no se pierde aunque lo dejes en la calle o cojas otro, "
-                                                                   "y se conservan en el garaje. Vale también para los vehículos de trabajo.")))
+                                                                   "y se conservan en el garaje. Vale también para los vehículos de trabajo.")
+                          + (" " + AYUDA_SEGURIDAD if es_seguridad(k) else "")))
     return ops
 
 
