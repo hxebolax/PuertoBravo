@@ -954,7 +954,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             self.forzando = None
         self.gps = None
         self.guerra_retirada(callar=True)                       # una guerra de barrio no sigue desde otra localidad
-        por_mar = self.pol_por_mar(mapa_id)                     # huyendo por mar con el nivel más alto, la búsqueda sigue (persecucion.py)
+        busqueda = self.pol_al_salir(mapa_id)                   # la búsqueda al cambiar de localidad: por mar, sigue, un control o la frontera (persecucion.py)
         self._fin_persecucion()
         self.calle_cambio_mapa()
         self.vc_cambio_mapa()                                   # los fuegos, los bomberos y el coche remolcado (vehiculos_calle.py)
@@ -963,8 +963,8 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         antes_mapa = self.mundo.id
         self.mundo = self.mapas[mapa_id]
         j.mapa = mapa_id
-        if por_mar:
-            self.pol_seguir_por_mar(por_mar)
+        if busqueda:
+            self.pol_al_llegar(busqueda)
         if v:
             v.x, v.y = x, y
             v.vel = 0.0

@@ -6,7 +6,7 @@ import os
 import re
 
 from juego import mundo as M
-from juego import reparto
+from juego import policia_mapa, reparto
 from juego import cifrado
 from juego import rutas
 from juego import vigia
@@ -31,9 +31,17 @@ def desempaquetar(nombre_esq, crudo):
     for cp in todos_los_campos(esq):
         k = cp["k"]
         conocidas.add(k)
+        if cp.get("junto_a"):
+            # un objeto que en el archivo va dentro de otra clave (el perfil de la policía, dentro de «policia»)
+            v = crudo.get(cp["junto_a"])
+            if isinstance(v, dict):
+                d[k] = desempaquetar(cp["sub"], {kk: vv for kk, vv in v.items() if kk != "activa"})
+            continue
         if k not in crudo:
             continue
         v = crudo[k]
+        if cp["t"] == "si_no" and isinstance(v, dict):
+            v = bool(v.get("activa", True))          # «policia» con un perfil: aquí, solo si la hay
         if cp["t"] == "lista":
             sub = cp["sub"]
             if cp.get("como_dicc"):
@@ -85,6 +93,10 @@ def empaquetar(nombre_esq, d):
         elif cp["t"] == "objeto":
             v = empaquetar(cp["sub"], v) if isinstance(v, dict) else {}
         if v in VACIOS:
+            continue
+        if cp.get("junto_a"):
+            activa = crudo.get(cp["junto_a"], d.get(cp["junto_a"], True))
+            crudo[cp["junto_a"]] = dict(v, activa=bool(activa if not isinstance(activa, dict) else activa.get("activa", True)))
             continue
         if v is False and cp.get("defecto") is not True:
             continue
@@ -443,6 +455,24 @@ def _por_id(base, propios):
     return list(out.values())
 
 
+def _comprobar_policia(mod, cat, avisos):
+    """Una localidad sin policía con un banco, o con locales cuyo atraco pone mucha búsqueda: se avisa (issue 177)."""
+    cajas = {}
+    for c in list(cat.base.get("cajas_locales", [])) + [empaquetar("caja_local", x) for x in mod.secciones.get("cajas_locales", [])]:
+        if isinstance(c, dict) and c.get("id"):
+            cajas[c["id"]] = c.get("busqueda", 2)
+    sueltos = [empaquetar("lugar", l) for l in mod.secciones.get("lugares", [])]
+    for m in mod.secciones.get("mapas", []):
+        crudo = empaquetar("mapa", m)
+        if crudo.get("tipo") == "mar":
+            continue
+        ident = crudo.get("id")
+        lugares = [(l.get("tipo"), l.get("nombre") or l.get("id")) for l in list(crudo.get("lugares") or []) + [l for l in sueltos if l.get("mapa") == ident]]
+        a = policia_mapa.aviso_mapa(crudo.get("nombre") or ident or tr("sin nombre"), policia_mapa.perfil(crudo.get("policia", True)), lugares, cajas)
+        if a:
+            avisos.append(a)
+
+
 def _mapa_crudo(cat, mod, ident):
     for m in mod.secciones.get("mapas", []):
         if m.get("id") == ident:
@@ -558,6 +588,7 @@ def comprobar(mod, cat):
                 _comprobar_tranvia(mod, m, crudo, mm, donde, errores, avisos)
         except Exception as e:
             errores.append(tr('{donde}: no se puede construir el mapa: {e}').format(donde=(donde), e=(e)))
+    _comprobar_policia(mod, cat, avisos)
     # lugares: su posición tiene que existir y poder pisarse
     lugares = [(l, l.get("mapa", "puerto_bravo")) for l in mod.secciones.get("lugares", [])]
     for m in mod.secciones.get("mapas", []):

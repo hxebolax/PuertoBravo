@@ -8,6 +8,7 @@ import pygame
 from . import caos
 from . import gente as G
 from . import mundo as M
+from . import policia_mapa as PM
 from . import ventanillas
 from .entidades import Objeto, Persona, Vehiculo
 from .menus import Dialogo
@@ -845,9 +846,11 @@ class Combate:
     def actualizar_policia(self, dt):
         j = self.j
         n = sum(1 for u in UMBRAL if j.puntos_busqueda >= u)
+        if not self.sv_policia_comun():
+            n = min(n, PM.tope_nivel(self.mundo))                # la policía de esta localidad no pasa de su nivel (policia_mapa.py)
         if n > j.estrellas:
             if j.estrellas == 0:
-                self.t_policia = 5.0 if not j.veh else 3.0          # la primera patrulla tarda en salir: da tiempo a reaccionar
+                self.t_policia = (5.0 if not j.veh else 3.0) + PM.de(self.mundo)["retraso"]      # la primera patrulla tarda en salir: da tiempo a reaccionar
                 self.patrulla_enviada = False
             self.son("estrella_sube", cat="interfaz")
             self.app.vibrar(0.5, 0.5, 250)
@@ -891,7 +894,7 @@ class Combate:
         if self.t_policia <= 0:
             self.t_policia = RITMO_PATRULLAS.get(n, 5.0)
             total = sum(1 for v in self.vehiculos if v.ia == "policia" and not v.muerto)
-            tope = PATRULLAS.get(n, 4) - (1 if self.cfg["dificultad"] == "facil" and n >= 3 else 0)
+            tope = PM.con_densidad(self.mundo, PATRULLAS.get(n, 4) - (1 if self.cfg["dificultad"] == "facil" and n >= 3 else 0))
             if total < tope and self.t_evasion < 6 and self.mundo.policia:
                 self._llegar_patrulla(x, y)
             self.patrulla_enviada = True

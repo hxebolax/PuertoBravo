@@ -18,7 +18,7 @@ import socket
 import threading
 import time
 
-from . import ajustes_servidor, contenido, contenido_techos, ed25519, mercado_precios, palmares, piloto_vehiculos, red, registro, rutas, venta_lugares
+from . import ajustes_servidor, contenido, contenido_techos, ed25519, mercado_precios, palmares, piloto_vehiculos, policia_mapa, red, registro, rutas, venta_lugares
 from . import mundo as M
 from .entidades import Persona
 from .online import Remoto
@@ -109,7 +109,7 @@ def _mundo_servidor():
             # para el tráfico común: cuántas calles hay a lo largo y a lo ancho, cuánto tráfico y qué coches
             "nx": int(getattr(m, "NX", 0)) if m.tipo != "mar" else 0, "ny": int(getattr(m, "NY", 0)) if m.tipo != "mar" else 0,
             "trafico": int(getattr(m, "trafico", 0)) if m.tipo != "mar" else 0,
-            "peatones": int(getattr(m, "peatones", 0)) if m.tipo != "mar" else 0, "policia": int(bool(getattr(m, "policia", True))),
+            "peatones": int(getattr(m, "peatones", 0)) if m.tipo != "mar" else 0, **policia_mapa.para_servidor(m),
             "coches": sorted({v for b in c.get("barrios", []) for v in b.get("vehiculos", [])}),
             # para los agentes a pie: las manzanas por las que se puede andar (parques, plazas, descampados)
             "abiertos": sorted([int(k[0]), int(k[1])] for k, v in getattr(m, "bloques", {}).items() if v != "pared") if m.tipo != "mar" else [],
