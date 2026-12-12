@@ -1,6 +1,6 @@
 """Menús de la elección de personaje y de la vida honrada: oficina de empleo, academias y voluntariado."""
 from .i18n import tr
-from . import genero
+from . import genero, reparto
 from .menus import EntradaTexto, Menu, Opcion
 from .trabajos import NOMBRE_TRABAJO
 from .vida import HAB_NOMBRE, MAX_NIVEL, MAX_NOMBRE, PUNTOS, RANGOS, VENTAJAS, limpiar_nombre, personaje_propio
@@ -66,7 +66,7 @@ def frase_grabada(app, voz, gen):
     from . import voces
     for m in app.datos.get("misiones", []):
         for k, paso in enumerate(m.get("pasos", [])):
-            if paso.get("tipo") != "dialogo":
+            if paso.get("tipo") != "dialogo" or reparto.declara(m, paso):      # con reparto, «Dani» puede no ser quien juega
                 continue
             for n, linea in enumerate(paso.get("lineas", [])):
                 quien, texto = (linea.get("quien"), linea.get("texto")) if isinstance(linea, dict) else (linea[0], linea[1])

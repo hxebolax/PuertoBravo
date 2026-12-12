@@ -6,6 +6,7 @@ import os
 import re
 
 from juego import mundo as M
+from juego import reparto
 from juego import cifrado
 from juego import rutas
 from juego import vigia
@@ -21,6 +22,9 @@ def desempaquetar(nombre_esq, crudo):
     esq = ESQUEMAS[nombre_esq]
     d = {}
     conocidas = set()
+    for otro, clave in esq.get("alias", {}).items():         # otro nombre de la misma clave (elenco, reparto): se edita con el suyo
+        if otro in crudo and clave not in crudo:
+            crudo = {clave if k == otro else k: v for k, v in crudo.items()}
     for cp in esq["campos"]:
         k = cp["k"]
         conocidas.add(k)
@@ -231,6 +235,8 @@ class Catalogo:
                 if x.get("id"):
                     out[x["id"]] = str(x.get("nombre", x["id"])) + tr(", del mod")
             return sorted(out.items(), key=lambda e: e[1].lower())
+        if ref == "voz_papel":                                   # la voz de un papel del reparto (issue 175)
+            return voces_de_papel()
         if ref == "habilidad":
             return [("conduccion", tr("Conducción")), ("punteria", tr("Puntería")), ("resistencia", tr("Resistencia")), ("pesca", tr("Pesca"))]
         if ref == "vendible":                                    # lo que una tienda puede vender además de comida
@@ -275,7 +281,7 @@ class Catalogo:
                  "museo": ("museos", b.get("museos", [])), "sala_museo": ("salas_museo", b.get("salas_museo", [])), "pieza_museo": ("piezas_museo", b.get("piezas_museo", [])),
                  "herramienta_taller": ("herramientas_taller", b.get("herramientas_taller", [])), "pieza_taller": ("piezas_taller", b.get("piezas_taller", [])),
                  "categoria_truco": ("categorias_trucos", b.get("categorias_trucos", [])),
-                 "sala_espectaculo": ("salas_espectaculo", b.get("salas_espectaculo", []))}
+                 "sala_espectaculo": ("salas_espectaculo", b.get("salas_espectaculo", [])), "personaje": ("personajes", b.get("personajes", []))}
         if ref in tabla:
             clave, lista = tabla[ref]
             campo = "titulo" if ref == "mision" else "cura" if ref == "iglesia" else "nombre"
@@ -580,7 +586,9 @@ def comprobar(mod, cat):
                 errores.append(tr('{donde}: la posición cae dentro de un edificio. Una posición interior solo vale en plazas, parques, playas y muelles.').format(donde=(donde)))
         except Exception as e:
             errores.append(tr('{donde}: posición incorrecta: {e}').format(donde=(donde), e=(e)))
-    # misiones: coherencia de los pasos
+    # misiones: coherencia de los pasos, y su reparto (con los personajes y las personas de los que pueden salir sus papeles)
+    fichas = {"personajes": list(cat.base.get("personajes", [])) + list(mod.secciones.get("personajes", [])),
+              "adultos": {"personas": list(cat.base.get("adultos", {}).get("personas", [])) + list(mod.secciones.get("personas", []))}}
     for mi in mod.secciones.get("misiones", []):
         donde = tr('Misiones, «{get}»').format(get=(mi.get('id', tr('sin nombre'))))
         hay_vehiculo = False
@@ -619,11 +627,25 @@ def comprobar(mod, cat):
                 avisos.append(tr('{donde}, paso {n}: no tiene texto; el jugador no sabrá qué hacer.').format(donde=(donde), n=(n)))
         if mi.get("id") in (mi.get("requiere") or []):
             errores.append(tr('{donde}: no puede exigirse a sí misma.').format(donde=(donde)))
+        e_rep, a_rep = reparto.problemas(mi, fichas)
+        errores += e_rep
+        avisos += a_rep
     for pe in mod.secciones.get("personas", []):
         if isinstance(pe.get("edad"), (int, float)) and pe["edad"] < 18:
             errores.append(tr('Personas, «{get}»: tiene que ser una persona adulta, de 18 años o más.').format(get=(pe.get('id', ''))))
     _comprobar_reglas(mod, cat, errores, avisos)
     return errores, avisos
+
+
+def voces_de_papel():
+    """Las voces que puede llevar un papel del reparto: las de los cuatro protagonistas de la historia y las del generador
+    de voces, cada una con el personaje de las historias que la usa."""
+    from juego import vozgen
+    out = [(v, tr("Protagonista, {voz}").format(voz=vozgen.NOMBRE_VOZ[v])) for v in vozgen.VOCES_PROTA]
+    quienes = {}
+    for nombre, voz in sorted((vozgen.reparto().get("personajes") or {}).items()):
+        quienes.setdefault(voz, []).append(nombre)
+    return out + [(v, tr("{voz}, la de {quien}").format(voz=v, quien=", ".join(q))) for v, q in sorted(quienes.items())]
 
 
 EXT_MODS = (".json", rutas.EXT_MOD)

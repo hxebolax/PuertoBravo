@@ -11,7 +11,7 @@ from . import mundo as M
 from . import destinos as D
 from .entidades import Objeto, Persona
 from .menus import Dialogo, Menu, Opcion
-from . import registro
+from . import registro, reparto
 from . import contenido
 
 
@@ -294,7 +294,6 @@ class Misiones:
     def explicacion(self, m):
         """Una explicación: una misión de los datos marcada como tal, que no se juega; se lee entera, con sus voces si las
         tiene. La primera vez que se llega al final cuenta como hecha y da su recompensa."""
-        from . import voces
         if isinstance(m, str):
             m = next((x for x in self.datos["misiones"] if x["id"] == m), None)
         if m is None:
@@ -303,8 +302,9 @@ class Misiones:
         for k, paso in enumerate(m.get("pasos", [])):
             if paso.get("tipo") != "dialogo":
                 continue
-            lineas += [(self.txt(q), self.txt(tx)) for q, tx in paso["lineas"]]
-            grabadas += (voces.de_dialogo(m["id"], k, paso["lineas"], self.j) if self.voces_activas() else None) or [None] * len(paso["lineas"])
+            dichas, suyas = reparto.dialogo(self, m, k, paso)
+            lineas += dichas
+            grabadas += suyas or [None] * len(dichas)
 
         def fin():
             if m["id"] in self.completadas:
@@ -470,9 +470,8 @@ class Misiones:
                              "mapa": self.mundo.id, "x": x, "y": y}
         ms["reanudando"] = False
         if tipo == "dialogo":
-            from . import voces
-            ms["pantalla"] = Dialogo(self.app, [(self.txt(q), self.txt(tx)) for q, tx in p["lineas"]], self._seguir_si(ms),
-                                     voces=voces.de_dialogo(ms["def"]["id"], ms["paso"], p["lineas"], self.j) if self.voces_activas() else None, escena=True)
+            dichas, grabadas = reparto.dialogo(self, ms["def"], ms["paso"], p)
+            ms["pantalla"] = Dialogo(self.app, dichas, self._seguir_si(ms), voces=grabadas, escena=True)
             self.app.abrir(ms["pantalla"])
             return
         if tipo == "decision":

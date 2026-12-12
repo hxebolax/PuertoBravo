@@ -97,7 +97,7 @@ def movil(p, aparato="movil", enchufe=None):
                     p.gps_a_lugar(l)
                 donde = p.situar(l.x, l.y, l.nombre) if l.mapa == p.mundo.id else p.nombre_lugar(l)
                 if m.get("explicacion"):                         # no es una misión: se lee aquí mismo
-                    lista.append(Opcion(tr('Explicación: {titulo}. {txt}').format(titulo=(m['titulo']), txt=(p.txt(m['resumen']))), (lambda m=m: p.explicacion(m)),
+                    lista.append(Opcion(tr('Explicación: {titulo}. {txt}').format(titulo=(m['titulo']), txt=(p.txt(m['resumen'], m))), (lambda m=m: p.explicacion(m)),
                                         ayuda=tr("Pulsa Intro para leerla ahora. No es una misión: no hay que ir a ningún sitio ni hacer nada. Al llegar al final cuenta como hecha.")))
                     continue
                 if m.get("tutorial") and m["id"] != "tut01":
@@ -109,9 +109,9 @@ def movil(p, aparato="movil", enchufe=None):
                         while app.pila and app.pila[-1] is not p:
                             app.cerrar(app.pila[-1])
                         p.iniciar_mision(m)
-                    lista.append(Opcion(tr('Tutorial: {titulo}. {txt} {mision_vehiculo_txt}').format(titulo=(m['titulo']), txt=(p.txt(m['resumen'])), mision_vehiculo_txt=(p.mision_vehiculo_txt(m))).rstrip(), empezar, ayuda=tr("Pulsa Intro para empezarlo ahora, estés donde estés. Si estás lejos de donde se hace, el tutorial te lleva allí él mismo.")))
+                    lista.append(Opcion(tr('Tutorial: {titulo}. {txt} {mision_vehiculo_txt}').format(titulo=(m['titulo']), txt=(p.txt(m['resumen'], m)), mision_vehiculo_txt=(p.mision_vehiculo_txt(m))).rstrip(), empezar, ayuda=tr("Pulsa Intro para empezarlo ahora, estés donde estés. Si estás lejos de donde se hace, el tutorial te lleva allí él mismo.")))
                     continue
-                lista.append(Opcion(f"{m['titulo']}. {p.txt(m['resumen'])} {p.mision_vehiculo_txt(m)} {donde}".replace("  ", " "), ir, ayuda=tr("Pulsa Intro para marcar el lugar en el GPS.")))
+                lista.append(Opcion(f"{m['titulo']}. {p.txt(m['resumen'], m)} {p.mision_vehiculo_txt(m)} {donde}".replace("  ", " "), ir, ayuda=tr("Pulsa Intro para marcar el lugar en el GPS.")))
             if not lista:
                 lista.append(Opcion(tr("No hay misiones disponibles ahora mismo"), ayuda=tr("Ahora mismo no te espera ninguna misión. Vuelve a mirar más adelante.")))
             if otras:
@@ -259,7 +259,7 @@ def movil(p, aparato="movil", enchufe=None):
             hechas, otras = _ep.filtrar_misiones(p, hechas)          # solo las de tu época, con la opción (1.8.4)
             for m in hechas:
                 nota = tr(", saltada") if m["id"] in p.saltadas else ""
-                lista.append(Opcion(f"{m['titulo']}{nota}. {p.txt(m.get('resumen', ''))}", repetir(m),
+                lista.append(Opcion(f"{m['titulo']}{nota}. {p.txt(m.get('resumen', ''), m)}", repetir(m),
                                     ayuda=tr("Intro para jugar esta misión que te saltaste. Si la acabas, cobras la recompensa que quedó pendiente; la historia no cambia.") if nota
                                     else tr("Intro para volver a jugar esta misión. Repetirla no da recompensa ni cambia la historia.")))
             if otras:
