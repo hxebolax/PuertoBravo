@@ -274,6 +274,7 @@ FOTO = ("dificultad", "velocidad_juego", "tiempo_extra", "reflejos_solos", "punt
         "ritmo_experiencia", "mascotas_mas", "desgaste_armas", "banda_heridos", "ninera", "ropa_hijos", "averias_locales", "mercado_vivo", "bolsa_ritmo", "negocios_vida", "negocios_mas", "tragaperras", "clientela_negocios", "reparto_negocios", "llamadas_plantilla", "clientela_repone", "llamar_encargados", "mundo_se_abre", "mientras_no_estabas",
         "aguante_correr", "motor_al_subir", "combustible", "averias", "normas_trafico", "motos_calle", "caidas_moto", "astillero",
         "viajes_trayecto", "vuelo_real", "vuelo_asistido", "vuelo_combustible",
+        "coche_funebre", "sepulturero", "sepulturero_noche", "carpinteria_ataudes", "funeraria_negocio", "funeraria_turbia",
         "carretera_conducir", "carretera_largo", "carretera_trafico", "trailers", "trailer_peso", "basculas", "carretera_bajarse", "carretera_bajarse_multa", "carretera_ventanillas", "piloto_todos", "parque_rampas", "palmares_valor", "palmares_policia", "clasificaciones",
         "sucesos", "defensa_propia", "noquear", "noqueo_duracion", "reducir_agresores", "calle_ausencia", "charla_peatones", "gente_actua", "soltar_municion", "recoger_al_pasar", "soltar_armas",
         "atropellos_realistas", "coches_obstaculo", "bomberos_acuden", "ambulancias", "patrullas_calle", "multas", "controles_pinchos",

@@ -45,7 +45,8 @@ LADOS = [("N", tr("Fachada norte de la manzana")), ("S", tr("Fachada sur")), ("E
 RITMOS_NOCHE = [("lento", tr("Lento, sin prisa")), ("intenso", tr("Intenso, con ganas")), ("jugando", tr("Jugando, entre risas"))]
 BLOQUES = [("pared", tr("Edificios, no se puede pisar")), ("plaza", tr("Plaza")), ("hierba", tr("Césped o campo")), ("arena", tr("Arena")), ("muelle", tr("Muelle de tablones"))]
 TRABAJOS = [("taxi", tr("Taxi")), ("ambulancia", tr("Ambulancia")), ("autobus", tr("Autobús")), ("vigilante", tr("Vigilante")), ("camion", tr("Transporte entre localidades")),
-            ("helados", tr("Heladero")), ("mensajeria", tr("Mensajería del mar")), ("bomberos", tr("Bombero")), ("grua", tr("Grúa")), ("paqueteria", tr("Mensajero"))]
+            ("helados", tr("Heladero")), ("mensajeria", tr("Mensajería del mar")), ("bomberos", tr("Bombero")), ("grua", tr("Grúa")), ("paqueteria", tr("Mensajero")),
+            ("funebre", tr("Coche fúnebre"))]
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -1824,6 +1825,8 @@ from . import esquema_evolucion  # noqa: E402  (1.8.5, foro 1012 y 1013: joyas p
 esquema_evolucion.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_inquilinos  # noqa: E402  (1.8.4, foro: el trato con tus inquilinos: confianza, favores, formas de ser, perfiles y sucesos al llamar)
 esquema_inquilinos.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_funeraria  # noqa: E402  (issue 168: el coche fúnebre, el sepulturero y sus tareas, el taller de ataúdes y tu propia funeraria)
+esquema_funeraria.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_carretera  # noqa: E402  (issue 156: las carreteras, los tráileres, sus cargas y el parque de rampas)
 esquema_carretera.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_suenos_noche  # noqa: E402  (los sueños al dormir, las sustancias que quitan la voluntad y el tiempo real; vel_max en km/h)

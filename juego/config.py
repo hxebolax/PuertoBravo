@@ -382,6 +382,12 @@ POR_DEFECTO = {
     "vuelo_asistido": True,        # en una travesía, al acercarte al campo el aparato baja y se encara solo
     "vuelo_combustible": True,     # con el vuelo real, las aeronaves gastan combustible y hay que repostar
     "torre_h": "torre",            # la H en una aeronave: torre (la radio con la torre de control, torre.py) | claxon
+    "coche_funebre": "normal",     # el trabajo con el coche fúnebre (coche_funebre.py): normal | exigente | tranquilo | no
+    "sepulturero": True,           # el turno de sepulturero o sepulturera en el cementerio (sepulturero.py)
+    "sepulturero_noche": "normal",  # su turno de noche: normal (con sucesos) | tranquila | no
+    "carpinteria_ataudes": True,   # el taller de ataúdes de la funeraria (carpinteria_ataudes.py)
+    "funeraria_negocio": True,     # tu propia funeraria: almacén, familias y atenderlas (funeraria_propia.py)
+    "funeraria_turbia": True,      # el lado turbio de tu funeraria: encargos de los bajos fondos e investigación
     "reconquista": "normal",       # sin conexión, las bandas vencidas intentan recuperar tus barrios: apagado | tranquilo | normal | duro
     "consecuencias": "suave",      # vida, reputación y consecuencias: apagado | suave | normal | exigente
     "impuestos_facturas": True,    # facturas de tus casas e impuestos de tus propiedades y negocios, cada cierto tiempo y con aviso
@@ -743,6 +749,8 @@ OPCIONES = {
     "calma_peligro": ["corta", "larga", "no"],
     "tiempo_variado": ["como_hoy", "variado", "muy_variado"],
     "torre_h": ["torre", "claxon"],
+    "coche_funebre": ["normal", "exigente", "tranquilo", "no"],
+    "sepulturero_noche": ["normal", "tranquila", "no"],
     "proteccion_consecuencias": ["normales", "suaves", "duras", "ninguna"],
     "prestamo_riesgo": ["normal", "bajo", "alto"],
     "tareas_grupo_orden": ["rango", "nombre", "lealtad", "tarea"],

@@ -704,6 +704,7 @@ class Conduccion:
                 return
             self.son(self.claxon_de(v), vol=0.8)                 # el claxon que elegiste en el taller, o el suyo
             self.enviar_evento("claxon")
+            self.eventos.emitir("claxon", veh=v)                # el coche fúnebre lo nota (coche_funebre.py)
             for p in self.personas:
                 if p.tipo == "civil" and not p.muerto and p.dist(v.x, v.y) < 18 and p.estado == "pasea":
                     self.asustar(p, 4, "aparta", grito=0.15)

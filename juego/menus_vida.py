@@ -7,7 +7,7 @@ from .vida import HAB_NOMBRE, MAX_NIVEL, MAX_NOMBRE, PUNTOS, RANGOS, VENTAJAS, l
 
 DONDE = {"taxi": tr("un taxi"), "ambulancia": tr("una ambulancia"), "autobus": tr("un autobús"), "vigilante": tr("un coche patrulla"), "camion": tr("un camión"),
          "helados": tr("una furgoneta de helados"), "bomberos": tr("un camión de bomberos"), "grua": tr("una grúa"), "paqueteria": tr("una bicicleta, un scooter o una moto"),
-         "mensajeria": tr("cualquier barco, ya en el mar")}
+         "mensajeria": tr("cualquier barco, ya en el mar"), "funebre": tr("un coche fúnebre")}
 
 
 TRATO = {"h": tr("en masculino"), "m": tr("en femenino")}

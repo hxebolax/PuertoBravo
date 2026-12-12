@@ -7,7 +7,8 @@ from . import mundo as M
 
 NOMBRE_TRABAJO = {"taxi": tr("taxista"), "ambulancia": tr("conductor[|a] de ambulancia"), "autobus": tr("conductor[|a] de autobús"),
                   "vigilante": tr("vigilante"), "camion": tr("transportista"), "helados": tr("helader[o|a]"), "mensajeria": tr("mensajer[o|a] del mar"),
-                  "bomberos": tr("bomber[o|a]"), "grua": tr("conductor[|a] de grúa"), "paqueteria": tr("mensajer[o|a]")}
+                  "bomberos": tr("bomber[o|a]"), "grua": tr("conductor[|a] de grúa"), "paqueteria": tr("mensajer[o|a]"),
+                  "funebre": tr("conductor[|a] de coche fúnebre")}
 
 
 def _agotado(t):
@@ -147,6 +148,8 @@ class Trabajos:
         if j.estrellas:
             self.decir(tr("No puedes trabajar mientras te busca la policía."), True)
             return
+        if tipo == "funebre":                                    # el coche fúnebre lleva su propio turno (coche_funebre.py, issue 168)
+            return self.sis.coche_funebre.empezar(v)
         if tipo == "mensajeria" and self.mundo.tipo != "mar":
             self.decir(tr("Zarpa primero: los repartos se hacen por mar."), True)
             return
@@ -614,7 +617,9 @@ class Trabajos:
             elif _agotado(t):
                 self.terminar_trabajo(tr("Se acabó el tiempo. Has perdido la carrera."))
         elif tipo == "limpieza":
-            self.limpieza_paso(dt)                               # la basura del agua, pieza a pieza (limpieza.py)
+            self.limpieza_paso(dt)
+        elif tipo == "funebre":
+            self.sis.coche_funebre.paso(dt)                     # la recogida, el funeral, el cementerio y la calma (coche_funebre.py)                               # la basura del agua, pieza a pieza (limpieza.py)
 
 
 from .i18n import polaco as _pl  # noqa: E402  una sola copia para todo el juego (issue 121, B8e3)
