@@ -16,6 +16,7 @@ una lista global: declara su tipo en la sección «tipos_lugar» (vida.json, o s
   época y su perfil (no donde estás): el tipo de un lugar no cambia mientras juegas.
 - «surtido» y «carta»: lo que lleva un lugar de ese tipo si no dice el suyo (la clase de tienda de comida, la carta).
 - «campos_requeridos»: los campos que tiene que tener cada lugar de ese tipo; si falta alguno, se avisa al cargar.
+- «categoria»: el grupo de la lista de lugares donde salen (categorias_lugar.py). Sin él, el del tipo de su menú.
 
 Al construir los mapas (mundo.crear_mapas) aplicar() pone a cada lugar su tipo del juego, y guarda el suyo en tipo_mod.
 revisar() dice lo que no funcionaría (un menú que no existe, un lugar de un tipo que nadie conoce, un campo que falta), en
@@ -81,6 +82,7 @@ def aplicar(mapas, datos):
             menu = menu_de(e)
             l.tipo_mod = l.tipo
             l.servicio = servicio_de(e) or None
+            l.categoria_mod = str(e.get("categoria") or "").strip() or None      # su grupo en la lista de lugares (categorias_lugar.py)
             if menu in TIPOS_DE_SERIE and menu not in SERVICIOS:
                 l.tipo = menu
             elif menu in SERVICIOS:

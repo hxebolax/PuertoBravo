@@ -9,7 +9,7 @@ import time
 
 import zlib
 
-from . import NOMBRE, VERSION, ayuda, cifrado, i18n, packs, rutas
+from . import NOMBRE, VERSION, ayuda, categorias_lugar, cifrado, i18n, packs, rutas
 from . import mundo as M
 from .config import OPCIONES
 from .combate import ayuda_arma, ficha_corta
@@ -154,21 +154,6 @@ def pausa(p):
     app.abrir(Menu(app, tr("Pausa"), ops))
 
 
-# ========================================================================== móvil
-GRUPOS = [(tr("Todos los lugares"), None), (tr("Mis casas y negocios"), "propio"), (tr("Sin visitar"), "nuevo"),
-          (tr("Tiendas y comida"), ("tienda", "comida", "pizzeria", "farmacia", "bar")), (tr("Armerías"), ("armeria",)),
-          (tr("Talleres y desguace"), ("taller", "desguace")), (tr("Casas y negocios en venta"), "venta"),
-          (tr("Servicios: hospital, comisaría y taxi"), ("hospital", "comisaria", "taxi", "periodico")),
-          (tr("Ocio: casino y carreras"), ("casino", "carrera")), (tr("Tiempo libre: bolera, deporte, apuestas y caza"), ("bolera", "club_deportivo", "apuestas", "coto")),
-          (tr("Monumentos y sitios de interés"), ("monumento",))]
-
-
-GRUPOS += [(tr("Viajes: carreteras, autobuses y embarcaderos"), ("salida", "estacion", "embarcadero", "muelle", "nautica")),
-           (tr("Bancos, gimnasios, cines y otros servicios"), ("banco", "gimnasio", "cine", "hotel", "ropa", "loteria", "empenos", "joyeria", "concesionario", "pescaderia", "taberna", "pesca")),
-           (tr("Negocios del crimen: nave, almacén y taller"), ("exportacion", "contrabando", "taller_armas")),
-           (tr("Obras: parcelas, urbanismo y materiales"), ("solar", "urbanismo", "inmobiliaria", "materiales", "obra_ajena", "edificio_ajeno"))]      # constructor.py, issue 91
-
-
 def _salida_txt(app):
     from . import salidas
     elegida = app.cfg["salida_sonido"]
@@ -208,8 +193,15 @@ def lista_lugares(p, al_elegir=None, titulo=None, mapa=None, otras=True):
     mundo = mapa or p.mundo
     titulo = titulo or tr('Lugares de {nombre}').format(nombre=(mundo.nombre))
 
+    def nombre_localidad(m):
+        """El nombre de otra localidad; si es de otra época que la tuya, con su época, para no confundir los mundos."""
+        epoca = getattr(m, "epoca", None)
+        if epoca == getattr(p.mundo, "epoca", None):
+            return m.nombre
+        return tr("{nombre}, en {epoca}").format(nombre=m.nombre, epoca=(str(epoca) if epoca else tr("el presente")))
+
     def otras_localidades():
-        ops = [Opcion(f"{m.nombre}. {p.desc_localidad(m)}", (lambda m=m: lista_lugares(p, al_elegir, None, m, False)),
+        ops = [Opcion(f"{nombre_localidad(m)}. {p.desc_localidad(m)}", (lambda m=m: lista_lugares(p, al_elegir, None, m, False)),
                       ayuda=tr("Abre la lista de lugares de esa localidad. Al elegir uno, el GPS te lleva primero hasta la carretera, la estación o el embarcadero que va allí."))
                for m in p.mapas.values() if m.id != p.mundo.id and m.tipo != "recinto"]
         app.abrir(Menu(app, tr("Otras localidades"), ops, intro=tr("El GPS te guiará hasta la carretera, la estación o el embarcadero que lleva allí")))
@@ -261,18 +253,12 @@ def lista_lugares(p, al_elegir=None, titulo=None, mapa=None, otras=True):
     def _dice_menu_l(texto):
         app.decir_menu(texto)
 
-    def abrir_grupo(nombre, filtro):
+    cats = categorias_lugar.para(p.datos, mundo)                 # los grupos de esta localidad, de los datos (issues 188 y 189)
+
+    def abrir_grupo(nombre, cat):
         def ops():
             lista = []
-            for l in ordenados():
-                if filtro == "propio" and l.id not in p.j.propiedades and l.tipo != "casa_pareja":     # y la casa de tu pareja que conoces (mudanza.py)
-                    continue
-                if filtro == "nuevo" and l.id in p.j.visitados:
-                    continue
-                if filtro == "venta" and (l.tipo not in ("casa", "negocio") or l.id in p.j.propiedades):    # lo tuyo ya no está en venta
-                    continue
-                if isinstance(filtro, tuple) and l.tipo not in filtro:
-                    continue
+            for l in categorias_lugar.lugares(p, cat, ordenados(), cats):
                 marca = "" if l.id in p.j.visitados else tr(", sin visitar")
 
                 def ir(l=l):
@@ -291,9 +277,16 @@ def lista_lugares(p, al_elegir=None, titulo=None, mapa=None, otras=True):
             return lista or [Opcion(tr("No hay ningún lugar en esta lista"), ayuda=tr("En este grupo no hay nada ahora mismo. Prueba con otro grupo o con Todos los lugares."))]
         mg = MenuLugares(app, nombre, ops, intro=orden_txt() + tr(". Pulsa una letra para saltar, Intro para elegir, F1 para la descripción y Tabulador para cambiar el orden"))
         app.abrir(mg)
-    grupos = [Opcion(n, (lambda n=n, f=f: abrir_grupo(n, f)),
-                     ayuda=tr("Los lugares de este grupo, con dónde está cada uno, en orden alfabético o de más cerca a más lejos, según Opciones, Orientación y avisos. "
-                              "Dentro, el Tabulador cambia el orden. Sobre un lugar, F1 dice cómo es.")) for n, f in GRUPOS]
+    ayuda_grupo = tr("Los lugares de este grupo, con dónde está cada uno, en orden alfabético o de más cerca a más lejos, según Opciones, Orientación y avisos. "
+                     "Dentro, el Tabulador cambia el orden. Sobre un lugar, F1 dice cómo es.")
+    grupos = []
+    for c in cats:
+        nombre = str(c.get("nombre") or c["id"])
+        cuantos = len(categorias_lugar.lugares(p, c, mundo.lugares.values(), cats)) if (p.cfg["cuenta_lugares"] or c.get("ocultar_vacia")) else None
+        if c.get("ocultar_vacia") and not cuantos:
+            continue
+        texto = tr("{grupo}, {n}").format(grupo=nombre, n=cuantos) if p.cfg["cuenta_lugares"] else nombre
+        grupos.append(Opcion(texto, (lambda nombre=nombre, c=c: abrir_grupo(nombre, c)), ayuda=str(c.get("ayuda") or "") or ayuda_grupo))
     if al_elegir is None and mapa is None and (p.mision or p.trabajo):
         def al_objetivo():
             while len(app.pila) > 1 and app.pila[-1] is not p:

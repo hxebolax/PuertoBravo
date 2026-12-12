@@ -162,6 +162,14 @@ def actual():
     return tuple(_ACTUAL)
 
 
+def completa(d, seccion):
+    """La lista entera de una sección, con las entradas de todas las localidades y épocas: preparar() deja en los datos
+    solo lo que vale donde estás, y quien mira otra localidad (la lista de lugares de otra) la vuelve a elegir para ella."""
+    if d is not None and d is _REG["datos"] and seccion in _REG["completas"]:
+        return _REG["completas"][seccion]
+    return (d or {}).get(seccion)
+
+
 def situar(mapa, epoca=None, perfil=None):
     """Estás en otra localidad (o en otra época, o en otro perfil). Si los datos tienen entradas con ámbito y lo que vale
     aquí cambia, se vuelve a elegir y se reconfigura cada parte del juego. Devuelve si se ha reconfigurado."""
