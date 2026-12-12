@@ -337,18 +337,20 @@ class NegociosMas(Subsistema):
     def opciones_cliente(self, l):
         """Lo que se puede hacer como cliente en uno de estos negocios que no es tuyo."""
         t = tipo_de(l)
+        extra = self.p.sis.funeraria_propia.opciones_lugar(l, False)     # el taller de ataúdes y el coche fúnebre (funeraria_propia.py)
         if not t or not self.activa():
-            return []
+            return extra
         ops = [Opcion(s["nombre"] + (": " + euros(int(_n(s, "precio"))) if _n(s, "precio") else ""), self._servicio(l, s, False), ayuda=s.get("texto") or None)
                for s in t.get("servicios") or [] if not s.get("solo_dueno")]
         ops += [o for o in (self._juego(l, g) for g in t.get("juegos") or []) if o is not None]
-        return ops
+        return ops + extra
 
     def opciones_negocio(self, l, refrescar):
         """Lo propio de este negocio, para su dueño: la flota, el programa, la producción, los servicios y los juegos."""
         t = tipo_de(l)
+        extra = self.p.sis.funeraria_propia.opciones_lugar(l, True)      # el almacén, las familias y el lado turbio de tu funeraria
         if not t or not self.activa():
-            return []
+            return extra
         p = self.p
         app = p.app
         e = self.estado(l)
@@ -402,7 +404,7 @@ class NegociosMas(Subsistema):
                                   euros=euros(int(_n(prod, "por_noche"))), r=max(1, int(round(100 / max(1.0, _n(prod, "riesgo_pct"))))), m=euros(int(_n(prod, "multa"))))))
         ops += [Opcion(s["nombre"], self._servicio(l, s, True), ayuda=s.get("texto") or None) for s in t.get("servicios") or []]
         ops += [o for o in (self._juego(l, g) for g in t.get("juegos") or []) if o is not None]
-        return ops
+        return ops + extra
 
 
 def opcion(si_no):

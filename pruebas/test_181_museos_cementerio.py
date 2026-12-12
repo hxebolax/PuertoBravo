@@ -423,8 +423,17 @@ def test_un_recuerdo_con_voz_grabada(robot, tmp_path, monkeypatch):
 
 def test_el_cementerio_de_noche_esta_cerrado(robot):
     p = _partida(robot)
+    p.cfg["sepulturero_noche"] = "no"                           # sin el turno de noche del sepulturero (sepulturero.py), no se entra
     _entrar(robot, p, _ir(robot, p, "cementerio", hora=22 * 60))
     assert robot.app.pila[-1] is p and "Cementerio de la Alameda está cerrado" in robot.dicho()
+
+
+def test_de_noche_cerrado_solo_se_entra_a_hacer_el_turno_de_noche(robot):
+    p = _partida(robot)
+    _entrar(robot, p, _ir(robot, p, "cementerio", hora=22 * 60))
+    m = robot.app.pila[-1]
+    assert isinstance(m, Menu) and "Cementerio de la Alameda está cerrado" in m.titulo
+    assert [o.texto for o in m.opciones][0].startswith("Trabajar de sepulturero: el turno de noche")
 
 
 # ====================================================================== servidor, opción, partidas, datos y sonidos

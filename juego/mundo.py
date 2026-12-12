@@ -236,7 +236,9 @@ SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "mode
                        "ninera", "ropa_hijos", "prendas_hijos", "clientela", "llamar_encargado",
                        "negocios_mas", "tipos_negocio_mas", "tragaperras", "maquinas_tragaperras",
                        "banda_negocios", "banda_viva", "banda_tareas", "banda_romance", "banda_chofer", "salud_vida", "enfermedades", "movil_vivo", "fiestas_mas", "carnes", "oficios_jugados", "oficios_jugados_aj", "deportes", "metas_vida", "metas_aj", "alquileres", "familia_protagonista", "familia_prota_aj", "reglas", "robo_casas", "bajos_fondos", "heridas", "combate_mas", "vehiculos_mas", "negocios_vivos", "pesca_mas", "ciudad_mas", "vida_mas", "mundo_vida", "sonido_mas", "historia_mas", "adultos_ciudad", "cruces", "perfiles_casa",
-                       "calle_ausencia")      # los negocios nuevos y las tragaperras (issue 135)         # la niñera, la guardería y la ropa de los hijos (issue 114)         # el mundo que se abre (mundo_abierto.py) y las ayudas para novatos (novatos.py) de la banda en el mapa (sedes_banda.py)
+                       "calle_ausencia",
+                       "coche_funebre", "sepulturero", "tareas_cementerio", "carpinteria", "maderas_ataud", "pasos_carpinteria", "piezas_carpinteria",
+                       "funeraria_propia")      # el trabajo en la funeraria (issue 168)      # los negocios nuevos y las tragaperras (issue 135)         # la niñera, la guardería y la ropa de los hijos (issue 114)         # el mundo que se abre (mundo_abierto.py) y las ayudas para novatos (novatos.py) de la banda en el mapa (sedes_banda.py)
 # El trato con tus inquilinos (inquilinos.json, 1.8.4, foro): los números y las frases, las formas de ser, los perfiles y
 # los sucesos al llamar a la puerta de una casa tuya alquilada (inquilinos_trato.py)
 SECCIONES_INQUILINOS = ("inquilinos_trato", "personalidades_inquilino", "perfiles_inquilino", "sucesos_inquilino")
@@ -1012,7 +1014,7 @@ def configurar_modulos(d):
     negocios_vida.configurar(d)                                # las especialidades de los negocios (1.8.5)
     from . import mundo_abierto, novatos, calle_ausencia       # noqa: F401  (calle_ausencia apunta sus ajustes al cargarse)
     mundo_abierto.configurar(d)                                # lo que abre cada localidad (1.8.5)
-    from . import banda_heridos, ninera, ropa_hijos, carretera, carretera_a_pie, parque_rampas, suenos_noche, voluntad, tiempo_real      # noqa: F401  (apuntan sus ajustes al cargarse)
+    from . import banda_heridos, ninera, ropa_hijos, carretera, carretera_a_pie, parque_rampas, suenos_noche, voluntad, tiempo_real, coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia      # noqa: F401  (apuntan sus ajustes al cargarse)
     from . import clientela, negocios_mas, tragaperras, banda_negocios, banda_viva, banda_tareas, banda_romance, banda_chofer, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas      # noqa: F401  (adultos_ciudad y cruces llegan con oficios_jugados)  (1.8.6: issues 134, 135, 139, 140 y 141)
     salud.configurar(d)                                        # las enfermedades (1.8.6, issue 141)
     oficios_jugados.configurar(d)                              # los oficios que se juegan (1.8.6, issue 141)
@@ -1022,6 +1024,8 @@ def configurar_modulos(d):
     robo_casas.configurar(d)                                   # las casas que se roban (1.8.6, issue 143)
     negocios_mas.configurar(d)                                 # los negocios nuevos (1.8.6, issue 135)
     tragaperras.configurar(d)                                  # las tragaperras de cada sitio (1.8.6, issue 135)
+    sepulturero.configurar(d)                                  # las tareas del cementerio (issue 168)
+    carpinteria_ataudes.configurar(d)                          # las maderas, los pasos y las piezas del taller de ataúdes (issue 168)
     ropa_hijos.configurar(d)                                   # la ropa de los hijos (1.8.5, issue 114)
     from . import golpes_oficios                               # noqa: F401  (golpes, oficios y encargos, 1.8.3: sus módulos apuntan sus ajustes al cargarse)
     from . import joyeria                                      # noqa: F401  (la joyería, 1.8.4: apunta sus ajustes al cargarse)
