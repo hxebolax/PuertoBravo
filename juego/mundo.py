@@ -11,7 +11,7 @@ import math
 import os
 import random
 
-from . import rutas
+from . import reparto, rutas
 
 B = 90.0          # separación entre vías
 CALZADA = 6.0     # media anchura de la calzada
@@ -850,6 +850,8 @@ def cargar_datos(con_mods=True, traducir=True):
             if problema:
                 d["errores_mods"].append(problema)
                 continue
+            for mi in mod.get("misiones", []):                  # el reparto de sus misiones (issue 175): se avisa y se juega igual
+                d["errores_mods"] += [f"{nombre}: {e}" for e in reparto.problemas(mi, d)[0]]
             if isinstance(mod.get("info"), dict) and (mod["info"].get("sin_conexion") or mod["info"].get("capacidades")):
                 apuntar_sin_conexion(d, mod)
                 apuntar_capacidades(d, mod, mod["info"].get("capacidades"))

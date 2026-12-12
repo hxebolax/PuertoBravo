@@ -1841,6 +1841,8 @@ from . import esquema_clasificaciones  # noqa: E402  (issue 165: las tablas de l
 esquema_clasificaciones.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_alcaldia  # noqa: E402  (1.8.4, issue 87: ser alcalde o alcaldesa: localidades, grupos, promesas, presupuesto, ordenanzas, obras, crisis, asuntos, corrupción y prensa)
 esquema_alcaldia.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_reparto  # noqa: E402  (issue 175: el reparto y el protagonista de una misión o de una escena, y quién dice cada frase)
+esquema_reparto.aplicar(ESQUEMAS, SECCIONES)
 
 # Pestañas del formulario de lugar: así cada página tiene pocas letras de acceso y ninguna se repite.
 for _cp in ESQUEMAS["lugar"]["campos"]:

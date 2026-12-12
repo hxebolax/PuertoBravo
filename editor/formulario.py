@@ -295,7 +295,40 @@ class DialogoFormulario(wx.Dialog):
     def _opciones(self, cp):
         if cp["t"] in ("opcion",):
             return list(cp["ops"])
+        if cp["t"] == "papel":
+            return [("jugador", tr("Jugador, quien juega")), ("narrador", tr("Narrador, sin protagonista"))] + [
+                (rol, tr("{nombre}, papel {rol}").format(nombre=p.get("nombre") or p.get("personaje") or p.get("persona") or rol, rol=rol))
+                for rol, p in self._papeles().items()]
         return self.cat.opciones(cp["ref"], self.mod)
+
+    def _papeles(self):
+        """{rol: papel} del reparto que vale aquí: el de la misión que se está editando y, encima, el de su paso de diálogo.
+        Se busca en este formulario y en los que lo han abierto (misión, paso, frase)."""
+        cadena, w = [], self
+        while w is not None:
+            if isinstance(w, DialogoFormulario) and w.nombre_esq in ("mision", "paso"):
+                cadena.append(w.datos)
+            w = w.GetParent()
+        out = {}
+        for datos in reversed(cadena):                       # de la misión hacia dentro: lo del paso manda
+            for p in datos.get("reparto") or []:
+                if isinstance(p, dict) and p.get("rol"):
+                    out[str(p["rol"])] = p
+        return out
+
+    def _quien(self, panel, sizer, etq, v, ayuda):
+        """«Quién habla»: un cuadro combinado que se puede escribir, con los papeles del reparto, el protagonista y el narrador."""
+        ops = [(rol, tr("{nombre}, papel {rol}").format(nombre=p.get("nombre") or p.get("personaje") or p.get("persona") or rol, rol=rol))
+               for rol, p in self._papeles().items()]
+        if ops:
+            ops.append(("protagonista", tr("Protagonista de la escena")))
+        ops.append((tr("Narrador"), tr("Narrador")))
+        de_texto = {t: k for k, t in ops}
+        valor = next((t for k, t in ops if k == v), "" if v is None else str(v))
+        if ops[:-1]:
+            ayuda = (ayuda + " " + tr("Papeles de esta misión: {lista}.").format(lista="; ".join(t for _, t in ops[:-1]))).strip()
+        _, ctrl = crear_campo(panel, etq + ":", wx.ComboBox, value=valor, choices=[t for _, t in ops], style=wx.CB_DROPDOWN, ayuda=ayuda, sizer=sizer)
+        return ctrl, (lambda c=ctrl: de_texto.get(c.GetValue().strip(), c.GetValue().strip()))
 
     def _campo(self, panel, sizer, cp, usadas):
         k, t = cp["k"], cp["t"]
@@ -329,7 +362,9 @@ class DialogoFormulario(wx.Dialog):
             ctrl.SetHelpText(ayuda or tr("Casilla de verificación. Espacio la marca o la desmarca."))
             sizer.Add(ctrl, 0, wx.ALL, 5)
             self.lectores[k] = lambda c=ctrl: bool(c.GetValue())
-        elif t in ("opcion", "ref"):
+        elif t == "quien":
+            ctrl, self.lectores[k] = self._quien(panel, sizer, etq, v, ayuda)
+        elif t in ("opcion", "ref", "papel"):
             ops = self._opciones(cp)
             valores = [o[0] for o in ops]
             textos = [o[1] for o in ops]
@@ -395,6 +430,9 @@ class DialogoFormulario(wx.Dialog):
             if dlg.ShowModal() == wx.ID_OK:
                 self.datos[k] = dlg.elementos
             dlg.Destroy()
+            if cp.get("recarga"):                            # otros campos dependen de esta lista (el protagonista, del reparto)
+                self._recargar(k)
+                return
         else:
             dlg = DialogoFormulario(self, cp["sub"], self.datos.get(k) or modelo.nuevo_elemento(cp["sub"]), self.cat, self.mod, cp["e"])
             if dlg.ShowModal() == wx.ID_OK:
