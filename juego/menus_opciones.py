@@ -6,6 +6,7 @@ from . import esquiva, muelle_gente, packs, contratos
 from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquileres, carnes, clientela, deportes, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas, adultos_ciudad, cruces, fiestas_mas, metas, oficios_jugados, salud, movil_vivo, negocios_mas, noqueo, tragaperras, calle_ausencia      # las opciones de la 1.8.6
 from . import carretera, parque_rampas, piloto_vehiculos, palmares, torre      # carreteras, tráileres, piloto en todo, parque de rampas, palmarés y la radio con la torre
 from . import llamar_encargado      # llamar a tus encargados desde el móvil
+from . import mercado_precios       # el mercado de casas, negocios, armas y vehículos (issue 171)
 from . import accesibilidad, alcaldia, apagones, arsenal_banda, ascensos, asistente, avisos_juego, banco_intereses, banda_heridos, bano, cafeina, caos, constructor, defensa, desarme, desgaste, epocas, gestor_mods, golpes_oficios, habilidades_mas, inquilinos_trato, joyas_puestas, mascotas_mas, menus_actualizar, menus_charla, menus_registro, menus_trucos, mercado_vivo, mision_al_entrar, mundo_abierto, musica, negocios_vida, ninera, nochevieja, novatos, pareja_se_entera, policia_golpes, portatil, ropa_hijos, sedes_banda, seguridad_privada, suplantacion, taller_modelos, venta_casa, ventanillas, votar, vozgen      # las opciones de la 1.8.5
 from . import agente_servicio, clasificaciones, menus_contenido, reserva_policia
 from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, el tiempo real y las sustancias que quitan la voluntad
@@ -1142,6 +1143,7 @@ def opciones(app, abrir=True, construir=False):
             *cruces.opciones(si_no),                     # los sistemas se cruzan (1.8.6, issues 147 y 148)
             *negocios_vivos.opciones(si_no),             # reseñas, limpieza, críticos, plantilla, traspaso y premios (1.8.6, issue 144)
             *mercado_vivo.opciones(lista_p, si_no),      # el mercado nota lo que vendes y la bolsa (1.8.5)
+            *mercado_precios.opciones(lista_p),          # el mercado de casas, negocios, armas y vehículos (issue 171)
             *mascotas_mas.opciones(si_no),      # más con tu perro y un gato en casa (1.8.5)
             *desgaste.opciones(lista_p, si_no),      # armas que se ensucian y averías de tus locales (1.8.5)
             *habilidades_mas.opciones(lista_p),      # el ritmo de la experiencia y los talentos (1.8.5)

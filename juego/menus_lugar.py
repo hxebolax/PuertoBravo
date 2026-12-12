@@ -406,7 +406,7 @@ def _casa(p, l):
     if ajena and not mudanza.es_hogar(p, l):                 # y si era la última, te ha echado
         return
     if l.id not in j.propiedades and not ajena:
-        precio = int(l.get("precio", 0))
+        precio, aid = p.sis.mercado_precios.precio_compra("casa", l, l.id, int(l.get("precio", 0)))      # lo que dice el mercado, si se mueve
 
         dueno = p.sv_dueno(l)
         if dueno:                                            # en un servidor: ya es de otro jugador
@@ -426,12 +426,15 @@ def _casa(p, l):
             return
 
         def comprar():
-            if p.pagar(precio):
+            n, cual = p.sis.mercado_precios.precio_compra("casa", l, l.id, int(l.get("precio", 0)))      # el de ahora: si ha cambiado, se dice antes
+            if p.sis.mercado_precios.confirmar(cual, n) and p.pagar(n):
+                p.sis.mercado_precios.pagado(l, n)
                 j.propiedades.append(l.id)
                 p.sv_comprado(l)
                 app.cerrar(m)
                 app.son("mision_ok")
                 app.decir(tr('¡{nombre} es tuya! Aquí puedes guardar la partida, descansar y dejar {get} vehículos.').format(nombre=(l.nombre), get=(l.get('garaje', 0))), True)
+        p.sis.mercado_precios.visto(aid, precio)
         m = _menu_lugar(p, l, [Opcion(tr('Comprar por {precio} euros').format(precio=(precio)), comprar, ayuda=l.desc)] + __import__("juego.menus_honrado", fromlist=["x"]).opcion_hipoteca(p, l, lambda: app.cerrar(m))
                         + [Opcion(tr("Descripción"), lambda: app.decir(l.desc, True), ayuda=tr("Dice cómo es este sitio."))], tr("Esta vivienda está en venta"))
         return
@@ -665,11 +668,17 @@ def _armeria(p, l):
     app = p.app
     j = p.j
     factor = float(l.get("descuento", 1.0)) * p.mercado("armas", l.id)
+    mk = p.sis.mercado_precios
+
+    def precio_arma(a):
+        """Lo de siempre, o lo que dice el mercado con los precios vivos (mercado_precios.py)."""
+        return mk.precio_compra("arma", l, a["id"], int(a["precio"] * factor))
 
     def comprar(a):
         def f():
             if a["id"] not in j.armas:
-                if p.pagar(int(a["precio"] * factor)):
+                n, aid = precio_arma(a)
+                if mk.confirmar(aid, n) and p.pagar(n):
                     p.dar_arma(a["id"], a.get("balas", 0))
                     p.son("dinero", cat="interfaz")
                     m.refrescar(False)
@@ -701,7 +710,8 @@ def _armeria(p, l):
                     continue
                 if not __import__("juego.epocas", fromlist=["x"]).se_vende_aqui(p, a, "arma"):      # cada armería, lo de su época (1.8.4)
                     continue
-                lista.append(Opcion(tr('{nombre}: {int} euros. {capitalize}').format(nombre=(a['nombre']), int=(int(a['precio'] * factor)), capitalize=(ficha_corta(a).capitalize())), comprar(a), ayuda=ayuda_arma(a)))
+                n, aid = precio_arma(a)
+                lista.append(Opcion(tr('{nombre}: {int} euros. {capitalize}').format(nombre=(a['nombre']), int=(mk.visto(aid, n)), capitalize=(ficha_corta(a).capitalize())), comprar(a), ayuda=ayuda_arma(a)))
             elif a["tipo"] in ("fuego", "explosivo"):
                 from .combate import unidad
                 lista.append(Opcion(tr('Munición para {nombre}, {balas} {unidad}: {int} euros. Tienes {reserva} de reserva').format(nombre=(a['nombre']), balas=(a['balas']), unidad=(unidad(a, a['balas'])), int=(int(a['precio_balas'] * factor)), reserva=(j.armas[a['id']]['reserva'])), comprar(a), ayuda=ayuda_arma(a)))
@@ -1099,7 +1109,7 @@ def _desguace(p, l):
 def _negocio(p, l):
     app = p.app
     j = p.j
-    precio = int(l.get("precio", 0))
+    precio, aid = p.sis.mercado_precios.precio_compra("negocio", l, l.id, int(l.get("precio", 0)))      # lo que dice el mercado, si se mueve
     ingresos = int(l.get("ingresos", 0))
     if l.get("solo_sin_conexion") and not contenido.permite(p, "negocios_mas"):          # los negocios nuevos de la 1.8.6 no existen en el mundo común
         p.sis.contenido.avisar("negocios_mas")                   # por qué, una vez por sesión
@@ -1147,12 +1157,15 @@ def _negocio(p, l):
     def comprar():
         if p.sv_sin_sitio_negocio(l):
             return
-        if p.pagar(precio):
+        n, cual = p.sis.mercado_precios.precio_compra("negocio", l, l.id, int(l.get("precio", 0)))      # el de ahora: si ha cambiado, se dice antes
+        if p.sis.mercado_precios.confirmar(cual, n) and p.pagar(n):
+            p.sis.mercado_precios.pagado(l, n)
             j.propiedades.append(l.id)
             p.sv_comprado(l)
             app.cerrar(m)
             app.son("mision_ok")
             app.decir(tr('¡{nombre} es tuyo! Ganarás {ingresos} euros cada día.').format(nombre=(l.nombre), ingresos=(ingresos)), True)
+    p.sis.mercado_precios.visto(aid, precio)
     m = _menu_lugar(p, l, p.sis.negocios_mas.opciones_cliente(l) + [Opcion(tr('Comprar el negocio por {precio} euros. Da {ingresos} euros al día').format(precio=(precio), ingresos=(ingresos)), comprar, ayuda=l.desc)]
                     + p.truco_opciones_negocio(l, Opcion, lambda: app.cerrar(m))      # a plazos y sin entrada, con el truco (trucos_mundo.py)
                     + ([] if p.sv_sin_sitio_negocio(l, callar=True) else __import__("juego.menus_honrado", fromlist=["x"]).opcion_hipoteca(p, l, lambda: app.cerrar(m))))

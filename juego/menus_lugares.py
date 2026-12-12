@@ -514,17 +514,21 @@ def nautica(p, l):
     j = p.j
     emb = p.lug(l.get("embarcadero")) or next((e for e in p.mundo.lugares.values() if e.tipo == "embarcadero"), None)
 
+    mk = p.sis.mercado_precios
+
     def comprar(mo):
         def f():
             if emb is None:
                 app.decir(tr("No hay amarre disponible."), True)
                 return
-            if p.pagar(int(mo["precio"])):
+            n, aid = mk.precio_compra("vehiculo", l, mo["id"], int(mo["precio"]))      # lo que dice el mercado, si se mueve (mercado_precios.py)
+            if mk.confirmar(aid, n) and p.pagar(n):
                 j.barcos.append({"modelo": mo["id"], "nombre": mo["nombre"], "salud": mo["salud"], "en": emb.id})
                 app.son("mision_ok")
                 app.decir(tr('¡{nombre} es tuyo! Te espera amarrado en {nombre2}.').format(nombre=(mo['nombre']), nombre2=(emb.nombre)), True)
         return f
-    ops = [Opcion(tr('{nombre}: {precio} euros').format(nombre=(mo['nombre']), precio=(mo['precio'])), comprar(mo), ayuda=ficha_vehiculo.ayuda_compra(p, mo)) for mo in p.datos["vehiculos"] if mo.get("barco") and mo.get("precio")]
+    ops = [Opcion(lambda mo=mo: tr('{nombre}: {precio} euros').format(nombre=(mo['nombre']), precio=mk.precio_dicho("vehiculo", l, mo["id"], int(mo["precio"]))),
+                  comprar(mo), ayuda=ficha_vehiculo.ayuda_compra(p, mo)) for mo in p.datos["vehiculos"] if mo.get("barco") and mo.get("precio")]
     from . import pecios
     ops.append(pecios.opcion_nautica(p))                         # el equipo de buceo con propulsor (issue 58)
     from . import astillero
@@ -536,10 +540,12 @@ def nautica(p, l):
 
 def concesionario(p, l):
     app = p.app
+    mk = p.sis.mercado_precios
 
     def comprar(mo):
         def f():
-            if p.pagar(int(mo["precio"])):
+            n, aid = mk.precio_compra("vehiculo", l, mo["id"], int(mo["precio"]))      # lo que dice el mercado, si se mueve (mercado_precios.py)
+            if mk.confirmar(aid, n) and p.pagar(n):
                 x, y, d = p.mundo.plaza_junto_a(l)
                 v = p.crear_vehiculo(mo["id"], x, y, d, None)
                 v.propio = True
@@ -587,7 +593,8 @@ def concesionario(p, l):
         p.cambiar_ciudadania(-2.0)
         app.decir(tr('{situar}. Sube con F y sal de aquí.').format(situar=(p.situar(v.x, v.y, tr('El coche está')))))
     marcas = l.get("modelos")
-    ops = [Opcion(tr('{nombre}: {precio} euros').format(nombre=(mo['nombre']), precio=(mo['precio'])), comprar(mo), ayuda=ficha_vehiculo.ayuda_compra(p, mo))
+    ops = [Opcion(lambda mo=mo: tr('{nombre}: {precio} euros').format(nombre=(mo['nombre']), precio=mk.precio_dicho("vehiculo", l, mo["id"], int(mo["precio"]))),
+                  comprar(mo), ayuda=ficha_vehiculo.ayuda_compra(p, mo))
            for mo in p.datos["vehiculos"] if mo.get("precio") and not mo.get("barco") and (not marcas or mo["id"] in marcas) and epocas.se_vende_aqui(p, mo, "vehiculo")]
     from . import motos
     casco = motos.opcion_casco(p, l, Opcion)                     # en las tiendas de motos, el casco (1.8.3)

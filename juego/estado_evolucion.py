@@ -131,6 +131,14 @@ class EstadoClientela(Estado):
               ("t_sonido", "cl_t_sonido", 0.0))      # segundos hasta el siguiente sonido de clientela, si estás dentro
 
 
+class EstadoMercadoPrecios(Estado):
+    """j.mercado_precios (mercado_precios.py, issue 171): el mercado de casas, negocios, armas y vehículos sin conexión, lo
+    que sigues y lo que comparas. Una partida anterior no lo trae y empieza con el mercado de hoy, sin pasar por nada."""
+    CAMPOS = (("estado", "mkp_estado", {}),          # el estado del mercado (cotizacion.py): índices, sucesos y versión
+              ("vigila", "mkp_vigila", {}),          # {activo: {"u": umbral, "d": "baja" | "sube", "ul": último precio visto}}
+              ("comparar", "mkp_comparar", []))      # los activos que comparas, como mucho tres
+
+
 class EstadoLlamarEncargado(Estado):
     """j.llamar_encargado (llamar_encargado.py, 1.8.7): las veces que has llamado hoy a cada encargado y quién es cada uno."""
     CAMPOS = (("dia", "le_dia", -1),                 # el día al que se refieren las llamadas

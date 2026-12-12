@@ -1300,7 +1300,7 @@ class Honrado:
 
     def hon_hipoteca_datos(self, l):
         """(entrada, cuota, número de cuotas) de comprar con hipoteca una casa o un negocio."""
-        precio = int(l.get("precio", 0))
+        precio = self.sis.mercado_precios.precio_lugar(l)        # el de siempre, o el del mercado con los precios vivos
         entrada = int(precio * AJ("hipoteca_entrada") / 100.0)
         n = AJ.entero("hipoteca_cuotas")
         cuota = -int(-round((precio - entrada) * (1.0 + (AJ("hipoteca_interes") + (self.hon_interes() - AJ("interes_bueno")) / 2.0) / 100.0), 4) // n)
