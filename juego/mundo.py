@@ -11,6 +11,8 @@ import math
 import os
 import random
 
+from . import policia_mapa
+from . import registro
 from . import rutas
 
 B = 90.0          # separación entre vías
@@ -1254,6 +1256,9 @@ def crear_mapas(datos):
             mapas[m.id] = m
         except (KeyError, ValueError, TypeError, IndexError) as e:
             datos["errores_mods"].append(tr('mapa {get}: {e}').format(get=(c.get('id', '?')), e=(e)))
+    cajas = {c.get("id"): c.get("busqueda", 2) for c in datos.get("cajas_locales", []) if isinstance(c, dict)}
+    for aviso in policia_mapa.avisos(mapas.values(), cajas):      # una localidad sin policía con un banco (issue 177)
+        registro.aviso("mods", aviso)
     return mapas
 
 
@@ -1265,7 +1270,8 @@ class Mundo:
         self.tipo = c.get("tipo", "ciudad")
         self.trafico = int(c.get("trafico", 7))
         self.peatones = int(c.get("peatones", 7))
-        self.policia = bool(c.get("policia", True))
+        self.perfil_policia = policia_mapa.perfil(c.get("policia", True))      # true, false o un perfil (policia_mapa.py)
+        self.policia = self.perfil_policia["activa"]
         try:
             self.epoca = int(c.get("epoca") or 0) or None
         except (TypeError, ValueError):
@@ -1698,6 +1704,7 @@ class Mar(Mundo):
         self.tipo = "mar"
         self.trafico = int(c.get("trafico", 4))
         self.peatones = 0
+        self.perfil_policia = policia_mapa.perfil(False)
         self.policia = False
         self.nombre_objeto = c.get("nombre_objeto", tr("Botella con mensaje"))
         self.nombre = c["nombre"]

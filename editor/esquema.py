@@ -394,7 +394,12 @@ ESQUEMAS = {
         c("barcos", tr("Barcos que navegan por él"), "refs", ref="modelo", si=_es("mar"), grupo=tr("Calles")),
         c("descripcion", tr("Descripción del mar"), "largo", si=_es("mar"), grupo=tr("Calles")),
         c("trafico", tr("Vehículos circulando"), "entero", defecto=3, grupo=tr("Vida")), c("peatones", tr("Peatones"), "entero", defecto=4, grupo=tr("Vida")),
-        c("policia", tr("Hay policía"), "si_no", defecto=True, grupo=tr("Vida")), c("aparcados", tr("Hay coches aparcados"), "si_no", defecto=True, grupo=tr("Vida")),
+        c("policia", tr("Hay policía"), "si_no", tr("Con no, aquí no sale ninguna patrulla, la radio de la policía no cuenta ninguna persecución y, si te buscan aquí, "
+          "al poco la búsqueda se pierde porque te has ido de su jurisdicción. Cómo es esta policía se dice abajo, en «Cómo es la policía de aquí»."), defecto=True, grupo=tr("Policía")),
+        c("perfil_policia", tr("Cómo es la policía de aquí"), "objeto", tr("Opcional. Vacío, la policía de siempre. Con algo puesto, la localidad lleva un perfil de policía: "
+          "cuántas patrullas, hasta qué nivel de búsqueda llega, lo que tarda, qué medios tiene, cómo se llama y qué pasa al cruzar a otra localidad con ella detrás. "
+          "En el archivo del mod se guarda dentro de «policia», junto con si la hay."), sub="perfil_policia", junto_a="policia", si=lambda d: d.get("tipo") != "mar", grupo=tr("Policía")),
+        c("aparcados", tr("Hay coches aparcados"), "si_no", defecto=True, grupo=tr("Vida")),
         c("sucesos", tr("Sucesos callejeros que admite"), "refs", tr("Para un pueblo tranquilo: marca solo los que pegan, como el maletín perdido. Sin marcar ninguno, salen todos. "
           "Cada jugador puede quitar además los que no quiera, en Opciones, La calle."), ref="suceso", si=lambda d: d.get("tipo") != "mar", grupo=tr("Vida")),
         c("sin_sucesos", tr("Aquí no hay sucesos callejeros"), "si_no", tr("Con sí, no sale ninguno en esta localidad, aunque los de arriba estén marcados."), si=lambda d: d.get("tipo") != "mar", grupo=tr("Vida")),
@@ -413,6 +418,23 @@ ESQUEMAS = {
         c("epoca", tr("Año de otra época"), "entero", tr("Para una localidad de otro tiempo, como New Calder en 1929. Vacío, la de hoy. Con un año, no se llega volando "
           "ni aparece en el mapa de la comarca: solo se entra por sus salidas, por ejemplo una salida a pie."), minimo=1000, maximo=2100, si=lambda d: d.get("tipo") != "mar", grupo=tr("Transporte")),
         c("lugares", tr("Lugares incluidos en el propio mapa"), "lista", tr("También puedes crearlos en la sección Lugares eligiendo esta localidad."), sub="lugar", grupo=tr("Vida")),
+    ]},
+    "perfil_policia": {"titulo": tr("Policía de la localidad"), "campos": [
+        c("densidad", tr("Cuántas patrullas, por uno"), "decimal", tr("1 es lo de serie; 0,5, la mitad; 2, el doble. Vale para las que te persiguen y para las que hacen la ronda. "
+          "Siempre sale al menos una."), minimo=0.1, maximo=3),
+        c("nivel_max", tr("Nivel de búsqueda más alto que alcanza"), "entero", tr("De 1 a 5. Un pueblo con un cuartelillo puede quedarse en el 2: por mucho que hagas, "
+          "aquí la búsqueda no pasa de ese nivel."), minimo=1, maximo=5),
+        c("retraso", tr("Segundos de más que tarda en llegar la primera patrulla"), "entero", tr("Para un sitio apartado: da tiempo a irse antes de que llegue nadie."), minimo=0, maximo=600),
+        c("controles", tr("Tiene controles de carretera y bandas de pinchos"), "si_no", tr("Vacío o sí, los tiene. También los controles en las salidas de la localidad."), defecto=True),
+        c("helicoptero", tr("Tiene helicóptero"), "si_no", defecto=True),
+        c("perros", tr("Tiene perros policía"), "si_no", defecto=True),
+        c("lanchas", tr("Tiene lanchas para perseguirte si huyes por mar"), "si_no", defecto=True),
+        c("especiales", tr("Tiene unidades especiales"), "si_no", tr("Los furgones blindados del nivel más alto."), defecto=True),
+        c("jurisdiccion", tr("Cómo se llama esta policía"), ayuda=tr("Lo que dicen la voz y la radio: por ejemplo, la guardia rural de Valdeolmos. Vacío, «la policía de» y el nombre de la localidad.")),
+        c("persecucion", tr("Si cambias de localidad con la policía detrás"), "opcion", tr("Lo que pasa al llegar aquí desde otra localidad buscado, o al salir de aquí si la otra no dice nada. "
+          "Sin valor, lo de siempre: la búsqueda se acaba al cambiar de localidad, sin aviso. Si adonde llegas no hay policía, siempre se pierden en la frontera."),
+          ops=[("sigue", tr("Sigue: la policía de allí toma el relevo con el mismo nivel")), ("control", tr("Control: además, te espera un control en la entrada")),
+               ("frontera", tr("Frontera: los pierdes al cruzar, y se dice"))]),
     ]},
     "barrio": {"titulo": tr("Barrio"), "resumen": lambda d: f"{d.get('nombre', '?')}", "campos": [
         c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True),

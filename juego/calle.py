@@ -12,6 +12,7 @@ import random
 from . import gente as G
 from . import mundo as M
 from . import noqueo
+from . import policia_mapa as PM
 from .entidades import Objeto, Persona, Vehiculo
 
 _AJUSTES = {
@@ -533,7 +534,7 @@ class Calle:
         if not self.patrullas_activas() or self.j.estrellas or self.transicion:
             return
         quiero = int(aj("patrullas_noche" if self.es_noche() else "patrullas")) + self.mc_patrullas()      # el verano, las fiestas y las noticias (mundo_cuenta.py)
-        quiero = max(0, quiero + self.po_patrullas())             # lo que ha decidido el ayuntamiento (politica.py)
+        quiero = PM.con_densidad(self.mundo, max(0, quiero + self.po_patrullas()))      # lo que ha decidido el ayuntamiento (politica.py) y la policía de aquí
         if sum(1 for v in self.vehiculos if getattr(v, "ronda", False) and not v.muerto) >= quiero:
             return
         self._crear_patrulla(*self.pos(), ronda=True)
@@ -739,7 +740,7 @@ class Calle:
 
     # ------------------------------------------------------------------ 8. helicóptero de la policía
     def heli_activo(self):
-        return bool(self.cfg["helicoptero_policia"]) and not self.cfg["sin_policia"] and self.mundo.policia and self.mundo.tipo != "mar" \
+        return bool(self.cfg["helicoptero_policia"]) and not self.cfg["sin_policia"] and PM.actua_en(self.mundo, "helicoptero") \
             and not self.sv_policia_comun() and "helicoptero" in self.modelos
 
     def heli_te_tiene(self):

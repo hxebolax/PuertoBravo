@@ -306,11 +306,11 @@ class PoliciaGolpes:
         if a and not a["asalto"]:
             return
         # el perro y los pinchos salen antes que en una persecución cualquiera
-        if self.cfg["perros_policia"] and not j.veh and self.pol_perro is None and self._pol_ciudad() and not self.nadando and AJ("perro_cada") > 0 \
+        if self.cfg["perros_policia"] and not j.veh and self.pol_perro is None and self._pol_ciudad("perros") and not self.nadando and AJ("perro_cada") > 0 \
                 and self.t >= pd["t_perro"]:
             pd["t_perro"] = self.t + AJ("perro_cada")
             self.pol_soltar_perro()
-        if self.cfg["controles_pinchos"] and self.pol_pinchos is None and self._pol_ciudad() and self._pol_coche() and abs(j.veh.vel) > 5 \
+        if self.cfg["controles_pinchos"] and self.pol_pinchos is None and self._pol_ciudad("controles") and self._pol_coche() and abs(j.veh.vel) > 5 \
                 and AJ("pinchos_cada") > 0 and self.t >= pd["t_pinchos"]:
             pd["t_pinchos"] = self.t + AJ("pinchos_cada")
             self.pol_tirar_pinchos()

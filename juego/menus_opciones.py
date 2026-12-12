@@ -879,9 +879,17 @@ def opciones(app, abrir=True, construir=False):
                   "y la policía corta con controles las carreteras que salen de la localidad: para salir hay que romperlos o despistarlos antes. Con no, el nivel más alto es como antes. "
                   "En un servidor con policía común no sale."), depende=CON_POLICIA),
             si_no("radio_policia", tr("Radio de la policía, con un escáner o en una patrulla robada"),
-                  tr("Con sí, que es lo de serie, si llevas un escáner de frecuencias, que se compra en algunas tiendas y bazares, o vas en un coche de la policía robado, cuando te buscan oyes la radio de la policía: "
-                  "un chasquido de la emisora y el lector dice lo que hablan. Describen tu vehículo y su color o tu ropa, hacia dónde vas y por qué calle, y avisan de los controles, los pinchos, los refuerzos "
-                  "y de cuando te pierden. Sirve para saber dónde te buscan. Funciona también en un servidor en línea, salvo lo que lleva allí el servidor."), depende=CON_POLICIA),
+                  tr("Con sí, que es lo de serie, cuando te buscan oyes la radio de la policía, pero solo si llevas un escáner de frecuencias, que se compra en algunas tiendas y bazares, "
+                  "o si vas en un vehículo de la policía robado, un coche patrulla o un furgón de sus unidades: en ese caso no hace falta el escáner. Sin ninguna de las dos cosas no se oye. "
+                  "Suena un chasquido de la emisora y el lector dice lo que hablan. Describen tu vehículo y su color o tu ropa, hacia dónde vas y por qué calle, y avisan de los controles, los pinchos, los refuerzos "
+                  "y de cuando te pierden. En una localidad sin policía la radio no cuenta ninguna persecución: dice una vez que allí no hay unidades y calla. "
+                  "Al cruzar a otra localidad con la policía detrás, si allí te siguen buscando, dice que el último avistamiento fue en la que dejas. "
+                  "Funciona también en un servidor en línea, salvo lo que lleva allí el servidor."), depende=CON_POLICIA),
+            si_no("policia_jurisdiccion", tr("La búsqueda se pierde donde no hay policía"),
+                  tr("Con sí, que es lo de serie, si te buscan en una localidad sin policía, o en el mar sin que te persigan lanchas, al cabo de unos segundos el juego dice que te has ido de su jurisdicción "
+                  "y la búsqueda se acaba: allí no hay nadie que te persiga. Así una misión que espera a que despistes a la policía, como el atraco a un banco, siempre termina. "
+                  "Con no, la búsqueda se pierde como en cualquier otro sitio, despistando, aunque nadie te persiga. Cada localidad dice en sus datos si tiene policía y cómo es. "
+                  "En un servidor con policía común lo lleva el servidor."), depende=CON_POLICIA),
             si_no("helicoptero_policia", tr("Helicóptero de la policía con el nivel de búsqueda más alto"),
                   tr("Con sí, al llegar al nivel 5 acude un helicóptero: se le oye llegar y dar vueltas por encima de ti, y te habla por el altavoz. Mientras te tenga localizado no puedes despistar a la policía. "
                   "Te pierde si te pegas a una fachada unos segundos o entras en un edificio, y no te reconoce si cambias de vehículo sin que te vea. Se le puede derribar con un rifle o un explosivo, "

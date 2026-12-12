@@ -1709,6 +1709,7 @@
      "radio_cada_min": 18,
      "radio_cada_max": 32,
      "radio_hueco": 6,
+     "jurisdiccion_seg": 10,
      "colores": ["gris", "azul", "verde", "granate", "beige", "naranja", "marrón", "burdeos", "turquesa", "gris plata"],
      "radio_vehiculos": ["patrulla", "furgon_asalto"],
      "nombres_perro": ["Rayo", "Tizón", "Brisa", "Sultán", "Lúa", "Trueno", "Kira", "Bruno", "Niebla", "Coco"],
@@ -1756,7 +1757,13 @@
      "radio_perro_pierde": ["Unidad canina: el perro ha perdido el rastro.", "Guía canino a central: no lo encuentra. Lo recojo."],
      "radio_especial": ["Central: sale la Unidad Especial en el furgón blindado, hacia {calle}.", "Atención: la Unidad Especial toma el mando. Furgón blindado hacia {calle}."],
      "radio_lancha": ["Central a guardacostas: lancha patrullera tras el sospechoso, {donde}.", "Patrullera {unidad} saliendo. Rumbo al sospechoso, {donde}."],
-     "radio_helicoptero": ["Central: el helicóptero despega. Rumbo a {calle}.", "Helicóptero en el aire. Busca al sospechoso por {calle}."]}
+     "radio_helicoptero": ["Central: el helicóptero despega. Rumbo a {calle}.", "Helicóptero en el aire. Busca al sospechoso por {calle}."],
+     "frases_jurisdiccion": ["Aquí no hay policía que pueda seguirte: te has ido de su jurisdicción. Ya no te buscan.", "En {localidad} no hay nadie que te persiga: estás fuera de su jurisdicción. La búsqueda se acaba."],
+     "frases_frontera": ["Cruzas a {destino} y la policía de {origen} se queda en la frontera: los has perdido. Ya no te buscan.", "Al pasar a {destino}, {origen} se queda atrás: los has perdido en la frontera."],
+     "frases_relevo": ["Llegas a {destino} con la policía detrás: {jurisdiccion} toma el relevo. Nivel de búsqueda {nivel} de 5.", "En {destino} te siguen buscando: {jurisdiccion} ya sabe que vienes. Nivel de búsqueda {nivel} de 5."],
+     "frases_control_frontera": ["¡Control de {jurisdiccion} en la entrada de {destino}! Te estaban esperando. Nivel de búsqueda {nivel} de 5.", "En la entrada de {destino} te espera {jurisdiccion}, con las patrullas cruzadas. Nivel de búsqueda {nivel} de 5."],
+     "radio_sin_unidades": ["Central: no hay unidades en esta jurisdicción. El sospechoso queda fuera de nuestro alcance.", "Central a todas las unidades: el sospechoso está en {localidad}, donde no tenemos unidades. Nadie puede seguirle."],
+     "radio_relevo": ["Central: el sospechoso ha cruzado desde {origen}. Último avistamiento allí, en {calle}. Las unidades de {jurisdiccion} toman el relevo.", "Aviso de {origen}: el sospechoso ha pasado a esta localidad. Lo vieron por última vez allí, en {calle}. Unidades de {jurisdiccion}, atentas."]}
   ],
   "cazarrecompensas": [
     {"id": "general",

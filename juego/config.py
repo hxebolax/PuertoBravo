@@ -374,6 +374,7 @@ POR_DEFECTO = {
     "placa_busqueda": "normal",    # la búsqueda especial cuando se descubre la placa robada: normal | suave | dura (1.8.4, foro)
     "golpes_negociador": "a_veces",  # el negociador en un cerco: a_veces | siempre | pocas | nunca
     "radio_policia": True,         # con un escáner o en una patrulla robada, se oye la radio de la policía cuando te buscan
+    "policia_jurisdiccion": True,  # buscado donde no hay policía, la búsqueda se pierde enseguida: te has ido de su jurisdicción (jurisdiccion.py)
     "guerra_calle": False,         # modo: las bandas se ven por la calle y los barrios se conquistan peleando allí
     "gente_actua": True,           # la gente con la que hablas puede seguirte un rato, pegarte tras una discusión, denunciarte o hacerte un favor
     "ia_acciones": False,          # con el modo IA: el modelo puede proponer una acción de una lista cerrada, y el juego decide si pasa
