@@ -2967,6 +2967,10 @@
 ", y cierra los {join}": [
 "juego/encuentros.py"
 ],
+", y con retraso": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
 ", y el panel vuelve a abrirse con él.": [
 "juego/menus_actualizar.py"
 ],
@@ -3039,6 +3043,9 @@
 ],
 ", {coste} euros la noche": [
 "juego/menus_imperio.py"
+],
+", {euros}": [
+"juego/carpinteria_ataudes.py"
 ],
 ", {e} de más": [
 "juego/menus_constructor.py"
@@ -3608,7 +3615,14 @@
 "juego/justicia.py",
 "juego/menus_opciones.py",
 "juego/suenos.py",
-"juego/tactica.py"
+"juego/tactica.py",
+"juego/tiempo_real.py"
+],
+"1 día y 1 hora": [
+"juego/tiempo_real.py"
+],
+"1 día y {h} horas": [
+"juego/tiempo_real.py"
 ],
 "1 elemento": [
 "editor/formulario.py"
@@ -3675,6 +3689,13 @@
 "juego/justicia.py",
 "juego/trabajos_mundo.py"
 ],
+"1 hora": [
+"juego/carpinteria_ataudes.py",
+"juego/tiempo_real.py"
+],
+"1 hora y {m} minutos": [
+"juego/tiempo_real.py"
+],
 "1 igual que los demás; 0,5, la mitad de veces.": [
 "editor/esquema_mundo_cuenta.py"
 ],
@@ -3700,7 +3721,8 @@
 "1 minuto": [
 "juego/ferrocarril.py",
 "juego/ferrocarril.py",
-"juego/reconexion.py"
+"juego/reconexion.py",
+"juego/tiempo_real.py"
 ],
 "1 no cambia nada; 1,15 es un 15 por ciento más.": [
 "editor/esquema.py"
@@ -4043,6 +4065,9 @@
 ],
 "A atracar": [
 "editor/esquema_vehiculos.py"
+],
+"A buen ritmo, cuadrando las paredes y dejando la tierra sobre una lona": [
+"data/datos/evolucion.json"
 ],
 "A buena velocidad, las ruedas pasan de un suelo a otro y los muelles lo notan. No es el bordillo: ese avisa de que te sales de la calzada.": [
 "juego/catalogo_sonidos.py"
@@ -4401,6 +4426,9 @@
 ],
 "A medianoche, dos coches patrulla cortan la carretera de La Solana. Rufino no llega a sacar la escopeta.": [
 "data/mods/rocaviva.json"
+],
+"A medianoche, una persona llora en silencio ante una tumba reciente. Se ha quedado dentro al cerrar. ¿Qué haces?": [
+"data/datos/evolucion.json"
 ],
 "A mediodía la gente se queda a la sombra": [
 "editor/esquema_mundo_cuenta.py"
@@ -4927,6 +4955,10 @@
 "A {r} no les gustará.": [
 "juego/menus_crimen.py"
 ],
+"A última hora entra alguien sin quitarse el abrigo. Habla bajo: necesita que en el entierro de mañana el ataúd lleve doble fondo, y que nadie pregunte. Paga {euros} en negro.": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
+],
 "A&brir la carpeta de mods\tCtrl+B": [
 "editor/ventana.py"
 ],
@@ -5211,6 +5243,10 @@
 "juego/fiestas.py",
 "data/datos/mundo_cuenta.json"
 ],
+"Abren el portón de atrás y cargan el ataúd de {difunto} con cuidado. Detrás arrancan los coches de la familia. Ahora a {lugar}, despacio.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
 "Abres el diario por la primera página y el olor a papel viejo te lleva lejos: New Calder, otoño de 1929. Ahora eres tu bisabuel[o|a].": [
 "data/mods/new_calder.json"
 ],
@@ -5478,6 +5514,10 @@
 "Acaba el alquiler de tu parcela": [
 "juego/agenda.py"
 ],
+"Acaba el funeral. Vuelven a meter el ataúd y la familia sube a sus coches. Ahora a {lugar}.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
 "Acaba el informativo": [
 "editor/esquema_vida_protagonista.py"
 ],
@@ -5600,6 +5640,9 @@
 "Acabas en {comisaria}, acusad[o|a] por lo de {lugar}.": [
 "juego/policia_golpes.py",
 "data/datos/policia_golpes.json"
+],
+"Acabas pronto, pero una pared se desmorona y tienes que sanearla con la familia ya en la puerta.": [
+"data/datos/evolucion.json"
 ],
 "Acabas una fase de una restauración": [
 "editor/esquema_talleres.py"
@@ -5819,6 +5862,7 @@
 "data/datos/misiones_extra2.json"
 ],
 "Aceptar el encargo": [
+"juego/funeraria_propia.py",
 "juego/menus_justicia.py"
 ],
 "Aceptar el pacto": [
@@ -6013,8 +6057,14 @@
 "Acercarte a {quien}": [
 "juego/esquiva.py"
 ],
+"Acercarte despacio, escucharla un rato y acompañarla a la puerta": [
+"data/datos/evolucion.json"
+],
 "Acercarte para un beso": [
 "data/datos/escenas_privadas.json"
+],
+"Acercarte y comprobarla con calma": [
+"data/datos/evolucion.json"
 ],
 "Acero contra acero.": [
 "juego/duelos.py",
@@ -6838,6 +6888,9 @@
 "Aguantar la respiración sin moverte": [
 "data/datos/justicia.json"
 ],
+"Aguantará esta noche.": [
+"data/datos/evolucion.json"
+],
 "Aguantas el turno sin dormirte. Al relevo le pasas el parte sin novedades.": [
 "data/datos/evolucion.json"
 ],
@@ -7472,11 +7525,20 @@
 "Al abrir la cámara frigorífica notas que no enfría: el termómetro marca bastante más de lo normal. ¿Qué haces?": [
 "data/datos/evolucion.json"
 ],
+"Al abrir la partida, el reloj se pone en hora": [
+"editor/esquema_suenos_noche.py"
+],
+"Al abrir la partida, el reloj va por delante del ordenador": [
+"editor/esquema_suenos_noche.py"
+],
 "Al abrir la verja de una casa de San Lucero, sale un perro grande ladrando hacia ti. ¿Qué haces?": [
 "data/datos/evolucion.json"
 ],
 "Al abrir tu partida, el juego le pide a tu router que abra el puerto, para que entren amigos de fuera de casa sin que tengas que configurar nada. Al cerrar la partida, le pide que lo cierre. Si tu router no lo permite, el juego te lo dice y queda la manera manual, que explica el manual.": [
 "juego/menus_online.py"
+],
+"Al abrir una partida, si el reloj avanza o va por delante del ordenador al menos estos minutos, se dice.": [
+"editor/esquema_suenos_noche.py"
 ],
 "Al abrir, con confianza normal": [
 "editor/esquema_inquilinos.py"
@@ -7932,6 +7994,10 @@
 "Al dormir unas horas, a veces sueñas: un sueño bonito, una pesadilla, uno sin pies ni cabeza y, con el contenido para adultos, alguno erótico. En el sueño pasan cosas y tú haces cosas: eliges, y en algunos juegas de verdad, en la calle, al volante o en un tiroteo. Nada de lo que sueñas cuenta en tu partida: ni el dinero, ni la policía, ni la salud, ni lo que se guarda. Con a veces, que es lo de serie, sueñas en una de cada tres noches más o menos; con pocas veces o a menudo, menos o más; con cada noche, siempre que duermes; con no, nunca. Se sueña más durmiendo mal. Solo jugando en solitario. Cámbialo con las flechas izquierda y derecha.": [
 "juego/suenos_noche.py"
 ],
+"Al día siguiente el entierro sale a su hora. Nadie nota nada. El sobre ya está en tu bolsillo.": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
+],
 "Al día siguiente encuentras al padre a solas. Le hablas con calma y acordáis un plazo.": [
 "data/datos/evolucion.json"
 ],
@@ -7943,6 +8009,9 @@
 ],
 "Al día siguiente le dejas tu sobre. Baldomero ni lo cuenta: «Un placer hacer las cosas bien».": [
 "data/datos/misiones_honrada.json"
+],
+"Al día siguiente resulta que la lápida estaba suelta y casi le cae a un visitante.": [
+"data/datos/evolucion.json"
 ],
 "Al día siguiente se la devuelves. Comprueba el nudo y sonríe por primera vez de verdad. «Estaba vacía. Ahora ya no.»": [
 "data/datos/vida_cotidiana.json"
@@ -8325,6 +8394,9 @@
 "Al moverte por un menú, después de cada opción dice cuál es y cuántas hay.": [
 "juego/menus_opciones.py"
 ],
+"Al moverte suena cada herramienta. Intro la coge.": [
+"juego/carpinteria_ataudes.py"
+],
 "Al moverte suena cada herramienta. Intro se la pasa.": [
 "juego/menus_taller.py"
 ],
@@ -8525,6 +8597,9 @@
 "editor/esquema_golpes_oficios.py"
 ],
 "Al rato ella se marcha muy afectada y deja una reseña durísima sobre el club. El jefe quiere saber quién la atendió.": [
+"data/datos/evolucion.json"
+],
+"Al rato se oyen golpes en la verja: alguien se había quedado dentro. Toca volver a abrir.": [
 "data/datos/evolucion.json"
 ],
 "Al rato ves al de gris enseñar una placa a otro listillo. Hoy no era tu día con ese turista, pero sí con tu libertad.": [
@@ -9814,6 +9889,13 @@
 "Alquilarla por {e} a la semana": [
 "juego/menus_constructor.py"
 ],
+"Alquilas el taller de atrás para trabajar por tu cuenta: ataúdes para la comarca o para tu funeraria, y muebles.": [
+"juego/carpinteria_ataudes.py"
+],
+"Alquilas el taller de atrás y lo pones a tu nombre: desde hoy puedes trabajar por tu cuenta.": [
+"juego/carpinteria_ataudes.py",
+"data/datos/evolucion.json"
+],
 "Alquilas la casa": [
 "editor/esquema.py"
 ],
@@ -10632,6 +10714,9 @@
 "Antes del cambio, tu partida se ha guardado en {donde}; lo que había queda como copia anterior y se recupera en Cargar partida.": [
 "juego/vida_protagonista.py"
 ],
+"Antes del entierro hay que abrir la fosa en la parcela que te ha marcado el capataz. ¿Cómo cavas?": [
+"data/datos/evolucion.json"
+],
 "Antes del riesgo del sitio, el barrio y la hora.": [
 "editor/esquema_social_foro.py"
 ],
@@ -10994,6 +11079,9 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py"
+],
+"Apilarlos a un lado de la tumba": [
+"data/datos/evolucion.json"
 ],
 "Aplauden con ganas; alguien grita tu nombre.": [
 "juego/alcaldia.py",
@@ -11412,6 +11500,9 @@
 "Apuntar votos de más a {n}": [
 "juego/votar.py"
 ],
+"Apuntarlo para mañana": [
+"data/datos/evolucion.json"
+],
 "Apuntarlo tal cual y avisar a tu jefe": [
 "data/datos/vida.json"
 ],
@@ -11766,6 +11857,9 @@
 "Aquí no se corre por dinero. Se corre por favores, que valen más.": [
 "data/datos/misiones_extra3.json"
 ],
+"Aquí no se hace eso.": [
+"juego/funeraria_propia.py"
+],
 "Aquí no se olvida esto. Llévate el scooter de las luces, que era del Cobrador y ya no lo va a necesitar.": [
 "data/mods/noches_de_neon.json"
 ],
@@ -11996,6 +12090,9 @@
 ],
 "Armador[|a]": [
 "juego/extras2.py"
+],
+"Armario": [
+"data/datos/evolucion.json"
 ],
 "Armario de {nombre_lugar}": [
 "juego/mochila.py"
@@ -12763,8 +12860,20 @@
 "Atardecer en {ciudad}. Hay sitios peores para vivir.": [
 "data/datos/vida_protagonista.json"
 ],
+"Atarla con un alambre": [
+"data/datos/evolucion.json"
+],
 "Atascos": [
 "editor/esquema_vehiculos_calle.py"
+],
+"Ataúd de lujo": [
+"data/datos/evolucion.json"
+],
+"Ataúd pequeño y blanco": [
+"data/datos/evolucion.json"
+],
+"Ataúd sencillo": [
+"data/datos/evolucion.json"
 ],
 "Atención, unidades: {vehiculo}, {color}, hacia el {dir} por {calle}. Precaución, puede ir armado.": [
 "juego/persecucion.py",
@@ -12801,6 +12910,9 @@
 ],
 "Atender hoy la exposición en persona": [
 "juego/locales.py"
+],
+"Atender tú a una familia": [
+"juego/funeraria_propia.py"
 ],
 "Aterriza antes.": [
 "juego/trucos.py",
@@ -12908,6 +13020,9 @@
 ],
 "Atlético Ribera": [
 "data/datos/estadio_universidad.json"
+],
+"Atornillar las asas": [
+"data/datos/evolucion.json"
 ],
 "Atornillar las botellas": [
 "data/datos/talleres.json"
@@ -13451,6 +13566,9 @@
 ],
 "Avisar de un fallo o proponer una mejora": [
 "juego/menus_juego.py"
+],
+"Avisar en voz alta desde la puerta y cerrar": [
+"data/datos/evolucion.json"
 ],
 "Avisar es llamar al 112 y decir dónde estás, qué ha pasado y cuántos heridos hay. Y solo después, socorrer: hablarle al herido, comprobar si responde y si respira, sin moverlo si no hace falta.": [
 "data/datos/estadio_universidad.json"
@@ -14291,6 +14409,9 @@
 ],
 "Baja por la avenida de los Miradores. Yo voy delante en la moto y te canto las curvas.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"Baja recto y se posa en el fondo sin un ruido. La familia ni lo nota: así tiene que ser.": [
+"data/datos/evolucion.json"
 ],
 "Baja su confianza.": [
 "data/datos/inquilinos.json"
@@ -16544,6 +16665,9 @@
 "Buscar el de reserva": [
 "data/datos/suenos_noche.json"
 ],
+"Buscar el número en el registro de la oficina y acompañarla": [
+"data/datos/evolucion.json"
+],
 "Buscar el panel de la alarma y cortarla": [
 "juego/robo_casas.py"
 ],
@@ -16772,6 +16896,9 @@
 ],
 "Búsqueda de la policía que sube": [
 "editor/esquema_evolucion.py"
+],
+"Búsqueda de la policía que trae la investigación": [
+"editor/esquema_funeraria.py"
 ],
 "Búsqueda especial por la placa robada": [
 "juego/suplantacion.py"
@@ -17173,6 +17300,9 @@
 "Cada empleado cobra al día y hace que el local dé más. Hace falta al menos uno para el horario ampliado.": [
 "juego/locales.py"
 ],
+"Cada encargo con su plazo y su paga. Lo que te pagan depende de cómo te salga y de si llegas a tiempo.": [
+"juego/carpinteria_ataudes.py"
+],
 "Cada encargo cumplido cuenta para tu placa especial, y cada placa sube lo que te pagan por encargo.": [
 "juego/reserva_policia.py"
 ],
@@ -17182,11 +17312,20 @@
 "Cada enemigo que abates te da más daño en tus golpes y disparos, más salud máxima y práctica en todas tus habilidades. Lo ganado se guarda; al quitarlo, el daño y la salud de más quedan en suspenso hasta que lo vuelvas a poner.": [
 "data/datos/trucos.json"
 ],
+"Cada entierro de este tipo se cobra {euros}. En el taller de ataúdes te sale más barato, si lo haces tú.": [
+"juego/funeraria_propia.py"
+],
+"Cada entierro gasta unos ramos, y los que vienen a ver a los suyos compran flores; en Todos los Santos, muchas.": [
+"juego/funeraria_propia.py"
+],
 "Cada entrenamiento sube cinco puntos tu salud máxima, hasta 150. Uno al día.": [
 "juego/menus_lugares.py"
 ],
 "Cada envío suma puntos, que se van perdiendo con los días.": [
 "editor/esquema_imperio.py"
+],
+"Cada familia paga lo que necesita, ni más ni menos.": [
+"data/datos/evolucion.json"
 ],
 "Cada fase se trabaja como una reparación, paso a paso, y cuesta sus piezas.": [
 "juego/menus_taller.py"
@@ -18087,6 +18226,10 @@
 "Calle Real": [
 "data/datos/mapas/villaseca.json"
 ],
+"Calle cortada por obras más adelante. El GPS te lleva por un desvío, junto a {lugar}; luego sigues.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
 "Calle de la Alameda": [
 "data/datos/ciudad.json"
 ],
@@ -18334,6 +18477,9 @@
 "Calles, de sur a norte": [
 "editor/esquema.py"
 ],
+"Calma a partir de la que la conducción es impecable": [
+"editor/esquema_funeraria.py"
+],
 "Calma corta de {a} minutos": [
 "editor/esquema_mundo_cuenta.py"
 ],
@@ -18343,6 +18489,21 @@
 ],
 "Calma el dolor y envuelve en una calma pesada. Casi no notas los golpes, pero te mueves lento y te entra sueño.": [
 "data/datos/sustancias.json"
+],
+"Calma que quita cada segundo deprisa": [
+"editor/esquema_funeraria.py"
+],
+"Calma que quita el claxon": [
+"editor/esquema_funeraria.py"
+],
+"Calma que quita irse antes de que acabe el funeral": [
+"editor/esquema_funeraria.py"
+],
+"Calma que quita un frenazo": [
+"editor/esquema_funeraria.py"
+],
+"Calma que quita un golpe": [
+"editor/esquema_funeraria.py"
 ],
 "Calma. Busca una salida, no un blanco.": [
 "data/datos/mente_vida.json"
@@ -20890,6 +21051,9 @@
 "Cenáis pescado a la brasa y habláis de todo y de nada.": [
 "data/datos/suenos_noche.json"
 ],
+"Cepillar las tablas": [
+"data/datos/evolucion.json"
+],
 "Cepillo y pasta de dientes": [
 "juego/compra.py",
 "data/datos/vida.json"
@@ -20929,11 +21093,17 @@
 "Cero: ninguna.": [
 "editor/esquema_policia_golpes.py"
 ],
+"Cero: no es un ataúd.": [
+"editor/esquema_funeraria.py"
+],
 "Cero: no hay horas extra.": [
 "editor/esquema_mecanico_mas.py"
 ],
 "Cero: no sale en la mina.": [
 "editor/esquema_joyeria.py"
+],
+"Cero: no se oye.": [
+"editor/esquema_funeraria.py"
 ],
 "Cero: nunca cuenta.": [
 "editor/esquema_evolucion.py"
@@ -21005,6 +21175,9 @@
 ],
 "Cerrar por hoy": [
 "juego/locales.py"
+],
+"Cerrar sin mirar": [
+"data/datos/evolucion.json"
 ],
 "Cerrar tu venta en corto de {n} acciones: {balance}": [
 "juego/menus_extra.py"
@@ -21624,6 +21797,10 @@
 "Cierras la venta.": [
 "juego/locales.py"
 ],
+"Cierras la verja por dentro y enciendes la linterna. De noche el cementerio es otro: el viento entre los cipreses, la grava, y una lechuza que no se calla.": [
+"juego/sepulturero.py",
+"data/datos/evolucion.json"
+],
 "Cierras las puertas antes de que terminen de subir: alguien se queda en el andén.": [
 "juego/ferrocarril.py",
 "data/datos/ferrocarril.json"
@@ -21666,6 +21843,9 @@
 ],
 "Cierras {lugar}: {ventas} vendidos, {euros} euros. Son las {hora}.": [
 "juego/locales.py"
+],
+"Cierras. Esperas que no quede nadie dentro.": [
+"data/datos/evolucion.json"
 ],
 "Cierras. Hoy has atendido a {clientes}, {contentos} contentos. Cobras {euros} euros. Son las {hora}.": [
 "data/datos/vida.json"
@@ -22284,6 +22464,9 @@
 "Cobrar los 100 euros y seguir tu camino": [
 "data/mods/valdeolmos.json"
 ],
+"Cobrar por subir las escaleras": [
+"data/datos/evolucion.json"
+],
 "Cobrar protección en {b}": [
 "juego/menus_banda.py"
 ],
@@ -22444,7 +22627,20 @@
 "juego/trabajos.py"
 ],
 "Coche fúnebre": [
+"editor/esquema.py",
 "data/datos/vehiculos.json"
+],
+"Coche fúnebre: lleva a {difunto} a {lugar}, para el funeral.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
+"Coche fúnebre: lleva a {difunto} a {lugar}.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
+"Coche fúnebre: recoge el ataúd de {difunto} en {lugar}.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
 ],
 "Coche nuevo. Bueno, nuevo para mí.": [
 "data/datos/vida_protagonista.json"
@@ -22737,6 +22933,9 @@
 "Coger a la mascota": [
 "juego/catalogo_sonidos.py"
 ],
+"Coger el coche fúnebre y empezar un turno": [
+"data/datos/ciudad.json"
+],
 "Coger la furgoneta de los helados y empezar a vender": [
 "data/datos/ciudad.json",
 "data/datos/mapas/san_lucero.json"
@@ -22823,6 +23022,14 @@
 "Coges un puñado de moras. Te pinchas un poco, pero están dulces.": [
 "data/datos/carreteras.json"
 ],
+"Coges unas tablas de {madera}, pero el encargo pedía otra madera. Lo notarán.": [
+"juego/carpinteria_ataudes.py",
+"data/datos/evolucion.json"
+],
+"Coges unas tablas de {madera}. Ahora, la herramienta del primer paso en la estantería.": [
+"juego/carpinteria_ataudes.py",
+"data/datos/evolucion.json"
+],
 "Coges y coges, y los billetes tienen tu cara.": [
 "data/datos/suenos_noche.json"
 ],
@@ -22832,6 +23039,10 @@
 "Coges {herramienta} de {banco}.": [
 "juego/mecanico_mas.py",
 "data/datos/talleres.json"
+],
+"Coges {herramienta}.": [
+"juego/carpinteria_ataudes.py",
+"data/datos/evolucion.json"
 ],
 "Coges {h} del banco, donde la dejaste.": [
 "juego/menus_taller.py"
@@ -22922,6 +23133,9 @@
 ],
 "Colocar algo robado en un puesto": [
 "juego/ciudad_mas.py"
+],
+"Colocarlos con cuidado, con las cintas a la vista para que se lean": [
+"data/datos/evolucion.json"
 ],
 "Colocas {cosa} en un puesto amigo por {euros}.": [
 "juego/ciudad_mas.py"
@@ -23505,6 +23719,9 @@
 "Como se dice: «Tiras a el triple veinte».": [
 "editor/esquema_ocio.py"
 ],
+"Como se elige: cortar las tablas a medida.": [
+"editor/esquema_funeraria.py"
+],
 "Como se hace.": [
 "juego/menus_museo.py"
 ],
@@ -23580,6 +23797,10 @@
 ],
 "Como viene el juego: las ayudas de orientación y de conducción puestas, la dificultad normal y los minijuegos para jugarlos tú.": [
 "data/datos/accesibilidad.json"
+],
+"Como {n} ya está contigo, la quedada que teníais cuenta como cumplida.": [
+"juego/encuentros.py",
+"data/datos/vida.json"
 ],
 "Como {que}: {arma}, hay {n}": [
 "juego/arsenal_banda.py"
@@ -23751,6 +23972,9 @@
 "Comprar a un testigo": [
 "editor/esquema_justicia.py"
 ],
+"Comprar al proveedor {pieza}: {euros}. Tienes {n}": [
+"juego/funeraria_propia.py"
+],
 "Comprar boletos para el sorteo de las nueve de la noche, comprobarlos y cobrar los premios pequeños.": [
 "juego/loteria.py"
 ],
@@ -23763,6 +23987,9 @@
 ],
 "Comprar con hipoteca: {entrada} euros de entrada y {n} cuotas de {cuota}": [
 "juego/menus_honrado.py"
+],
+"Comprar diez ramos de flores: {euros}. Tienes {n}": [
+"juego/funeraria_propia.py"
 ],
 "Comprar el boleto {cifras}: {precio} euros": [
 "juego/loteria.py"
@@ -24315,6 +24542,12 @@
 "Con abogado, tanto por ciento de lo que sube el rumor": [
 "editor/esquema_honrado.py"
 ],
+"Con agua a presión": [
+"data/datos/evolucion.json"
+],
+"Con agua, un cepillo suave y paciencia": [
+"data/datos/evolucion.json"
+],
 "Con al azar, que es lo de serie, a veces al prometeros tu pareja (o su familia) pide firmar un contrato antes de la boda: el régimen económico, una cantidad que le pagarías si os divorciáis, si habría pensión y una cláusula por si la separación es por una infidelidad tuya. Lo firmas, lo negocias (mejor si lo revisa un abogado) o te niegas, y entonces, al azar, acepta casarse sin él, no hay boda sin él o rompe el compromiso. También puedes proponerlo tú, y puede aceptarlo, pedirte el suyo o tomárselo mal. Si os divorciáis, el reparto sale según lo firmado. Con siempre, cada boda tiene su contrato que decidir. Con no, nada de esto. Hace falta la separación y el divorcio realistas.": [
 "juego/menus_opciones.py"
 ],
@@ -24683,6 +24916,9 @@
 "Con el cielo despejado": [
 "editor/esquema_noches.py"
 ],
+"Con el coche fúnebre, la J empieza un turno: recoges el ataúd en la funeraria o en el hospital y lo llevas despacio a la iglesia, donde esperas a que acabe el funeral, y al cementerio, con los coches de la familia detrás. Se cobra por llegar a tiempo y por conducir con calma: los frenazos, ir deprisa, el claxon y los golpes bajan la paga, y llegar tarde también. A veces el entierro es en otro pueblo de la comarca, más largo y mejor pagado, y por el camino puede haber un atasco, una calle cortada por obras, lluvia o un familiar que pide pasar por última vez por la casa del difunto. Normal, que es lo de serie; exigente, cada brusquedad cuenta la mitad más; sin apurarte, la mitad. Con no, el coche fúnebre no tiene trabajo. Cámbialo con las flechas izquierda y derecha.": [
+"juego/funeraria_comun.py"
+],
 "Con el combustible activado, tu barco gasta gasóleo en el mar. Aquí se llena; en el mar, en los muelles.": [
 "juego/astillero.py"
 ],
@@ -24791,6 +25027,9 @@
 ],
 "Con el margen estricto, el coche tiene que estar en la línea de la grúa: delante o detrás, y de lado a menos de esto.": [
 "editor/esquema_vehiculos_calle.py"
+],
+"Con el martillo, que es más rápido": [
+"data/datos/evolucion.json"
 ],
 "Con el mercado negro, por el precio del barrio de hoy.": [
 "editor/esquema_joyeria.py"
@@ -24956,6 +25195,9 @@
 ],
 "Con el turno de noche activado en Opciones: una guardia.": [
 "editor/esquema_mecanico_mas.py"
+],
+"Con el turno de noche tranquilo, no sale.": [
+"editor/esquema_funeraria.py"
 ],
 "Con el vehículo de la carga aquí al lado.": [
 "juego/menus_constructor.py"
@@ -25261,6 +25503,9 @@
 "Con la cárcel tan reciente, te piden más prestigio entre los vecinos: {falta} y tienes {tienes}. El certificado del taller de la prisión lo cambiaría.": [
 "juego/justicia.py"
 ],
+"Con la desbrozadora a todo gas, rozando las lápidas": [
+"data/datos/evolucion.json"
+],
 "Con la dura": [
 "editor/esquema_suplantacion.py",
 "editor/esquema_suplantacion.py",
@@ -25289,6 +25534,10 @@
 ],
 "Con la guía de la X puesta en Opciones.": [
 "editor/esquema_vehiculos_calle.py"
+],
+"Con la hora del ordenador, en el juego han pasado {tiempo} desde que guardaste: son las {hora} del día {dia}.": [
+"juego/tiempo_real.py",
+"data/datos/suenos_noche.json"
 ],
 "Con la licencia te llegan encargos al móvil: infidelidades, desaparecidos y fraudes. Uno al día.": [
 "juego/grabaciones.py"
@@ -25703,7 +25952,7 @@
 "Con las flechas izquierda y derecha, de mil a quinientos mil.": [
 "juego/menus_trucos.py"
 ],
-"Con las flechas izquierda y derecha. Solo cambia este vehículo.": [
+"Con las flechas izquierda y derecha. Solo cambia este vehículo, que queda a tu nombre y se guarda así con la partida.": [
 "juego/menus_trucos.py"
 ],
 "Con las heridas encendidas en el contenido en línea, los destrozos de vehículos y las peleas con las bandas de la calle, que arbitra el servidor.": [
@@ -25711,6 +25960,10 @@
 ],
 "Con las manos atadas al cabecero, {n} no puede hacer otra cosa que dejarse llevar. Y se deja.": [
 "data/datos/noches.json"
+],
+"Con las manos no se puede: coge antes la herramienta de la estantería.": [
+"juego/carpinteria_ataudes.py",
+"data/datos/evolucion.json"
 ],
 "Con las manos no: empuña algo con lo que romper cristales.": [
 "juego/imperio.py"
@@ -25744,6 +25997,9 @@
 "Con las rebajas, la gente compra lo que no necesita.": [
 "juego/respuestas_datos1.py"
 ],
+"Con las tijeras alrededor de cada lápida y la desbrozadora en lo abierto": [
+"data/datos/evolucion.json"
+],
 "Con las ventanillas en la carretera quitadas en Opciones, van siempre subidas.": [
 "juego/carretera_viaje.py"
 ],
@@ -25752,6 +26008,9 @@
 ],
 "Con las voces grabadas, que tu lector lea también el texto": [
 "juego/menus_opciones.py"
+],
+"Con lejía, que es más rápido": [
+"data/datos/evolucion.json"
 ],
 "Con licencia, escaparate y precios de ciudad.": [
 "data/mods/bahia_del_ocaso.json"
@@ -26465,6 +26724,9 @@
 "Con su artículo: la plaza.": [
 "editor/esquema_alcaldia.py"
 ],
+"Con su artículo: la sierra.": [
+"editor/esquema_funeraria.py"
+],
 "Con su artículo: la subida al Puerto del Cuervo. Vacío: el de su tipo.": [
 "editor/esquema_carretera.py"
 ],
@@ -26753,7 +27015,7 @@
 "Con sí, que es lo de serie, además de los oficios honrados salen trabajos turbios: carterismo, pirateo con el portátil, estafas, secuestros, falsificaciones, furgones blindados, chantajes, trampas en el casino, arte falso y más, cada uno en su sitio o desde el móvil. Cada respuesta tiene sus consecuencias: búsqueda de la policía, fama en la calle, antecedentes. Se cobra en negro. Con no, no salen.": [
 "juego/oficios_jugados.py"
 ],
-"Con sí, que es lo de serie, al empezar una partida el reloj del juego se pone en la hora de tu ordenador, y al cargar una el reloj avanza hasta ella, pasando esas horas como al esperar: nunca va hacia atrás. Mientras juegas no se ata: dormir, la cárcel o el hospital pasan horas de golpe, y en los menús el juego se para. La fecha no cambia: el año del juego es el suyo. Con no, el reloj sigue donde lo dejaste. En un servidor en línea manda su reloj.": [
+"Con sí, que es lo de serie, al empezar una partida el reloj del juego se pone en la hora de tu ordenador, y al cargar una el reloj avanza hasta ella, pasando esas horas como al esperar, y el día avanza los días que han pasado de verdad desde que guardaste, ni uno más; se dice cuánto ha avanzado. Nunca va hacia atrás: si el reloj del juego iba por delante del ordenador, por haber dormido o esperado, se queda donde estaba y se pone en hora cuando pase ese tiempo sin que juegues. Mientras juegas no se ata: dormir, la cárcel o el hospital pasan horas de golpe, y en los menús el juego se para. La fecha no cambia: el año del juego es el suyo. Con no, el reloj sigue donde lo dejaste. En un servidor en línea manda su reloj.": [
 "juego/tiempo_real.py"
 ],
 "Con sí, que es lo de serie, al ingresar en la policía te dan el uniforme, y en cualquier comisaría tienes «Tu taquilla»: ponerte o quitarte el uniforme, y, de servicio, recoger la dotación del turno en el armero: una pistola aturdidora y un espray de defensa, cargados y gratis. Lo que te dan se devuelve al acabar el turno; si ya tenías uno tuyo, el armero te lo recarga y es tuyo. No hace falta llevar el uniforme, pero con él puesto, de servicio, la gente obedece un {alto} por ciento más al darle el alto y cada aviso se paga un {paga} por ciento más. Con no, no hay taquilla ni dotación. Solo jugando en solitario.": [
@@ -26879,6 +27141,9 @@
 "Con sí, que es lo de serie, de tarde en tarde llega un temporal, una riada o un incendio en el monte, en cuatro fases: el aviso, el golpe (los negocios cierran), el rescate (puedes ayudar) y la reconstrucción (hay trabajo). Con no, nunca.": [
 "juego/mundo_vida.py"
 ],
+"Con sí, que es lo de serie, de vez en cuando alguien de los bajos fondos te pide un ataúd con doble fondo para que alguien desaparezca, a cambio de dinero negro. Cada encargo hace que la policía sepa algo más: cada noche puede abrir una investigación, con búsqueda, antecedentes, una multa y la funeraria precintada unos días. Se puede pagar para que la gente calle. Con no, tu funeraria es limpia.": [
+"juego/funeraria_comun.py"
+],
 "Con sí, que es lo de serie, de vez en cuando alguien te ofrece por el móvil un buen dinero por entrar en la cárcel en su lugar. Hace falta tener activado el juicio y la cárcel. Con no, no llegan ofertas.": [
 "juego/bajos_fondos.py"
 ],
@@ -26956,6 +27221,9 @@
 ],
 "Con sí, que es lo de serie, en el banco puedes pedir un crédito que se devuelve en cuotas semanales; sin saldo, recargos, lista de morosos y embargo. Con no, no hay créditos.": [
 "juego/vida_mas.py"
+],
+"Con sí, que es lo de serie, en el cementerio puedes hacer un turno: cavar la fosa antes de un entierro, bajar el ataúd con cuerdas entre todos, cubrirlo y dejar las flores, y entre entierro y entierro limpiar lápidas, cortar la hierba, cambiar flores y abrir nichos; al acabar, cerrar la verja. El día de Todos los Santos hay más trabajo y se paga más. Con no, no sale.": [
+"juego/funeraria_comun.py"
 ],
 "Con sí, que es lo de serie, en el cuerpo a cuerpo, si a quien golpeas le queda poca vida y hay un coche al lado, lo estampas contra él y hace más daño. Con no, un golpe es un golpe.": [
 "juego/combate_mas.py"
@@ -27062,6 +27330,9 @@
 "Con sí, que es lo de serie, en la notaría puedes llevarte el baúl de la herencia a una de tus casas, y desde casa devolverlo. En casa se abre igual: lees el diario y, al cerrarlo, vuelves a tu casa; miras lo que hay dentro y sacas tus cosas. Si entran ladrones en esa casa, pueden llevarse algo de lo guardado, nunca el diario ni los recuerdos de la herencia. Con no, el baúl está siempre en la notaría, y si lo tenías en casa vuelve allí con todo. Solo jugando en solitario.": [
 "juego/epocas.py"
 ],
+"Con sí, que es lo de serie, en la trastienda de la funeraria se hacen ataúdes por encargo, con su plazo: eliges la madera (pino, roble o nogal), coges cada herramienta de la estantería por su sonido y vas paso a paso: cortar, montar, lijar, barnizar, las asas y el forro. Sencillos, de lujo y pequeños y blancos. Con unos cuantos bien hechos puedes montar tu propio taller y vender a las funerarias de la comarca, o hacer muebles. Con no, no sale.": [
+"juego/funeraria_comun.py"
+],
 "Con sí, que es lo de serie, en las carreteras hay básculas; si están abiertas, el tráiler cargado tiene que pasar: con sobrepeso, multa. Si te la saltas, al llegar a la siguiente localidad te puede parar un control y multarte. Con no, las básculas pesan, pero nunca multan.": [
 "juego/carretera.py"
 ],
@@ -27112,6 +27383,9 @@
 ],
 "Con sí, que es lo de serie, la alcaldesa, los concejales, el comisario, la jueza, el inspector de sanidad y la jefa del puerto tienen cada uno su precio, su miedo, su carácter y sus secretos. En el móvil, Lo que sé de la gente, los descubres siguiéndoles a pie, grabándoles con el móvil (dos misiones cortas de oído) o pagando a un informante; y con un secreto eliges: chantajear, y te deben un favor que gastas cuando quieras (que dejen de buscarte, cerrar una inspección de tus negocios, hacer desaparecer las pruebas, ayuda en el juicio, las licencias en regla o votos en el pleno); venderlo a la prensa, y cae o queda tocado; o callar para siempre. Según su carácter, a quien chantajeas puede denunciarte en el acto o vengarse días después. También se compra un favor con un soborno. Y al revés: alguien que te vio cometer un delito, o que tiene una prueba que la policía no ha encontrado, puede llamarte para pedirte dinero o un recado. Con no, nada de esto. En un servidor en línea no hay secretos ni favores.": [
 "juego/menus_opciones.py"
+],
+"Con sí, que es lo de serie, la funeraria se compra como cualquier negocio y además tiene lo suyo: el almacén de ataúdes y flores, las familias que vienen cada día a organizar un entierro (las que no encuentran lo que necesitan se van a otra), atender tú a una familia, los coches fúnebres y cómo se lleva, de precios justos a lo más caro. Como cualquier negocio, puede hacer de tapadera, y lava más que otros. Con no, es un negocio como los demás.": [
+"juego/funeraria_comun.py"
 ],
 "Con sí, que es lo de serie, la marea cambia lo que pica, hay peces en veda según la estación (si los vendes, a veces hay multa), en la lonja puedes subastar tu pesca puja a puja, comprar un vivero que da pescado cada día y sacar a turistas en tu barco. Con no, se pesca y se vende como siempre.": [
 "juego/pesca_mas.py"
@@ -27209,7 +27483,7 @@
 "Con sí, que es lo de serie, si llevas un escáner de frecuencias, que se compra en algunas tiendas y bazares, o vas en un coche de la policía robado, cuando te buscan oyes la radio de la policía: un chasquido de la emisora y el lector dice lo que hablan. Describen tu vehículo y su color o tu ropa, hacia dónde vas y por qué calle, y avisan de los controles, los pinchos, los refuerzos y de cuando te pierden. Sirve para saber dónde te buscan. Funciona también en un servidor en línea, salvo lo que lleva allí el servidor.": [
 "juego/menus_opciones.py"
 ],
-"Con sí, que es lo de serie, si llevas una escopeta, un fusil o una ametralladora y pasas a pie cerca de la policía, te pueden dar el alto. Con no, nadie las ve.": [
+"Con sí, que es lo de serie, si llevas una escopeta, un fusil o una ametralladora y pasas a pie cerca de la policía, te pueden dar el alto. Si eres agente, tus compañeros no te lo dan. Con no, nadie las ve.": [
 "juego/heridas.py"
 ],
 "Con sí, que es lo de serie, si os casasteis con la boda sencilla podéis celebrar después vuestra boda religiosa: se habla con el sacerdote de cualquier iglesia, se fija el día y se vive con su ceremonia aparte, la entrada, la homilía, los votos y los anillos. Seguís casados como estabais; sube el ánimo y la relación. Con no, quien ya está casado no puede, como antes.": [
@@ -27366,7 +27640,7 @@
 "juego/mercado_vivo.py",
 "data/datos/evolucion.json"
 ],
-"Con te llaman para preguntarte, que es lo de serie, quien lleva el negocio te llama cuando se acaba algo y tú decides si se pide. Con tu encargado repone solo, lo pide sin preguntar con tu dinero, si te llega. Con nadie repone, lo encargas tú cuando vas. Sin encargado ni empleados, nadie llama.": [
+"Con te llaman para preguntarte, que es lo de serie, quien lleva el negocio te llama cuando se acaba algo y tú decides si se pide. Con tu encargado repone solo, lo pide sin preguntar con la caja del local o, si no llega, con tu dinero; solo te llama si no llega por ningún lado. Con nadie repone, lo encargas tú cuando vas. Sin encargado ni empleados, nadie llama.": [
 "juego/clientela.py"
 ],
 "Con teatro o concierto, se queda para una función de la cartelera de ese tipo, en la puerta un rato antes, y se vive en la sala.": [
@@ -27626,6 +27900,10 @@
 "juego/talleres.py",
 "data/datos/talleres.json"
 ],
+"Con {herramienta} no se hace eso. Pierdes un rato.": [
+"juego/carpinteria_ataudes.py",
+"data/datos/evolucion.json"
+],
 "Con {horas} y {hora}.": [
 "editor/esquema_honrado.py"
 ],
@@ -27641,6 +27919,9 @@
 "Con {n} a tu lado se ha corrido la voz: han reforzado el sitio.": [
 "juego/escolta.py",
 "data/datos/vida.json"
+],
+"Con {n} ataúdes bien hechos para la funeraria puedes montar tu propio taller.": [
+"juego/carpinteria_ataudes.py"
 ],
 "Con {n} se te pasa la hora volando. Al despedirse, te cuenta un chisme.": [
 "juego/encuentros.py",
@@ -27903,6 +28184,9 @@
 ],
 "Conducir con cabeza": [
 "data/datos/estadio_universidad.json"
+],
+"Conducir el coche fúnebre": [
+"juego/funeraria_comun.py"
 ],
 "Conducir el tranvía: próximas salidas": [
 "juego/ferrocarril.py"
@@ -28525,6 +28809,9 @@
 ],
 "Contados desde el día en que se compra. Vacío o cero, no caduca. Lo caducado se tira solo al abrir la nevera o la despensa, avisando.": [
 "editor/esquema.py"
+],
+"Contando a la vez, en voz baja, y soltando cuerda al mismo ritmo que los demás": [
+"data/datos/evolucion.json"
 ],
 "Contando al jefe. Con 0, sin límite: cada barrio sigue pidiendo gente para sostenerlo.": [
 "servidor/opciones.py"
@@ -29276,6 +29563,9 @@
 ],
 "Cortar la chapa podrida": [
 "data/datos/talleres.json"
+],
+"Cortar las tablas a medida": [
+"data/datos/evolucion.json"
 ],
 "Cortarlas, limarlas y una capa de brillo. Lo básico, en casa.": [
 "data/datos/vida_protagonista.json"
@@ -30913,6 +31203,9 @@
 "Cuántas escenas privadas (un robo en grupo, un trabajo turbio, una de las Historias) puede haber a la vez en todo el servidor. Con 0, ninguna: se juegan igual, pero sin escena que las proteja.": [
 "servidor/opciones.py"
 ],
+"Cuántas familias han venido, cuántas se han ido sin lo que buscaban y lo que ha dejado.": [
+"juego/funeraria_propia.py"
+],
 "Cuántas funciones tienes ahora con una tecla distinta de la original. Debajo, cada función dice con qué tecla va.": [
 "juego/menus_ajustes.py"
 ],
@@ -31617,6 +31910,8 @@
 "editor/esquema.py",
 "editor/esquema_banda_propia.py",
 "editor/esquema_carretera.py",
+"editor/esquema_funeraria.py",
+"editor/esquema_funeraria.py",
 "editor/esquema_iglesias.py",
 "editor/esquema_iglesias.py",
 "editor/esquema_justicia.py",
@@ -31949,6 +32244,9 @@
 "Cómo se dice a favor": [
 "editor/esquema_poder.py"
 ],
+"Cómo se dice al acabarlo": [
+"editor/esquema_funeraria.py"
+],
 "Cómo se dice cada mercancía del sótano, una por línea y en este orden: tabaco, teléfonos, relojes y tarjetas.": [
 "editor/esquema_evolucion.py"
 ],
@@ -31979,6 +32277,9 @@
 ],
 "Cómo se dice la grabación": [
 "editor/esquema_crimen_memoria.py"
+],
+"Cómo se dice la herramienta": [
+"editor/esquema_funeraria.py"
 ],
 "Cómo se dice la marca, de peor a mejor": [
 "editor/esquema_mejoras.py"
@@ -32111,6 +32412,9 @@
 ],
 "Cómo se llama el furgón blindado": [
 "editor/esquema_policia.py"
+],
+"Cómo se llama el momento": [
+"editor/esquema_funeraria.py"
 ],
 "Cómo se llama el mostrador": [
 "editor/esquema_locales.py"
@@ -32309,6 +32613,9 @@
 "Cómo va: quién lo lleva, lo que da y lo que trama el dueño de antes.": [
 "juego/locales.py"
 ],
+"Cómo va: {f} entierros, {p} familias perdidas, {euros} desde que es tuya": [
+"juego/funeraria_propia.py"
+],
 "Cómo van los sitios que estás recuperando y qué les falta.": [
 "juego/golpes_oficios.py"
 ],
@@ -32331,8 +32638,14 @@
 "Cómo vas: {deterioro_txt}": [
 "juego/menus_adultos.py"
 ],
+"Cómo vas: {h} piezas hechas, {b} bien": [
+"juego/carpinteria_ataudes.py"
+],
 "Cómo vienen los sucesos": [
 "juego/menus_opciones.py"
+],
+"Cómo voy": [
+"juego/carpinteria_ataudes.py"
 ],
 "D: una escena privada": [
 "editor/esquema_contenido.py"
@@ -32366,6 +32679,9 @@
 ],
 "Da mucho más, hasta que te pillan.": [
 "juego/negocios_mas.py",
+"data/datos/evolucion.json"
+],
+"Da mucho más, pero el barrio lo sabe y alguna familia denuncia.": [
 "data/datos/evolucion.json"
 ],
 "Da más y abre puertas.": [
@@ -32622,6 +32938,9 @@
 ],
 "Dar el alto a los sospechosos": [
 "juego/mando.py"
+],
+"Dar el barniz": [
+"data/datos/evolucion.json"
 ],
 "Dar el barniz y pulir": [
 "data/datos/talleres.json"
@@ -33213,6 +33532,7 @@
 "editor/esquema_familia_peligro.py",
 "editor/esquema_foro_banda.py",
 "editor/esquema_foro_banda.py",
+"editor/esquema_funeraria.py",
 "editor/esquema_golpes_oficios.py",
 "editor/esquema_inquilinos.py",
 "editor/esquema_inquilinos.py",
@@ -33794,6 +34114,9 @@
 "De las {a} a las {b}": [
 "editor/esquema_mundo_cuenta.py"
 ],
+"De lejos parece bien. De cerca, no tanto.": [
+"data/datos/evolucion.json"
+],
 "De lejos, la mitad.": [
 "editor/esquema_policia_golpes.py"
 ],
@@ -33977,6 +34300,9 @@
 "De noche, alguien te sigue: se puede huir, gritar, llamar al 112 o usar el espray": [
 "editor/esquema_defensa.py"
 ],
+"De noche, con el cementerio cerrado, haces la ronda con la linterna: el silencio, el viento y la lechuza. Con sus sucesos, que es lo de serie, puede haber ladrones de tumbas a los que espantar o denunciar, chavales haciendo ruido o alguien llorando ante una tumba a medianoche. Tranquilo: solo la ronda. Con no, no hay turno de noche. Cámbialo con las flechas izquierda y derecha.": [
+"juego/funeraria_comun.py"
+],
 "De noche, con la persiana bajada, le das color nuevo, le cambias las placas y le haces papeles. El {coche} ya es otro, y tuyo.": [
 "juego/talleres.py",
 "data/datos/talleres.json"
@@ -34043,6 +34369,9 @@
 ],
 "De paseo. A estas horas se está bien en {barrio}.": [
 "juego/respuestas_datos2.py"
+],
+"De pino, con su barniz, sus asas y su forro. El que más se pide.": [
+"data/datos/evolucion.json"
 ],
 "De política y de religión, en la calle no se habla.": [
 "juego/respuestas_datos1.py"
@@ -34128,6 +34457,9 @@
 ],
 "De ritmo: la nota a un lado o al otro": [
 "editor/esquema_vida_protagonista.py"
+],
+"De roble o de nogal, cepillado, con la tapa tallada y forro de raso.": [
+"data/datos/evolucion.json"
 ],
 "De segunda mano, revisado y con garantía de la tienda. La batería ya está gastada y carga despacio.": [
 "data/datos/portatil.json"
@@ -34237,6 +34569,9 @@
 ],
 "De una punta a la otra. Se puede conducir en los dos sentidos.": [
 "editor/esquema_tren.py"
+],
+"De una vez, todos tus vehículos reciben todas las mejoras que les valen en su nivel más alto: los de la calle, los aparcados en otras localidades, los de tus garajes y hangares, y tus barcos, con las del astillero. Se guardan así con la partida.": [
+"data/datos/trucos.json"
 ],
 "De uno a diez, con las flechas izquierda y derecha.": [
 "juego/menus_trucos.py"
@@ -34484,6 +34819,9 @@
 "Decir que lo consultas y se lo dices luego": [
 "juego/menus_museo.py"
 ],
+"Decir que no": [
+"juego/funeraria_propia.py"
+],
 "Decir que no has hecho nada malo": [
 "juego/menus_iglesia.py"
 ],
@@ -34506,6 +34844,9 @@
 ],
 "Decirle algo bonito": [
 "juego/menus_vida_prot.py"
+],
+"Decirle con educación que está cerrado": [
+"data/datos/evolucion.json"
 ],
 "Decirle con firmeza que se paga: {euros}": [
 "juego/menus_taller.py"
@@ -34533,6 +34874,9 @@
 ],
 "Decirle que ahora no puedes": [
 "juego/familia_prota.py"
+],
+"Decirle que ahora no tienes tiempo": [
+"data/datos/evolucion.json"
 ],
 "Decirle que es muy temprano para estar aquí": [
 "data/datos/vida_cotidiana.json"
@@ -34958,6 +35302,9 @@
 "juego/ocio_mesa.py",
 "juego/ocio_mesa.py"
 ],
+"Dejar la pieza a medias": [
+"juego/carpinteria_ataudes.py"
+],
 "Dejar la policía": [
 "juego/agente.py"
 ],
@@ -34972,6 +35319,9 @@
 ],
 "Dejar pasar los días sin meterte en líos": [
 "juego/menus_justicia.py"
+],
+"Dejar que cada uno se apañe": [
+"data/datos/evolucion.json"
 ],
 "Dejar que conteste {n}": [
 "juego/menus_familia.py"
@@ -35033,11 +35383,17 @@
 "Dejar {euros}": [
 "juego/menus_iglesia.py"
 ],
+"Dejarla así": [
+"data/datos/evolucion.json"
+],
 "Dejarla en el almacén": [
 "juego/menus_museo.py"
 ],
 "Dejarla en la comisaría": [
 "data/datos/vida.json"
+],
+"Dejarlas, que ya las cambiará cada familia": [
+"data/datos/evolucion.json"
 ],
 "Dejarle de miembro": [
 "juego/menus_enlinea.py"
@@ -35105,11 +35461,17 @@
 "Dejarlo estar: es primo de un concejal": [
 "data/datos/alcaldia.json"
 ],
+"Dejarlo para luego": [
+"juego/sepulturero.py"
+],
 "Dejarlo para otro día": [
 "juego/clientela.py"
 ],
 "Dejarlo por ahora": [
 "juego/misiones.py"
+],
+"Dejarlos en el cobertizo hasta mañana": [
+"data/datos/evolucion.json"
 ],
 "Dejarl{lo} tranquil{lo} e irte": [
 "juego/esquiva.py"
@@ -35343,6 +35705,10 @@
 ],
 "Dejas la pelea para empezar la misión.": [
 "juego/misiones.py"
+],
+"Dejas la pieza a medias. Las tablas se quedan en el caballete.": [
+"juego/carpinteria_ataudes.py",
+"data/datos/evolucion.json"
 ],
 "Dejas la plaza de hangar de {nombre}.": [
 "juego/vuelo.py"
@@ -35892,6 +36258,9 @@
 ],
 "Deprisa, a lo que salga": [
 "juego/menus_vida_prot.py"
+],
+"Deprisa, para acabar cuanto antes": [
+"data/datos/evolucion.json"
 ],
 "Depósito de agua lleno.": [
 "data/datos/vehiculos_calle.json"
@@ -37095,6 +37464,10 @@
 "Desvío desde el que suena el toque del carril": [
 "editor/esquema_accesibilidad.py"
 ],
+"Desvío hecho. Sigue hacia {lugar}.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
 "Detective privado": [
 "juego/golpes_oficios.py"
 ],
@@ -38070,6 +38443,9 @@
 "Directa. Sin rodeos. Sin faltas de ortografía, por favor.": [
 "data/datos/vida_protagonista.json"
 ],
+"Dirigir tú el tráfico y pedir a cada uno que se mueva": [
+"data/datos/evolucion.json"
+],
 "Disco de pizarra": [
 "data/mods/new_calder.json"
 ],
@@ -38697,6 +39073,9 @@
 "Dos horas de grifo al día. Y dando gracias.": [
 "juego/respuestas_datos2.py"
 ],
+"Dos horas de pala. La fosa queda recta y limpia, y la tierra, tapada para que no se vea.": [
+"data/datos/evolucion.json"
+],
 "Dos horas de pesas y saco. Tu salud máxima sube a {int}.": [
 "juego/menus_lugares.py"
 ],
@@ -39210,6 +39589,7 @@
 "editor/esquema_foro_183.py",
 "editor/esquema_foro_183c.py",
 "editor/esquema_foro_banda.py",
+"editor/esquema_funeraria.py",
 "editor/esquema_golpes.py",
 "editor/esquema_golpes_oficios.py",
 "editor/esquema_honrado.py",
@@ -40051,6 +40431,7 @@
 "editor/esquema_familia.py"
 ],
 "Días que queda precintada": [
+"editor/esquema_funeraria.py",
 "editor/esquema_iglesias.py"
 ],
 "Días que queda precintada la nave": [
@@ -40499,6 +40880,9 @@
 "Echar el ancla": [
 "juego/vehiculos_mas.py"
 ],
+"Echar toda la tierra de golpe en cuanto se van": [
+"data/datos/evolucion.json"
+],
 "Echar un bidón de gasolina al depósito: llevas {get}": [
 "juego/menus_extra.py"
 ],
@@ -40525,9 +40909,15 @@
 "Echar {entero} horas en el negocio": [
 "juego/menus_honrado.py"
 ],
+"Echarla con la linterna en la cara": [
+"data/datos/evolucion.json"
+],
 "Echarle de la banda": [
 "juego/banda_negocios.py",
 "juego/menus_enlinea.py"
+],
+"Echarles a gritos": [
+"data/datos/evolucion.json"
 ],
 "Echarlos a la fuerza": [
 "data/datos/misiones_extra.json"
@@ -40648,6 +41038,7 @@
 ],
 "Edad": [
 "editor/esquema.py",
+"editor/esquema_evolucion.py",
 "editor/esquema_vida_protagonista.py"
 ],
 "Edad al empezar": [
@@ -41603,6 +41994,9 @@
 "El almacén. Cada día hay rutas de contrabando, por mar de noche o por aire. Recoge la carga y tráela: en el mar, si te ven los guardacostas, huye de su patrullera; volando por encima de los metros que marca el radar, te ven; y por carretera puede haber controles. Si te ven, despista a la policía antes de llegar. Las cajas se venden luego, a un precio que cambia cada día. Caben {tope}, y cuantas más guardes, más fácil es una redada.": [
 "juego/imperio.py"
 ],
+"El almacén: {a}": [
+"juego/funeraria_propia.py"
+],
 "El alquiler y los arreglos": [
 "editor/esquema_inquilinos.py"
 ],
@@ -41852,6 +42246,13 @@
 ],
 "El asunto está cerrado.": [
 "juego/policia_bandas.py"
+],
+"El ataúd da un golpe seco contra el fondo. Alguien de la familia ahoga un grito.": [
+"data/datos/evolucion.json"
+],
+"El ataúd se desliza dentro. Detrás, alguien de la familia se lleva la mano a la boca.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
 ],
 "El atestado: te persiguieron con búsqueda de nivel {n} hasta que te cogieron.": [
 "juego/justicia.py",
@@ -42393,6 +42794,9 @@
 "El campo: varear, vendimiar y sacos": [
 "editor/esquema_trabajos_mundo.py"
 ],
+"El candado estaba flojo. Ahora no entra nadie.": [
+"data/datos/evolucion.json"
+],
 "El candado está cortado con una cizalla. Dentro hay cajas de madera sin marcar, y huele a gasóleo.": [
 "data/mods/costa_dorada.json"
 ],
@@ -42611,6 +43015,9 @@
 "El chiringuito huele a sardinas otra vez.": [
 "data/datos/golpes_oficios.json"
 ],
+"El chirrido no te deja en paz en toda la noche.": [
+"data/datos/evolucion.json"
+],
 "El chivato": [
 "data/datos/misiones.json"
 ],
@@ -42810,6 +43217,12 @@
 "El coche fúnebre entra despacio por la avenida de cipreses. Detrás, a pie, los tuyos.": [
 "juego/funeraria.py",
 "data/datos/foro_183.json"
+],
+"El coche fúnebre tiene que dejar el ataúd en la calle y la familia lo lleva a hombros hasta dentro.": [
+"data/datos/evolucion.json"
+],
+"El coche fúnebre: paga, calma, plazos, rutas y sucesos": [
+"editor/esquema_funeraria.py"
 ],
 "El coche llama la atención y la policía empieza a tirar del hilo. Pronto llegan a ti.": [
 "data/datos/evolucion.json"
@@ -44389,6 +44802,9 @@
 "El hambre y la sed solo cuentan con la vida realista activada; la salud y el ánimo, siempre.": [
 "juego/menus_cocina.py"
 ],
+"El hambre, la sed, el sueño, el perro y las sustancias cuentan como mucho estas horas; los demás días pasan solo en el reloj y el calendario.": [
+"editor/esquema_suenos_noche.py"
+],
 "El hangar está lleno.": [
 "juego/vuelo.py"
 ],
@@ -45078,6 +45494,9 @@
 "El laboratorio, con su minijuego": [
 "juego/menus_opciones.py"
 ],
+"El lado turbio de tu funeraria": [
+"juego/funeraria_comun.py"
+],
 "El ladrón lo hace con otra copia, peor que la tuya. Se descubre en una semana.": [
 "data/datos/evolucion.json"
 ],
@@ -45365,6 +45784,9 @@
 "El mismo acorde al revés, que sube y se aclara, y una respiración honda: despiertas con calma de un sueño.": [
 "juego/catalogo_sonidos.py"
 ],
+"El mismo en todos los pasos que la usan: sierra, lija...": [
+"editor/esquema_funeraria.py"
+],
 "El mismo juego, con todo lo que haces por tu cuenta, misiones, trabajos, casas y negocios, y además jugadores de verdad: se les oye, se habla con ellos, se les da o se les quita dinero, armas y vehículos, se forman bandas, se pelea por los barrios y se hacen misiones en grupo. Tu personaje en línea es distinto de tus partidas de un jugador y se guarda en el servidor. La hora es la del servidor y no se para.": [
 "juego/menus_enlinea.py"
 ],
@@ -45434,6 +45856,9 @@
 ],
 "El momento a solas, si la persona no tiene relatos": [
 "editor/esquema.py"
+],
+"El montón de la madera": [
+"juego/carpinteria_ataudes.py"
 ],
 "El montón de paja de las Eras": [
 "data/datos/vida.json"
@@ -45654,6 +46079,9 @@
 "El museo te compra {objeto} por {euros} euros. Irá a {sala}.": [
 "juego/museos.py",
 "data/datos/museos.json"
+],
+"El musgo sale y los nombres vuelven a leerse. Una señora que pasa te da las gracias.": [
+"data/datos/evolucion.json"
 ],
 "El musical de la temporada: una pescadera y un marinero, una verbena y una tormenta, con orquesta en directo.": [
 "data/datos/foro_183.json"
@@ -46575,6 +47003,9 @@
 "data/datos/misiones_extra2.json",
 "data/mods/new_calder.json"
 ],
+"El precio justo. El barrio lo agradece.": [
+"juego/funeraria_propia.py"
+],
 "El precio lo ha puesto el servidor: {euros}. Manos a la obra: busca la herramienta en la estantería, tecla H, y luego Intro para cada paso.": [
 "juego/menus_taller.py"
 ],
@@ -46678,6 +47109,10 @@
 ],
 "El proveedor de Encarna te da las gracias y saca la cartera. ¿Qué haces?": [
 "data/datos/misiones.json"
+],
+"El proveedor te trae {pieza}. Lo dejan en el almacén.": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
 ],
 "El proyector del cine": [
 "juego/catalogo_sonidos.py"
@@ -46958,6 +47393,10 @@
 "El reloj de la plaza": [
 "data/datos/estadio_universidad.json"
 ],
+"El reloj del juego va {tiempo} por delante del de tu ordenador, por las horas que pasaste de golpe durmiendo o esperando. No vuelve atrás: sigue en las {hora} del día {dia}, y se pondrá en hora cuando pase ese tiempo sin que juegues.": [
+"juego/tiempo_real.py",
+"data/datos/suenos_noche.json"
+],
 "El reloj del museo": [
 "data/datos/museos.json"
 ],
@@ -47194,6 +47633,12 @@
 ],
 "El semáforo se pone en verde.": [
 "juego/ferrocarril.py"
+],
+"El sepulturero: las tareas de cada turno": [
+"editor/esquema_funeraria.py"
+],
+"El sepulturero: paga, turnos y frases": [
+"editor/esquema_funeraria.py"
 ],
 "El servidor da por buena la pelea.": [
 "juego/contenido_arbitro.py"
@@ -47607,6 +48052,29 @@
 "El taller de armas: números y frases": [
 "editor/esquema_imperio.py"
 ],
+"El taller de ataúdes": [
+"juego/carpinteria_ataudes.py",
+"juego/funeraria_comun.py"
+],
+"El taller de ataúdes está apagado en Opciones, en Vida, reputación y consecuencias.": [
+"juego/carpinteria_ataudes.py",
+"data/datos/evolucion.json"
+],
+"El taller de ataúdes, en la trastienda": [
+"juego/carpinteria_ataudes.py"
+],
+"El taller de ataúdes: las maderas": [
+"editor/esquema_funeraria.py"
+],
+"El taller de ataúdes: los ataúdes y los muebles": [
+"editor/esquema_funeraria.py"
+],
+"El taller de ataúdes: los pasos y sus herramientas": [
+"editor/esquema_funeraria.py"
+],
+"El taller de ataúdes: tiempos, notas, paga y tu propio taller": [
+"editor/esquema_funeraria.py"
+],
 "El taller de la cárcel": [
 "juego/catalogo_sonidos.py"
 ],
@@ -47845,6 +48313,8 @@
 "El tiempo real": [
 "editor/esquema_suenos_noche.py",
 "editor/esquema_suenos_noche.py",
+"editor/esquema_suenos_noche.py",
+"editor/esquema_suenos_noche.py",
 "editor/esquema_suenos_noche.py"
 ],
 "El tiempo real: números": [
@@ -47931,6 +48401,10 @@
 ],
 "El trabajo de siempre, sin jugarlo: pasan las ocho horas y cobras. También cuenta para el contrato.": [
 "juego/menus_taller.py"
+],
+"El trabajo del coche fúnebre está apagado en Opciones, en Vida, reputación y consecuencias.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
 ],
 "El trabajo y el mar": [
 "data/datos/iglesias.json"
@@ -48102,6 +48576,13 @@
 "El turno de noche empieza a las {h}.": [
 "juego/mecanico_mas.py"
 ],
+"El turno de noche en el cementerio": [
+"juego/funeraria_comun.py"
+],
+"El turno de noche es de {a} a {b}.": [
+"juego/sepulturero.py",
+"data/datos/evolucion.json"
+],
 "El turno sale adelante. El nuevo sigue sin saber, y tú acabas molido.": [
 "data/datos/vida.json"
 ],
@@ -48181,7 +48662,7 @@
 "El vehículo en el que vas no recibe daño, no se pincha y no arde. Al subir a otro, también vale para él.": [
 "data/datos/trucos.json"
 ],
-"El vehículo en el que vas recibe todas las mejoras del taller en su nivel más alto.": [
+"El vehículo en el que vas recibe todas las mejoras que el taller le puede montar, en su nivel más alto: a lo que vuela, solo las de aeronaves, y a tu barco, las del astillero. El claxon sigue siendo el que elegiste y el nitro sale recargado. Como en el taller, el vehículo queda a tu nombre y se guarda con sus mejoras.": [
 "data/datos/trucos.json"
 ],
 "El vehículo en el que vas, o el que tengas fijado con la Q, pasa a ser tuyo y sale en Mis vehículos.": [
@@ -48812,6 +49293,9 @@
 "Eliges el modelo y cuántas; también todas las que dé el material.": [
 "juego/taller_modelos.py"
 ],
+"Eliges el paso que toca. Hace falta llevar en la mano su herramienta.": [
+"juego/carpinteria_ataudes.py"
+],
 "Eliges el régimen económico y se lo propones, sin cantidades ni pensión. Al azar y según lo unidos que estéis: lo acepta y lo firmáis ante notario, te pide el suyo a cambio, o se lo toma mal y no quiere oír hablar de boda unos días.": [
 "juego/menus_contrato.py"
 ],
@@ -49059,6 +49543,9 @@
 "Empezar a trabajar con un vehículo de trabajo, con la J": [
 "editor/esquema.py"
 ],
+"Empezar antes de que se vayan, para ganar tiempo": [
+"data/datos/evolucion.json"
+],
 "Empezar el turno": [
 "juego/agente.py"
 ],
@@ -49175,7 +49662,7 @@
 "Empieza con lo de su personaje, sin historia y con una casa libre si queda alguna. No guarda tu partida: la vida nueva queda en ella cuando la guardes.": [
 "juego/menus_vida_prot.py"
 ],
-"Empieza con su propia salud, su edad y su aspecto, y con lo que le dejas en el testamento, las deudas y los enemigos.": [
+"Empieza con su propia salud, su edad y su aspecto, y con lo que le dejas en el testamento, las deudas y los enemigos. Tus otros hijos son sus hermanos, no sus hijos.": [
 "juego/vida_sigue.py"
 ],
 "Empieza con un baño caliente y mucha espuma. El agua se enfría antes de que os acordéis de salir.": [
@@ -49493,6 +49980,10 @@
 ],
 "Empiezas a tener sueño.": [
 "juego/necesidades.py"
+],
+"Empiezas a trabajar de {oficio}. Pulsa J otra vez para terminar.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
 ],
 "Empiezas a trabajar de {v}. Pulsa J otra vez para terminar.": [
 "juego/trabajos.py"
@@ -50004,6 +50495,10 @@
 ],
 "En el almacén no hay nada que colocar ahora.": [
 "juego/dependiente.py"
+],
+"En el almacén: {ataudes}; y {flores} ramos de flores.": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
 ],
 "En el altar te espera {pareja}, más guap{p:o|a} que nunca.": [
 "data/datos/suenos_noche.json"
@@ -50618,6 +51113,14 @@
 ],
 "En esta localidad no hay dónde quedar.": [
 "juego/vida_protagonista.py"
+],
+"En esta localidad no hay funeraria ni hospital donde recoger un ataúd.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
+"En esta localidad no hay iglesia ni cementerio a los que llevar a nadie: lleva el coche fúnebre a otra.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
 ],
 "En esta localidad no hay ninguna taberna ni ningún bar donde quedar.": [
 "juego/contactos_carcel.py"
@@ -51556,6 +52059,9 @@
 "En las travesías entre localidades.": [
 "editor/esquema_vuelo.py"
 ],
+"En las unidades de velocidad del juego.": [
+"editor/esquema_funeraria.py"
+],
 "En las visitas guiadas. Sin valor, nadie pregunta por ella.": [
 "editor/esquema_museos.py"
 ],
@@ -51594,6 +52100,9 @@
 ],
 "En los hoyos con agua.": [
 "editor/esquema_ocio.py"
+],
+"En los jarrones de los nichos hay muchas flores secas y agua estancada. ¿Qué haces?": [
+"data/datos/evolucion.json"
 ],
 "En los juegos de la consola: la nota o lo que viene de frente. Suena a un lado o al otro, y cambia de tono.": [
 "juego/catalogo_sonidos.py"
@@ -51681,6 +52190,9 @@
 "editor/esquema_golpes_oficios.py",
 "editor/esquema_ocio.py",
 "editor/esquema_ocio_mesa.py"
+],
+"En media hora la entrada está libre, y sin una mala palabra.": [
+"data/datos/evolucion.json"
 ],
 "En media hora llega la asistencia y te echa {LITROS_ASISTENCIA} litros.{combustible_txt}": [
 "juego/combustible.py"
@@ -52045,6 +52557,9 @@
 ],
 "En qué sección del móvil sale.": [
 "editor/esquema_trucos.py"
+],
+"En qué turno sale": [
+"editor/esquema_funeraria.py"
 ],
 "En qué van sus camiones": [
 "editor/esquema_imperio.py"
@@ -52969,6 +53484,10 @@
 "En {local} no hay encargado a quien llamar. Pónselo en el propio local, o que lo lleve alguien de tu banda.": [
 "juego/llamar_encargado.py"
 ],
+"En {local} se acababa {seccion}: en la caja no había bastante y tu encargado ha pedido más con tu dinero, {euros}.": [
+"juego/clientela.py",
+"data/datos/evolucion.json"
+],
 "En {local} se acababa {seccion}: tu encargado ha pedido más con el dinero de la caja, {euros}.": [
 "juego/clientela.py",
 "data/datos/evolucion.json"
@@ -52976,6 +53495,10 @@
 "En {local} te saludan como a uno de la casa: aún se acuerdan de cuando era tuyo.": [
 "juego/ceder.py",
 "data/datos/mejoras_foro.json"
+],
+"En {local} ya hay {seccion} de sobra: no hace falta pedir más.": [
+"juego/clientela.py",
+"data/datos/evolucion.json"
 ],
 "En {local}, de madrugada, un borracho monta un número; {n} lo saca a la calle sin romper nada.": [
 "juego/banda_negocios.py"
@@ -53109,6 +53632,9 @@
 "Encargar género: {euros} euros. Tienes {g}": [
 "juego/locales.py"
 ],
+"Encargar un ramo para una tumba": [
+"data/datos/evolucion.json"
+],
 "Encargar una joya a medida, con grabado": [
 "juego/menus_joyeria.py"
 ],
@@ -53150,6 +53676,10 @@
 "Encargo de hoy: {t}. Aceptarlo": [
 "juego/grabaciones.py"
 ],
+"Encargo de la funeraria: {pieza}. Lo necesitan en {horas} horas. Primero, la madera: elígela en el montón.": [
+"juego/carpinteria_ataudes.py",
+"data/datos/evolucion.json"
+],
 "Encargo de la reserva": [
 "juego/catalogo_sonidos.py"
 ],
@@ -53186,6 +53716,9 @@
 ],
 "Encargos de la comarca": [
 "data/datos/misiones_extra3.json"
+],
+"Encargos de la funeraria cada día": [
+"editor/esquema_funeraria.py"
 ],
 "Encargos de otros como mucho en la lista": [
 "editor/esquema_servidor_social.py"
@@ -53330,6 +53863,9 @@
 ],
 "Encender la linterna y gritar": [
 "juego/menus_museo.py"
+],
+"Encender todas las luces y gritar": [
+"data/datos/evolucion.json"
 ],
 "Encender una vela": [
 "juego/catalogo_sonidos.py",
@@ -53860,6 +54396,10 @@
 ],
 "Entra una señora con el carro de la compra.": [
 "data/datos/vida.json"
+],
+"Entra {familia}. Se sientan frente a tu mesa. ¿Cómo les atiendes?": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
 ],
 "Entrada de cine": [
 "data/datos/vida.json"
@@ -54679,6 +55219,10 @@
 "Es Nochevieja: Intro para vivirla en la plaza.": [
 "juego/nochevieja.py"
 ],
+"Es Todos los Santos: el cementerio se llena de gente con flores desde primera hora. Hoy no se para.": [
+"juego/sepulturero.py",
+"data/datos/evolucion.json"
+],
 "Es alcohol: sube el ánimo, pero cada copa te hace caminar más torcido y apuntar peor.": [
 "juego/menus_adultos.py"
 ],
@@ -54781,6 +55325,9 @@
 "Es el vehículo que te han prestado.": [
 "juego/partida.py"
 ],
+"Es el viento, que ha tirado un jarrón. Lo pones en su sitio.": [
+"data/datos/evolucion.json"
+],
 "Es el último paso de la relación. Si rompéis, os separáis y seguís casados hasta que se firme el divorcio.": [
 "juego/menus_adultos.py"
 ],
@@ -54812,6 +55359,9 @@
 ],
 "Es la dirección base del servicio, la que termina en barra v1.": [
 "juego/menus_charla.py"
+],
+"Es la hora de cerrar el cementerio. Antes de echar la cadena, ¿qué haces?": [
+"data/datos/evolucion.json"
 ],
 "Es la localidad vecina. ": [
 "juego/menus_lugares.py"
@@ -55031,6 +55581,9 @@
 "Es un juego del tiempo libre": [
 "editor/esquema_ocio.py"
 ],
+"Es un mueble": [
+"editor/esquema_funeraria.py"
+],
 "Es un niño": [
 "juego/familia.py"
 ],
@@ -55042,6 +55595,9 @@
 ],
 "Es un sitio estupendo. La gente es muy acogedora, ya lo verás.": [
 "juego/respuestas_datos1.py"
+],
+"Es un suceso de noche": [
+"editor/esquema_funeraria.py"
 ],
 "Es un trabajo pequeño: no hace falta ayuda.": [
 "servidor/talleres.py"
@@ -55574,6 +56130,9 @@
 "Esconderte hasta que la policía deje de buscarte": [
 "juego/menus_lugar.py"
 ],
+"Esconderte y avisar a la policía en voz baja": [
+"data/datos/evolucion.json"
+],
 "Escondes {n} unidades de mercancía en {local}. Hay {total} de {tope}.": [
 "juego/locales.py"
 ],
@@ -55859,6 +56418,9 @@
 "Escucharle un rato": [
 "juego/dependiente.py"
 ],
+"Escucharles y aconsejar lo que necesitan": [
+"juego/funeraria_propia.py"
+],
 "Escuchas a los demás y tarareas por lo bajo.": [
 "juego/menus_iglesia.py"
 ],
@@ -56075,6 +56637,9 @@
 ],
 "Ese negocio no le sirve para su sueño.": [
 "juego/suenos.py"
+],
+"Ese negocio ya no es tuyo: no hay nada que pedir.": [
+"juego/clientela.py"
 ],
 "Ese no es tan fiero como lo pintan.": [
 "juego/respuestas_datos1.py"
@@ -56348,6 +56913,10 @@
 "Eso no te lo puedo jurar, que ya me conoces. Lo demás, sí, por estas y por el puerto.": [
 "data/mods/new_calder.json"
 ],
+"Eso no toca todavía. Lo deshaces y pierdes un rato.": [
+"juego/carpinteria_ataudes.py",
+"data/datos/evolucion.json"
+],
 "Eso no va ahí: {cosa} es de otra sección.": [
 "data/datos/vida.json"
 ],
@@ -56581,8 +57150,14 @@
 "Esperar a que se enfríe el motor": [
 "data/datos/talleres.json"
 ],
+"Esperar a que se vayan y luego, con calma, palada a palada, apisonando cada poco": [
+"data/datos/evolucion.json"
+],
 "Esperar a su lado bajo el toldo, sin hablar": [
 "data/datos/vida_cotidiana.json"
+],
+"Esperar a ver si llega algún encargo esta noche": [
+"juego/funeraria_propia.py"
 ],
 "Esperar al cambio de turno del guarda": [
 "data/datos/justicia.json"
@@ -56667,6 +57242,9 @@
 "Esperas en la terminal hasta las {hora}.": [
 "juego/menus_trabajos_mundo.py",
 "juego/menus_trabajos_mundo.py"
+],
+"Esperas hasta tarde. Esta noche no viene nadie.": [
+"juego/funeraria_propia.py"
 ],
 "Esperas, y por el altavoz alguien te pide que te calmes.": [
 "data/datos/suenos_noche.json"
@@ -57286,6 +57864,9 @@
 "Este año subimos. Bueno, lo digo todos los años.": [
 "juego/respuestas_datos1.py"
 ],
+"Este barco no es tuyo: el astillero solo trabaja en los barcos que compras en una náutica.": [
+"juego/trucos.py"
+],
 "Este barrio no es de otra banda.": [
 "servidor/nucleo.py"
 ],
@@ -57312,6 +57893,10 @@
 ],
 "Este control": [
 "editor/accesibilidad/ayuda.py"
+],
+"Este entierro es en {localidad}: lleva a {difunto} por carretera hasta {lugar}. Es más largo, y se paga mejor.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
 ],
 "Este es el de la lonja, ese el del hielo y aquella, la del reparto. Ya saben quién eres. Cuando tengas tu local, te servirán como me servían a mí.": [
 "data/datos/misiones_honrada.json"
@@ -58147,6 +58732,9 @@
 ],
 "Están viendo el fútbol: {n} grita al árbitro.": [
 "juego/banda_viva.py"
+],
+"Están, pero amontonados. Nadie se queja.": [
+"data/datos/evolucion.json"
 ],
 "Están: {quienes}.": [
 "juego/enlinea.py",
@@ -59804,8 +60392,20 @@
 "Familia que va de visita": [
 "editor/esquema_justicia.py"
 ],
+"Familias de más que se atienden por cada empleado": [
+"editor/esquema_funeraria.py"
+],
+"Familias que puedes atender tú cada día": [
+"editor/esquema_funeraria.py"
+],
+"Familias que se atienden sin empleados": [
+"editor/esquema_funeraria.py"
+],
 "Familias que van de visita a la cárcel": [
 "editor/esquema_justicia.py"
+],
+"Familias que vienen como poco cada día": [
+"editor/esquema_funeraria.py"
 ],
 "Fans y prensa del corazón": [
 "juego/menus_opciones.py"
@@ -60880,7 +61480,11 @@
 "juego/menus.py"
 ],
 "Flechas arriba y abajo: suena cada herramienta. Intro la coge": [
+"juego/carpinteria_ataudes.py",
 "juego/menus_taller.py"
+],
+"Flechas arriba y abajo: suena cada madera. Intro la coge": [
+"juego/carpinteria_ataudes.py"
 ],
 "Flechas izquierda y derecha": [
 "juego/ayuda.py",
@@ -61100,6 +61704,7 @@
 "editor/esquema_servidor_social.py"
 ],
 "Frases": [
+"editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
@@ -61616,7 +62221,8 @@
 "data/datos/estadio_universidad.json"
 ],
 "Frases: ": [
-"editor/esquema_evolucion.py"
+"editor/esquema_evolucion.py",
+"editor/esquema_funeraria.py"
 ],
 "Fraude": [
 "editor/esquema_golpes_oficios.py"
@@ -62163,6 +62769,12 @@
 "Fundición Monteferro": [
 "data/datos/mapas/monteferro.json"
 ],
+"Funeraria": [
+"data/datos/evolucion.json"
+],
+"Funeraria La Alameda": [
+"data/datos/ciudad.json"
+],
 "Furgoneta Mulo": [
 "data/datos/vehiculos.json"
 ],
@@ -62372,6 +62984,9 @@
 "Ganas algo, pero menos de lo que podías. Una noche normal.": [
 "data/datos/evolucion.json"
 ],
+"Ganas cuatro monedas y te miran como a un buitre.": [
+"data/datos/evolucion.json"
+],
 "Ganas desde las que sale Ir al baño en el menú de los sitios": [
 "editor/esquema_vida_185.py"
 ],
@@ -62384,6 +62999,9 @@
 "Ganas menos de lo soñado, pero cada día más es un día más de riesgo. Saber cerrar es oro.": [
 "data/datos/evolucion.json"
 ],
+"Ganas menos y el barrio te aprecia más.": [
+"juego/funeraria_propia.py"
+],
 "Ganas mucha fama en Bahía del Ocaso. No cobras nada.": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -62392,6 +63010,9 @@
 ],
 "Ganas más, pero está muy feo: baja tu prestigio, y si alguien se da cuenta, tu nota.": [
 "juego/menus_taller.py"
+],
+"Ganas más, pero se nota, y el barrio te ve peor.": [
+"juego/funeraria_propia.py"
 ],
 "Ganas prestigio entre los vecinos y fama en la calle. No se puede deshacer.": [
 "juego/ceder.py"
@@ -62520,6 +63141,9 @@
 ],
 "Gastarlo todo": [
 "data/datos/suenos_noche.json"
+],
+"Gastas un ataúd del almacén, cobras en negro y la policía sabe algo más.": [
+"juego/funeraria_propia.py"
 ],
 "Gastas un botiquín. Es lo mejor que puedes hacer.": [
 "data/datos/vida.json"
@@ -63139,6 +63763,9 @@
 "Golpes que nota: daño perdido, por ciento": [
 "editor/esquema_social_foro.py"
 ],
+"Golpes secos al fondo del cementerio: dos sombras con una palanca intentan abrir un panteón. ¿Qué haces?": [
+"data/datos/evolucion.json"
+],
 "Golpes sin rehenes": [
 "editor/esquema_policia_golpes.py"
 ],
@@ -63480,6 +64107,9 @@
 ],
 "Granja con establo y casita": [
 "data/datos/constructor.json"
+],
+"Grapar el forro de raso por dentro": [
+"data/datos/evolucion.json"
 ],
 "Gratificación o descuento por cómo ha ido el vuelo, por ciento": [
 "editor/esquema_vuelo.py"
@@ -64652,6 +65282,9 @@
 "Hablarle del Atlético Bravo": [
 "data/datos/mente_vida.json"
 ],
+"Hablarles con calma y acompañarles a la salida": [
+"data/datos/evolucion.json"
+],
 "Hablarlo todo": [
 "juego/mente.py",
 "data/datos/mente_vida.json"
@@ -64940,6 +65573,9 @@
 "Hacer como que no lo has visto": [
 "juego/menus_museo.py"
 ],
+"Hacer como que no los oyes": [
+"data/datos/evolucion.json"
+],
 "Hacer de este sitio una sede de tu banda: {n} plazas": [
 "juego/sedes_banda.py"
 ],
@@ -64970,6 +65606,9 @@
 ],
 "Hacer el pedido: {len} cosas, {v} euros con el envío": [
 "juego/domicilio.py"
+],
+"Hacer el siguiente paso": [
+"juego/carpinteria_ataudes.py"
 ],
 "Hacer explotar el vehículo fijado": [
 "data/datos/trucos.json"
@@ -65089,6 +65728,9 @@
 "Hacerle una visita: pasar una hora en su casa": [
 "juego/inquilinos_trato.py"
 ],
+"Hacerles un precio de amigo": [
+"juego/funeraria_propia.py"
+],
 "Hacerlo explotar": [
 "juego/menus_trucos.py"
 ],
@@ -65112,6 +65754,9 @@
 ],
 "Hacerte un chequeo: {euros}": [
 "juego/vida_mas.py"
+],
+"Haces ataúdes por encargo de la funeraria, con su plazo: eliges la madera, coges cada herramienta de la estantería por su sonido y vas paso a paso. Con unos cuantos bien hechos puedes montar tu propio taller y trabajar por tu cuenta.": [
+"juego/carpinteria_ataudes.py"
 ],
 "Haces cien fotos seguidas a ver si alguna sale": [
 "data/datos/evolucion.json"
@@ -65156,6 +65801,9 @@
 ],
 "Haces la misión con {nombre}: lo que hay que llevar va contigo.": [
 "juego/misiones.py"
+],
+"Haces la ronda con la linterna. En el cuartel viejo, una lápida parece movida. ¿Qué haces?": [
+"data/datos/evolucion.json"
 ],
 "Haces la ronda por {sala}, con la linterna.": [
 "juego/menus_museo.py"
@@ -65651,6 +66299,9 @@
 ],
 "Has hecho tu trabajo: curar. Lo demás, que lo juzgue otro.": [
 "data/datos/evolucion.json"
+],
+"Has hecho {h} piezas, {b} bien hechas, y vendido {v}.": [
+"juego/carpinteria_ataudes.py"
 ],
 "Has herido a un agente.": [
 "juego/policia_golpes.py",
@@ -66153,6 +66804,9 @@
 "Hay dos variantes de los pasos de cada suelo, que se alternan pie izquierdo y pie derecho. Deben durar menos de un cuarto de segundo.": [
 "juego/catalogo_sonidos.py"
 ],
+"Hay empujones en las escaleras, pero sin más.": [
+"data/datos/evolucion.json"
+],
 "Hay gente que limpia el mar sin cobrar. Gracias, {tu}.": [
 "data/datos/vida_protagonista.json"
 ],
@@ -66530,6 +67184,9 @@
 "juego/menus_honrado.py",
 "juego/menus_vida.py"
 ],
+"Haz bien los encargos de la funeraria.": [
+"juego/carpinteria_ataudes.py"
+],
 "Haz como yo: no dejes que te vean mal.": [
 "juego/respuestas_datos2.py"
 ],
@@ -66732,6 +67389,10 @@
 ],
 "Hecho: {n}.": [
 "juego/alcaldia.py"
+],
+"Hecho: {paso}.": [
+"juego/carpinteria_ataudes.py",
+"data/datos/evolucion.json"
 ],
 "Hecho: {que}, {donde}.": [
 "juego/mando_funciones.py"
@@ -66947,6 +67608,9 @@
 ],
 "Herramienta para tu caja": [
 "editor/esquema_mecanico_mas.py"
+],
+"Herramienta, su identificador": [
+"editor/esquema_funeraria.py"
 ],
 "Herramientas a lo lejos, una llave que cae, el compresor y voces: estás dentro de un taller.": [
 "juego/catalogo_sonidos.py"
@@ -67381,6 +68045,9 @@
 "Hora desde la que hay riesgo": [
 "editor/esquema_evolucion.py"
 ],
+"Hora desde la que hay turno de noche": [
+"editor/esquema_funeraria.py"
+],
 "Hora desde la que llaman": [
 "editor/esquema_mecanico_mas.py"
 ],
@@ -67421,6 +68088,9 @@
 ],
 "Hora hasta la que hay riesgo": [
 "editor/esquema_evolucion.py"
+],
+"Hora hasta la que hay turno de noche": [
+"editor/esquema_funeraria.py"
 ],
 "Hora hasta la que llaman": [
 "editor/esquema_evolucion.py",
@@ -67752,6 +68422,12 @@
 "Horas del teórico": [
 "editor/esquema_evolucion.py"
 ],
+"Horas del turno de día": [
+"editor/esquema_funeraria.py"
+],
+"Horas del turno de noche": [
+"editor/esquema_funeraria.py"
+],
 "Horas después hay que volver a por ella en barca, con mucho más riesgo.": [
 "data/datos/evolucion.json"
 ],
@@ -67786,6 +68462,9 @@
 "editor/esquema_evolucion.py"
 ],
 "Horas para responder en tranquilo": [
+"editor/esquema.py"
+],
+"Horas por delante en que una quedada se da por hecha si ya estás con esa persona": [
 "editor/esquema.py"
 ],
 "Horas que cambia el cierre de los bares": [
@@ -67929,6 +68608,9 @@
 ],
 "Horas que lleva venderlas": [
 "editor/esquema_tactica.py"
+],
+"Horas que pasa el cuerpo, como mucho, al abrir la partida": [
+"editor/esquema_suenos_noche.py"
 ],
 "Horas que pasan": [
 "editor/esquema_evolucion.py",
@@ -68326,6 +69008,10 @@
 "juego/reconquista.py",
 "data/datos/vida.json"
 ],
+"Hoy hay entierro a mediodía: hay que tenerlo todo listo antes de que llegue el coche fúnebre.": [
+"juego/sepulturero.py",
+"data/datos/evolucion.json"
+],
 "Hoy hay feria en Puerto Bravo: casetas, música y mucha gente en la calle.": [
 "juego/ciudad_mas.py"
 ],
@@ -68379,6 +69065,10 @@
 ],
 "Hoy la bata la llevas tú. {n} se queja de un dolor que cambia de sitio cada vez que lo encuentras.": [
 "data/datos/noches.json"
+],
+"Hoy la funeraria no tiene más encargos. Vuelve mañana.": [
+"juego/carpinteria_ataudes.py",
+"data/datos/evolucion.json"
 ],
 "Hoy le trasladan": [
 "editor/esquema_foro_183.py"
@@ -68450,12 +69140,20 @@
 "Hoy no hay nada en esta sección": [
 "juego/menus_mundo_cuenta.py"
 ],
+"Hoy no hay nada que hacer en el cementerio.": [
+"juego/sepulturero.py",
+"data/datos/evolucion.json"
+],
 "Hoy no hay nadie en el tablón. Vuelve mañana.": [
 "juego/recompensas.py"
 ],
 "Hoy no hay ninguna función de ese tipo que podáis ver juntos aquí. La próxima: {cuando}. Quedad para ese día.": [
 "juego/espectaculos.py",
 "data/datos/foro_183.json"
+],
+"Hoy no hay ningún entierro: toca lo de cada día.": [
+"juego/sepulturero.py",
+"data/datos/evolucion.json"
 ],
 "Hoy no hay pedidos": [
 "juego/menus_imperio.py",
@@ -68627,6 +69325,10 @@
 "Hoy ya habéis tenido vuestra cena.": [
 "juego/fiestas_mas.py"
 ],
+"Hoy ya has atendido a todas las familias que podías. El resto lo lleva tu plantilla.": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
+],
 "Hoy ya has bajado a la mina. Un turno al día: el cuerpo no da para más.": [
 "juego/trabajos_mundo.py"
 ],
@@ -68686,6 +69388,10 @@
 ],
 "Hoy ya has hecho tu turno en el taller. Vuelve mañana.": [
 "juego/menus_joyeria.py"
+],
+"Hoy ya has hecho tu {turno} en el cementerio. Vuelve mañana.": [
+"juego/sepulturero.py",
+"data/datos/evolucion.json"
 ],
 "Hoy ya has hecho tus tratos. Mañana más.": [
 "juego/bajos_fondos.py"
@@ -69027,6 +69733,9 @@
 "Huele a aceite. Herramientas colgadas por tamaños.": [
 "data/datos/vida.json"
 ],
+"Huele a agua estancada en todo el pasillo de los nichos.": [
+"data/datos/evolucion.json"
+],
 "Huele a café recién hecho. {n} te sirve una taza sin preguntar.": [
 "juego/convivencia.py",
 "data/datos/vida.json"
@@ -69074,6 +69783,10 @@
 "Huele a sardinas asadas y a madera quemada.": [
 "juego/fiestas.py",
 "data/datos/mundo_cuenta.json"
+],
+"Huele a serrín y a barniz. Sobre los caballetes, tablas a medio cortar; en la pared, la estantería de las herramientas.": [
+"juego/carpinteria_ataudes.py",
+"data/datos/evolucion.json"
 ],
 "Huele de maravilla. {n} te invita a quedarte a comer: «He hecho de más.»": [
 "data/datos/inquilinos.json"
@@ -69405,6 +70118,11 @@
 "editor/esquema_foro_banda.py",
 "editor/esquema_foro_banda.py",
 "editor/esquema_foro_banda.py",
+"editor/esquema_funeraria.py",
+"editor/esquema_funeraria.py",
+"editor/esquema_funeraria.py",
+"editor/esquema_funeraria.py",
+"editor/esquema_funeraria.py",
 "editor/esquema_golpes.py",
 "editor/esquema_golpes.py",
 "editor/esquema_golpes_oficios.py",
@@ -69663,6 +70381,9 @@
 "Identificadores de etapa, uno por línea: bebe, nino, adolescente o adulto.": [
 "editor/esquema_familia.py"
 ],
+"Identificadores de los pasos, uno por línea.": [
+"editor/esquema_funeraria.py"
+],
 "Identificadores de lugar, uno por línea.": [
 "editor/esquema_golpes_oficios.py"
 ],
@@ -69702,6 +70423,7 @@
 "editor/esquema_familia_vida.py",
 "editor/esquema_familia_vida.py",
 "editor/esquema_familia_vida.py",
+"editor/esquema_funeraria.py",
 "editor/esquema_golpes_oficios.py",
 "editor/esquema_golpes_oficios.py",
 "editor/esquema_ocio_mesa.py"
@@ -69811,6 +70533,9 @@
 ],
 "Iker Salmerón": [
 "data/datos/estadio_universidad.json"
+],
+"Iluminar despacio para ver qué es": [
+"data/datos/evolucion.json"
 ],
 "Impacto de bala": [
 "juego/catalogo_sonidos.py"
@@ -69931,6 +70656,9 @@
 ],
 "Indicar el camino": [
 "data/datos/estadio_universidad.json"
+],
+"Indicarle más o menos por dónde puede estar": [
+"data/datos/evolucion.json"
 ],
 "Industria": [
 "editor/esquema_constructor.py"
@@ -74449,6 +75177,9 @@
 "La defensa va de cero a cien.": [
 "editor/esquema_banda_propia.py"
 ],
+"La dejas ante la tumba. Te coge las manos y no sabe cómo darte las gracias.": [
+"data/datos/evolucion.json"
+],
 "La dejas en blanco.": [
 "juego/universidad.py",
 "juego/universidad.py"
@@ -74458,6 +75189,9 @@
 ],
 "La dejas en el banco": [
 "editor/esquema_mecanico_mas.py"
+],
+"La dejas en el caballete y no cobras. Puedes seguir luego, desde el menú del taller.": [
+"juego/carpinteria_ataudes.py"
 ],
 "La dejas en el último buzón, el cuarenta": [
 "data/datos/evolucion.json"
@@ -74795,6 +75529,8 @@
 "juego/menus_mundo_cuenta.py"
 ],
 "La estantería de las herramientas": [
+"juego/carpinteria_ataudes.py",
+"juego/carpinteria_ataudes.py",
 "juego/menus_taller.py"
 ],
 "La estantería de las piezas": [
@@ -74912,6 +75648,13 @@
 "data/datos/evolucion.json"
 ],
 "La familia se calma y empieza a reunir el dinero. Ahora te creen.": [
+"data/datos/evolucion.json"
+],
+"La familia se despide y se va despacio hacia la salida. Toca cubrir la fosa. ¿Cómo lo haces?": [
+"data/datos/evolucion.json"
+],
+"La familia te da las gracias en voz baja y te deja una propina. Sigue hacia {lugar}.": [
+"juego/coche_funebre.py",
 "data/datos/evolucion.json"
 ],
 "La familia te deja dinero": [
@@ -75090,6 +75833,9 @@
 "La funeraria del cementerio organiza el entierro de uno de tu banda: el coche fúnebre, los tuyos, unas palabras, las flores y la tierra. Sube el ánimo y la lealtad de la banda. Cuesta {e}.": [
 "juego/funeraria.py"
 ],
+"La funeraria la encarga": [
+"editor/esquema_funeraria.py"
+],
 "La funeraria: despedir a los tuyos que han caído, {n} sin despedir": [
 "juego/funeraria.py"
 ],
@@ -75225,6 +75971,9 @@
 "La gente se va a la barra y luego a otro local. El dueño te mira mal.": [
 "data/datos/evolucion.json"
 ],
+"La gente se va contenta. Más de uno te da una propina que no aceptas.": [
+"data/datos/evolucion.json"
+],
 "La gente te coge confianza antes.": [
 "data/datos/mente_vida.json",
 "data/datos/mente_vida.json"
@@ -75309,6 +76058,9 @@
 "La grúa que se lleva los coches mal aparcados. Con la tecla J haces el servicio.": [
 "data/datos/vehiculos.json"
 ],
+"La grúa se lleva dos coches entre protestas, pero la entrada queda libre.": [
+"data/datos/evolucion.json"
+],
 "La grúa sin jugadores: tarda media hora y te deja el vehículo al 100 por ciento allí mismo. Cuesta lo de un taller y un recargo por venir.": [
 "juego/taller_red.py"
 ],
@@ -75392,6 +76144,9 @@
 ],
 "La herramienta se va con el coche": [
 "editor/esquema_mecanico_mas.py"
+],
+"La hierba ha crecido entre las tumbas del cuartel viejo y tapa alguna lápida. ¿Cómo la cortas?": [
+"data/datos/evolucion.json"
 ],
 "La hija de Sorrentino, el panadero, se casa hoy. Yo soy el padrino, y en Piccola Irpinia un padrino responde de la boda con su vida.": [
 "data/mods/new_calder.json"
@@ -76713,11 +77468,17 @@
 "La piedra se astilla en la rueda. Ya no vale nada.": [
 "data/datos/joyeria.json"
 ],
+"La piedra se mancha para siempre. El capataz se lleva las manos a la cabeza.": [
+"data/datos/evolucion.json"
+],
 "La piel queda roja e hinchada. En unos días, ni rastro.": [
 "juego/menus_vida_prot.py"
 ],
 "La pierdes en la oscuridad. Sin apoyo, poco podías hacer.": [
 "data/datos/evolucion.json"
+],
+"La pieza que dejaste en el caballete.": [
+"juego/carpinteria_ataudes.py"
 ],
 "La pieza que quiere el Tasador": [
 "editor/esquema_museos.py"
@@ -76849,6 +77610,10 @@
 "La policía en los golpes: números y frases": [
 "editor/esquema_policia_golpes.py",
 "editor/esquema_policia_golpes.py"
+],
+"La policía entra de madrugada en {local}: alguien ha hablado de los ataúdes con doble fondo. Precintan la funeraria {dias} días, te ponen una multa de {euros} y te buscan.": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
 ],
 "La policía entra de madrugada en {local}: se lleva lo que había, para la producción y te pone una multa de {euros}.": [
 "juego/negocios_mas.py",
@@ -77403,6 +78168,9 @@
 "La que te puso el sacerdote al confesarte. Cumplirla te da algo de prestigio. Se pasa sola en unos días si no la cumples.": [
 "juego/menus_iglesia.py"
 ],
+"La quedada ya está hecha porque estáis juntos": [
+"editor/esquema.py"
+],
 "La quiero para la puerta de la tienda. Alquila una lancha, ve despacio al llegar y súbela a bordo.": [
 "data/datos/misiones_extra3.json"
 ],
@@ -77601,6 +78369,9 @@
 ],
 "La roja, y avisas con el silbato a quien está dentro": [
 "data/datos/evolucion.json"
+],
+"La ronda con la linterna, con el cementerio cerrado: el silencio, el viento y la lechuza, y lo que pueda pasar. Se paga algo más. Un turno de noche al día.": [
+"juego/sepulturero.py"
 ],
 "La ronda del farero": [
 "data/mods/isla_de_los_vientos.json"
@@ -77875,7 +78646,8 @@
 "editor/esquema_honrado.py"
 ],
 "La situación y la pregunta": [
-"editor/esquema_evolucion.py"
+"editor/esquema_evolucion.py",
+"editor/esquema_funeraria.py"
 ],
 "La sociedad de la cárcel: negocios y motines": [
 "juego/bajos_fondos.py"
@@ -78078,6 +78850,9 @@
 "La tierra que se abre al arar o al cosechar: suena hacia donde está el surco. Llévalo delante con el volante.": [
 "juego/catalogo_sonidos.py"
 ],
+"La tierra queda firme y lisa. Mañana, cuando vuelvan, no verán ningún hundimiento.": [
+"data/datos/evolucion.json"
+],
 "La tierra se seca cada día, más en verano. La lluvia riega sola.": [
 "juego/menus_trabajos_mundo.py"
 ],
@@ -78225,7 +79000,7 @@
 "editor/esquema_agenda_ayudas.py",
 "editor/esquema_agenda_ayudas.py"
 ],
-"La velocidad máxima, la aceleración, la frenada y la resistencia del vehículo en el que vas, solo de ese. Se cambian con las flechas izquierda y derecha.": [
+"La velocidad máxima, la aceleración, la frenada y la resistencia del vehículo en el que vas, solo de ese. Se cambian con las flechas izquierda y derecha. El vehículo queda a tu nombre y se guarda así con la partida, también en el garaje o en el hangar.": [
 "data/datos/trucos.json"
 ],
 "La velocidad punta de más la da cada nivel de la mejora (cuánto da cada nivel).": [
@@ -78282,6 +79057,9 @@
 ],
 "La verdad, aunque cueste.": [
 "data/datos/familia_vida.json"
+],
+"La verja del fondo, la que da al descampado, chirría con el viento. ¿Qué haces?": [
+"data/datos/evolucion.json"
 ],
 "La versión del juego que tienes ahora. Tras actualizar, aquí tiene que salir la nueva.": [
 "juego/menus_actualizar.py"
@@ -78582,6 +79360,9 @@
 ],
 "Labrar tu parcela": [
 "juego/menus_trabajos_mundo.py"
+],
+"Lacar de blanco": [
+"data/datos/evolucion.json"
 ],
 "Lado": [
 "editor/esquema_golpes_oficios.py"
@@ -79066,6 +79847,9 @@
 "Las cifras de tu partida: misiones, dinero, tiempo jugado, lugares visitados, distancias y más.": [
 "juego/menus_movil.py"
 ],
+"Las cintas se leen bien: «Tu mujer y tus hijos», «Tus amigos del bar». Queda bonito.": [
+"data/datos/evolucion.json"
+],
 "Las clases se dan en las academias: ve a una.": [
 "juego/menus_honrado.py"
 ],
@@ -79399,6 +80183,12 @@
 ],
 "Las ideas surgen de lo que vives: la fama, los tiros, los hijos, las crisis, los días en la ciudad.": [
 "juego/menus_mente_vida.py"
+],
+"Las iglesias de los pueblos de la comarca, con su camposanto, por su identificador, una por línea.": [
+"editor/esquema_funeraria.py"
+],
+"Las iglesias del funeral, por su identificador, una por línea. La de la misma localidad.": [
+"editor/esquema_funeraria.py"
 ],
 "Las joyas": [
 "editor/esquema_joyeria.py"
@@ -79815,6 +80605,9 @@
 "Las prendas de este estilo, con su precio. Lo que ya es tuyo te lo pones gratis. A cada persona de tu vida social le gusta un estilo.": [
 "juego/vestuario.py"
 ],
+"Las primeras paladas suenan sobre la madera delante de ellos. Alguien te pide, con la voz rota, que esperes.": [
+"data/datos/evolucion.json"
+],
 "Las prisas no hacen llegar antes: en un trayecto por ciudad, correr ahorra un par de minutos y multiplica el riesgo. Sal con tiempo y deja que el que tiene prisa adelante.": [
 "data/datos/estadio_universidad.json"
 ],
@@ -80018,6 +80811,9 @@
 ],
 "Las tablas del servidor, tu sitio en ellas (con tu nombre, como anónimo o sin aparecer) y borrar tu historial.": [
 "juego/menus_enlinea.py"
+],
+"Las tablas, cortadas.": [
+"editor/esquema_funeraria.py"
 ],
 "Las tallas mínimas existen para que los peces jóvenes lleguen a criar. Si es pequeño, se devuelve al agua con las manos mojadas, sin apretar, y se le da las gracias en voz baja, como hacían los antiguos.": [
 "data/datos/estadio_universidad.json"
@@ -81062,6 +81858,10 @@
 "juego/testigos.py",
 "data/datos/crimen_memoria.json"
 ],
+"Le dices que aquí no se hace eso. Se va sin decir nada.": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
+],
 "Le dices que cuente lo que quiera, que tú tienes prisa": [
 "data/datos/evolucion.json"
 ],
@@ -81134,6 +81934,10 @@
 "data/datos/evolucion.json"
 ],
 "Le dices que no hace falta, que todo está en regla, y le invitas a mirar": [
+"data/datos/evolucion.json"
+],
+"Le dices que no hay tiempo. Asiente, sin decir nada.": [
+"juego/coche_funebre.py",
 "data/datos/evolucion.json"
 ],
 "Le dices que no lo cuente, que se complicará": [
@@ -82651,6 +83455,10 @@
 "Les echas una mano": [
 "juego/grupos_ciudad.py"
 ],
+"Les escuchas sin prisa, les explicas cada paso y eliges con ellos lo que necesitan. Al irse, te dan las gracias de corazón.": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
+],
 "Les exiges que te paguen cada día por dejarles estar. Hace falta tener algún barrio. Si te temen, pagan unos días; si no, se niegan, y si pesas poco pueden mandar a alguien a por ti. Mientras pagan, esa banda no ataca tus barrios.": [
 "juego/pactos.py"
 ],
@@ -82668,6 +83476,10 @@
 ],
 "Les hablas de números. El de la corbata asiente desde el fondo del bar.": [
 "data/datos/misiones_extra2.json"
+],
+"Les hablas del ataúd de nogal, de las flores, del coche más elegante. Firman sin mirar el precio. Al salir, alguien murmura.": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
 ],
 "Les hace ilusión y te dan el nombre. Sale en portada y la familia compra diez ejemplares.": [
 "data/datos/evolucion.json"
@@ -82948,6 +83760,9 @@
 "Lijar la zona": [
 "data/datos/talleres.json"
 ],
+"Lijar toda la pieza": [
+"data/datos/evolucion.json"
+],
 "Lijarlo entero": [
 "data/datos/talleres.json"
 ],
@@ -83073,6 +83888,9 @@
 "Liquidez": [
 "data/datos/estadio_universidad.json"
 ],
+"Lirios blancos y una cinta con un nombre. Los llevarán hoy mismo al cementerio.": [
+"data/datos/evolucion.json"
+],
 "Lisardo": [
 "data/mods/rocaviva.json",
 "data/mods/rocaviva.json",
@@ -83142,7 +83960,8 @@
 "editor/esquema_tactica.py"
 ],
 "Listas y frases": [
-"editor/esquema_evolucion.py"
+"editor/esquema_evolucion.py",
+"editor/esquema_funeraria.py"
 ],
 "Listo": [
 "juego/portatil.py"
@@ -83282,6 +84101,9 @@
 "Llamar a emergencias y esperar con él": [
 "data/datos/vida.json"
 ],
+"Llamar a la grúa": [
+"data/datos/evolucion.json"
+],
 "Llamar a la niñera para hoy: {e} euros": [
 "juego/ninera.py"
 ],
@@ -83374,6 +84196,9 @@
 ],
 "Llamar al negociador de la policía": [
 "juego/policia_golpes.py"
+],
+"Llamar en voz alta": [
+"data/datos/evolucion.json"
 ],
 "Llamarle": [
 "juego/menus_vida_prot.py"
@@ -83619,6 +84444,9 @@
 "Llega el andén de {nombre}: {d}.": [
 "juego/ferrocarril.py"
 ],
+"Llega el ataúd. Lo bajáis entre cuatro con las cuerdas, despacio, con la familia alrededor. ¿Cómo lo haces?": [
+"data/datos/evolucion.json"
+],
 "Llega el camión del almacén a {par} y descarga {m}.": [
 "juego/constructor.py"
 ],
@@ -83823,6 +84651,9 @@
 "Llegan dos patrullas en tres minutos. Sacan a un hombre de {sala} con las manos a la espalda.": [
 "juego/museos.py",
 "data/datos/museos.json"
+],
+"Llegan dos patrullas sin sirena y los pillan con las manos en la masa. Al día siguiente sale en El Muelle.": [
+"data/datos/evolucion.json"
 ],
 "Llegan dos patrulleras y la interceptan en la cala con toda la carga.": [
 "data/datos/evolucion.json"
@@ -84067,6 +84898,10 @@
 "Llegas tarde a un aviso": [
 "editor/esquema.py"
 ],
+"Llegas tarde al plazo: te pagan menos.": [
+"juego/carpinteria_ataudes.py",
+"data/datos/evolucion.json"
+],
 "Llegas tarde al soplo": [
 "editor/esquema_social_foro.py"
 ],
@@ -84090,6 +84925,14 @@
 "Llegáis a {destino}. Hay que lanzar la estacha al bolardo del muelle: el bolardo suena y se mueve de un lado a otro con el balanceo. Lánzala con Espacio cuando lo oigas justo delante.": [
 "juego/trabajos_mundo.py",
 "data/datos/trabajos_mundo.json"
+],
+"Llegáis a {lugar}. Bajan el ataúd de {difunto} entre cuatro y la familia lo sigue a pie, en silencio. Tu parte ha terminado.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
+"Llegáis a {lugar}. Sacan el ataúd a hombros y empieza el funeral. Espera aquí, parado, a que acabe.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
 ],
 "Llegáis antes de la hora": [
 "editor/esquema.py"
@@ -84852,6 +85695,10 @@
 "juego/torre.py",
 "data/datos/mundo_cuenta.json"
 ],
+"Llueve: con el suelo mojado hay que ir aún más despacio.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
 "Llueve: pista mojada, frena con tiempo.": [
 "juego/torre.py",
 "data/datos/vida.json"
@@ -85348,6 +86195,10 @@
 "juego/noches.py",
 "data/datos/noches.json"
 ],
+"Lo dejas para luego. Alguien tendrá que hacerlo.": [
+"juego/sepulturero.py",
+"data/datos/evolucion.json"
+],
 "Lo dejas pasar, total, encontraron lo que encontraron": [
 "data/datos/evolucion.json"
 ],
@@ -85477,11 +86328,17 @@
 "Lo dice Opciones al jugador, para que elija. Ponlo en sí en los atracos y los grupos.": [
 "editor/esquema.py"
 ],
+"Lo dice el Tabulador: cavar la fosa.": [
+"editor/esquema_funeraria.py"
+],
 "Lo dice el servidor, para todos.": [
 "juego/menus_contenido.py"
 ],
 "Lo dice el servidor, que es quien sabe desde cuándo es tuyo y si lo pagaste allí.": [
 "editor/esquema_mejoras.py"
+],
+"Lo dice la estantería: clara y blanda.": [
+"editor/esquema_funeraria.py"
 ],
 "Lo dices en la plaza, en voz alta. Hay quien aplaude y quien se marcha. Anselmo te pone una mano en el hombro.": [
 "data/datos/misiones_extra2.json"
@@ -85743,6 +86600,9 @@
 "Lo justo para seguir.": [
 "juego/menus_constructor.py"
 ],
+"Lo justo, que nadie mira el fondo": [
+"data/datos/evolucion.json"
+],
 "Lo justo, sin adornos.": [
 "juego/menus_iglesia.py"
 ],
@@ -85842,6 +86702,12 @@
 ],
 "Lo menos que se cobra por uno": [
 "editor/esquema_mecanico_mas.py"
+],
+"Lo menos que se cobra, por mal que salga": [
+"editor/esquema_funeraria.py"
+],
+"Lo menos que se cobra, por mala que sea la calma": [
+"editor/esquema_funeraria.py"
 ],
 "Lo menos que se llega a pagar, por ciento": [
 "editor/esquema_evolucion.py"
@@ -86069,9 +86935,6 @@
 ],
 "Lo paga la banda, en efectivo.": [
 "editor/esquema_mejoras.py"
-],
-"Lo paga la caja de tu dinero y lo trae el repartidor.": [
-"juego/clientela.py"
 ],
 "Lo paga su dueño de antes.": [
 "editor/esquema_mejoras.py"
@@ -86310,6 +87173,9 @@
 "Lo que baja la sospecha en la nave del puerto": [
 "editor/esquema_talleres.py"
 ],
+"Lo que baja lo que sabe la policía al pagar": [
+"editor/esquema_funeraria.py"
+],
 "Lo que baja por cada estrella de búsqueda pasada la segunda": [
 "editor/esquema_locales.py"
 ],
@@ -86424,6 +87290,9 @@
 ],
 "Lo que cobra por sus joyas, por ciento de su valor": [
 "editor/esquema_joyeria.py"
+],
+"Lo que cobra tu funeraria por un entierro con este ataúd": [
+"editor/esquema_funeraria.py"
 ],
 "Lo que cobra un informante": [
 "editor/esquema_poder.py"
@@ -86587,6 +87456,9 @@
 "Lo que cuesta aceptarle, por ciento de lo que cuesta reclutar": [
 "editor/esquema_banda_propia.py"
 ],
+"Lo que cuesta al proveedor": [
+"editor/esquema_funeraria.py"
+],
 "Lo que cuesta algo en el bar del intermedio": [
 "editor/esquema_foro_183.py"
 ],
@@ -86622,6 +87494,9 @@
 ],
 "Lo que cuesta cada nivel de informantes al día": [
 "editor/esquema.py"
+],
+"Lo que cuesta cada ramo al proveedor": [
+"editor/esquema_funeraria.py"
 ],
 "Lo que cuesta cada unidad.": [
 "juego/menus_constructor.py"
@@ -86726,6 +87601,9 @@
 "Lo que cuesta la trampa": [
 "editor/esquema_crimen_memoria.py"
 ],
+"Lo que cuesta montar tu taller": [
+"editor/esquema_funeraria.py"
+],
 "Lo que cuesta pedirla": [
 "editor/esquema_talleres.py"
 ],
@@ -86737,6 +87615,9 @@
 ],
 "Lo que cuesta que alguien investigue": [
 "editor/esquema_evolucion.py"
+],
+"Lo que cuesta que callen": [
+"editor/esquema_funeraria.py"
 ],
 "Lo que cuesta quitar un tatuaje con láser, veces su precio": [
 "editor/esquema_vida_protagonista.py"
@@ -86795,6 +87676,9 @@
 ],
 "Lo que cuesta, sin más.": [
 "juego/menus_taller.py"
+],
+"Lo que cuesta, trabajando por tu cuenta": [
+"editor/esquema_funeraria.py"
 ],
 "Lo que cuestan las parcelas, los materiales, las constructoras, los permisos y los jornales, y lo que rinden los pisos y los negocios. Con normales, que es lo de serie, lo de los datos; con baratos, una cuarta parte menos; con caros, un tercio más.": [
 "juego/constructor.py"
@@ -87291,6 +88175,9 @@
 "Lo que frenan con los frenos fatigados": [
 "editor/esquema_carretera.py"
 ],
+"Lo que fuera se va corriendo. No sabrás qué era.": [
+"data/datos/evolucion.json"
+],
 "Lo que gana al día un conocido, como mucho": [
 "editor/esquema_trucos.py"
 ],
@@ -87429,6 +88316,7 @@
 "editor/esquema_alcaldia.py",
 "editor/esquema_esquiva.py",
 "editor/esquema_evolucion.py",
+"editor/esquema_funeraria.py",
 "editor/esquema_imperio.py",
 "editor/esquema_mente_vida.py",
 "editor/esquema_suenos_noche.py"
@@ -87443,7 +88331,8 @@
 "juego/menus_opciones.py"
 ],
 "Lo que haces.": [
-"juego/oficios_jugados.py"
+"juego/oficios_jugados.py",
+"juego/sepulturero.py"
 ],
 "Lo que hacía ese botón, {que}, pasa a {boton}.": [
 "juego/mando_funciones.py"
@@ -87819,6 +88708,12 @@
 "Lo que no quiere": [
 "editor/esquema_esquiva.py"
 ],
+"Lo que no sale en los libros": [
+"juego/funeraria_propia.py"
+],
+"Lo que no sale en los libros: {estado}": [
+"juego/funeraria_propia.py"
+],
 "Lo que no se aprende en el examen del carné. Sube tu habilidad de conducción.": [
 "data/datos/estadio_universidad.json"
 ],
@@ -87913,6 +88808,9 @@
 "Lo que paga el seguro si se pierde": [
 "editor/esquema_foro_banda.py"
 ],
+"Lo que paga en negro": [
+"editor/esquema_funeraria.py"
+],
 "Lo que paga ese trabajo": [
 "editor/esquema_estadio_universidad.py"
 ],
@@ -87921,6 +88819,9 @@
 ],
 "Lo que paga la comisaría por resolver una grabación": [
 "editor/esquema_golpes_oficios.py"
+],
+"Lo que paga la funeraria por el encargo": [
+"editor/esquema_funeraria.py"
 ],
 "Lo que paga la prensa": [
 "editor/esquema_poder.py"
@@ -87969,6 +88870,9 @@
 ],
 "Lo que pagan hoy el desguace por un coche robado y las casas de empeños por lo robado, según lo que vendéis todos, y el último boletín.": [
 "juego/menus_social.py"
+],
+"Lo que pagan las funerarias de la comarca, por ciento del precio de venta": [
+"editor/esquema_funeraria.py"
 ],
 "Lo que pagan los receptadores de allí": [
 "editor/esquema_crimen_memoria.py"
@@ -88104,8 +89008,14 @@
 "Lo que pasó la última medianoche, una cosa por línea.": [
 "juego/avisos_juego.py"
 ],
+"Lo que pesa cada brusquedad con la opción exigente": [
+"editor/esquema_funeraria.py"
+],
 "Lo que pesa cada cosa en los cuatro lados": [
 "editor/esquema_accesibilidad.py"
+],
+"Lo que pesa con la opción sin apurarte": [
+"editor/esquema_funeraria.py"
 ],
 "Lo que pesa con suave, por ciento": [
 "editor/esquema_evolucion.py"
@@ -88325,6 +89235,7 @@
 "editor/esquema_crimen_memoria.py",
 "editor/esquema_familia_vida.py",
 "editor/esquema_familia_vida.py",
+"editor/esquema_funeraria.py",
 "editor/esquema_honrado.py",
 "editor/esquema_honrado.py",
 "editor/esquema_suenos_noche.py"
@@ -88456,6 +89367,12 @@
 "Lo que sabe distinguir el juego.": [
 "editor/esquema_servidor_social.py"
 ],
+"Lo que sabe la policía de más con cada encargo": [
+"editor/esquema_funeraria.py"
+],
+"Lo que sabe la policía: {e}": [
+"juego/funeraria_propia.py"
+],
 "Lo que saben los viejos de la cofradía. Sube tu habilidad de pesca, como si echaras horas en el muelle.": [
 "data/datos/estadio_universidad.json"
 ],
@@ -88529,11 +89446,23 @@
 "Lo que se cobra": [
 "editor/esquema_foro_banda.py"
 ],
+"Lo que se cobra al ofrecer lo más caro": [
+"editor/esquema_funeraria.py"
+],
+"Lo que se cobra con un precio de amigo": [
+"editor/esquema_funeraria.py"
+],
 "Lo que se cobra de más de noche": [
 "editor/esquema_evolucion.py"
 ],
 "Lo que se cobra de más por cada nivel": [
 "editor/esquema_evolucion.py"
+],
+"Lo que se cobra de un entierro sin flores": [
+"editor/esquema_funeraria.py"
+],
+"Lo que se cobra por cada ramo vendido": [
+"editor/esquema_funeraria.py"
 ],
 "Lo que se cobra por un caso regular, por ciento de uno bien": [
 "editor/esquema_evolucion.py"
@@ -88580,6 +89509,12 @@
 ],
 "Lo que se cuenta si sale mal": [
 "editor/esquema_justicia.py"
+],
+"Lo que se descuenta por llegar tarde": [
+"editor/esquema_funeraria.py"
+],
+"Lo que se descuenta por pasarse del plazo": [
+"editor/esquema_funeraria.py"
 ],
 "Lo que se descuenta por una herramienta perdida que no está en el catálogo": [
 "editor/esquema_mecanico_mas.py"
@@ -88745,6 +89680,9 @@
 "Lo que se encarece una pieza pedida con urgencia, por ciento": [
 "editor/esquema_talleres.py"
 ],
+"Lo que se enfría cada día": [
+"editor/esquema_funeraria.py"
+],
 "Lo que se enfría cada día la enemistad con cada banda": [
 "editor/esquema_banda_propia.py"
 ],
@@ -88892,6 +89830,12 @@
 "Lo que se paga cuando el seguro devuelve reparado un vehículo que ha explotado: este tanto por ciento de lo que cuesta el modelo en el concesionario.": [
 "editor/esquema.py"
 ],
+"Lo que se paga de más de noche": [
+"editor/esquema_funeraria.py"
+],
+"Lo que se paga de más en Todos los Santos": [
+"editor/esquema_funeraria.py"
+],
 "Lo que se paga de más una urgencia, por ciento": [
 "editor/esquema_mecanico_mas.py"
 ],
@@ -88909,6 +89853,9 @@
 ],
 "Lo que se paga por uno robado, por ciento de su precio": [
 "editor/esquema_locales.py"
+],
+"Lo que se paga una tarea regular": [
+"editor/esquema_funeraria.py"
 ],
 "Lo que se paga, al ser detenido, por cada helicóptero derribado": [
 "editor/esquema.py"
@@ -88978,6 +89925,9 @@
 "Lo que se sabe de este rival. Vuelve cuando menos te lo esperas: en un tiroteo, en un golpe, de noche por la calle o en la cárcel.": [
 "juego/menus_crimen.py"
 ],
+"Lo que se sabe de tu doble vida": [
+"editor/esquema_funeraria.py"
+],
 "Lo que se saca por nivel al vender": [
 "editor/esquema_evolucion.py"
 ],
@@ -89007,6 +89957,9 @@
 ],
 "Lo que se vende como poco": [
 "editor/esquema_mundo_cuenta.py"
+],
+"Lo que se vende, por tu cuenta": [
+"editor/esquema_funeraria.py"
 ],
 "Lo que se vive en las fiestas": [
 "juego/fiestas_mas.py"
@@ -89801,6 +90754,9 @@
 "Lo que vale una piedra en bruto, por ciento de tallada": [
 "editor/esquema_joyeria.py"
 ],
+"Lo que vale una pieza de esta madera": [
+"editor/esquema_funeraria.py"
+],
 "Lo que ve en casa.": [
 "editor/esquema_familia_vida.py"
 ],
@@ -90500,6 +91456,9 @@
 "Los asuntos del día, el presupuesto, el pleno, las obras, las crisis y la valoración.": [
 "juego/menus_alcaldia.py"
 ],
+"Los ataúdes y las flores que tienes. Cada familia que viene pide un ataúd; si no lo hay, se conforma con otro o se va.": [
+"juego/funeraria_propia.py"
+],
 "Los avisos de avería": [
 "editor/esquema_talleres.py"
 ],
@@ -90541,6 +91500,9 @@
 ],
 "Los barcos de Halvorsen": [
 "data/mods/new_calder.json"
+],
+"Los barcos se mejoran en el astillero, y está apagado en Opciones.": [
+"juego/trucos.py"
 ],
 "Los bares abren hasta más tarde": [
 "juego/politica.py",
@@ -90681,6 +91643,9 @@
 "Los casquillos siguen en {d}. Ve allí y pulsa Intro sobre ellos.": [
 "juego/menus_crimen.py"
 ],
+"Los cementerios, por su identificador, uno por línea.": [
+"editor/esquema_funeraria.py"
+],
 "Los cepillos giran, el agua a presión, el secado. Sale como nuevo.": [
 "juego/vehiculos_mas.py"
 ],
@@ -90722,6 +91687,9 @@
 ],
 "Los coches llegan de uno en uno: el cliente cuenta la avería y la encuentras tú, de oído o con la máquina, y la reparas paso a paso. Paga base y prima por lo bien hecho y los clientes contentos. Cuenta para el contrato fijo de los talleres. Una jornada al día.": [
 "juego/menus_taller.py"
+],
+"Los coches mal aparcados tapan la entrada y no podrá pasar el coche fúnebre de la tarde. ¿Qué haces?": [
+"data/datos/evolucion.json"
 ],
 "Los coches que quieren los clientes de fuera, lo que pagan y cuándo caduca cada pedido. Los raros pagan más.": [
 "juego/menus_imperio.py"
@@ -91117,6 +92085,15 @@
 "Los efectos, en orden.": [
 "editor/esquema_evolucion.py"
 ],
+"Los encargos de hoy": [
+"juego/carpinteria_ataudes.py"
+],
+"Los encargos de hoy de la funeraria: {n}": [
+"juego/carpinteria_ataudes.py"
+],
+"Los encargos de los bajos fondos y lo que sabe la policía. Cada encargo se paga en negro y deja rastro.": [
+"juego/funeraria_propia.py"
+],
 "Los encargos de suministro, lo que buscan hoy los receptadores de coches y lo que se paga por la mercancía en cada barrio.": [
 "juego/tactica.py"
 ],
@@ -91435,6 +92412,9 @@
 "Los lugares de otra localidad van siempre en orden alfabético: desde aquí, la distancia no dice nada.": [
 "juego/menus_juego.py"
 ],
+"Los lugares donde se recoge el ataúd, por su identificador, uno por línea. Las funerarias del mapa cuentan siempre.": [
+"editor/esquema_funeraria.py"
+],
 "Los lugares la eligen por él en su campo Carta. Si coincide con una carta del juego, la sustituye entera.": [
 "editor/esquema.py"
 ],
@@ -91574,6 +92554,9 @@
 ],
 "Los neumáticos reforzados aguantan": [
 "editor/esquema_policia.py"
+],
+"Los nichos lucen otra vez. Se nota que alguien los cuida.": [
+"data/datos/evolucion.json"
 ],
 "Los niveles con nombre y el ritmo de la experiencia": [
 "editor/esquema_evolucion.py"
@@ -92059,6 +93042,9 @@
 ],
 "Los sonidos de los menús, del dinero, de los mensajes y de las misiones, y las balizas. Al cambiarlo suena una muestra. Cámbialo con las flechas izquierda y derecha.": [
 "juego/menus_opciones.py"
+],
+"Los sonidos del juego, uno por línea; suena uno al azar.": [
+"editor/esquema_funeraria.py"
 ],
 "Los sonidos del pack realista, con ambientes de barrio grabados en estéreo. Los sonidos de orientación son los de serie.": [
 "data/sonidos/envolvente/pack.json"
@@ -93098,8 +94084,14 @@
 "Madera 1": [
 "data/datos/ocio.json"
 ],
+"Madera del taller": [
+"editor/esquema_funeraria.py"
+],
 "Madera vieja y barriles. Aquí se pide.": [
 "juego/sistemas.py"
+],
+"Maderas que valen": [
+"editor/esquema_funeraria.py"
 ],
 "Madre, con esto bajamos a la Solana esta misma noche.": [
 "data/mods/rocaviva.json"
@@ -94225,6 +95217,9 @@
 "Mañana hay asamblea en la fundición: obreros, canteros, barqueros, quien quiera. Que la ciudad sepa lo que traman en la presa.": [
 "data/mods/rocaviva.json"
 ],
+"Mañana hay un entierro en nicho: toca abrir el de la cuarta fila. ¿Cómo lo haces?": [
+"data/datos/evolucion.json"
+],
 "Mañana llamarán otros.": [
 "juego/menus_imperio.py"
 ],
@@ -94233,6 +95228,9 @@
 ],
 "Mañana llegarán más.": [
 "juego/menus_imperio.py"
+],
+"Mañana lo verá el capataz.": [
+"data/datos/evolucion.json"
 ],
 "Mañana lo verás de otra manera.": [
 "juego/respuestas_datos2.py"
@@ -95198,6 +96196,9 @@
 "Mesa de ciegas bajas": [
 "data/datos/ocio.json"
 ],
+"Mesa de comedor": [
+"data/datos/evolucion.json"
+],
 "Mesa de póquer": [
 "editor/esquema_ocio.py"
 ],
@@ -95578,6 +96579,9 @@
 ],
 "Metros a los que se considera que te ha abatido una banda": [
 "editor/esquema_trucos.py"
+],
+"Metros a los que se cuenta que has llegado": [
+"editor/esquema_funeraria.py"
 ],
 "Metros a los que se da por llegado": [
 "editor/esquema_golpes_oficios.py"
@@ -96939,8 +97943,14 @@
 "Minutos antes en que se avisa, con más antelación": [
 "editor/esquema_agenda_ayudas.py"
 ],
+"Minutos de avance desde los que se dice al abrir la partida": [
+"editor/esquema_suenos_noche.py"
+],
 "Minutos de buscar el localizador": [
 "editor/esquema_evolucion.py"
+],
+"Minutos de cada paso bien hecho": [
+"editor/esquema_funeraria.py"
 ],
 "Minutos de calma con la opción corta": [
 "editor/esquema_mundo_cuenta.py"
@@ -97030,6 +98040,9 @@
 ],
 "Minutos después de empezar que aún se puede entrar": [
 "editor/esquema_foro_183.py"
+],
+"Minutos en coger una herramienta": [
+"editor/esquema_funeraria.py"
 ],
 "Minutos en la arena en verano para quemarte": [
 "editor/esquema_evolucion.py"
@@ -97135,6 +98148,9 @@
 ],
 "Minutos que se pasan rezando en silencio": [
 "editor/esquema_iglesias.py"
+],
+"Minutos que se pierden con un paso equivocado": [
+"editor/esquema_funeraria.py"
 ],
 "Minutos que se puede esperar en el andén una salida": [
 "editor/esquema_tren.py"
@@ -97310,6 +98326,9 @@
 ],
 "Mirador: el paisaje, que anima": [
 "editor/esquema_carretera.py"
+],
+"Mirando a los compañeros y siguiendo su ritmo como puedes": [
+"data/datos/evolucion.json"
 ],
 "Mirar al mar": [
 "data/datos/mente_vida.json"
@@ -98012,6 +99031,9 @@
 "Montar el turbo": [
 "data/datos/talleres.json"
 ],
+"Montar la caja y la tapa con cola y clavos": [
+"data/datos/evolucion.json"
+],
 "Montar la correa y tensarla": [
 "data/datos/talleres.json"
 ],
@@ -98051,6 +99073,9 @@
 ],
 "Montar tu propio negocio": [
 "juego/metas.py"
+],
+"Montar tu propio taller: {euros}": [
+"juego/carpinteria_ataudes.py"
 ],
 "Montar tu tienda de campaña": [
 "data/datos/trucos.json"
@@ -98616,6 +99641,9 @@
 "Muerde": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Muere alguien muy querido en el barrio y media ciudad pasa por tu velatorio.": [
+"data/datos/evolucion.json"
+],
 "Muerte permanente": [
 "juego/menus_opciones.py"
 ],
@@ -98683,6 +99711,9 @@
 ],
 "Multa de la inspección": [
 "editor/esquema_evolucion.py"
+],
+"Multa de la investigación": [
+"editor/esquema_funeraria.py"
 ],
 "Multa de la redada": [
 "editor/esquema_evolucion.py"
@@ -99460,6 +100491,10 @@
 "Más despacio, solo te roza.": [
 "editor/esquema_vehiculos_calle.py"
 ],
+"Más despacio: el cortejo te pierde de vista.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
 "Más despacio: ese paso no se hace tan deprisa.": [
 "servidor/talleres.py"
 ],
@@ -100130,6 +101165,7 @@
 "juego/convivencia.py",
 "juego/convivencia.py",
 "juego/convivencia.py",
+"juego/encuentros.py",
 "juego/encuentros.py",
 "juego/encuentros.py",
 "juego/encuentros.py",
@@ -101937,6 +102973,9 @@
 "No hace ruido: nadie se asusta ni llama a la policía por los disparos.": [
 "data/datos/armas.json"
 ],
+"No hacer nada": [
+"data/datos/evolucion.json"
+],
 "No haces nada más: la travesía sigue.": [
 "juego/menus_trabajos_mundo.py"
 ],
@@ -102707,6 +103746,10 @@
 "No llega para las facturas": [
 "editor/esquema_honrado.py"
 ],
+"No llega para pedirlo: cuesta {euros}, y en la caja de {local} hay {caja}, encima llevas {dinero} y en el banco tienes {banco}. El aviso sigue en el móvil hasta que caduque.": [
+"juego/clientela.py",
+"data/datos/evolucion.json"
+],
 "No llegas a ningún campo: te vas a posar donde puedas.": [
 "juego/vuelo_pantalla.py"
 ],
@@ -102939,14 +103982,14 @@
 "No lo guardas.": [
 "juego/marcadores.py"
 ],
+"No lo haces. Cuenta como mal hecho. También con Escape.": [
+"juego/sepulturero.py"
+],
 "No lo he matado, pero ya no se levantará igual. Ahora sí que somos iguales: ellos tienen un herido y nosotros un muerto.": [
 "data/mods/new_calder.json"
 ],
 "No lo mata: lo tira y sale corriendo.": [
 "editor/esquema_vida_protagonista.py"
-],
-"No lo pides.": [
-"juego/clientela.py"
 ],
 "No lo pillo.": [
 "juego/charla.py"
@@ -102968,6 +104011,9 @@
 ],
 "No lo tienes. Hay la versión {version}, que pide el juego {requiere} o posterior.": [
 "juego/menus_componentes.py"
+],
+"No lo vendes: va a tu almacén, para las familias que vengan.": [
+"juego/carpinteria_ataudes.py"
 ],
 "No los agentes, los aliados ni los perros. En un servidor, nunca.": [
 "editor/esquema.py"
@@ -103800,6 +104846,9 @@
 "No se ve ninguna alarma.": [
 "juego/tactica.py"
 ],
+"No siempre llega nadie. Si llega, decides tú.": [
+"juego/funeraria_propia.py"
+],
 "No siempre sabe algo.": [
 "juego/menus_alcaldia.py"
 ],
@@ -104133,6 +105182,10 @@
 ],
 "No te queda ninguna zona libre para un tatuaje.": [
 "juego/menus_vida_prot.py"
+],
+"No te queda ningún ataúd en el almacén. La familia se va a otra funeraria.": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
 ],
 "No te queda ningún botiquín.": [
 "juego/online.py"
@@ -104510,6 +105563,9 @@
 "No tienes ningún vehículo. Son tuyos los que compras, los que mejoras en un taller, los que sacas de un garaje y los que bautizas con un nombre": [
 "juego/misvehiculos.py"
 ],
+"No tienes ningún vehículo: los que compras, los que mejoras en el taller y los que haces tuyos salen en Mis vehículos.": [
+"juego/trucos.py"
+],
 "No tienes notificaciones": [
 "juego/movil_vivo.py"
 ],
@@ -104769,6 +105825,9 @@
 "No, que siga en la partida": [
 "juego/menus_vida_prot.py"
 ],
+"No, seguimos": [
+"juego/coche_funebre.py"
+],
 "No, seguir adelante": [
 "juego/menus_familia.py"
 ],
@@ -104963,6 +106022,9 @@
 "data/datos/gente.json",
 "data/datos/vida_protagonista.json"
 ],
+"Nogal": [
+"data/datos/evolucion.json"
+],
 "Nombre": [
 "juego/menus_vida.py",
 "editor/esquema.py",
@@ -105055,6 +106117,8 @@
 "editor/esquema_foro_banda.py",
 "editor/esquema_foro_banda.py",
 "editor/esquema_foro_banda.py",
+"editor/esquema_funeraria.py",
+"editor/esquema_funeraria.py",
 "editor/esquema_golpes.py",
 "editor/esquema_golpes_oficios.py",
 "editor/esquema_golpes_oficios.py",
@@ -105566,6 +106630,9 @@
 "editor/esquema_locales.py",
 "editor/esquema_locales.py"
 ],
+"Nota a partir de la que la pieza está bien hecha": [
+"editor/esquema_funeraria.py"
+],
 "Nota con la que empieza un negocio": [
 "editor/esquema_evolucion.py"
 ],
@@ -105631,6 +106698,15 @@
 ],
 "Nota que puede sumar la preparación, como mucho": [
 "editor/esquema_estadio_universidad.py"
+],
+"Nota que quita la herramienta equivocada": [
+"editor/esquema_funeraria.py"
+],
+"Nota que quita la madera equivocada": [
+"editor/esquema_funeraria.py"
+],
+"Nota que quita un paso equivocado": [
+"editor/esquema_funeraria.py"
 ],
 "Nota que suma cada punto de preparación": [
 "editor/esquema_estadio_universidad.py"
@@ -106041,6 +107117,7 @@
 ],
 "Números": [
 "editor/esquema_evolucion.py",
+"editor/esquema_funeraria.py",
 "editor/esquema_golpes_oficios.py",
 "editor/esquema_mente_vida.py",
 "editor/esquema_museos.py"
@@ -106438,6 +107515,9 @@
 "Ofrecerle {euros} para que mire a otro lado": [
 "juego/clientela.py"
 ],
+"Ofrecerles lo más caro": [
+"juego/funeraria_propia.py"
+],
 "Ofrecerte a comprárselo": [
 "data/datos/vida_cotidiana.json"
 ],
@@ -106768,6 +107848,9 @@
 "Orden de las herramientas en el taller": [
 "juego/menus_opciones.py"
 ],
+"Orden en el entierro o al cerrar": [
+"editor/esquema_funeraria.py"
+],
 "Orden en la línea de tranvía": [
 "editor/esquema.py"
 ],
@@ -106820,6 +107903,9 @@
 "Organización industrial": [
 "data/datos/estadio_universidad.json",
 "data/datos/estadio_universidad.json"
+],
+"Organizar la cola y subir tú las flores a los nichos de arriba": [
+"data/datos/evolucion.json"
 ],
 "Organizar una despedida de soltero o de soltera: {euros}": [
 "juego/adultos_ciudad.py"
@@ -107576,6 +108662,12 @@
 "Paga de más por tonelada": [
 "editor/esquema_carretera.py"
 ],
+"Paga de un entierro en la ciudad": [
+"editor/esquema_funeraria.py"
+],
+"Paga de un entierro en otro pueblo de la comarca": [
+"editor/esquema_funeraria.py"
+],
 "Paga de un oficio herido o malo, en veces": [
 "editor/esquema_evolucion.py"
 ],
@@ -107614,6 +108706,9 @@
 ],
 "Paga por arreglar un coche en la carretera": [
 "editor/esquema_talleres.py"
+],
+"Paga por cada tarea bien hecha": [
+"editor/esquema_funeraria.py"
 ],
 "Paga por cada vagoneta": [
 "editor/esquema_trabajos_mundo.py"
@@ -107763,6 +108858,9 @@
 ],
 "Pagar los tres mil euros": [
 "data/mods/rocaviva.json"
+],
+"Pagar para que callen: {euros}": [
+"juego/funeraria_propia.py"
 ],
 "Pagar por compañía: {precio} euros": [
 "juego/menus_adultos.py"
@@ -108579,6 +109677,10 @@
 "Para eso hace falta la {lic}. Se saca en una academia, una sesión cada día.": [
 "juego/trabajos_mundo.py"
 ],
+"Para eso hace falta un ataúd en el almacén.": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
+],
 "Para eso hace falta {a}. Se vende en la tienda discreta del club.": [
 "juego/noches.py",
 "data/datos/noches.json"
@@ -109042,6 +110144,9 @@
 ],
 "Para restaurar una copia que tienes guardada en otra carpeta o en otro disco.": [
 "panel_servidor/ventana.py"
+],
+"Para saber qué es de quien sigue la historia cuando muere el protagonista. Vacío: se deduce del identificador (madre, padre, hermano, prima...).": [
+"editor/esquema_evolucion.py"
 ],
 "Para saber qué quiere y cuánto pagaría la clientela": [
 "data/datos/estadio_universidad.json"
@@ -109603,6 +110708,10 @@
 "Pararle antes de que salga": [
 "juego/dependiente.py"
 ],
+"Paras delante de la casa de {difunto}. Nadie dice nada. Un vecino se asoma al balcón y se santigua.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
 "Paras el golpe": [
 "juego/catalogo_sonidos.py"
 ],
@@ -110139,6 +111248,9 @@
 "Pasar a un compañero": [
 "juego/deportes.py"
 ],
+"Pasar de largo, deprisa": [
+"data/datos/evolucion.json"
+],
 "Pasar el testigo a {n}": [
 "juego/historia_mas.py"
 ],
@@ -110458,6 +111570,9 @@
 "Paso de una reparación": [
 "editor/esquema_talleres.py"
 ],
+"Paso del taller": [
+"editor/esquema_funeraria.py"
+],
 "Paso el verano vigilando que nadie se ahogue. El invierno, buscando a alguien que no me haga ahogarme de aburrimiento.": [
 "data/datos/vida_protagonista.json"
 ],
@@ -110553,6 +111668,9 @@
 ],
 "Pasos sobre las vías, pie izquierdo": [
 "juego/catalogo_sonidos.py"
+],
+"Pasos, en orden": [
+"editor/esquema_funeraria.py"
 ],
 "Pastillas": [
 "data/datos/adultos.json"
@@ -111411,6 +112529,9 @@
 "juego/perros.py",
 "data/datos/vida_protagonista.json"
 ],
+"Pequeño, de pino lacado en blanco. El encargo que nadie quiere recibir.": [
+"data/datos/evolucion.json"
+],
 "Pequeño, lento y fácil de aparcar.": [
 "data/datos/vehiculos.json"
 ],
@@ -112241,6 +113362,9 @@
 "Pierdes el barrio y el local": [
 "editor/esquema_locales.py"
 ],
+"Pierdes el equilibrio y te das contra el muro.": [
+"data/datos/evolucion.json"
+],
 "Pierdes el mejor sitio de la plaza, pero también te ahorras un problema.": [
 "data/datos/evolucion.json"
 ],
@@ -112336,6 +113460,9 @@
 "Pieza del taller": [
 "editor/esquema_talleres.py"
 ],
+"Pieza del taller: ataúd o mueble": [
+"editor/esquema_funeraria.py"
+],
 "Pieza delicada": [
 "editor/esquema_museos.py"
 ],
@@ -112344,6 +113471,9 @@
 ],
 "Pieza nueva": [
 "editor/esquema_talleres.py"
+],
+"Piezas bien hechas para poder montar tu taller": [
+"editor/esquema_funeraria.py"
 ],
 "Piezas de cada clase que caben en la estantería": [
 "editor/esquema_talleres.py"
@@ -112585,6 +113715,9 @@
 ],
 "Pingüino": [
 "data/datos/ocio.json"
+],
+"Pino": [
+"data/datos/evolucion.json"
 ],
 "Pintadas con el nombre de tu banda": [
 "juego/banda_tareas.py"
@@ -112941,6 +114074,9 @@
 "Plantarles cara": [
 "juego/honrado.py"
 ],
+"Plantarles cara tú solo": [
+"data/datos/evolucion.json"
+],
 "Plantarse": [
 "juego/menus_lugar.py"
 ],
@@ -113071,6 +114207,9 @@
 ],
 "Plazas, parques, playas y muelles. Las demás son edificios.": [
 "editor/esquema.py"
+],
+"Plazo del encargo, en horas": [
+"editor/esquema_funeraria.py"
 ],
 "Plazo para pagar": [
 "editor/esquema_familia_peligro.py"
@@ -113955,6 +115094,7 @@
 "editor/esquema_carretera.py",
 "editor/esquema_esquiva.py",
 "editor/esquema_evolucion.py",
+"editor/esquema_funeraria.py",
 "editor/esquema_inquilinos.py",
 "editor/esquema_suenos_noche.py",
 "editor/esquema_suplantacion.py",
@@ -114378,6 +115518,9 @@
 "juego/museos.py",
 "data/datos/museos.json"
 ],
+"Por la mañana hay latas por todas partes y un jarrón roto.": [
+"data/datos/evolucion.json"
+],
 "Por la mañana levantas la persiana y saludas a Casilda, que pasa con el carro de la compra. Por la noche cuentas billetes que no han entrado por la puerta.": [
 "data/datos/misiones_honrada.json"
 ],
@@ -114428,6 +115571,9 @@
 ],
 "Por la tarde": [
 "editor/esquema_talleres.py"
+],
+"Por la tarde vuelve una hija y no encuentra las flores. Le cuesta perdonarlo.": [
+"data/datos/evolucion.json"
 ],
 "Por la tarde, entre semana, estés donde estés: vas, le recoges y volvéis a casa.": [
 "juego/familia.py",
@@ -114580,6 +115726,16 @@
 "Por tierra, por mar o por aire.": [
 "editor/esquema_foro_banda.py"
 ],
+"Por tu cuenta": [
+"juego/carpinteria_ataudes.py"
+],
+"Por tu cuenta: hacer una pieza": [
+"juego/carpinteria_ataudes.py"
+],
+"Por tu cuenta: {pieza}. Primero, la madera: elígela en el montón. La pagas tú.": [
+"juego/carpinteria_ataudes.py",
+"data/datos/evolucion.json"
+],
 "Por tu culpa camino así desde {donde}. Hoy no me escapo, {tu}: hoy vengo a por ti.": [
 "data/datos/crimen_memoria.json"
 ],
@@ -114705,6 +115861,9 @@
 ],
 "Prado de la Hondonada": [
 "data/datos/mapas/fuentefria.json"
+],
+"Precintada por la policía": [
+"juego/funeraria_propia.py"
 ],
 "Precintada: legalízala o unta al inspector en la oficina de urbanismo": [
 "juego/menus_constructor.py"
@@ -115918,6 +117077,9 @@
 "Prestigio para el interés de más": [
 "editor/esquema_evolucion.py"
 ],
+"Prestigio por aconsejar bien": [
+"editor/esquema_funeraria.py"
+],
 "Prestigio por ayudar a una persona mayor": [
 "editor/esquema_locales.py"
 ],
@@ -115956,6 +117118,15 @@
 ],
 "Prestigio por un cliente famoso": [
 "editor/esquema_evolucion.py"
+],
+"Prestigio por un encargo bien hecho": [
+"editor/esquema_funeraria.py"
+],
+"Prestigio por un precio de amigo": [
+"editor/esquema_funeraria.py"
+],
+"Prestigio por un turno bien hecho": [
+"editor/esquema_funeraria.py"
 ],
 "Prestigio por una jornada bien hecha": [
 "editor/esquema_evolucion.py"
@@ -116086,6 +117257,9 @@
 ],
 "Prestigio que se pierde por engañarla": [
 "editor/esquema_talleres.py"
+],
+"Prestigio que se pierde por ofrecer lo más caro": [
+"editor/esquema_funeraria.py"
 ],
 "Prestigio que se pierde si encuentran algo en el sótano": [
 "editor/esquema_imperio.py"
@@ -116577,6 +117751,9 @@
 "Probabilidad de inspección al embarcar, por ciento": [
 "editor/esquema_imperio.py"
 ],
+"Probabilidad de investigación cada noche, por cada punto que sabe la policía": [
+"editor/esquema_funeraria.py"
+],
 "Probabilidad de irse cada día": [
 "editor/esquema_evolucion.py"
 ],
@@ -116624,6 +117801,9 @@
 ],
 "Probabilidad de oír algo, si hay gente cerca": [
 "editor/esquema_ventanillas.py"
+],
+"Probabilidad de oír que la policía hace preguntas": [
+"editor/esquema_funeraria.py"
 ],
 "Probabilidad de oírla en la prueba final, por ciento": [
 "editor/esquema_mecanico_mas.py"
@@ -116776,6 +117956,9 @@
 "Probabilidad de que el coche se cale en cada charco": [
 "editor/esquema_mundo_cuenta.py"
 ],
+"Probabilidad de que el entierro sea en otro pueblo": [
+"editor/esquema_funeraria.py"
+],
 "Probabilidad de que el informante sepa algo": [
 "editor/esquema_poder.py"
 ],
@@ -116838,6 +118021,9 @@
 ],
 "Probabilidad de que haya control en cada intento": [
 "editor/esquema_ventanillas.py"
+],
+"Probabilidad de que haya entierro en el turno de día": [
+"editor/esquema_funeraria.py"
 ],
 "Probabilidad de que haya tráfico al pedir permiso para despegar, por ciento": [
 "editor/esquema_vuelo.py"
@@ -116944,6 +118130,9 @@
 "Probabilidad de que le pillen siguiendo": [
 "editor/esquema_evolucion.py"
 ],
+"Probabilidad de que llegue un encargo turbio": [
+"editor/esquema_funeraria.py"
+],
 "Probabilidad de que lo comente alguien al saludarte, por ciento": [
 "editor/esquema_vida_protagonista.py"
 ],
@@ -117027,6 +118216,9 @@
 ],
 "Probabilidad de que pida una cantidad fija por si os divorciáis": [
 "editor/esquema_mejoras.py"
+],
+"Probabilidad de que pidan pasar por la casa del difunto": [
+"editor/esquema_funeraria.py"
 ],
 "Probabilidad de que pille lo que haces mientras te sigue": [
 "editor/esquema_vida_cotidiana.py"
@@ -117500,6 +118692,9 @@
 "Probabilidad de un accidente": [
 "editor/esquema_foro_banda.py"
 ],
+"Probabilidad de un atasco": [
+"editor/esquema_funeraria.py"
+],
 "Probabilidad de un bautizo cada día en cada iglesia, por ciento": [
 "editor/esquema_iglesias.py"
 ],
@@ -117550,6 +118745,9 @@
 ],
 "Probabilidad de un temporal cada día": [
 "editor/esquema_evolucion.py"
+],
+"Probabilidad de una calle cortada por obras": [
+"editor/esquema_funeraria.py"
 ],
 "Probabilidad de una catástrofe cada día": [
 "editor/esquema_evolucion.py"
@@ -117880,6 +119078,9 @@
 ],
 "Propina por completar el reparto": [
 "juego/trabajos.py"
+],
+"Propina por pasar por la casa": [
+"editor/esquema_funeraria.py"
 ],
 "Propinas del grupo": [
 "editor/esquema_museos.py"
@@ -118323,6 +119524,9 @@
 ],
 "Pueden rescatarle, más fácil si no te buscan y si los vecinos te aprecian. Pero investigan tu vida, y la banda sabrá que hablaste.": [
 "juego/familia_peligro.py"
+],
+"Pueden seguir tu historia {n} personas: elige con quién sigues. Escape sigue con {quien}, la primera de la lista.": [
+"juego/vida_sigue.py"
 ],
 "Puedes alquilar tu última casa libre, y tienes una tienda de campaña que se monta en cualquier sitio al aire libre: descansar, guardar la partida y un armario propio. No se vende ni se alquila, y se queda contigo aunque quites el truco.": [
 "data/datos/trucos.json"
@@ -119038,6 +120242,9 @@
 "Puntos de búsqueda si te ven forzarlo": [
 "editor/esquema_iglesias.py"
 ],
+"Puntos de búsqueda: 1 es una estrella; 20, cinco.": [
+"editor/esquema_funeraria.py"
+],
 "Puntos de confianza, que va de 0 a 100.": [
 "editor/esquema_inquilinos.py"
 ],
@@ -119630,6 +120837,9 @@
 "Queda a salvo, a tu nombre. La sacas cuando quieras desde este mismo menú.": [
 "juego/vuelo_pantalla.py"
 ],
+"Queda a tu nombre: se guarda con sus mejoras y lo tienes en Mis vehículos.": [
+"juego/trucos.py"
+],
 "Queda algo suelto, pero difícil de encontrar. Esperas que nadie tenga ganas de buscar.": [
 "data/datos/evolucion.json"
 ],
@@ -119650,6 +120860,12 @@
 ],
 "Queda la carcasa de {vehiculo} ardiendo en mitad de la calle.": [
 "data/datos/vehiculos_calle.json"
+],
+"Queda limpio, pero alguna familia echará de menos las suyas.": [
+"data/datos/evolucion.json"
+],
+"Queda limpio, pero en una de las más viejas se ha saltado un trozo de letra.": [
+"data/datos/evolucion.json"
 ],
 "Queda media manzana. La repartís antes de dar por terminada la noche.": [
 "data/datos/escenas_privadas.json"
@@ -119686,6 +120902,9 @@
 "Quedan escombros por quitar: suenan alrededor. Intro junto a cada montón": [
 "juego/sitios_abandonados.py"
 ],
+"Quedan las coronas y los ramos de la familia junto a la tumba. ¿Qué haces con ellos?": [
+"data/datos/evolucion.json"
+],
 "Quedan menos de diez segundos: suena con cada segundo.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -119719,6 +120938,7 @@
 "juego/combate.py"
 ],
 "Quedar": [
+"editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
@@ -120292,6 +121512,9 @@
 "Quitar la cinta y pulir": [
 "data/datos/talleres.json"
 ],
+"Quitar la lápida con la palanca y los ladrillos uno a uno, con la escalera bien sujeta": [
+"data/datos/evolucion.json"
+],
 "Quitar la rueda": [
 "juego/talleres.py",
 "data/datos/talleres.json",
@@ -120332,6 +121555,9 @@
 "Quitar las puertas": [
 "data/datos/talleres.json"
 ],
+"Quitar las secas, cambiar el agua y dejar las que aún aguantan": [
+"data/datos/evolucion.json"
+],
 "Quitar los asientos": [
 "data/datos/talleres.json"
 ],
@@ -120349,6 +121575,9 @@
 ],
 "Quitar un servidor de la lista": [
 "juego/menus_enlinea.py"
+],
+"Quitarlas todas, secas o no": [
+"data/datos/evolucion.json"
 ],
 "Quitarle el arma a alguien": [
 "juego/catalogo_sonidos.py"
@@ -120600,8 +121829,14 @@
 "Quién va contigo": [
 "juego/foro_183c.py"
 ],
+"Quién va en el coche fúnebre, uno por línea, con don o doña: don Julián Ferrer.": [
+"editor/esquema_funeraria.py"
+],
 "Quién viene": [
 "editor/esquema_mundo_cuenta.py"
+],
+"Quién viene a organizar un entierro, una por línea, con su artículo y en minúscula.": [
+"editor/esquema_funeraria.py"
 ],
 "Quién vive aquí y cómo os lleváis. La confianza sube si le tratas bien y le ayudas, y baja si le tratas mal.": [
 "juego/inquilinos_trato.py"
@@ -120738,6 +121973,9 @@
 ],
 "Qué es al terminarlo": [
 "editor/esquema_constructor.py"
+],
+"Qué es del protagonista": [
+"editor/esquema_evolucion.py"
 ],
 "Qué es este negocio: {nombre}": [
 "juego/negocios_mas.py"
@@ -120909,7 +122147,7 @@
 "Qué pasa al esposar a alguien de servicio. Con «se los lleva una unidad», que es lo de serie, como siempre: una unidad se lo lleva a comisaría en el acto. Con «los llevas tú», se queda esposado a tu lado y te sigue: Intro junto a tu coche patrulla le mete en el asiento de atrás, o súbete con él al lado. Caben {plazas}. El GPS te lleva a la comisaría más cercana; al parar junto a ella, o al llegar a pie con él, le entregas y cobras {extra} euros más por cada uno, con el extra de tu rango. Tienes {plazo} segundos: si tardas más, quien va a pie se te escapa y a quien va en el coche se lo lleva otra unidad sin extra; si te destrozan la patrulla, se pierden. Mientras llevas detenidos no entran avisos nuevos. Al acabar el turno, una unidad recoge a los que queden, sin extra. Solo jugando en solitario.": [
 "juego/agente_servicio.py"
 ],
-"Qué pasa al morir con la muerte permanente. Con preguntar, que es lo de serie, tras la lectura del testamento eliges en un menú: seguir como tu heredero, si lo hay, empezar una partida nueva o terminar aquí con el resumen de tu vida. Con seguir con el heredero, la historia sigue directamente con quien hereda, sin preguntar; si no hay nadie, la partida termina con el resumen de tu vida.": [
+"Qué pasa al morir con la muerte permanente. Con preguntar, que es lo de serie, tras la lectura del testamento eliges en un menú quién sigue tu historia: cada hija o hijo mayor de edad, tu pareja o, si no hay hijos mayores, tus hermanos adultos, cada uno con su nombre, lo que es de ti, si es hombre o mujer y su edad; o empezar una partida nueva o terminar aquí con el resumen de tu vida. Escape sigue con el primero de la lista: quien dice tu testamento o, si no, el mayor. Los demás hijos pasan a ser hermanos de quien sigue, no sus hijos. Con seguir con el heredero, la historia sigue directamente con ese primero, sin preguntar, como antes; si no hay nadie, la partida termina con el resumen de tu vida.": [
 "juego/menus_opciones.py"
 ],
 "Qué pasa al pulsar Intro en la puerta de un sitio donde empieza una misión. Con preguntar, que es lo de serie, sale un menú: hacer la misión, solo entrar en el sitio, o entrar y no volver a preguntar allí en lo que queda de día, hasta medianoche. Con empezarla directamente, la misión empieza al pulsar Intro, como antes. Con no ofrecerla, Intro siempre entra en el sitio, y una misión solo empieza si la marcas en el móvil, en Misiones: al llegar, Intro la empieza sin preguntar. La primera misión del juego y las que no se pueden dejar empiezan siempre. Cámbialo con las flechas izquierda y derecha.": [
@@ -121379,6 +122617,15 @@
 ],
 "Ramiro, el capataz": [
 "data/datos/trabajos_mundo.json"
+],
+"Ramos que gasta cada entierro": [
+"editor/esquema_funeraria.py"
+],
+"Ramos que se venden cada día": [
+"editor/esquema_funeraria.py"
+],
+"Ramos que se venden en Todos los Santos": [
+"editor/esquema_funeraria.py"
 ],
 "Rampa del ferry": [
 "juego/catalogo_sonidos.py"
@@ -122384,6 +123631,9 @@
 ],
 "Recorrer las salas juntos": [
 "data/datos/adultos.json"
+],
+"Recorrer los paseos avisando de que se cierra": [
+"data/datos/evolucion.json"
 ],
 "Recorrer un sitio por dentro, la cabina del tren, los juegos del tiempo libre, el juicio, la consola, la iglesia, los partidos y las clases, la mina y el taller.": [
 "juego/ayuda_teclas.py"
@@ -124119,6 +125369,9 @@
 "Revisando tratamientos, ves que un compañero ha pautado una dosis diez veces mayor de lo normal. Todavía no se ha dado. ¿Qué haces?": [
 "data/datos/evolucion.json"
 ],
+"Revisar el candado y asegurarla bien": [
+"data/datos/evolucion.json"
+],
 "Revisar la grabación de un caso abierto: {t}": [
 "juego/grabaciones.py"
 ],
@@ -124282,6 +125535,9 @@
 "Risas en el puerto": [
 "data/datos/vida_protagonista.json"
 ],
+"Risas y música por el muro norte: unos chavales han saltado para beber entre las tumbas. ¿Qué haces?": [
+"data/datos/evolucion.json"
+],
 "Risas, preguntas, y de repente todos quieren saber más. Las historias enganchan más que las fechas.": [
 "data/datos/evolucion.json"
 ],
@@ -124443,6 +125699,9 @@
 ],
 "Robas un balón cerca de tu área.": [
 "juego/deportes.py"
+],
+"Roble": [
+"data/datos/evolucion.json"
 ],
 "Robo": [
 "editor/esquema_tren.py",
@@ -125090,6 +126349,12 @@
 ],
 "Rápido, pagando.": [
 "juego/vehiculos_mas.py"
+],
+"Rápido, pero con las primeras lluvias se hundirá y habrá que rellenar.": [
+"data/datos/evolucion.json"
+],
+"Rápido, pero dejas marcas en dos lápidas y una cruz de madera, partida.": [
+"data/datos/evolucion.json"
 ],
 "Rápido, pero hace ruido y se te escapan cosas.": [
 "juego/robo_casas.py"
@@ -125903,6 +127168,9 @@
 "Sale la lista de los tuyos como casillas, con lo que hace cada uno: marca a los que quieras y confirma.": [
 "juego/tareas_grupo.py"
 ],
+"Sale la lápida entera y el hueco queda limpio para mañana.": [
+"data/datos/evolucion.json"
+],
 "Sale la procesión de {nombre}: la imagen va en la barca de los pescadores y todos los barcos del puerto la siguen haciendo sonar las sirenas.": [
 "juego/fiestas.py",
 "data/datos/mundo_cuenta.json"
@@ -125998,6 +127266,9 @@
 ],
 "Salen con un vehículo tuyo y mercancía: {lista}.": [
 "juego/prestamo_vehiculos.py"
+],
+"Salen corriendo por el descampado. No se han llevado nada, pero se han escapado.": [
+"data/datos/evolucion.json"
 ],
 "Salen hasta cinco al azar.": [
 "editor/esquema_golpes_oficios.py"
@@ -127201,6 +128472,9 @@
 "Se abre la página de descargas en tu navegador. El juego sigue aquí.": [
 "juego/menus_actualizar.py"
 ],
+"Se abre, pero la lápida se raja y habrá que encargar otra.": [
+"data/datos/evolucion.json"
+],
 "Se abren los cajones: empieza la carrera.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -127329,6 +128603,10 @@
 ],
 "Se acaba tu relación de pareja": [
 "juego/vigia.py"
+],
+"Se acaba tu turno de sepulturer[o|a]: {bien} bien, {regular} regular y {mal} mal. Cobras {euros}.": [
+"juego/sepulturero.py",
+"data/datos/evolucion.json"
 ],
 "Se acaba un suceso de temporada": [
 "juego/catalogo_sonidos.py"
@@ -127940,6 +129218,10 @@
 "Se dice en la protectora y en el menú de tu perro.": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Se dice por ahí que la policía hace preguntas sobre {local}.": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
+],
 "Se dice que te busca": [
 "editor/esquema_crimen_memoria.py"
 ],
@@ -128258,6 +129540,9 @@
 ],
 "Se iban a New Calder, una ciudad de puerto en la costa de Estados Unidos. Allí había una mujer de aquí, Remedios Ugarte, que tenía una casa de huéspedes.": [
 "data/mods/new_calder.json"
+],
+"Se inclina un poco al bajar, pero lo enderezáis a tiempo.": [
+"data/datos/evolucion.json"
 ],
 "Se indigna y se aleja amenazando con llamar a la policía.": [
 "juego/adultos.py"
@@ -128798,6 +130083,9 @@
 "Se paga al abogado ahora. F1 explica cada opción": [
 "juego/menus_mejoras.py"
 ],
+"Se paga con la caja del local y, si no llega, con tu dinero, el que llevas encima o el del banco. Si no llega por ningún lado, te dice cuánto hay.": [
+"juego/clientela.py"
+],
 "Se paga del bolsillo y, si no llega, del banco. Esperas el juicio en libertad y te la devuelven al acabar, si te presentas. Tienes {n} entre los dos.": [
 "juego/menus_justicia.py"
 ],
@@ -128984,6 +130272,9 @@
 "Se queda contento ahora. Si tardas más, se enfadará.": [
 "juego/menus_taller.py"
 ],
+"Se queda corta. Cuando llega el ataúd no cabe, y hay que cavar delante de todos.": [
+"data/datos/evolucion.json"
+],
 "Se queda dentro {que}, y por eso te pagan {euros} euros.": [
 "juego/ceder.py"
 ],
@@ -129013,6 +130304,9 @@
 "data/datos/vida.json"
 ],
 "Se queda sola en un banco media hora. Podía haber vivido la visita de otra manera.": [
+"data/datos/evolucion.json"
+],
+"Se queda sola entre los cipreses. Al rato la ves sentada en un banco.": [
 "data/datos/evolucion.json"
 ],
 "Se queda tranquil{o} hoy; pero con lo que se dice en la calle, puede acabar sabiéndolo, y le dolerá más.": [
@@ -129408,6 +130702,9 @@
 "juego/dependiente.py",
 "juego/dependiente.py"
 ],
+"Se va despacio por el paseo. Esperas que la encuentre.": [
+"data/datos/evolucion.json"
+],
 "Se va despejando. Te queda hambre y un poco de sueño.": [
 "data/datos/sustancias.json"
 ],
@@ -129425,6 +130722,9 @@
 "data/datos/evolucion.json"
 ],
 "Se va la luz de golpe en el local. Todo a oscuras y en silencio, y se oyen gritos. ¿Qué haces?": [
+"data/datos/evolucion.json"
+],
+"Se va llorando más. Te sientes fatal.": [
 "data/datos/evolucion.json"
 ],
 "Se va molesto. Al menos tú no te has manchado las manos, aunque ese conocido ya no te saluda.": [
@@ -129471,6 +130771,9 @@
 "Se va sin hacerte daño. Solo pierdes una parte de lo que llevas encima. Lo del banco y lo de casa no lo toca.": [
 "juego/defensa.py"
 ],
+"Se va sin mirarte.": [
+"data/datos/evolucion.json"
+],
 "Se va solo y llega bien, por suerte. Su hueco en el escenario queda vacío y nadie sabe por qué.": [
 "data/datos/evolucion.json"
 ],
@@ -129498,6 +130801,9 @@
 "Se van a cambiar los datos del servidor por los de la copia %s. Lo que hay ahora se guarda antes en otra copia, por si acaso.%s": [
 "panel_servidor/ventana.py"
 ],
+"Se van algo avergonzados. Uno hasta te pide perdón.": [
+"data/datos/evolucion.json"
+],
 "Se van contentos, y al barrio le gusta.": [
 "juego/fiestas_mas.py"
 ],
@@ -129509,6 +130815,9 @@
 ],
 "Se van {n} días a casa de familiares: si vienen a por ellos, no encuentran a nadie. Pero lo notan: echan de menos su casa.": [
 "juego/familia_peligro.py"
+],
+"Se van, pero dejan las botellas y una pintada en el muro.": [
+"data/datos/evolucion.json"
 ],
 "Se van, pero sin consecuencias, la semana que viene estarán otra vez.": [
 "data/datos/evolucion.json"
@@ -129726,11 +131035,14 @@
 "Seguir celebrándolo con toda la grada": [
 "juego/menus_estadio.py"
 ],
-"Seguir como {n}": [
+"Seguir como {quien}": [
 "juego/vida_sigue.py"
 ],
 "Seguir comprando": [
 "juego/compra.py"
+],
+"Seguir con {pieza}": [
+"juego/carpinteria_ataudes.py"
 ],
 "Seguir conduciendo": [
 "juego/carretera_viaje.py",
@@ -129964,6 +131276,9 @@
 "Segundos como poco entre dos avisos del estado de un vehículo": [
 "editor/esquema_caos.py"
 ],
+"Segundos como poco entre dos quejas de la familia": [
+"editor/esquema_funeraria.py"
+],
 "Segundos como poco entre dos veces": [
 "editor/esquema_caos.py"
 ],
@@ -130016,6 +131331,9 @@
 "editor/esquema_crimen_memoria.py",
 "editor/esquema_mundo_cuenta.py"
 ],
+"Segundos de juego.": [
+"editor/esquema_funeraria.py"
+],
 "Segundos de la caja según el tipo de local": [
 "editor/esquema_golpes.py"
 ],
@@ -130024,6 +131342,9 @@
 ],
 "Segundos de manguera para apagar el fuego de un aviso": [
 "editor/esquema_foro_183c.py"
+],
+"Segundos de margen de cada tramo": [
+"editor/esquema_funeraria.py"
 ],
 "Segundos de margen para acertar un golpe": [
 "editor/esquema_golpes_oficios.py"
@@ -130055,6 +131376,12 @@
 "Segundos de más para apartarse con la cooperativa": [
 "editor/esquema_trabajos_mundo.py"
 ],
+"Segundos de más que dan por un atasco": [
+"editor/esquema_funeraria.py"
+],
+"Segundos de más que dan por un desvío": [
+"editor/esquema_funeraria.py"
+],
 "Segundos de más que gana el conductor si aún no han llegado": [
 "editor/esquema_golpes.py"
 ],
@@ -130063,6 +131390,9 @@
 ],
 "Segundos de persecución que piden calma": [
 "editor/esquema_mundo_cuenta.py"
+],
+"Segundos de plazo por cada metro del tramo": [
+"editor/esquema_funeraria.py"
 ],
 "Segundos de protección al llegar": [
 "servidor/opciones.py"
@@ -130241,6 +131571,9 @@
 "Segundos entre dos miradas de la policía": [
 "editor/esquema_mente_vida.py"
 ],
+"Segundos entre dos momentos del turno": [
+"editor/esquema_funeraria.py"
+],
 "Segundos entre dos ocasiones de cruzarte con quien te la tiene jurada": [
 "editor/esquema_caos.py"
 ],
@@ -130264,6 +131597,9 @@
 ],
 "Segundos entre dos toques de una baliza, lejos": [
 "editor/esquema_accesibilidad.py"
+],
+"Segundos entre dos veces que se oye el cortejo": [
+"editor/esquema_funeraria.py"
 ],
 "Segundos entre frase y frase con mucha charla, como mucho": [
 "editor/esquema_social_foro.py"
@@ -130589,6 +131925,9 @@
 "Segundos para subir": [
 "editor/esquema_vuelo.py"
 ],
+"Segundos parado ante la casa del difunto": [
+"editor/esquema_funeraria.py"
+],
 "Segundos parado ante una de ellas hasta que llega la policía": [
 "editor/esquema_tren.py"
 ],
@@ -130652,6 +131991,9 @@
 ],
 "Segundos que dura el KO, como poco": [
 "editor/esquema_noqueo.py"
+],
+"Segundos que dura el funeral en la iglesia": [
+"editor/esquema_funeraria.py"
 ],
 "Segundos que dura el hueco para atacar": [
 "editor/esquema_golpes_oficios.py"
@@ -131293,6 +132635,10 @@
 "Servicio terminado, pero entre quejas y sanciones no te queda nada que cobrar.": [
 "data/datos/ferrocarril.json"
 ],
+"Servicio terminado: conducción {calma}{tarde}.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
 "Servicio: {v}": [
 "juego/menus_charla.py"
 ],
@@ -131794,6 +133140,9 @@
 "Si hay clasificaciones en el servidor, las temporadas y el Salón de la Fama de cada ciudad.": [
 "servidor/opciones.py"
 ],
+"Si hay entierro, cavas la fosa, bajáis el ataúd con cuerdas, lo cubres y dejas las flores; entre entierro y entierro, lo de cada día; y al acabar, cierras la verja. En cada tarea eliges cómo la haces. Todos los Santos se paga más. Un turno de día al día.": [
+"juego/sepulturero.py"
+],
 "Si hay huelga, mejor quedarse en casa.": [
 "juego/respuestas_datos1.py"
 ],
@@ -132282,6 +133631,9 @@
 "Si se va, se lleva los nombres de los que cobraban. Que no salga de la ciudad.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Si se viene contigo, tenéis una cita o pasáis la noche juntos antes de la hora, su quedada de las próximas horas queda cumplida, sin plantón. Las más lejanas siguen en pie. Con cero, cualquiera.": [
+"editor/esquema.py"
+],
 "Si sigues así de cerca cuando llega la policía, empieza el cerco.": [
 "editor/esquema_policia_golpes.py"
 ],
@@ -132740,6 +134092,9 @@
 "Sigues hablando y nadie se da cuenta. El alcalde también está sin dientes.": [
 "data/datos/suenos_noche.json"
 ],
+"Sigues hacia el destino. También con Escape.": [
+"juego/coche_funebre.py"
+],
 "Sigues hasta la noche, la suerte hay que aprovecharla": [
 "data/datos/evolucion.json"
 ],
@@ -132882,6 +134237,9 @@
 ],
 "Silenciosa, lenta y ecológica. No necesita llave.": [
 "data/datos/vehiculos.json"
+],
+"Silla": [
+"data/datos/evolucion.json"
 ],
 "Sillas de plástico y una máquina de café.": [
 "juego/sistemas.py"
@@ -133029,6 +134387,9 @@
 ],
 "Sin enemigos.": [
 "juego/menus_ajustes.py"
+],
+"Sin escalera, estirándote desde abajo": [
+"data/datos/evolucion.json"
 ],
 "Sin espacios. Con el de un perfil del juego (todas, equilibrado o sin_red), lo sustituye.": [
 "editor/esquema_accesibilidad.py"
@@ -133761,6 +135122,9 @@
 "juego/alcaldia.py",
 "data/datos/alcaldia.json"
 ],
+"Sobres para quien habla demasiado. Lo que sabe la policía baja.": [
+"juego/funeraria_propia.py"
+],
 "Sobres y favores": [
 "juego/menus_alcaldia.py",
 "juego/menus_alcaldia.py"
@@ -133979,7 +135343,7 @@
 "Solo cuenta con el modo IA activado. Con sí, además de contestar, el modelo puede proponer que el personaje te acompañe un rato, se vaya, se enfade o se una a tu banda. Es una lista cerrada y el modelo no decide nada: lo decide el juego, con las mismas reglas que sin IA, así que no sirve de nada escribirle que te obedezca. En esa lista no hay dinero ni objetos: ningún personaje te da nada por lo que escribas. Con no, que es como viene, la IA solo puede irse o enfadarse, como antes. No funciona con el modelo local.": [
 "juego/menus_charla.py"
 ],
-"Solo cuenta con la muerte permanente. Puede ser una hija o un hijo adulto, o tu pareja. Lo que no le dejes a quien sigue, lo pierde.": [
+"Solo cuenta con la muerte permanente. Puede ser una hija o un hijo mayor de edad, tu pareja o, si no tienes hijos mayores de edad, una hermana o un hermano adulto. Lo que no le dejes a quien sigue, lo pierde.": [
 "juego/menus_mente_vida.py"
 ],
 "Solo cuenta con la opción de combustible activada. Vacío, el juego lo pone según el motor: 45 litros un coche, 14 una moto, 70 una furgoneta, 60 un deportivo y 160 un camión. Los barcos y lo que vuela no gastan.": [
@@ -134232,6 +135596,9 @@
 "Solo lo oirá ese jugador.": [
 "panel_servidor/ventana.py"
 ],
+"Solo lo que se ve desde el paseo": [
+"data/datos/evolucion.json"
+],
 "Solo los contratos del tablón de este sitio": [
 "editor/esquema_honrado.py"
 ],
@@ -134303,6 +135670,9 @@
 "Solo puede empezarla quien la ha propuesto.": [
 "juego/online.py"
 ],
+"Solo puede seguir tu historia {quien}.": [
+"juego/vida_sigue.py"
+],
 "Solo puedes zarpar con él desde el muelle donde está amarrado.": [
 "juego/menus_lugares.py"
 ],
@@ -134349,6 +135719,9 @@
 ],
 "Solo se entiende aislando las voces.": [
 "editor/esquema_golpes_oficios.py"
+],
+"Solo se hace en tu propio taller, para vender.": [
+"editor/esquema_funeraria.py"
 ],
 "Solo se juega sin conexión": [
 "editor/esquema.py"
@@ -134482,6 +135855,9 @@
 ],
 "Solomillo con su guarnición": [
 "data/datos/vida.json"
+],
+"Soltando tu cuerda cuando te cansas": [
+"data/datos/evolucion.json"
 ],
 "Soltar el borne negativo": [
 "data/datos/talleres.json"
@@ -134701,6 +136077,7 @@
 "editor/esquema_evolucion.py",
 "editor/esquema_familia_peligro.py",
 "editor/esquema_familia_vida.py",
+"editor/esquema_funeraria.py",
 "editor/esquema_golpes_oficios.py",
 "editor/esquema_golpes_oficios.py",
 "editor/esquema_mente_vida.py",
@@ -134745,6 +136122,9 @@
 "Sonido al montarla": [
 "editor/esquema_foro_183.py"
 ],
+"Sonido al tocarla": [
+"editor/esquema_funeraria.py"
+],
 "Sonido al tomarla": [
 "editor/esquema_suenos_noche.py"
 ],
@@ -134781,6 +136161,9 @@
 ],
 "Sonido de la bocina": [
 "editor/esquema_tren.py"
+],
+"Sonido de la herramienta": [
+"editor/esquema_funeraria.py"
 ],
 "Sonido de la rodadura": [
 "editor/esquema_tren.py"
@@ -136127,6 +137510,10 @@
 "Suena el canto de una ballena grabado frente a Isla Tortuga. Bajo el agua viaja cientos de kilómetros.": [
 "data/datos/museos.json"
 ],
+"Suena el claxon del coche fúnebre. Un silencio incómodo detrás.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
 "Suena el despertador y ninguno de los dos se levanta. Llegarás al trabajo con el pelo mojado y una sonrisa que no se explica.": [
 "data/datos/noches.json"
 ],
@@ -136220,6 +137607,9 @@
 ],
 "Suena en la dirección del siguiente punto de la ruta. Cuanto más cerca estás, más rápido se repite.": [
 "juego/catalogo_sonidos.py"
+],
+"Suena en la estantería y al hacer el paso.": [
+"editor/esquema_funeraria.py"
 ],
 "Suena hacia allí, como mucho a esta distancia, para que se oiga aunque esté lejos.": [
 "editor/esquema_vehiculos_calle.py"
@@ -136502,6 +137892,9 @@
 "Sus armas, su salud y su vehículo salen de su ficha en Tipos de enemigo.": [
 "editor/esquema_policia.py"
 ],
+"Sus años. Un hermano o una hermana mayor de edad puede seguir la historia si el protagonista muere sin hijos mayores de edad.": [
+"editor/esquema_evolucion.py"
+],
 "Sus barrios": [
 "editor/esquema_crimen_memoria.py"
 ],
@@ -136760,6 +138153,9 @@
 ],
 "Sí, para el agua o una iglesia; no, para un animal que llama de vez en cuando.": [
 "editor/esquema_carretera.py"
+],
+"Sí, pasamos por su casa": [
+"juego/coche_funebre.py"
 ],
 "Sí, pedirle que se vaya": [
 "juego/convivencia.py"
@@ -137086,6 +138482,9 @@
 ],
 "Tallar en la rueda": [
 "juego/menus_joyeria.py"
+],
+"Tallar la cruz y las molduras de la tapa": [
+"data/datos/evolucion.json"
 ],
 "Tallar una piedra": [
 "juego/menus_joyeria.py"
@@ -137526,6 +138925,9 @@
 "Tarea de entre coches": [
 "editor/esquema_talleres.py"
 ],
+"Tarea del cementerio": [
+"editor/esquema_funeraria.py"
+],
 "Tarea mal hecha": [
 "editor/esquema_talleres.py"
 ],
@@ -137567,11 +138969,20 @@
 "editor/esquema_foro_banda.py",
 "editor/esquema_foro_banda.py"
 ],
+"Tareas de cada día en el turno de día": [
+"editor/esquema_funeraria.py"
+],
 "Tareas de entre coches": [
 "editor/esquema_talleres.py"
 ],
 "Tareas de la banda, a varios a la vez: elige la tarea": [
 "juego/tareas_grupo.py"
+],
+"Tareas de la ronda de noche": [
+"editor/esquema_funeraria.py"
+],
+"Tareas de más en Todos los Santos": [
+"editor/esquema_funeraria.py"
 ],
 "Tareas de tu gente": [
 "editor/esquema.py"
@@ -138234,6 +139645,9 @@
 "Te cuenta que los del puerto le han recibido como si no hubiera pasado el tiempo. «Pero yo sí he cambiado. Un poco.»": [
 "data/datos/justicia.json"
 ],
+"Te cuenta que no podía dormir sin venir. Al salir te da las gracias.": [
+"data/datos/evolucion.json"
+],
 "Te cuenta qué datos salen de tu ordenador cuando hablas con la gente usando el modo IA.": [
 "juego/menus_charla.py"
 ],
@@ -138668,6 +140082,9 @@
 ],
 "Te desvías tranquilamente y dejas pasar unos días": [
 "data/datos/evolucion.json"
+],
+"Te desvías un poco, paras unos segundos delante de la casa y la familia te deja una propina. Te dan algo más de tiempo.": [
+"juego/coche_funebre.py"
 ],
 "Te desvías y vuelves a seguirlo por otra calle": [
 "data/datos/evolucion.json"
@@ -139925,6 +141342,9 @@
 "Te lleva al sitio donde empieza la misión, con tu vehículo al lado, y empieza al momento. No da recompensa ni cambia la historia.": [
 "juego/menus_movil.py"
 ],
+"Te lleva la mañana, pero queda como un jardín.": [
+"data/datos/evolucion.json"
+],
 "Te lleva una hora. Los vecinos se enteran de estas cosas.": [
 "data/datos/vida.json"
 ],
@@ -140581,6 +142001,10 @@
 "juego/talleres.py",
 "data/datos/talleres.json"
 ],
+"Te pones el mono, coges la pala del cobertizo y el capataz te da el parte del día. Grava, cipreses y mucho silencio.": [
+"juego/sepulturero.py",
+"data/datos/evolucion.json"
+],
 "Te pones el uniforme": [
 "editor/esquema.py"
 ],
@@ -140745,6 +142169,10 @@
 ],
 "Te quedan pocas": [
 "editor/esquema_defensa.py"
+],
+"Te quedan unos {seg} segundos para llegar a {lugar}.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
 ],
 "Te quedan {aviso} niveles de habilidad sin repartir. Pulsa Intro otra vez para empezar así, o repártelos antes.": [
 "juego/menus_vida.py"
@@ -141386,6 +142814,10 @@
 "juego/talleres.py",
 "data/datos/talleres.json"
 ],
+"Te traen diez ramos frescos: lirios, crisantemos y claveles blancos.": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
+],
 "Te traen la consola en el acto y la conectas a la tele. Viene con {j}.": [
 "juego/menus_vida_prot.py"
 ],
@@ -141449,6 +142881,10 @@
 "juego/mudanza.py",
 "data/datos/mudanza.json"
 ],
+"Te vas antes de acabar el turno. Te pagan lo hecho: {euros}.": [
+"juego/sepulturero.py",
+"data/datos/evolucion.json"
+],
 "Te vas antes de las campanadas": [
 "editor/esquema_mundo_cuenta.py"
 ],
@@ -141458,6 +142894,10 @@
 ],
 "Te vas antes de que acabe": [
 "editor/esquema_foro_183.py"
+],
+"Te vas antes de que acabe el funeral. La familia tiene que llamarte para que vuelvas a por el ataúd, y no les ha gustado nada.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
 ],
 "Te vas antes de que acabe la guardia. Tu jefe se enterará.": [
 "juego/menus_museo.py"
@@ -142207,6 +143647,18 @@
 "Terminas el turno. Tu jefe lo revisará: {nota} de cien.": [
 "juego/museos.py",
 "data/datos/museos.json"
+],
+"Terminas {pieza} de {madera} en {horas}. Ha quedado {calidad}, y se vende por {euros}.": [
+"juego/carpinteria_ataudes.py",
+"data/datos/evolucion.json"
+],
+"Terminas {pieza} de {madera} en {horas}. Ha quedado {calidad}, y va al almacén de tu funeraria.": [
+"juego/carpinteria_ataudes.py",
+"data/datos/evolucion.json"
+],
+"Terminas {pieza} en {horas}. Ha quedado {calidad}. La funeraria te paga {euros}.": [
+"juego/carpinteria_ataudes.py",
+"data/datos/evolucion.json"
 ],
 "Terminas, pero el humo os alcanza. Se sale por poco.": [
 "data/datos/evolucion.json"
@@ -143569,6 +145021,9 @@
 "Todas las habilidades al máximo": [
 "data/datos/trucos.json"
 ],
+"Todas las mejoras al máximo en todos tus vehículos": [
+"data/datos/trucos.json"
+],
 "Todas las mejoras del taller al máximo": [
 "data/datos/trucos.json"
 ],
@@ -143925,6 +145380,9 @@
 "Todos lo saben y nadie puede probarlo. Cobra en mano y no firma nada. Pero cada tarde, al salir del ayuntamiento, va andando a algún sitio. Síguele sin que te vea y dime dónde deja el dinero.": [
 "data/datos/misiones_honrada.json"
 ],
+"Todos los Santos: la cola para coger agua y las escaleras de los nichos llega hasta la verja. ¿Qué haces?": [
+"data/datos/evolucion.json"
+],
 "Todos los años igual con {fiesta}: mucho ruido y luego a limpiar.": [
 "juego/periodico.py",
 "data/datos/mundo_cuenta.json"
@@ -144043,6 +145501,9 @@
 "Todos te miran: te toca decir unas palabras por {n}.": [
 "juego/funeraria.py",
 "data/datos/foro_183.json"
+],
+"Todos tus vehículos llevan ya todas las mejoras al máximo.": [
+"juego/trucos.py"
 ],
 "Todos tus vehículos, con su nombre, su modelo, su estado, sus mejoras y dónde está cada uno. Desde ahí marcas cualquiera en el GPS, pides que te lo traigan, lo mandas a un garaje o le cambias el nombre. Son tuyos los que compras, los que mejoras en un taller, los que sacas de un garaje y los que bautizas: esos no desaparecen aunque te alejes o cojas otro.": [
 "juego/menus_movil.py"
@@ -144591,6 +146052,15 @@
 ],
 "Trabajar de marinero en la salida {salida}: unos {e}": [
 "juego/menus_trabajos_mundo.py"
+],
+"Trabajar de sepulturero o sepulturera": [
+"juego/funeraria_comun.py"
+],
+"Trabajar de {oficio}: el turno de noche": [
+"juego/sepulturero.py"
+],
+"Trabajar de {oficio}: un turno de día": [
+"juego/sepulturero.py"
 ],
 "Trabajar de {oficio}: una jornada de unas {h} horas": [
 "juego/oficios_jugados.py"
@@ -145495,7 +146965,8 @@
 "juego/menus_ajustes.py"
 ],
 "Tres: una bien, una regular y una mal. El juego las desordena.": [
-"editor/esquema_evolucion.py"
+"editor/esquema_evolucion.py",
+"editor/esquema_funeraria.py"
 ],
 "Trescientas balas en quince segundos. No queda nada en pie.": [
 "data/datos/armas.json"
@@ -145552,6 +147023,9 @@
 ],
 "Triángulo": [
 "juego/mando.py"
+],
+"Tropiezas en la grava y te pelas las manos.": [
+"data/datos/evolucion.json"
 ],
 "Trotamundos": [
 "juego/extras2.py",
@@ -146936,6 +148410,16 @@
 "juego/negocios_mas.py",
 "data/datos/evolucion.json"
 ],
+"Tu propia funeraria": [
+"juego/funeraria_comun.py"
+],
+"Tu propia funeraria está apagada en Opciones, en Vida, reputación y consecuencias.": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
+],
+"Tu propia funeraria: familias, almacén, flores y el lado turbio": [
+"editor/esquema_funeraria.py"
+],
 "Tu propio coche no te lo puedes cobrar.": [
 "servidor/talleres.py"
 ],
@@ -146944,6 +148428,9 @@
 ],
 "Tu propio taller: solo sin conexión": [
 "juego/menus_taller.py"
+],
+"Tu propio taller: te faltan {n} piezas bien hechas": [
+"juego/carpinteria_ataudes.py"
 ],
 "Tu protagonista cumple años con los días: despacio, que es lo de serie, uno cada {a} días; normal, uno cada {b}; con no, no envejece. Con la edad llegan frases y efectos suaves (a partir de los {m}, algo más despacio a pie), que nunca impiden jugar. Tu edad se oye en el móvil, en Cómo estás. En un servidor en línea no se envejece.": [
 "juego/menus_opciones.py"
@@ -147259,6 +148746,9 @@
 "Turno de noche": [
 "data/mods/noches_de_neon.json"
 ],
+"Turno de noche en {lugar}": [
+"juego/sepulturero.py"
+],
 "Turno de noche en {taller}.": [
 "juego/mecanico_mas.py"
 ],
@@ -147267,6 +148757,9 @@
 ],
 "Turno de noche: menos coches, mejor paga y averías urgentes": [
 "juego/mecanico_mas.py"
+],
+"Turno de {oficio} en {lugar}": [
+"juego/sepulturero.py"
 ],
 "Turno en el taller de joyería": [
 "juego/menus_joyeria.py"
@@ -147557,7 +149050,7 @@
 "Tus opciones pasan a ser las del archivo. Tu idioma, tus servidores y tu nombre en la red no se tocan. Antes, si quieres, exporta las tuyas para poder volver a ellas.": [
 "juego/asistente.py"
 ],
-"Tus padres y hermanos, tu pareja y tus hijos. Con hijos, puedes seguir con tu heredero.": [
+"Tus padres y hermanos, tu pareja y tus hijos. Con hijos mayores de edad, puedes seguir con tu heredero.": [
 "juego/historia_mas.py"
 ],
 "Tus pasos, uno a cada lado": [
@@ -148269,6 +149762,9 @@
 "Un arma: %s": [
 "servidor/compat.py"
 ],
+"Un armario de dos puertas, con sus tiradores.": [
+"data/datos/evolucion.json"
+],
 "Un armario eléctrico que zumba en la fachada. Si se corta, la alarma tarda en saltar.": [
 "data/datos/golpes_oficios.json"
 ],
@@ -148301,6 +149797,13 @@
 ],
 "Un asunto pendiente": [
 "juego/agenda.py"
+],
+"Un atasco: la calle entera parada. Te dan más tiempo, pero detrás la familia se impacienta. Paciencia, y nada de claxon.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
+"Un ataúd para vender a las funerarias de la comarca, o para el almacén de tu funeraria, o un mueble. La madera la pagas tú.": [
+"juego/carpinteria_ataudes.py"
 ],
 "Un atraco en la calle": [
 "juego/menus_trucos.py"
@@ -149499,6 +151002,10 @@
 "Un experto lo examina delante de ti y frunce el ceño. Te reconoce de una subasta.": [
 "data/datos/evolucion.json"
 ],
+"Un familiar te pide por la ventanilla: «¿Podríamos pasar por su casa una última vez? Está junto a {lugar}»": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
 "Un faro apagado hace cuarenta años. Dicen que quien sube ve hasta Isla Tortuga.": [
 "data/mods/costa_dorada.json"
 ],
@@ -149522,6 +151029,10 @@
 ],
 "Un frenazo": [
 "editor/esquema_tren.py"
+],
+"Un frenazo con el ataúd dentro. Por el retrovisor ves que la familia se mira.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
 ],
 "Un frenazo de suelas en la acera y un jadeo asustado: has alcanzado a quien corría a denunciarte. Está a tu lado: pulsa Intro.": [
 "juego/catalogo_sonidos.py"
@@ -149585,6 +151096,9 @@
 "Un gato": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Un gato. Te mira y sigue con lo suyo.": [
+"data/datos/evolucion.json"
+],
 "Un gemidito contento y dos notas que suben: se la has devuelto a quien la perdió.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -149615,6 +151129,10 @@
 ],
 "Un golpe a la pelota: del rival, más flojo y de su lado; el tuyo, más fuerte.": [
 "juego/catalogo_sonidos.py"
+],
+"Un golpe con el coche fúnebre. Eso no se olvida en un entierro.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
 ],
 "Un golpe con el vehículo derriba al momento a un enemigo, un pandillero o un policía. A tu gente no la atropellas. Atropellar a un policía sigue siendo un delito.": [
 "data/datos/trucos.json"
@@ -151690,6 +153208,9 @@
 "Un vehículo tuyo aparcado en la calle, fuera de un garaje o de un aparcamiento vigilado, puede desaparecer. El riesgo depende del barrio, de la hora (de noche, más), de lo que vale, de tu fama en la calle y de tus enemigos: una banda que va a por ti puede llevárselo por represalia. Los aparcamientos vigilados son los de los hoteles, el aeropuerto, los hospitales, la estación, el casino, los concesionarios y las comisarías: allí no lo toca nadie, a cambio de una cuota cada medianoche. En el taller se montan la alarma, el inmovilizador y el localizador GPS. Si te lo roban, te enteras por la alarma, por el localizador o al volver, y eliges: denunciarlo, y la policía lo busca unos días (si no aparece, el seguro paga una parte), o buscarlo por tu cuenta en una misión. Si no haces nada, a los pocos días lo despiezan. Con riesgo moderado, que es lo de serie, pasa de vez en cuando; con bajo, menos de la mitad; con alto, más del doble; con no, nunca, como antes, y el taller no ofrece la seguridad. El primer día de la partida no pasa. No en un servidor en línea ni en New Calder, en 1929.": [
 "juego/menus_opciones.py"
 ],
+"Un vehículo tuyo lleva ahora todas las mejoras al máximo, y se guarda así con la partida.": [
+"juego/trucos.py"
+],
 "Un vehículo: %s": [
 "servidor/compat.py"
 ],
@@ -152345,6 +153866,9 @@
 "Una casa de dos plantas con porche, chimenea y cochera para dos coches. Una casa de gente respetable.": [
 "data/mods/new_calder.json"
 ],
+"Una casa de dos plantas frente a los cipreses de la Alameda: la sala de velatorio, una oficina que huele a flores y, en la trastienda, el taller donde se hacen los ataúdes.": [
+"data/datos/ciudad.json"
+],
 "Una casa de labranza con corral. Tranquilidad total y sitio para tres vehículos.": [
 "data/datos/mapas/villaseca.json"
 ],
@@ -152783,11 +154307,17 @@
 "juego/vuelo.py",
 "data/datos/vida.json"
 ],
+"Una familia cuenta en El Muelle lo que le cobraste.": [
+"data/datos/evolucion.json"
+],
 "Una familia lleva un chiringuito que siempre está a punto de cerrar.": [
 "data/datos/vida_protagonista.json"
 ],
 "Una familia se entera por el periódico del estado de su hijo. Eso no se hace.": [
 "data/datos/evolucion.json"
+],
+"Una familia viene a organizar un entierro y la atiendes en persona: escuchar y aconsejar, ofrecer lo más caro o hacer un precio de amigo. Cada cosa tiene su precio y lo que piensa el barrio de ti.": [
+"juego/funeraria_propia.py"
 ],
 "Una fanfarria de metales y los aplausos del paraninfo: te gradúas en la universidad.": [
 "juego/catalogo_sonidos.py"
@@ -153199,6 +154729,9 @@
 "Una lavandería de autoservicio. Negocio aburrido y seguro.": [
 "data/datos/ciudad.json"
 ],
+"Una lechuza ulula en el ciprés grande y algo se mueve entre los nichos. ¿Qué haces?": [
+"data/datos/evolucion.json"
+],
 "Una lectora de toda la vida se va a vivir con su hija y no se atreve a cruzar sola media ciudad.": [
 "data/datos/misiones_extra3.json"
 ],
@@ -153456,6 +154989,9 @@
 ],
 "Una mercancía": [
 "editor/esquema_servidor_social.py"
+],
+"Una mesa grande, para toda la familia.": [
+"data/datos/evolucion.json"
 ],
 "Una mesa para la crítica": [
 "data/datos/misiones_historias.json"
@@ -153851,6 +155387,9 @@
 ],
 "Una pareja se da un beso bajo una farola.": [
 "data/datos/mundo_cuenta.json"
+],
+"Una pareja se había quedado ante una tumba. Les acompañas hasta la salida y cierras.": [
+"data/datos/evolucion.json"
 ],
 "Una parte de cómo te ve la gente: prestigio, fama, bandas, barrios y rivales.": [
 "juego/negocios_vida.py",
@@ -154445,6 +155984,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema.py",
 "editor/esquema.py"
 ],
 "Una por línea, con {n}. Al anular la quedada o si se pasa la hora.": [
@@ -154895,6 +156435,7 @@
 "editor/esquema_crimen_memoria.py",
 "editor/esquema_evolucion.py",
 "editor/esquema_foro_banda.py",
+"editor/esquema_funeraria.py",
 "editor/esquema_golpes_oficios.py",
 "editor/esquema_iglesias.py",
 "editor/esquema_imperio.py",
@@ -155233,6 +156774,9 @@
 "Una señora mayor llega llorando: le han robado el anillo de su difunto marido y cree que pasó por tus manos. ¿Qué haces?": [
 "data/datos/evolucion.json"
 ],
+"Una señora mayor no encuentra la tumba de su marido; dice que estaba junto a un ciprés, pero hay cientos. ¿Qué haces?": [
+"data/datos/evolucion.json"
+],
 "Una señora mayor pregunta por su nieto. No eres tú. Se disculpa y cuelga.": [
 "juego/movil_vivo.py"
 ],
@@ -155251,6 +156795,9 @@
 ],
 "Una siesta lo arregla todo.": [
 "juego/respuestas_datos1.py"
+],
+"Una silla recia, de las que duran toda la vida.": [
+"data/datos/evolucion.json"
 ],
 "Una sirena a lo lejos, de ambiente: no vienen a por ti. Si suena a menudo, la vigilancia de fondo está alta y pasan más patrullas por donde andas.": [
 "juego/catalogo_sonidos.py"
@@ -155610,6 +157157,9 @@
 "Unas llaves que pasan de mano y un aplauso corto: cedes un negocio tuyo y lo dejas como estaba, con su gente.": [
 "juego/catalogo_sonidos.py"
 ],
+"Unas lápidas del paseo de los cipreses están verdes de musgo y apenas se leen los nombres. ¿Cómo las limpias?": [
+"data/datos/evolucion.json"
+],
 "Unas manos te pasan {n} cajas de {mercancia}. Nadie dice su nombre.": [
 "juego/imperio.py",
 "data/datos/vida.json"
@@ -155859,7 +157409,11 @@
 "data/mods/bahia_del_ocaso.json"
 ],
 "Uno de los sonidos del juego, o vacío.": [
-"editor/esquema_evolucion.py"
+"editor/esquema_evolucion.py",
+"editor/esquema_funeraria.py"
+],
+"Uno de los sonidos del juego.": [
+"editor/esquema_funeraria.py"
 ],
 "Uno de los sonidos del juego. Vacío: el del espray.": [
 "editor/esquema_defensa.py"
@@ -156413,6 +157967,9 @@
 "Uno se revuelve contra ti": [
 "editor/esquema.py"
 ],
+"Uno te da un empujón contra una lápida antes de huir.": [
+"data/datos/evolucion.json"
+],
 "Uno tuyo, comprado o mejorado en un taller, se paga entero según su valor y su estado; uno robado, solo esta parte.": [
 "editor/esquema.py"
 ],
@@ -156540,6 +158097,10 @@
 ],
 "Unos raqueros asaltan las barcas pequeñas y esconden el botín en la isla.": [
 "data/mods/isla_de_los_vientos.json"
+],
+"Unos sobres en los bolsillos adecuados. Las preguntas sobre la funeraria se enfrían.": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
 ],
 "Unos tijeretazos secos junto a la oreja: te están cortando el pelo.": [
 "juego/catalogo_sonidos.py"
@@ -157287,6 +158848,9 @@
 "Vamos a hacer un servicio de prueba. Junto a la oficina hay un taxi abierto. Súbete con la F.": [
 "data/datos/misiones.json"
 ],
+"Vamos a la casa, junto a {lugar}.": [
+"juego/coche_funebre.py"
+],
 "Vamos para allá.": [
 "juego/misvehiculos.py",
 "data/datos/vida.json"
@@ -157501,6 +159065,10 @@
 "Vas con retraso y te quedan cuarenta cartas. Es hora de comer. ¿Qué haces?": [
 "data/datos/evolucion.json"
 ],
+"Vas con retraso: en {lugar} ya os esperan y la gente mira el reloj.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
 "Vas con sobrepeso. El agente de tráfico rellena la denuncia.": [
 "juego/carretera.py",
 "data/datos/carreteras.json"
@@ -157539,6 +159107,10 @@
 ],
 "Vas demasiado deprisa o no vas por la derecha": [
 "editor/esquema_carretera.py"
+],
+"Vas demasiado deprisa: los coches de la familia se quedan atrás. Levanta el pie.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
 ],
 "Vas demasiado deprisa: {velocidad}, con límite {limite}.": [
 "data/datos/ferrocarril.json"
@@ -158296,6 +159868,12 @@
 "Velas, rezos y donativos": [
 "editor/esquema_iglesias.py"
 ],
+"Velatorio, esquelas y coche de acompañamiento: da más.": [
+"data/datos/evolucion.json"
+],
+"Velatorios, entierros, flores y un taller de ataúdes en la trastienda. Nunca le faltan clientes, y lava el dinero mejor que casi ningún otro negocio.": [
+"data/datos/evolucion.json"
+],
 "Velero Brisa del Sur": [
 "data/datos/vehiculos.json"
 ],
@@ -158556,6 +160134,12 @@
 ],
 "Velocidad que te queda al romperlo, por ciento": [
 "editor/esquema_policia.py"
+],
+"Velocidad tranquila con lluvia": [
+"editor/esquema_funeraria.py"
+],
+"Velocidad tranquila: por encima, la calma baja": [
+"editor/esquema_funeraria.py"
 ],
 "Velocidad y tiempo": [
 "editor/esquema_accesibilidad.py"
@@ -159090,6 +160674,10 @@
 "juego/menus_adultos.py"
 ],
 "Ves que era una alarma automática. Sales a tiempo, pero ya han apuntado que alguien entró.": [
+"data/datos/evolucion.json"
+],
+"Ves que no les llega y les haces un precio de amigo. No lo olvidarán, y el barrio tampoco.": [
+"juego/funeraria_propia.py",
 "data/datos/evolucion.json"
 ],
 "Ves que un contenedor de tu cliente lleva personas dentro. ¿Qué haces?": [
@@ -159715,6 +161303,9 @@
 "Vive con {pareja}, {novio}, en un piso pequeño con mucha luz. Te han invitado a cenar.": [
 "data/datos/familia_vida.json"
 ],
+"Vive con {q}.": [
+"juego/familia_prota.py"
+],
 "Vive contigo en {nom}.": [
 "juego/encuentros.py"
 ],
@@ -160339,6 +161930,9 @@
 ],
 "Volver al trabajo": [
 "juego/faenas.py"
+],
+"Volver corriendo a la caseta": [
+"data/datos/evolucion.json"
 ],
 "Volver cuando los dos estéis listos": [
 "juego/escenas_privadas.py",
@@ -161308,6 +162902,7 @@
 "editor/esquema_evolucion.py",
 "editor/esquema_evolucion.py",
 "editor/esquema_foro_183.py",
+"editor/esquema_funeraria.py",
 "editor/esquema_golpes.py",
 "editor/esquema_golpes.py",
 "editor/esquema_golpes.py",
@@ -161945,6 +163540,9 @@
 "Ya es el pack que usas en el juego.": [
 "juego/menus_ajustes.py"
 ],
+"Ya es mayor de edad y hace su vida.": [
+"juego/familia_prota.py"
+],
 "Ya es tarde para eso.": [
 "juego/respuestas_datos2.py"
 ],
@@ -162076,6 +163674,10 @@
 "Ya estás bien: {lesion} se ha curado.": [
 "juego/vehiculos_calle.py",
 "data/datos/vehiculos_calle.json"
+],
+"Ya estás con {n}, así que vuestra quedada queda hecha: nadie espera a nadie.": [
+"juego/encuentros.py",
+"data/datos/vida.json"
 ],
 "Ya estás en el sitio: no hace falta acercarse más. Sin bajarte del vehículo, pulsa Intro para tomar la carretera{a}.": [
 "juego/partida.py"
@@ -162923,6 +164525,10 @@
 ],
 "Ya viene alguien: espera a que llegue.": [
 "servidor/talleres.py"
+],
+"Ya viene de camino género de {seccion} para {local}: no hace falta pedir más.": [
+"juego/clientela.py",
+"data/datos/evolucion.json"
 ],
 "Ya viene escrito dónde estás: cámbialo o pulsa Intro para dejarlo así. Escape no guarda nada.": [
 "juego/marcadores.py"
@@ -163876,6 +165482,12 @@
 "abrir su propio restaurante": [
 "data/datos/social_foro.json"
 ],
+"abrir un nicho": [
+"data/datos/evolucion.json"
+],
+"abuelo o abuela": [
+"editor/esquema_evolucion.py"
+],
 "abusiva": [
 "juego/proteccion_barrios.py"
 ],
@@ -164070,6 +165682,9 @@
 "juego/partida.py",
 "juego/partida.py"
 ],
+"al acabar el turno de día": [
+"editor/esquema_funeraria.py"
+],
 "al acabar los coches del turno, pedir horas extra: un coche más, pagado aparte, si el cansancio te deja": [
 "juego/ayuda.py"
 ],
@@ -164210,6 +165825,9 @@
 ],
 "alguien le vio tomando café con un hombre de traje.": [
 "juego/bajos_fondos.py"
+],
+"alguien llora a medianoche": [
+"data/datos/evolucion.json"
 ],
 "algunas noches": [
 "juego/golpes_oficios.py"
@@ -164669,6 +166287,9 @@
 "data/datos/vida.json",
 "data/datos/vida.json"
 ],
+"ayudar a una visitante": [
+"data/datos/evolucion.json"
+],
 "azul": [
 "juego/parchis.py",
 "juego/persecucion.py"
@@ -164735,6 +166356,9 @@
 ],
 "bajar a tierra": [
 "juego/menus_trabajos_mundo.py"
+],
+"bajar el ataúd": [
+"data/datos/evolucion.json"
 ],
 "bajar la caja de cambios": [
 "data/datos/talleres.json"
@@ -164859,6 +166483,7 @@
 "juego/novatos.py"
 ],
 "bien": [
+"juego/carpinteria_ataudes.py",
 "juego/familia_prota.py",
 "juego/mascotas_mas.py",
 "editor/esquema_evolucion.py"
@@ -165029,6 +166654,9 @@
 ],
 "bronce en {tabla}": [
 "juego/clasificaciones.py"
+],
+"brusca": [
+"juego/coche_funebre.py"
 ],
 "bruta": [
 "juego/ocio.py"
@@ -165252,6 +166880,9 @@
 "cambiar el valor de una opción": [
 "herramientas/generar_datos.py"
 ],
+"cambiar las flores": [
+"data/datos/evolucion.json"
+],
 "camina por la ciudad muda. Cada rato te cambia de sitio.": [
 "data/datos/suenos_noche.json"
 ],
@@ -165415,6 +167046,9 @@
 "cavar": [
 "juego/pantallas.py"
 ],
+"cavar la fosa": [
+"data/datos/evolucion.json"
+],
 "cayó en la calle": [
 "juego/social_red.py",
 "data/datos/servidor_social.json"
@@ -165446,6 +167080,9 @@
 "juego/tragaperras.py",
 "juego/tragaperras.py"
 ],
+"cerrar la verja": [
+"data/datos/evolucion.json"
+],
 "cerrar una inspección": [
 "juego/poder.py",
 "data/datos/poder.json"
@@ -165466,6 +167103,9 @@
 ],
 "chatarra de bronce": [
 "data/mods/rocaviva.json"
+],
+"chavales en el cementerio": [
+"data/datos/evolucion.json"
 ],
 "checo": [
 "juego/i18n.py"
@@ -165526,6 +167166,9 @@
 "circular con sobrepeso": [
 "juego/carretera.py",
 "juego/carretera.py"
+],
+"clara, ligera y blanda": [
+"data/datos/evolucion.json"
 ],
 "clases de {get} a {get2}, aprobado con {get3}": [
 "editor/esquema_estadio_universidad.py"
@@ -165634,8 +167277,14 @@
 "juego/taller_red.py",
 "juego/taller_red.py"
 ],
+"coche fúnebre": [
+"data/datos/evolucion.json"
+],
 "coche: vehiculo": [
 "juego/novatos.py"
+],
+"coches fúnebres": [
+"data/datos/evolucion.json"
 ],
 "coches nuevos": [
 "data/datos/ferrocarril.json",
@@ -165861,6 +167510,10 @@
 "con algunos kilos de más": [
 "juego/vida_protagonista.py"
 ],
+"con algún sobresalto": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
 "con bastante sobrepeso": [
 "juego/vida_protagonista.py"
 ],
@@ -166079,6 +167732,9 @@
 "con sus mejoras": [
 "juego/misvehiculos.py"
 ],
+"con sus sucesos": [
+"juego/funeraria_comun.py"
+],
 "con timidez": [
 "juego/gente.py",
 "data/datos/gente.json",
@@ -166185,6 +167841,9 @@
 "juego/trabajos.py"
 ],
 "conductor[|a] de autobús": [
+"juego/trabajos.py"
+],
+"conductor[|a] de coche fúnebre": [
 "juego/trabajos.py"
 ],
 "conductor[|a] de grúa": [
@@ -166350,6 +168009,9 @@
 "cortar el racimo": [
 "data/datos/trabajos_mundo.json"
 ],
+"cortar la hierba": [
+"data/datos/evolucion.json"
+],
 "corto, la mitad": [
 "juego/noqueo.py"
 ],
@@ -166451,6 +168113,9 @@
 ],
 "cubres a quien abre la caja": [
 "juego/golpes.py"
+],
+"cubrir la fosa": [
+"data/datos/evolucion.json"
 ],
 "cubriéndote": [
 "juego/foro_183c.py"
@@ -166662,6 +168327,9 @@
 "de día": [
 "juego/sonido_mas.py"
 ],
+"de día, entre entierros": [
+"editor/esquema_funeraria.py"
+],
 "de espaldas": [
 "juego/ocio_juegos.py"
 ],
@@ -166733,6 +168401,9 @@
 ],
 "de más cerca a más lejos": [
 "juego/menus_opciones.py"
+],
+"de más en Todos los Santos": [
+"editor/esquema_funeraria.py"
 ],
 "de noche": [
 "juego/negocios_vida.py",
@@ -166856,6 +168527,9 @@
 ],
 "dejar la partida": [
 "juego/ayuda.py"
+],
+"dejar las flores": [
+"data/datos/evolucion.json"
 ],
 "dejar que lleve el control toda la noche": [
 "data/datos/noches.json"
@@ -167285,11 +168959,31 @@
 "don Anselmo": [
 "data/datos/vida.json"
 ],
+"don Anselmo Prieto": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
 "don Ernesto Valcárcel": [
 "data/datos/museos.json"
 ],
+"don Esteban Lloret": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
+"don Julián Ferrer": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
 "don Julián Ortega": [
 "data/datos/justicia.json"
+],
+"don Mateo Iriarte": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
+"don Tomás Seoane": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
 ],
 "donde está {nombre}": [
 "juego/sistemas.py"
@@ -167318,6 +169012,10 @@
 "data/datos/inquilinos.json",
 "data/datos/vida.json"
 ],
+"dos hermanos que no se hablaban y hoy no se separan": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
+],
 "dos pasos": [
 "juego/vehiculos_calle.py"
 ],
@@ -167327,8 +169025,20 @@
 "dos reyes o más: se muerde el labio inferior": [
 "juego/mesa_reglas.py"
 ],
+"doña Amparo Quiles": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
+"doña Carmen Vidal": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
 "doña Elena Castro": [
 "data/datos/justicia.json"
+],
+"doña Lucía Barragán": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
 ],
 "doña Pilar": [
 "data/datos/vida.json"
@@ -167336,11 +169046,19 @@
 "doña Pilar Arriaga": [
 "data/datos/museos.json"
 ],
+"doña Pilar Ortuño": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
 "doña Pilar Vidal": [
 "data/datos/justicia.json"
 ],
 "doña Remedios": [
 "data/datos/misiones_extra3.json"
+],
+"doña Remedios Alcántara": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
 ],
 "drama": [
 "juego/espectaculos.py",
@@ -167377,6 +169095,9 @@
 ],
 "dura la mitad": [
 "juego/portatil.py"
+],
+"dura, pesada y de veta marcada": [
+"data/datos/evolucion.json"
 ],
 "duras, el barrio lo nota mucho": [
 "juego/menus_opciones.py"
@@ -168027,6 +169748,9 @@
 "el casino|la ruleta|apostar|las apuestas|jugar a las cartas|el poker|la loteria|un decimo|el gordo|el bingo|la suerte|tienes suerte|mala suerte|buena suerte": [
 "juego/respuestas_datos2.py"
 ],
+"el cepillo de carpintero": [
+"data/datos/evolucion.json"
+],
 "el chico de los recados": [
 "data/datos/misiones_extra3.json"
 ],
@@ -168287,8 +170011,14 @@
 "juego/conduccion.py",
 "juego/trucos.py"
 ],
+"el destornillador": [
+"data/datos/evolucion.json"
+],
 "el detonador de la galería": [
 "data/mods/rocaviva.json"
+],
+"el difunto": [
+"juego/coche_funebre.py"
 ],
 "el dinero del banco": [
 "juego/reglas.py"
@@ -168441,6 +170171,9 @@
 "juego/menus_vida_prot.py",
 "juego/menus_vida_prot.py",
 "juego/universidad.py"
+],
+"el forro, puesto": [
+"data/datos/evolucion.json"
 ],
 "el foso": [
 "juego/sistemas.py",
@@ -168608,6 +170341,9 @@
 ],
 "el mar muy cerca: un hotel de primera línea": [
 "data/datos/golpes_oficios.json"
+],
+"el martillo": [
+"data/datos/evolucion.json"
 ],
 "el mar|la playa|banarse|nadar|sabes nadar|las olas|la arena|tomar el sol|los turistas|el verano|las vacaciones|veranear|te vas de vacaciones": [
 "juego/respuestas_datos1.py"
@@ -169130,6 +170866,9 @@
 "el tablón de premios": [
 "juego/sistemas.py"
 ],
+"el taco de lija": [
+"data/datos/evolucion.json"
+],
 "el taller": [
 "juego/menus_imperio.py",
 "juego/taller_red.py"
@@ -169614,6 +171353,9 @@
 "en la montaña": [
 "juego/menus_constructor.py"
 ],
+"en la ronda de noche": [
+"editor/esquema_funeraria.py"
+],
 "en la serie, repetir los sonidos en el orden en que sonaron": [
 "juego/ayuda.py"
 ],
@@ -169708,6 +171450,9 @@
 "en un camión de bomberos, abre o cierra la manguera: apaga los fuegos y los vehículos en llamas que tengas cerca y empapa a quien pase; el depósito se llena en el parque de bomberos. En una grúa, engancha el coche que tengas al lado, a unos metros a la redonda, y otra pulsación lo suelta; si hay varios, eliges cuál: en un taller te pagan el servicio y en un desguace te lo compran. En una ambulancia, despliega la camilla para subir o bajar al herido, sin parar del todo, y otra pulsación la recoge. Si estás demasiado lejos, se dice dónde está lo que buscas. El margen se cambia en Opciones, Movimiento y conducción": [
 "juego/ayuda.py"
 ],
+"en un entierro, en orden": [
+"editor/esquema_funeraria.py"
+],
 "en un servidor con canales de rol, describir lo que hace tu personaje: escribes «abre la puerta» y los que están cerca oyen tu nombre y «abre la puerta»": [
 "juego/ayuda.py"
 ],
@@ -169789,6 +171534,12 @@
 "encontrado": [
 "juego/mochila.py",
 "juego/mochila.py"
+],
+"encubrir una desaparición": [
+"juego/funeraria_propia.py"
+],
+"encubrir una desaparición en una funeraria": [
+"juego/funeraria_propia.py"
 ],
 "enemigos": [
 "juego/trucos.py"
@@ -170998,6 +172749,7 @@
 "servidor/opciones.py"
 ],
 "hay quien se hace preguntas": [
+"juego/funeraria_propia.py",
 "juego/honrado.py"
 ],
 "hay rampas escondidas por los mapas. Al acercarte bien alineado, el juego dice a cuántos metros está y a qué velocidad hace falta ir, y un toque metálico se repite, más agudo cuando ya la llevas. Entra recto y cae en la calzada para que el salto cuente como limpio. Los que llevas hechos están en el móvil, en Acrobacias, medallas y buceo": [
@@ -171031,8 +172783,14 @@
 "herir a un perro policía": [
 "juego/persecucion.py"
 ],
+"herman[o|a] de {d}": [
+"juego/vida_sigue.py"
+],
 "hermano": [
 "juego/rumores.py"
+],
+"hermano o hermana": [
+"editor/esquema_evolucion.py"
 ],
 "herradura": [
 "juego/tragaperras.py"
@@ -171051,6 +172809,7 @@
 ],
 "hombre": [
 "juego/menus_opciones.py",
+"juego/vida_sigue.py",
 "editor/esquema_evolucion.py"
 ],
 "homicidio": [
@@ -171165,6 +172924,10 @@
 ],
 "iguales": [
 "juego/ocio_juegos.py"
+],
+"impecable": [
+"juego/carpinteria_ataudes.py",
+"juego/coche_funebre.py"
 ],
 "impuesto de tus negocios": [
 "juego/honrado.py"
@@ -171928,6 +173691,9 @@
 "la brocha": [
 "juego/menus_vida_prot.py"
 ],
+"la brocha del barniz": [
+"data/datos/evolucion.json"
+],
 "la búsqueda de la policía": [
 "juego/reglas.py"
 ],
@@ -171974,6 +173740,9 @@
 ],
 "la caja tarda un {n} por ciento más": [
 "juego/reconocimiento.py"
+],
+"la caja y la tapa, montadas": [
+"data/datos/evolucion.json"
 ],
 "la calavera": [
 "data/datos/vida_protagonista.json"
@@ -172150,6 +173919,9 @@
 ],
 "la cola": [
 "juego/sistemas.py"
+],
+"la cola de los nichos": [
+"data/datos/evolucion.json"
 ],
 "la colecta": [
 "juego/menus_iglesia.py"
@@ -172467,8 +174239,14 @@
 "la granja de los Peña": [
 "data/datos/ferrocarril.json"
 ],
+"la grapadora de tapicero": [
+"data/datos/evolucion.json"
+],
 "la gripe": [
 "juego/salud.py"
+],
+"la gubia": [
+"data/datos/evolucion.json"
 ],
 "la guerra de bandas": [
 "data/datos/alcaldia.json"
@@ -172536,6 +174314,9 @@
 "la jueza de guardia": [
 "juego/justicia.py"
 ],
+"la lechuza": [
+"data/datos/evolucion.json"
+],
 "la lectura": [
 "juego/menus_iglesia.py"
 ],
@@ -172589,7 +174370,8 @@
 "juego/menus_familia.py",
 "juego/menus_museo.py",
 "juego/menus_trabajos_mundo.py",
-"juego/nochevieja.py"
+"juego/nochevieja.py",
+"juego/sepulturero.py"
 ],
 "la localidad": [
 "juego/reglas.py"
@@ -172813,6 +174595,9 @@
 "la pista {n}, hacia el {cardinal}": [
 "juego/torre.py"
 ],
+"la pistola de lacar": [
+"data/datos/evolucion.json"
+],
 "la placa con el nombre del submarino": [
 "data/datos/vida.json"
 ],
@@ -172853,6 +174638,12 @@
 ],
 "la policía detrás": [
 "juego/familia_peligro.py"
+],
+"la policía está muy cerca": [
+"juego/funeraria_propia.py"
+],
+"la policía hace preguntas": [
+"juego/funeraria_propia.py"
 ],
 "la policía tarda {n} segundos más": [
 "juego/reconocimiento.py"
@@ -172987,7 +174778,9 @@
 "data/datos/mundo_cuenta.json"
 ],
 "la ronda": [
-"juego/menus_museo.py"
+"juego/menus_museo.py",
+"juego/sepulturero.py",
+"data/datos/evolucion.json"
 ],
 "la ronda y los puntos que llevas": [
 "juego/ayuda.py"
@@ -173089,6 +174882,9 @@
 "la sequía": [
 "data/datos/alcaldia.json"
 ],
+"la sierra de costilla": [
+"data/datos/evolucion.json"
+],
 "la sintonía": [
 "juego/menus_vida_prot.py"
 ],
@@ -173124,6 +174920,9 @@
 ],
 "la tanda del laboratorio, con el contenido para adultos": [
 "juego/accesibilidad.py"
+],
+"la tapa, tallada": [
+"data/datos/evolucion.json"
 ],
 "la taquilla": [
 "juego/sistemas.py"
@@ -173221,6 +175020,9 @@
 "la verbena": [
 "data/datos/golpes_oficios.json"
 ],
+"la verja del fondo": [
+"data/datos/evolucion.json"
+],
 "la vertical de la Playa Dorada": [
 "data/datos/vida.json"
 ],
@@ -173271,8 +175073,14 @@
 "labrador": [
 "juego/perros.py"
 ],
+"lacada de blanco": [
+"data/datos/evolucion.json"
+],
 "ladra y gime de vez en cuando": [
 "juego/mascotas.py"
+],
+"ladrones de tumbas": [
+"data/datos/evolucion.json"
 ],
 "lanzar un evento propio, que otra regla puede escuchar": [
 "juego/reglas.py"
@@ -173316,6 +175124,9 @@
 ],
 "las armas son de su época": [
 "juego/epocas.py"
+],
+"las asas, atornilladas": [
+"data/datos/evolucion.json"
 ],
 "las aulas": [
 "data/datos/alcaldia.json"
@@ -173549,6 +175360,12 @@
 "las sustancias, al {pct} por ciento de su precio en la calle": [
 "juego/tactica.py"
 ],
+"las tablas, cepilladas": [
+"data/datos/evolucion.json"
+],
+"las tablas, cortadas a medida": [
+"data/datos/evolucion.json"
+],
 "las teclas de ese trabajo": [
 "juego/ayuda.py"
 ],
@@ -173750,11 +175567,17 @@
 "ligas ganadas": [
 "editor/esquema_evolucion.py"
 ],
+"lijada y suave al tacto": [
+"data/datos/evolucion.json"
+],
 "limpia": [
 "juego/limpieza.py"
 ],
 "limpiador[|a] del agua": [
 "juego/limpieza.py"
+],
+"limpiar lápidas": [
+"data/datos/evolucion.json"
 ],
 "limón": [
 "juego/tragaperras.py"
@@ -173880,6 +175703,9 @@
 ],
 "lo mismo, pero diciendo que es por mantenimiento. Detrás se pueden poner los segundos de aviso": [
 "servidor/nucleo.py"
+],
+"lo más caro a quien llora": [
+"data/datos/evolucion.json"
 ],
 "lo pide un {get} por ciento de las veces": [
 "editor/esquema_mejoras.py"
@@ -174047,6 +175873,9 @@
 ],
 "los cimientos": [
 "data/datos/constructor.json"
+],
+"los coches de la entrada": [
+"data/datos/evolucion.json"
 ],
 "los coches robados": [
 "juego/social_red.py",
@@ -174374,6 +176203,9 @@
 "madera de castaño": [
 "data/mods/rocaviva.json"
 ],
+"madre o padre": [
+"editor/esquema_evolucion.py"
+],
 "madurando, faltan {n} días": [
 "juego/menus_mente_vida.py"
 ],
@@ -174381,6 +176213,7 @@
 "juego/vida.py"
 ],
 "mal": [
+"juego/carpinteria_ataudes.py",
 "editor/esquema_evolucion.py"
 ],
 "mala": [
@@ -174848,6 +176681,7 @@
 ],
 "mujer": [
 "juego/menus_opciones.py",
+"juego/vida_sigue.py",
 "editor/esquema_evolucion.py"
 ],
 "muneca_derecha=en la muñeca derecha": [
@@ -175032,6 +176866,7 @@
 ],
 "nada": [
 "juego/bajos_fondos.py",
+"juego/carpinteria_ataudes.py",
 "juego/compra.py",
 "juego/constructor.py",
 "juego/constructor.py",
@@ -175096,6 +176931,9 @@
 ],
 "nadie sabe dónde le tienen": [
 "juego/familia_peligro.py"
+],
+"nadie sabe nada": [
+"juego/funeraria_propia.py"
 ],
 "nadie sospecha nada": [
 "juego/honrado.py"
@@ -175215,6 +177053,9 @@
 "ningún asunto": [
 "juego/menus_alcaldia.py"
 ],
+"ningún ataúd": [
+"juego/funeraria_propia.py"
+],
 "ningún botón: ponle uno en Opciones": [
 "juego/ayuda_teclas.py"
 ],
@@ -175263,6 +177104,8 @@
 "juego/desgaste.py",
 "juego/epocas.py",
 "juego/esquiva.py",
+"juego/funeraria_comun.py",
+"juego/funeraria_comun.py",
 "juego/golpes_oficios.py",
 "juego/golpes_oficios.py",
 "juego/golpes_oficios.py",
@@ -175932,6 +177775,9 @@
 "os despedís": [
 "juego/familia_vida.py"
 ],
+"oscura, noble y cara": [
+"data/datos/evolucion.json"
+],
 "otoño": [
 "juego/clima.py"
 ],
@@ -175964,6 +177810,9 @@
 "juego/enlinea.py",
 "juego/enlinea.py",
 "juego/menus_taller.py"
+],
+"otro pariente": [
+"editor/esquema_evolucion.py"
 ],
 "otro puerto": [
 "juego/menus_lugares.py"
@@ -176674,6 +178523,9 @@
 "precintado {n} días": [
 "juego/menus_taller.py"
 ],
+"precios justos": [
+"data/datos/evolucion.json"
+],
 "precios {pre}": [
 "juego/menus_taller.py"
 ],
@@ -176769,6 +178621,9 @@
 ],
 "primeros auxilios": [
 "juego/biblioteca.py"
+],
+"primo o prima": [
+"editor/esquema_evolucion.py"
 ],
 "principal": [
 "juego/arsenal_banda.py"
@@ -177242,6 +179097,7 @@
 "juego/sedes_banda.py"
 ],
 "regular": [
+"juego/carpinteria_ataudes.py",
 "juego/joyeria.py",
 "juego/justicia.py",
 "juego/limpieza.py",
@@ -177853,6 +179709,9 @@
 "segundo": [
 "juego/ocio_juegos.py"
 ],
+"según el identificador": [
+"editor/esquema_evolucion.py"
+],
 "seis": [
 "juego/mesa_reglas.py"
 ],
@@ -177883,6 +179742,12 @@
 "juego/divorcio.py",
 "data/datos/mejoras_foro.json"
 ],
+"sepulturera": [
+"juego/sepulturero.py"
+],
+"sepulturero": [
+"juego/sepulturero.py"
+],
 "ser alcalde": [
 "editor/esquema_evolucion.py"
 ],
@@ -177891,6 +179756,9 @@
 ],
 "serie de misterio": [
 "data/datos/vida_protagonista.json"
+],
+"servicio completo, con todo incluido": [
+"data/datos/evolucion.json"
 ],
 "servicios de {get}": [
 "juego/menus_honrado.py"
@@ -178203,6 +180071,9 @@
 "sobrevive al tiroteo. Si caes, te despiertas.": [
 "data/datos/suenos_noche.json"
 ],
+"sobrino o sobrina": [
+"editor/esquema_evolucion.py"
+],
 "socorrista": [
 "data/datos/gente.json",
 "data/datos/vida_protagonista.json"
@@ -178411,11 +180282,17 @@
 "su historia: {m} misiones hechas, sus decisiones y sus contactos": [
 "juego/vida_protagonista.py"
 ],
+"su madre": [
+"juego/familia_prota.py"
+],
 "su novia": [
 "juego/familia_vida.py"
 ],
 "su novio": [
 "juego/familia_vida.py"
+],
+"su padre": [
+"juego/familia_prota.py"
 ],
 "su pareja": [
 "juego/familia_vida.py"
@@ -178657,8 +180534,14 @@
 "sí, en el ánimo": [
 "juego/suenos_noche.py"
 ],
+"sí, exigente con la calma": [
+"juego/funeraria_comun.py"
+],
 "sí, la de las emisoras del juego": [
 "juego/menus_enlinea.py"
+],
+"sí, normal": [
+"juego/funeraria_comun.py"
 ],
 "sí, pero más despacio": [
 "juego/menus_opciones.py"
@@ -178668,6 +180551,9 @@
 ],
 "sí, siempre": [
 "juego/menus_registro.py"
+],
+"sí, sin apurarte": [
+"juego/funeraria_comun.py"
 ],
 "sí, sin apuros": [
 "juego/bano.py"
@@ -179323,6 +181209,7 @@
 "juego/mente.py"
 ],
 "tranquila": [
+"juego/coche_funebre.py",
 "juego/mercado_vivo.py"
 ],
 "tranquila, menos problemas": [
@@ -179338,6 +181225,9 @@
 ],
 "tranquilo, pocos asaltos y con mucho plazo": [
 "juego/menus_opciones.py"
+],
+"tranquilo, sin sucesos": [
+"juego/funeraria_comun.py"
 ],
 "transportista": [
 "juego/trabajos.py"
@@ -179387,6 +181277,12 @@
 "tu abogado de confianza": [
 "juego/justicia.py"
 ],
+"tu abuela": [
+"juego/familia_prota.py"
+],
+"tu abuelo": [
+"juego/familia_prota.py"
+],
 "tu acompañante": [
 "juego/misiones.py"
 ],
@@ -179434,6 +181330,12 @@
 "tu bebé, aún sin nombre": [
 "juego/menus_familia.py"
 ],
+"tu bisabuela": [
+"juego/familia_prota.py"
+],
+"tu bisabuelo": [
+"juego/familia_prota.py"
+],
 "tu carril": [
 "juego/carretera_viaje.py"
 ],
@@ -179478,6 +181380,12 @@
 "tu cumpleanos|mi cumpleanos|es mi cumpleanos|felicidades|feliz|que celebras": [
 "juego/respuestas_datos2.py"
 ],
+"tu cuñada": [
+"juego/familia_prota.py"
+],
+"tu cuñado": [
+"juego/familia_prota.py"
+],
 "tu declaración": [
 "juego/menus_contrato.py"
 ],
@@ -179504,6 +181412,9 @@
 "tu fama ha llegado demasiado lejos": [
 "juego/familia_peligro.py",
 "data/datos/familia_peligro.json"
+],
+"tu familia": [
+"juego/vida_sigue.py"
 ],
 "tu familia vive lejos de donde te mueves": [
 "juego/familia_peligro.py"
@@ -179539,10 +181450,15 @@
 "juego/menus_extra.py"
 ],
 "tu hermana": [
-"juego/familia_prota.py"
+"juego/familia_prota.py",
+"juego/familia_prota.py",
+"juego/vida_sigue.py"
 ],
 "tu hermano": [
-"juego/familia_prota.py"
+"juego/familia_prota.py",
+"juego/familia_prota.py",
+"juego/vida_sigue.py",
+"juego/vida_sigue.py"
 ],
 "tu hermano pequeño": [
 "juego/familia_prota.py"
@@ -179551,6 +181467,7 @@
 "juego/familia.py",
 "juego/familia_peligro.py",
 "juego/historia_mas.py",
+"juego/vida_sigue.py",
 "juego/vida_sigue.py",
 "juego/vida_sigue.py"
 ],
@@ -179578,6 +181495,7 @@
 "juego/robo_vehiculos.py"
 ],
 "tu madre": [
+"juego/familia_prota.py",
 "juego/familia_prota.py",
 "juego/familia_prota.py",
 "juego/familia_prota.py"
@@ -179614,6 +181532,7 @@
 "juego/vida_protagonista.py"
 ],
 "tu padre": [
+"juego/familia_prota.py",
 "juego/familia_prota.py"
 ],
 "tu pareja": [
@@ -179660,9 +181579,11 @@
 "juego/reglas.py"
 ],
 "tu prima": [
+"juego/familia_prota.py",
 "juego/familia_prota.py"
 ],
 "tu primo": [
+"juego/familia_prota.py",
 "juego/familia_prota.py"
 ],
 "tu puja en una subasta": [
@@ -179684,8 +181605,20 @@
 "tu salud": [
 "juego/reglas.py"
 ],
+"tu sobrina": [
+"juego/familia_prota.py"
+],
+"tu sobrino": [
+"juego/familia_prota.py"
+],
 "tu subasta": [
 "servidor/comunidad.py"
+],
+"tu suegra": [
+"juego/familia_prota.py"
+],
+"tu suegro": [
+"juego/familia_prota.py"
 ],
 "tu taller": [
 "juego/taller_modelos.py",
@@ -179694,8 +181627,14 @@
 "tu trabajo": [
 "juego/charla.py"
 ],
+"tu tía": [
+"juego/familia_prota.py"
+],
 "tu tía Encarna": [
 "data/datos/justicia.json"
+],
+"tu tío": [
+"juego/familia_prota.py"
 ],
 "tu títere": [
 "juego/menus_alcaldia.py"
@@ -179723,6 +181662,12 @@
 ],
 "turco": [
 "juego/i18n.py"
+],
+"turno de día": [
+"juego/sepulturero.py"
+],
+"turno de noche": [
+"juego/sepulturero.py"
 ],
 "turnos de conservación": [
 "juego/menus_honrado.py"
@@ -179799,6 +181744,9 @@
 ],
 "tímido": [
 "editor/esquema_vida_protagonista.py"
+],
+"tío o tía": [
+"editor/esquema_evolucion.py"
 ],
 "título de {hon_titulo_nombre}": [
 "juego/menus_honrado.py"
@@ -180119,6 +182067,9 @@
 "un coche de lujo desaparecido de un garaje": [
 "juego/historia_mas.py"
 ],
+"un coche fúnebre": [
+"juego/menus_vida.py"
+],
 "un coche patrulla": [
 "juego/menus_vida.py"
 ],
@@ -180336,6 +182287,10 @@
 "juego/reserva_policia.py",
 "data/datos/foro_banda.json"
 ],
+"un hombre joven con los ojos rojos que ha perdido a su madre": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
+],
 "un homicidio": [
 "juego/crimen_memoria.py",
 "data/datos/crimen_memoria.json"
@@ -180512,6 +182467,9 @@
 ],
 "un par de minutos": [
 "juego/misvehiculos.py"
+],
+"un pariente tuyo": [
+"juego/familia_prota.py"
 ],
 "un parque en cada barrio": [
 "data/datos/alcaldia.json"
@@ -181142,6 +183100,10 @@
 "una familia con tres niños": [
 "data/datos/constructor.json"
 ],
+"una familia entera, con los niños callados, que despide al abuelo": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
+],
 "una figura de plata": [
 "juego/pantallas.py"
 ],
@@ -181284,6 +183246,10 @@
 "juego/reserva_policia.py",
 "data/datos/foro_banda.json"
 ],
+"una mujer mayor que acaba de perder a su marido después de cincuenta años juntos": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
+],
 "una navaja": [
 "juego/robo_vehiculos.py"
 ],
@@ -181334,6 +183300,9 @@
 ],
 "una pareja joven que trabaja de noche": [
 "juego/robo_casas.py"
+],
+"una pariente tuya": [
+"juego/familia_prota.py"
 ],
 "una parte pequeña": [
 "juego/menus_opciones.py"
@@ -181516,6 +183485,10 @@
 "juego/poder.py",
 "data/datos/crimen_memoria.json",
 "data/datos/poder.json"
+],
+"una viuda joven que no sabe por dónde empezar": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
 ],
 "una voz pausada": [
 "juego/biblioteca.py"
@@ -184078,7 +186051,14 @@
 "juego/menus_justicia.py"
 ],
 "{d} días": [
-"juego/mudanza.py"
+"juego/mudanza.py",
+"juego/tiempo_real.py"
+],
+"{d} días y 1 hora": [
+"juego/tiempo_real.py"
+],
+"{d} días y {h} horas": [
+"juego/tiempo_real.py"
 ],
 "{d} metros": [
 "juego/mundo.py"
@@ -184650,6 +186630,12 @@
 "{h} h {m} min {s} s": [
 "juego/ocio.py"
 ],
+"{h} horas": [
+"juego/tiempo_real.py"
+],
+"{h} horas y {m} minutos": [
+"juego/tiempo_real.py"
+],
 "{h} huecos": [
 "editor/esquema_mente_vida.py"
 ],
@@ -185031,6 +187017,10 @@
 "{local} pasa por su caja {euros} euros de tu dinero sin justificar.": [
 "data/datos/vida.json"
 ],
+"{local} sigue precintada por la policía: hoy no viene nadie.": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
+],
 "{local} sigue siendo tuyo.": [
 "juego/locales.py"
 ],
@@ -185070,6 +187060,14 @@
 "{local}. Marchando: {cosas}. Tardamos unos {minutos} minutos, que hoy hay faena.": [
 "juego/domicilio.py",
 "data/datos/vida.json"
+],
+"{local}: han vendido {n} ramos de flores a quien venía a ver a los suyos, {euros}.": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
+],
+"{local}: hoy han venido {familias} familias: {hechos} entierros, {euros}.": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
 ],
 "{local}: llamar a {n}": [
 "juego/llamar_encargado.py"
@@ -185183,6 +187181,9 @@
 ],
 "{l}: {v}": [
 "juego/ocio_mesa.py"
+],
+"{madera}: {desc}": [
+"juego/carpinteria_ataudes.py"
 ],
 "{marca}{nombre}: {estado}": [
 "juego/metas.py"
@@ -185321,7 +187322,8 @@
 "juego/ferrocarril.py",
 "juego/ferrocarril.py",
 "juego/misiones.py",
-"juego/reconexion.py"
+"juego/reconexion.py",
+"juego/tiempo_real.py"
 ],
 "{m} minutos de serie": [
 "editor/esquema_servidor_social.py"
@@ -185649,6 +187651,9 @@
 "juego/agente.py",
 "data/datos/vida.json"
 ],
+"{nombre} lleva todas las mejoras del astillero al máximo. Se guardan con tu barco.": [
+"juego/trucos.py"
+],
 "{nombre} lleva todas las mejoras del taller al máximo.": [
 "juego/trucos.py"
 ],
@@ -185769,6 +187774,9 @@
 ],
 "{nombre} puest[o|a]. Blindaje {tope}.": [
 "juego/menus_lugar.py"
+],
+"{nombre} queda a tu nombre: se guarda así y lo tienes en Mis vehículos.": [
+"juego/menus_trucos.py"
 ],
 "{nombre} queda a tu nombre: ya no se pierde aunque cojas otro.": [
 "juego/misvehiculos.py"
@@ -186109,6 +188117,12 @@
 ],
 "{nombre} ya está en tu lista de servidores. Entra desde el menú principal, Jugar en un servidor.": [
 "juego/comunidad.py"
+],
+"{nombre} ya lleva todas las mejoras del astillero al máximo.": [
+"juego/trucos.py"
+],
+"{nombre} ya lleva todas las mejoras del taller al máximo.": [
+"juego/trucos.py"
 ],
 "{nombre} ya no está.": [
 "juego/partida.py",
@@ -187535,6 +189549,9 @@
 "juego/taller_modelos.py",
 "juego/taller_modelos.py"
 ],
+"{n} de {pieza}": [
+"juego/funeraria_propia.py"
+],
 "{n} de {p}": [
 "juego/mesa_reglas.py"
 ],
@@ -187829,6 +189846,10 @@
 "{n} euros para ti": [
 "juego/menus_alcaldia.py"
 ],
+"{n} familias no han encontrado lo que buscaban y se han ido a otra funeraria. Revisa el almacén.": [
+"juego/funeraria_propia.py",
+"data/datos/evolucion.json"
+],
 "{n} filas por tabla": [
 "editor/esquema_clasificaciones.py"
 ],
@@ -188006,6 +190027,7 @@
 "juego/banda_tareas.py"
 ],
 "{n} horas": [
+"juego/carpinteria_ataudes.py",
 "juego/familia_peligro.py"
 ],
 "{n} huele a limpio y se queda tranquil{o}.": [
@@ -188236,6 +190258,9 @@
 ],
 "{n} metros": [
 "juego/faenas.py"
+],
+"{n} minutos": [
+"juego/carpinteria_ataudes.py"
 ],
 "{n} mira cómo juegas y te anima en las partes difíciles.": [
 "juego/vida_protagonista.py",
@@ -190581,6 +192606,9 @@
 "juego/cronica.py",
 "data/datos/mundo_cuenta.json"
 ],
+"{n} vehículos tuyos llevan ahora todas las mejoras al máximo, estén en la calle, en un garaje, en un hangar o amarrados. Se guardan así con la partida.": [
+"juego/trucos.py"
+],
 "{n} viene a tu lado, sin hambre y feliz de verte.": [
 "juego/trucos.py"
 ],
@@ -190940,6 +192968,25 @@
 "data/datos/poder.json"
 ],
 "{n}, {p}": [
+"juego/familia_prota.py"
+],
+"{n}, {que}": [
+"juego/familia_prota.py",
+"juego/familia_prota.py"
+],
+"{n}, {que}, aún es menor de edad y no tiene a nadie más que le cuide: se va con una familia de acogida. En el móvil, en Tu familia, le llamas cuando quieras.": [
+"juego/familia_prota.py"
+],
+"{n}, {que}, aún es menor de edad y no tiene a nadie más: se queda a tu cargo hasta que sea mayor. Le cuidas en casa como a un hijo, pero es {que}.": [
+"juego/familia_prota.py"
+],
+"{n}, {que}, aún es menor de edad: se queda a vivir con {quien}. En el móvil, en Tu familia, le llamas cuando quieras.": [
+"juego/familia_prota.py"
+],
+"{n}, {que}, ya es mayor de edad y hace su vida. Sigue en tu familia: en el móvil, en Tu familia.": [
+"juego/familia_prota.py"
+],
+"{n}, {que}, ya es mayor de edad y se va a vivir por su cuenta. Sigue en tu familia: en el móvil, en Tu familia.": [
 "juego/familia_prota.py"
 ],
 "{n}, {que}{baja}. {marca}": [
@@ -191406,6 +193453,9 @@
 "{n}: {p} puntos": [
 "editor/esquema_ocio.py"
 ],
+"{n}: {que}, {sexo} de {edad} años": [
+"juego/vida_sigue.py"
+],
 "{n}: {s}": [
 "juego/menus_alcaldia.py"
 ],
@@ -191788,6 +193838,10 @@
 "juego/talleres.py",
 "data/datos/talleres.json"
 ],
+"{paso}: hecho, y bien.": [
+"juego/carpinteria_ataudes.py",
+"data/datos/evolucion.json"
+],
 "{pct} por ciento de lo que le falta: {e} euros": [
 "juego/social_foro.py"
 ],
@@ -191963,11 +194017,29 @@
 "juego/museos.py",
 "data/datos/museos.json"
 ],
+"{pieza}, en {h} horas: {euros}": [
+"juego/carpinteria_ataudes.py"
+],
+"{pieza}, para el almacén de tu funeraria": [
+"juego/carpinteria_ataudes.py"
+],
+"{pieza}, para las funerarias de la comarca: unos {euros}": [
+"juego/carpinteria_ataudes.py"
+],
+"{pieza}, para vender: unos {euros}": [
+"juego/carpinteria_ataudes.py"
+],
 "{pieza}. Tienes {d} euros": [
 "juego/menus_joyeria.py"
 ],
+"{pieza}: paso {k} de {n}. En la mano, {mano}. Llevas {t}.": [
+"juego/carpinteria_ataudes.py"
+],
 "{pieza}: pide {n} de mano": [
 "juego/menus_joyeria.py"
+],
+"{pieza}: {euros}.": [
+"juego/funeraria_propia.py"
 ],
 "{plan} con {n}": [
 "juego/familia_vida.py"
@@ -195174,6 +197246,10 @@
 "juego/tuneo.py",
 "data/datos/vida.json"
 ],
+"¡Un golpe! El ataúd se mueve dentro y la familia se asusta.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
 "¡Un jabalí sale de la cuneta a {metros}! Frena por debajo de {vel}.": [
 "data/datos/carreteras.json"
 ],
@@ -195943,6 +198019,10 @@
 "data/datos/evolucion.json"
 ],
 "«Jefe, se nos ha acabado {seccion} y la gente se va sin ello. ¿Pido más?»": [
+"juego/clientela.py",
+"data/datos/evolucion.json"
+],
+"«Jefe, se nos ha acabado {seccion}. Iba a pedir más, pero cuesta {euros} y no llega ni con la caja ni con tu dinero. ¿Lo pido cuando lo haya?»": [
 "juego/clientela.py",
 "data/datos/evolucion.json"
 ],
@@ -197430,6 +199510,10 @@
 "¿El abuelo jugaba al béisbol?": [
 "data/datos/misiones.json"
 ],
+"¿El claxon, en un entierro? La familia no da crédito.": [
+"juego/coche_funebre.py",
+"data/datos/evolucion.json"
+],
 "¿En qué sala va {pieza}?": [
 "juego/menus_museo.py"
 ],
@@ -197703,6 +199787,7 @@
 "data/datos/estadio_universidad.json"
 ],
 "¿Qué haces ahora?": [
+"juego/carpinteria_ataudes.py",
 "juego/menus_taller.py"
 ],
 "¿Qué haces con la alarma?": [

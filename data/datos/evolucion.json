@@ -9638,7 +9638,7 @@
         "Te vas antes de acabar el turno. Te pagan lo hecho: {euros}."
       ],
       "frases_hoy": [
-        "Hoy ya has hecho tu turno de {turno} en el cementerio. Vuelve mañana."
+        "Hoy ya has hecho tu {turno} en el cementerio. Vuelve mañana."
       ],
       "frases_fuera_hora": [
         "El turno de noche es de {a} a {b}."

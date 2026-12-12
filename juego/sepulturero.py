@@ -41,7 +41,7 @@ AJ = Ajustes("sepulturero", {
                         "y una lechuza que no se calla.")],
     "frases_fin": [tr("Se acaba tu turno de sepulturer[o|a]: {bien} bien, {regular} regular y {mal} mal. Cobras {euros}.")],
     "frases_fin_corto": [tr("Te vas antes de acabar el turno. Te pagan lo hecho: {euros}.")],
-    "frases_hoy": [tr("Hoy ya has hecho tu turno de {turno} en el cementerio. Vuelve mañana.")],
+    "frases_hoy": [tr("Hoy ya has hecho tu {turno} en el cementerio. Vuelve mañana.")],
     "frases_fuera_hora": [tr("El turno de noche es de {a} a {b}.")],
     "frases_sin_tareas": [tr("Hoy no hay nada que hacer en el cementerio.")],
     "frases_dejar": [tr("Lo dejas para luego. Alguien tendrá que hacerlo.")],
@@ -144,7 +144,7 @@ class Sepulturero(Subsistema):
             p.app.son("error")
             return p.app.decir(AJ.frase("frases_fuera_hora", a=AJ.entero("noche_desde"), b=AJ.entero("noche_hasta")), True)
         if st[clave] == p.dia:
-            return p.app.decir(AJ.frase("frases_hoy", turno=tr("noche") if noche else tr("día")), True)
+            return p.app.decir(AJ.frase("frases_hoy", turno=tr("turno de noche") if noche else tr("turno de día")), True)
         lista, entierro = self.lista_del_turno(noche, azar)
         if not lista:
             return p.app.decir(AJ.frase("frases_sin_tareas"), True)
