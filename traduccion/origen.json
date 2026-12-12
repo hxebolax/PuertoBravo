@@ -527,6 +527,9 @@
 " Justo lo que se lleva esta semana: viene un {pct} por ciento más de gente.": [
 "juego/imperio.py"
 ],
+" La H abre la radio con la torre de control.": [
+"juego/vuelo.py"
+],
 " La banca gana. Pierdes {apuesta} euros.": [
 "juego/sistemas.py"
 ],
@@ -3005,6 +3008,9 @@
 ", y {naves} en hangares": [
 "juego/misvehiculos.py"
 ],
+", y {n} se han ido sin lo suyo": [
+"juego/llamar_encargado.py"
+],
 ", ya descuidada": [
 "juego/vida_protagonista.py"
 ],
@@ -5156,6 +5162,9 @@
 "Abre las emociones: te sientes cerca de la gente, con ganas de hablar y de bailar, y con energía durante un buen rato.": [
 "data/datos/sustancias.json"
 ],
+"Abre las horas de siempre.": [
+"juego/llamar_encargado.py"
+],
 "Abre las puertas con {p}.": [
 "juego/ferrocarril.py"
 ],
@@ -5164,6 +5173,9 @@
 ],
 "Abre los coches aparcados en la mitad de tiempo y sin que salte la alarma. Se gasta una por coche.": [
 "data/datos/armas.json"
+],
+"Abre más horas y da más, pero necesita al menos un empleado.": [
+"juego/llamar_encargado.py"
 ],
 "Abre quien vive aquí. A veces trae algo: una rebaja, un café, un préstamo, una queja, su cumpleaños... Luego puedes charlar, visitarle, preguntarle qué se cuenta o pedirle el baño, comida, una cama, dinero o cobijo si te persiguen. Cuanta más confianza, más ayuda.": [
 "juego/inquilinos_trato.py"
@@ -5351,6 +5363,9 @@
 "Abrir hoy tu taller y reparar en persona": [
 "juego/locales.py",
 "juego/menus_taller.py"
+],
+"Abrir hoy: lo mandaste cerrar": [
+"juego/llamar_encargado.py"
 ],
 "Abrir la carpeta con todas las sesiones": [
 "juego/menus_registro.py"
@@ -6169,6 +6184,9 @@
 "Actualizaciones": [
 "juego/menus_actualizar.py",
 "juego/menus_opciones.py"
+],
+"Actualización de compatibilidad: la versión {version} está hecha para el juego {requiere}, y la que tienes, la {tuya}, para el {antes}.": [
+"juego/menus_componentes.py"
 ],
 "Actualizar a mano, si desde aquí no hay manera": [
 "juego/menus_actualizar.py"
@@ -9883,6 +9901,9 @@
 "juego/ayudas_juego.py",
 "data/datos/agenda_ayudas.json"
 ],
+"Altos": [
+"juego/llamar_encargado.py"
+],
 "Altos Hornos de Rocaviva": [
 "data/mods/rocaviva.json"
 ],
@@ -10212,6 +10233,9 @@
 ],
 "Ampliación y segunda línea de negocio": [
 "data/datos/vida.json"
+],
+"Ampliado": [
+"juego/llamar_encargado.py"
 ],
 "Ampliado: ahora caben {n}.": [
 "juego/seguridad_privada.py"
@@ -11840,6 +11864,46 @@
 "juego/vuelo.py",
 "data/datos/vida.json"
 ],
+"Aquí {torre}, parte del tiempo. {cielo} Viento {viento}. {luz}": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"Aquí {torre}: autorizado a aproximarte a {campo}. Te queda a {distancia}, rumbo {rumbo}. Viento {viento}. Te lo marco en el GPS.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"Aquí {torre}: autorizado a despegar. Viento {viento}. Sal por {salida}.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"Aquí {torre}: en {localidad} no hay ningún campo donde pueda posarse tu aparato. Sal volando por el borde de la localidad o busca otra.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"Aquí {torre}: no estás en ningún campo, estás fuera de mi zona. Despega bajo tu responsabilidad y con cuidado.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"Aquí {torre}: no veo ninguna emergencia. Esta frecuencia es para cosas serias: no la uses en vano.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"Aquí {torre}: te tengo sobre {lugar}. Rumbo {rumbo}, {altura}.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"Aquí {torre}: tengo tráfico en la zona. Mantén posición unos {seg} segundos; te aviso yo.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"Aquí {torre}: vuelas ya. No necesitas permiso para despegar.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"Aquí {torre}: ya puedes. Despegue autorizado, viento {viento}, salida por {salida}.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
 "Aquí, dando una vuelta. Hay que estirar las piernas.": [
 "juego/respuestas_datos2.py"
 ],
@@ -12728,6 +12792,12 @@
 "Atención: un aparato viene hacia ti a tu altura. Cambia de nivel, cien metros arriba o abajo.": [
 "juego/vuelo.py",
 "data/datos/vida.json"
+],
+"Atender detrás del mostrador, mejorar {local}, la tapadera, contratar o despedir: eso, yendo tú al local.": [
+"juego/llamar_encargado.py"
+],
+"Atender el mostrador, mejorar el local, la tapadera, contratar o despedir: eso se hace yendo al local.": [
+"juego/llamar_encargado.py"
 ],
 "Atender hoy la exposición en persona": [
 "juego/locales.py"
@@ -13675,6 +13745,9 @@
 "Avisos de tus negocios: {n}": [
 "juego/clientela.py"
 ],
+"Avisos de {local}": [
+"juego/clientela.py"
+],
 "Avisos del nivel de búsqueda, sirenas y el helicóptero de la policía.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -14465,10 +14538,16 @@
 "juego/nochevieja.py",
 "data/datos/mundo_cuenta.json"
 ],
+"Bajos": [
+"juego/llamar_encargado.py"
+],
 "Bajos fondos": [
 "juego/bajos_fondos.py",
 "juego/bajos_fondos.py",
 "juego/bajos_fondos.py"
+],
+"Bajos, normales o altos. Con precios altos se gana más en cada venta, pero entra menos gente; con bajos, al revés.": [
+"juego/llamar_encargado.py"
 ],
 "Bajárselo un 10 por ciento": [
 "data/datos/inquilinos.json"
@@ -20872,6 +20951,9 @@
 "Cerrado al público: es de noche": [
 "juego/menus_museo.py"
 ],
+"Cerrado no entra nadie ni se gasta género, y lo de hoy se queda en lo vendido hasta que cerró; sale en el parte. Mañana vuelve a abrir solo. Si lo cerraste, aquí lo vuelves a abrir hoy.": [
+"juego/llamar_encargado.py"
+],
 "Cerrados, de tacón medio y piel brillante. Los de las ocasiones.": [
 "data/datos/vida.json"
 ],
@@ -20897,11 +20979,17 @@
 "Cerrar el tornillo de purga": [
 "data/datos/talleres.json"
 ],
+"Cerrar hoy": [
+"juego/llamar_encargado.py"
+],
 "Cerrar la caja y terminar la jornada": [
 "juego/dependiente.py"
 ],
 "Cerrar la culata con su par": [
 "data/datos/talleres.json"
+],
+"Cerrar la radio": [
+"juego/torre.py"
 ],
 "Cerrar la tapa de la caja de fusibles": [
 "data/datos/talleres.json"
@@ -21453,6 +21541,9 @@
 ],
 "Cierra la lista sin enganchar nada. También sirve Escape.": [
 "juego/vehiculos_calle.py"
+],
+"Cierra la radio sin decir nada. También con Escape.": [
+"juego/torre.py"
 ],
 "Cierra la ventana sin guardar los cambios.": [
 "editor/accesibilidad/ayuda.py"
@@ -22794,6 +22885,7 @@
 ],
 "Colgar": [
 "juego/encuentros.py",
+"juego/llamar_encargado.py",
 "juego/menus.py",
 "juego/movil_vivo.py"
 ],
@@ -24750,6 +24842,9 @@
 ],
 "Con el motor envolvente, los sonidos del mundo llevan el eco del sitio donde estás: poco en el campo y en la playa, algo en la calle, más entre naves, largo en la montaña y corto y cercano dentro de un local. Además, lo que vuela suena por encima, y si vuelas tú, la ciudad suena por debajo. Con el motor clásico esta opción no hace nada.": [
 "juego/menus_opciones.py"
+],
+"Con el motor parado o averiado, poco combustible o el aparato dañado, la torre despeja la pista del campo más cercano y te lo marca en el GPS. Si no hay emergencia, te llaman la atención por usar la frecuencia en vano.": [
+"juego/torre.py"
 ],
 "Con el nivel de búsqueda más alto, el helicóptero de la policía: se le oye llegar y dar vueltas por encima.": [
 "juego/catalogo_sonidos.py"
@@ -26904,6 +26999,9 @@
 "Con sí, que es lo de serie, en el móvil puedes silbar para llamar a tu perro, parar un taxi o que los tuyos se acerquen. Con no, no sale.": [
 "juego/sonido_mas.py"
 ],
+"Con sí, que es lo de serie, en el móvil sale Llamar a tus encargados: llamas al encargado de un negocio tuyo, o a quien de tu banda lo lleve, y le mandas cosas sin ir al local: pedir género eligiendo la sección y cuánto, normal o urgente, pagado por ti o por la caja; cambiar precios y horario; cerrar hoy o volver a abrir; mandar limpiar o espiar a la competencia; preguntar cómo va y atender sus avisos. De madrugada o si llamas demasiado se queja, y alguien poco leal puede quedarse parte del género. Con no, todo eso se hace yendo al local.": [
+"juego/llamar_encargado.py"
+],
 "Con sí, que es lo de serie, en el móvil ves a cada persona importante en cinco ejes (confianza, cariño, respeto, miedo y deuda), tu árbol de familia y, con hijos, puedes pasar el testigo y seguir con tu heredero. Con no, no sale.": [
 "juego/historia_mas.py"
 ],
@@ -28854,6 +28952,9 @@
 "juego/volante.py",
 "data/datos/accesibilidad.json"
 ],
+"Control de {localidad}": [
+"juego/torre.py"
+],
 "Control de {origen}: te veo salir hacia {destino}, rumbo {rumbo}, {km} kilómetros. Viento de {viento}.": [
 "juego/vuelo.py",
 "data/datos/vida.json"
@@ -30397,7 +30498,8 @@
 "juego/capo.py"
 ],
 "Cuesta más, pero lo traen enseguida.": [
-"juego/clientela.py"
+"juego/clientela.py",
+"juego/llamar_encargado.py"
 ],
 "Cueva del Tuerto": [
 "data/datos/mapas/isla_tortuga.json"
@@ -32317,6 +32419,9 @@
 "Da una hora en punto": [
 "juego/vigia.py"
 ],
+"Da unos {euros} al día": [
+"juego/llamar_encargado.py"
+],
 "Dados": [
 "juego/catalogo_sonidos.py"
 ],
@@ -33655,6 +33760,9 @@
 "De la buena.": [
 "juego/nochevieja.py"
 ],
+"De la caja del local: {euros}. Llega al momento": [
+"juego/llamar_encargado.py"
+],
 "De la caja solo sacan el jefe y su mano derecha.": [
 "servidor/nucleo.py"
 ],
@@ -34515,6 +34623,9 @@
 ],
 "Decisión: {texto}": [
 "juego/menus_movil.py"
+],
+"Declarar emergencia": [
+"juego/torre.py"
 ],
 "Declarar la guerra por {nombre_b}, que es de {nombre}: {get} euros de la caja": [
 "juego/menus_enlinea.py"
@@ -39142,6 +39253,7 @@
 "editor/esquema_vida_protagonista.py",
 "editor/esquema_vida_protagonista.py",
 "editor/esquema_vida_protagonista.py",
+"editor/esquema_vuelo.py",
 "editor/esquema_vuelo.py"
 ],
 "Déjalo en general: solo se usa el primero. En un servidor en línea no hay quedadas, así que tampoco esto.": [
@@ -40199,6 +40311,9 @@
 "Dónde duermes": [
 "editor/esquema_suenos_noche.py"
 ],
+"Dónde estoy": [
+"juego/torre.py"
+],
 "Dónde estoy, con las coordenadas": [
 "juego/mando.py"
 ],
@@ -40259,6 +40374,9 @@
 ],
 "Dónde están las aplicaciones al empezar": [
 "juego/portatil.py"
+],
+"Dónde estás": [
+"editor/esquema_vuelo.py"
 ],
 "Dónde estás, hacia dónde miras, el radar, el escáner, la hora, tu estado y repetir mensajes.": [
 "juego/teclado.py"
@@ -42533,6 +42651,9 @@
 "El cielo gira deprisa y pasan las estaciones en un minuto. Orión sale por el este con su cinturón de tres estrellas.": [
 "data/datos/museos.json"
 ],
+"El cielo, el viento, la lluvia, la niebla y si es de día o de noche.": [
+"juego/torre.py"
+],
 "El cierre que encaja y un brillo que sube: te pones una joya de tu joyero.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -44253,8 +44374,14 @@
 "El guitarrista abre con una soleá lenta. Nadie habla: solo se oyen las cuerdas y el mar.": [
 "data/datos/foro_183.json"
 ],
+"El género llega al momento, como tienes en Opciones.": [
+"juego/llamar_encargado.py"
+],
 "El género que encargas": [
 "juego/clientela.py"
+],
+"El género que queda en cada sección, las ventas de hoy, la nota y lo que tiene pendiente.": [
+"juego/llamar_encargado.py"
 ],
 "El hablador": [
 "editor/esquema.py"
@@ -45958,6 +46085,9 @@
 "El parte de la noche": [
 "juego/avisos_juego.py"
 ],
+"El parte del tiempo": [
+"editor/esquema_vuelo.py"
+],
 "El parte hinchado cuela": [
 "editor/esquema_mundo_cuenta.py"
 ],
@@ -46016,6 +46146,9 @@
 ],
 "El peculio eran {euros}.": [
 "juego/menus_justicia.py"
+],
+"El pedido cuenta también el tiempo que pasa jugando: llega como mucho este tanto por ciento más tarde de lo que le tocaba, aunque cambies la hora con un truco o el servidor la corrija.": [
+"editor/esquema.py"
 ],
 "El pedido de recambios": [
 "editor/esquema_talleres.py"
@@ -48706,6 +48839,9 @@
 "Eliges la ranura, como desde el menú de pausa.": [
 "juego/menus_trucos.py"
 ],
+"Eliges la sección, cuánto, si es normal o urgente y quién lo paga, con el precio dicho antes de pedirlo. Lo trae el repartidor, o llega al momento si así lo tienes en Opciones.": [
+"juego/llamar_encargado.py"
+],
 "Eliges la sesión en la que falló el juego y la comprime él solo en un ZIP, sin datos personales, en la carpeta data, informes_fallo. Te dice el nombre, copia su ruta y abre en tu navegador la página para contar el fallo en GitHub y adjuntarlo. No envía nada por su cuenta.": [
 "juego/menus_registro.py"
 ],
@@ -48839,6 +48975,18 @@
 ],
 "Embrague que rasca": [
 "juego/catalogo_sonidos.py"
+],
+"Emergencia estando en tierra": [
+"editor/esquema_vuelo.py"
+],
+"Emergencia sin campo en la localidad": [
+"editor/esquema_vuelo.py"
+],
+"Emergencia sin motivo: te llaman la atención": [
+"editor/esquema_vuelo.py"
+],
+"Emergencia: te guían al campo": [
+"editor/esquema_vuelo.py"
 ],
 "Emergencias y salvamento": [
 "data/datos/vida.json"
@@ -50233,6 +50381,18 @@
 "En el paraninfo, con la toga y el birrete. Al acabar, el título es tuyo para siempre.": [
 "juego/universidad.py"
 ],
+"En el parte, con lluvia": [
+"editor/esquema_vuelo.py"
+],
+"En el parte, con niebla": [
+"editor/esquema_vuelo.py"
+],
+"En el parte, de día": [
+"editor/esquema_vuelo.py"
+],
+"En el parte, de noche": [
+"editor/esquema_vuelo.py"
+],
 "En el pasado, alguien ve algo de hoy": [
 "editor/esquema_epocas.py"
 ],
@@ -50833,6 +50993,9 @@
 ],
 "En la caja de fusibles, uno tiene el hilo de dentro partido y está ennegrecido.": [
 "data/datos/talleres.json"
+],
+"En la caja de {local} no hay tanto.": [
+"juego/llamar_encargado.py"
 ],
 "En la caja hay %d euros.": [
 "servidor/nucleo.py"
@@ -51950,6 +52113,9 @@
 "En tiendas, bares, restaurantes, gimnasios, talleres y otros locales ya suena sin marcar nada: cada local tiene su emisora, bajita. Márcalo para ponerla en un lugar de otro tipo.": [
 "editor/esquema.py"
 ],
+"En tierra en un helipuerto, un aeropuerto o un aeródromo, la torre te autoriza, con el viento y por dónde salir, o te pide esperar unos segundos si hay tráfico y te avisa cuando puedes. Fuera de un campo, despegas bajo tu responsabilidad.": [
+"juego/torre.py"
+],
 "En tierra o en el mar": [
 "editor/esquema_vehiculos.py"
 ],
@@ -52800,6 +52966,9 @@
 "En {local} falta dinero en la caja: {euros}. Alguien de la plantilla tiene la mano larga.": [
 "juego/negocios_vivos.py"
 ],
+"En {local} no hay encargado a quien llamar. Pónselo en el propio local, o que lo lleve alguien de tu banda.": [
+"juego/llamar_encargado.py"
+],
 "En {local} se acababa {seccion}: tu encargado ha pedido más con el dinero de la caja, {euros}.": [
 "juego/clientela.py",
 "data/datos/evolucion.json"
@@ -53523,6 +53692,9 @@
 ],
 "Entonces espere a que acierte, agente. Y mientras tanto, rece por los estibadores, que esta semana lo necesitan más que yo.": [
 "data/mods/new_calder.json"
+],
+"Entonces la torre te pide esperar unos segundos y te llama cuando puedes. Con cero, nunca.": [
+"editor/esquema_vuelo.py"
 ],
 "Entonces no hay manera.": [
 "data/datos/misiones_extra2.json"
@@ -54522,6 +54694,10 @@
 "Es de dos ruedas, como una moto": [
 "editor/esquema_aliento_motos.py"
 ],
+"Es de día: buena visibilidad.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
 "Es de noche en una playa tranquila. Estás con {pareja}.": [
 "data/datos/suenos_noche.json"
 ],
@@ -54530,6 +54706,10 @@
 ],
 "Es de noche: grillos.": [
 "juego/catalogo_sonidos.py"
+],
+"Es de noche: las luces de pista están encendidas.": [
+"juego/torre.py",
+"data/datos/vida.json"
 ],
 "Es de una familia de pescadores de Villaseca; el mar no era lo suyo.": [
 "juego/banda_viva.py"
@@ -55520,6 +55700,9 @@
 ],
 "Escribes cuántas balas de reserva le das. Tiene que estar a tu lado.": [
 "juego/menus_enlinea.py"
+],
+"Escribes cuántas unidades quieres y pulsas Intro.": [
+"juego/llamar_encargado.py"
 ],
 "Escribes cuánto metes de lo que llevas encima. Ingresar puede cualquiera de la banda; sacar, solo el jefe y su mano derecha.": [
 "juego/menus_enlinea.py"
@@ -56988,6 +57171,9 @@
 ],
 "Estado": [
 "panel_servidor/ventana.py"
+],
+"Estado del aparato, por ciento, por debajo del cual se puede declarar emergencia por daños": [
+"editor/esquema_vuelo.py"
 ],
 "Estado del vehículo": [
 "juego/mando.py"
@@ -59067,6 +59253,9 @@
 "F1 dice todas las teclas en cualquier momento, y en el menú principal está Aprender los sonidos del juego, para oír qué significa cada uno.": [
 "data/datos/misiones.json"
 ],
+"F1 explica cada cosa. Colgar, o Escape, termina la llamada": [
+"juego/llamar_encargado.py"
+],
 "F1 explica cada opción": [
 "juego/ajustes_servidor.py",
 "juego/comunidad_red.py",
@@ -61096,7 +61285,8 @@
 "editor/esquema_vehiculos_calle.py",
 "editor/esquema_ventanillas.py",
 "editor/esquema_vida_185.py",
-"editor/esquema_vida_cotidiana.py"
+"editor/esquema_vida_cotidiana.py",
+"editor/esquema_vuelo.py"
 ],
 "Frases al acercarse a un Salón": [
 "editor/esquema_clasificaciones.py"
@@ -64039,6 +64229,9 @@
 "Género que cabe en cada sección de tu local": [
 "editor/esquema_locales.py"
 ],
+"Género: {g}": [
+"juego/llamar_encargado.py"
+],
 "Géneros con barba": [
 "editor/esquema_vida_protagonista.py"
 ],
@@ -64496,6 +64689,9 @@
 ],
 "Hablas con {nombre}, {apodo}. {c}": [
 "juego/menus_justicia.py"
+],
+"Hablas con {n}, de {local}": [
+"juego/llamar_encargado.py"
 ],
 "Hablas con {n}: deja de trabajar en {negocio}. Lo entiende.": [
 "juego/familia_vida.py",
@@ -65800,6 +65996,9 @@
 "editor/esquema_evolucion.py",
 "editor/esquema_evolucion.py"
 ],
+"Hasta llenar": [
+"juego/llamar_encargado.py"
+],
 "Hasta luego, jef[e|a].": [
 "juego/misvehiculos.py",
 "data/datos/vida.json"
@@ -65898,6 +66097,10 @@
 ],
 "Hay barrios enteros atemorizados por cuatro con pistola.": [
 "juego/respuestas_datos1.py"
+],
+"Hay buena luz.": [
+"juego/torre.py",
+"data/datos/vida.json"
 ],
 "Hay calles que ya no tienen agua ni las dos horas. Alguien se está llevando las tuberías de cobre, tramo a tramo.": [
 "data/mods/bahia_del_ocaso.json"
@@ -66005,6 +66208,10 @@
 "juego/clima.py",
 "editor/esquema_mundo_cuenta.py",
 "data/datos/mundo_cuenta.json"
+],
+"Hay niebla: la visibilidad es muy mala. Vuela bajo y despacio.": [
+"juego/torre.py",
+"data/datos/vida.json"
 ],
 "Hay orden de busca contra ti: no fuiste a tu juicio.": [
 "juego/justicia.py"
@@ -66130,6 +66337,9 @@
 ],
 "Hay tres canales, cada uno con su sonido. En personaje: habla tu personaje, y lo oye quien esté a menos de {metros} metros. Acción: cuentas lo que hace, y se oye tu nombre seguido de lo que escribas. Fuera de personaje: hablas tú, y lo oye todo el servidor. En cualquier mensaje puedes empezar por barra yo, barra ep o barra fp para elegir el canal, y barra ficha y una frase cambia tu ficha. Para hablar de viva voz, usad un programa de voz aparte.": [
 "juego/menus_enlinea.py"
+],
+"Hay tráfico: espera": [
+"editor/esquema_vuelo.py"
 ],
 "Hay un apagón en {barrio}: sin alarmas, un atraco allí deja menos búsqueda.": [
 "juego/apagones.py",
@@ -66300,6 +66510,9 @@
 "Hay {n} coches al alcance de la grúa. Elige cuál enganchas.": [
 "juego/vehiculos_calle.py",
 "data/datos/vehiculos_calle.json"
+],
+"Hay {n} con una versión nueva que no es compatible con esta versión del juego: actualiza antes el juego.": [
+"juego/menus_componentes.py"
 ],
 "Hay {n} enemigos. Pulsa Q para fijar al más cercano.": [
 "juego/misiones.py"
@@ -67174,6 +67387,9 @@
 "Hora desde la que llaman, salvo lo urgente": [
 "editor/esquema_evolucion.py"
 ],
+"Hora desde la que llamar es de madrugada y tu encargado se queja": [
+"editor/esquema_evolucion.py"
+],
 "Hora desde la que puede sonar el móvil": [
 "editor/esquema.py"
 ],
@@ -67193,6 +67409,7 @@
 "editor/esquema_familia_vida.py"
 ],
 "Hora hasta la que es de madrugada": [
+"editor/esquema_evolucion.py",
 "editor/esquema_social_foro.py"
 ],
 "Hora hasta la que es de noche": [
@@ -67268,6 +67485,9 @@
 "Horario de un tipo de local": [
 "editor/esquema.py"
 ],
+"Horario de {local}": [
+"juego/llamar_encargado.py"
+],
 "Horario de {nombre}: salidas a las {h}": [
 "juego/menus_trabajos_mundo.py"
 ],
@@ -67310,6 +67530,7 @@
 "juego/menus_honrado.py"
 ],
 "Horario: {h}": [
+"juego/llamar_encargado.py",
 "juego/locales.py"
 ],
 "Horarios": [
@@ -68068,6 +68289,9 @@
 "data/datos/mundo_cuenta.json",
 "data/datos/mundo_cuenta.json"
 ],
+"Hoy está cerrado por orden tuya": [
+"juego/llamar_encargado.py"
+],
 "Hoy están todos en la guarida, con su jefe, el Huesos. Ocho. Si entras tú, mañana el puerto es tranquilo. Te doy algo para la fiesta.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -68158,6 +68382,9 @@
 ],
 "Hoy le trasladan": [
 "editor/esquema_foro_183.py"
+],
+"Hoy llevamos {c} clientes y {v} ventas": [
+"juego/llamar_encargado.py"
 ],
 "Hoy los de fuera pagan al {pct} por ciento": [
 "juego/menus_imperio.py"
@@ -68358,6 +68585,9 @@
 "Hoy tocaban los gastos de casa: pones tus {euros} euros, como cada semana.": [
 "juego/mudanza.py",
 "data/datos/mudanza.json"
+],
+"Hoy todavía no ha entrado nadie": [
+"juego/llamar_encargado.py"
 ],
 "Hoy todo va despacio, como si el reloj se hubiera puesto de vuestra parte.": [
 "data/datos/noches.json"
@@ -68735,6 +68965,7 @@
 "editor/esquema_vida_protagonista.py",
 "editor/esquema_vida_protagonista.py",
 "editor/esquema_vida_protagonista.py",
+"editor/esquema_vuelo.py",
 "editor/esquema_vuelo.py"
 ],
 "Huecos: {dias}.": [
@@ -69373,6 +69604,7 @@
 "editor/esquema_vida_protagonista.py",
 "editor/esquema_vida_protagonista.py",
 "editor/esquema_vida_protagonista.py",
+"editor/esquema_vuelo.py",
 "editor/esquema_vuelo.py"
 ],
 "Identificador de la tarifa (vida.json): autobus, tranvia, cura_punto, multa_estrella...": [
@@ -70508,6 +70740,9 @@
 ],
 "Intro para denunciarlo a la policía, buscarlo por tu cuenta o, con localizador, saber dónde está.": [
 "juego/robo_vehiculos.py"
+],
+"Intro para elegir cuánto pides de esta sección.": [
+"juego/llamar_encargado.py"
 ],
 "Intro para elegir esta respuesta como tu conclusión del caso.": [
 "juego/grabaciones.py"
@@ -72283,6 +72518,9 @@
 "La H de aquella tarjeta del Hotel Marlowe. Así que el Consorcio ya es dueño de Pell, y solo le falta ser dueño de lo demás.": [
 "data/mods/new_calder.json"
 ],
+"La H en las aeronaves": [
+"juego/torre.py"
+],
 "La Hermandad del Faro": [
 "juego/reconquista.py",
 "data/datos/vida.json"
@@ -73375,6 +73613,12 @@
 "La cantera sigue dando losa. Está en venta, con su volquete en la puerta: súbete y pulsa J para hacer portes.": [
 "data/mods/penas_altas.json"
 ],
+"La cantidad rápida mediana, por ciento de lo que cabe en una sección": [
+"editor/esquema_evolucion.py"
+],
+"La cantidad rápida pequeña, por ciento de lo que cabe en una sección": [
+"editor/esquema_evolucion.py"
+],
 "La cara": [
 "data/datos/vida_protagonista.json"
 ],
@@ -74002,6 +74246,9 @@
 ],
 "La copia al portapapeles. Es como una contraseña larga: no se la des a nadie.": [
 "juego/menus_enlinea.py"
+],
+"La copia que tienes no dice qué versión es: puede ser más antigua o más nueva. Hay la versión {version}, que pide el juego {requiere} o posterior. Si la pusiste a mano y está al día, no hace falta instalarla; no se instala sola.": [
+"juego/menus_componentes.py"
 ],
 "La copla del Tuerto": [
 "data/datos/museos.json"
@@ -75853,6 +76100,9 @@
 ],
 "La misma ronda, sin cobrar: cada pieza sube tu prestigio con los vecinos, y la ronda completa, más.": [
 "juego/limpieza.py"
+],
+"La mitad": [
+"juego/llamar_encargado.py"
 ],
 "La mitad con guardia fija.": [
 "editor/esquema.py"
@@ -77875,11 +78125,27 @@
 "editor/esquema_vuelo.py",
 "editor/esquema_vuelo.py"
 ],
+"La torre de control: números y frases": [
+"editor/esquema_vuelo.py",
+"editor/esquema_vuelo.py"
+],
 "La torre no ha dicho nada todavía.": [
 "juego/vuelo_pantalla.py"
 ],
+"La torre te dice el campo más cercano de la localidad donde puede posarse tu aparato, a qué distancia y con qué rumbo, y el viento. Te lo marca en el GPS. Encima del campo, frena y pulsa la F.": [
+"juego/torre.py"
+],
 "La torre te guía": [
 "editor/esquema_vuelo.py"
+],
+"La torre te llama al acabar la espera": [
+"editor/esquema_vuelo.py"
+],
+"La torre te lo vuelve a decir.": [
+"juego/torre.py"
+],
+"La torre. En el aparato, la H abre la radio con la torre de control: pides permiso para despegar, con el viento y por dónde salir, o te piden esperar si hay tráfico; permiso para aterrizar, y te marca el campo en el GPS; el parte del tiempo; una emergencia, si el aparato está en apuros; y dónde estás. En Opciones puedes volver a poner el claxon en la H.": [
+"juego/vuelo_pantalla.py"
 ],
 "La trabajadora social se despide con una sonrisa: el informe será bueno. Ahora toca esperar.": [
 "juego/familia.py"
@@ -78031,6 +78297,9 @@
 ],
 "La versión que tienes, quién ha hecho el juego, dónde avisar de un fallo y cómo invitarle a un café.": [
 "juego/menus_juego.py"
+],
+"La versión {version} no es compatible con esta versión del juego: pide el juego {requiere} o posterior. Actualiza antes el juego.": [
+"juego/menus_componentes.py"
 ],
 "La versión {version} ya está descargada. Para instalarla, entra en Opciones, Actualizaciones, Instalar la versión descargada. El juego se cerrará, se actualizará y volverá a abrirse solo.": [
 "juego/menus_actualizar.py",
@@ -79663,6 +79932,9 @@
 ],
 "Las rentas de la semana de los pisos": [
 "editor/esquema_constructor.py"
+],
+"Las reseñas le dan {e}, y la limpieza está en {n} de 100": [
+"juego/llamar_encargado.py"
 ],
 "Las rodillas avisan cuando llueve. Ya no tienes veinte años, pero sabes más que entonces.": [
 "juego/vida_sigue.py",
@@ -82127,6 +82399,9 @@
 "Lealtad que pierde si sale sin que nadie hiciera nada": [
 "editor/esquema_foro_183.py"
 ],
+"Lealtad que pierde uno de tu banda cuando se queja": [
+"editor/esquema_evolucion.py"
+],
 "Lealtad que pierden al día con la paga baja": [
 "editor/esquema.py"
 ],
@@ -82466,6 +82741,9 @@
 ],
 "Letras por segundo que lee el lector": [
 "editor/esquema_estadio_universidad.py"
+],
+"Letras por segundo que tarda en decirse una respuesta": [
+"editor/esquema_vuelo.py"
 ],
 "Levantan el control": [
 "editor/esquema_policia.py"
@@ -82938,6 +83216,12 @@
 "Llamada perdida de un número que no conoces.": [
 "juego/movil_vivo.py"
 ],
+"Llamadas al día a partir de las que ya no coge el teléfono": [
+"editor/esquema_evolucion.py"
+],
+"Llamadas al día a un mismo encargado sin que se queje": [
+"editor/esquema_evolucion.py"
+],
 "Llamadas al día, como mucho": [
 "editor/esquema_evolucion.py"
 ],
@@ -83042,6 +83326,19 @@
 ],
 "Llamar a tus contactos de la cárcel": [
 "juego/menus_opciones.py"
+],
+"Llamar a tus encargados": [
+"juego/llamar_encargado.py",
+"juego/llamar_encargado.py"
+],
+"Llamar a tus encargados desde el móvil": [
+"juego/llamar_encargado.py"
+],
+"Llamar a tus encargados desde el móvil: quejas, llamadas y cantidades": [
+"editor/esquema_evolucion.py"
+],
+"Llamar a tus encargados: aquí no se puede": [
+"juego/llamar_encargado.py"
 ],
 "Llamar a un guardaespaldas por teléfono": [
 "data/datos/vida.json"
@@ -84552,7 +84849,12 @@
 "Llueve.": [
 "juego/clima.py",
 "juego/clima.py",
+"juego/torre.py",
 "data/datos/mundo_cuenta.json"
+],
+"Llueve: pista mojada, frena con tiempo.": [
+"juego/torre.py",
+"data/datos/vida.json"
 ],
 "Lluvia": [
 "juego/catalogo_sonidos.py",
@@ -84898,6 +85200,7 @@
 ],
 "Lo de siempre.": [
 "juego/honrado.py",
+"juego/llamar_encargado.py",
 "juego/negocios_mas.py",
 "juego/negocios_mas.py",
 "juego/negocios_mas.py",
@@ -85298,6 +85601,9 @@
 ],
 "Lo hablas con la dirección y defiendes publicar con todas las pruebas": [
 "data/datos/evolucion.json"
+],
+"Lo hace la plantilla y tú no pierdes tus horas. Un local limpio pasa las inspecciones y gusta más.": [
+"juego/llamar_encargado.py"
 ],
 "Lo hacen, pero no es lo mismo. Ese momento solo pasa una vez.": [
 "data/datos/evolucion.json"
@@ -85775,6 +86081,9 @@
 ],
 "Lo pagas tú: le invitas.": [
 "editor/esquema_familia_vida.py"
+],
+"Lo pagas tú: {euros}. Llega al momento": [
+"juego/llamar_encargado.py"
 ],
 "Lo para.": [
 "juego/duelos.py",
@@ -87101,6 +87410,9 @@
 "Lo que hace falta entre todos para que salga bien": [
 "editor/esquema_servidor_social.py"
 ],
+"Lo que hace la H pilotando un helicóptero o una avioneta. Con «hablar con la torre», que es lo de serie, abre la radio con la torre de control: pides permiso para despegar, con el viento y por dónde salir, o te piden esperar si hay tráfico; permiso para aterrizar, con el campo más cercano, su rumbo y su distancia, que se marca en el GPS; el parte del tiempo; declarar una emergencia si el aparato tiene una avería, poco combustible o daños, y la torre te guía al campo más cercano; y dónde estás. Con «el claxon, como antes», la H toca el claxon también en el aire. En coche y en barco la H es siempre el claxon. Cámbialo con las flechas izquierda y derecha.": [
+"juego/torre.py"
+],
 "Lo que hace tu pareja en la visita": [
 "editor/esquema_museos.py"
 ],
@@ -87242,6 +87554,9 @@
 ],
 "Lo que hay jugado en esta baza.": [
 "juego/ocio_mesa.py"
+],
+"Lo que hay que hacer en persona": [
+"juego/llamar_encargado.py"
 ],
 "Lo que hay que llevarse, más o menos": [
 "editor/esquema_evolucion.py"
@@ -89346,6 +89661,9 @@
 "Lo que tiene el banco por hacer, en orden. Cada modelo pide sus horas y su material.": [
 "juego/taller_modelos.py"
 ],
+"Lo que tiene pendiente: {n}": [
+"juego/llamar_encargado.py"
+],
 "Lo que tiene que ahorrar, o lo que le das.": [
 "editor/esquema_social_foro.py"
 ],
@@ -89654,6 +89972,9 @@
 "juego/agente.py",
 "data/datos/vida.json"
 ],
+"Lo tienes al día, en la versión {tuya}.": [
+"juego/menus_componentes.py"
+],
 "Lo tienes delante. Enciende la sirena con la P y mantente detrás.": [
 "juego/agente.py"
 ],
@@ -89704,6 +90025,9 @@
 ],
 "Lo trae la banda: no tiene que ser tuyo ni estar cerca. El conductor te espera en él con el motor en marcha.": [
 "juego/golpes.py"
+],
+"Lo trae una empresa de reparto en unas horas. Mientras, lo que se acabe no se vende.": [
+"juego/llamar_encargado.py"
 ],
 "Lo trae una empresa de reparto entre {a} y {b} horas después. Mientras, lo que se acabe no se vende.": [
 "juego/clientela.py"
@@ -90184,6 +90508,9 @@
 ],
 "Los avisos de avería son de los servidores en línea, entre jugadores.": [
 "juego/menus_taller.py"
+],
+"Los avisos de este negocio que esperan tu respuesta: los decides aquí mismo, como en Avisos de tus negocios.": [
+"juego/llamar_encargado.py"
 ],
 "Los avisos de los barrios que son tuyos.": [
 "juego/catalogo_sonidos.py"
@@ -92407,6 +92734,9 @@
 ],
 "Luego dices cuántos y el precio de cada uno.": [
 "juego/menus_social.py"
+],
+"Luego eliges si es normal o urgente y quién lo paga.": [
+"juego/llamar_encargado.py"
 ],
 "Luego la encuentran sus dueños por su cuenta.": [
 "editor/esquema_vida_protagonista.py"
@@ -95544,6 +95874,9 @@
 "Metros alrededor de ti en los que busca a quien te agrede": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Metros alrededor de un campo en que la torre te da permiso para despegar": [
+"editor/esquema_vuelo.py"
+],
 "Metros alrededor de un campo que cuentan como pista": [
 "editor/esquema_vuelo.py"
 ],
@@ -97881,6 +98214,15 @@
 "Motivo de un rival": [
 "editor/esquema_familia_peligro.py"
 ],
+"Motivo: el aparato está dañado": [
+"editor/esquema_vuelo.py"
+],
+"Motivo: el motor está averiado": [
+"editor/esquema_vuelo.py"
+],
+"Motivo: el motor se ha parado": [
+"editor/esquema_vuelo.py"
+],
 "Motivo: estáis en guerra": [
 "editor/esquema_familia_peligro.py"
 ],
@@ -97892,6 +98234,9 @@
 ],
 "Motivo: le quitaste barrios": [
 "editor/esquema_familia_peligro.py"
+],
+"Motivo: queda poco combustible": [
+"editor/esquema_vuelo.py"
 ],
 "Motivo: tu fama": [
 "editor/esquema_familia_peligro.py"
@@ -99150,6 +99495,9 @@
 ],
 "Más lejos de la marca, los viajeros se quejan al abrir.": [
 "editor/esquema_tren.py"
+],
+"Más lejos, estás fuera de su zona y despegas bajo tu responsabilidad.": [
+"editor/esquema_vuelo.py"
 ],
 "Más lejos, solo se dice que todavía está lejos.": [
 "editor/esquema_tactica.py"
@@ -101204,6 +101552,9 @@
 "No coincidís, por ahora": [
 "editor/esquema_vida_protagonista.py"
 ],
+"No compatibles con esta versión del juego: {n}": [
+"juego/menus_componentes.py"
+],
 "No compras nada.": [
 "juego/menus_banda.py"
 ],
@@ -101717,6 +102068,9 @@
 ],
 "No hay bandas.": [
 "servidor/nucleo.py"
+],
+"No hay campo para tu aparato en la localidad": [
+"editor/esquema_vuelo.py"
 ],
 "No hay coches que embarcar": [
 "juego/menus_imperio.py"
@@ -102611,6 +102965,9 @@
 ],
 "No lo sé. De eso no entiendo.": [
 "juego/respuestas.py"
+],
+"No lo tienes. Hay la versión {version}, que pide el juego {requiere} o posterior.": [
+"juego/menus_componentes.py"
 ],
 "No los agentes, los aliados ni los perros. En un servidor, nunca.": [
 "editor/esquema.py"
@@ -104542,6 +104899,10 @@
 "Noche cerrada en casa": [
 "data/datos/noches.json"
 ],
+"Noche cerrada: vuela con instrumentos.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
 "Noche de carreras": [
 "data/datos/misiones_extra.json"
 ],
@@ -105125,6 +105486,7 @@
 "editor/esquema_mudanza.py"
 ],
 "Normal": [
+"juego/llamar_encargado.py",
 "editor/esquema_carretera.py",
 "editor/esquema_evolucion.py",
 "editor/esquema_locales.py",
@@ -105134,12 +105496,24 @@
 "Normal es la ventana de siempre. Grande se puede agrandar arrastrando el borde o maximizar. Pantalla completa ocupa toda la pantalla. Se aplica al momento. Cámbialo con las flechas izquierda y derecha.": [
 "juego/menus_opciones.py"
 ],
+"Normal o ampliado. El ampliado abre más horas y da más, pero necesita al menos un empleado.": [
+"juego/llamar_encargado.py"
+],
+"Normal, de la caja del local: {euros}. Llega en unas horas": [
+"juego/llamar_encargado.py"
+],
+"Normal, lo pagas tú: {euros}. Llega en unas horas": [
+"juego/llamar_encargado.py"
+],
 "Normal.": [
 "juego/respuestas_datos1.py",
 "juego/respuestas_datos1.py"
 ],
 "Normal: va a velocidad de ciudad, para en los semáforos y se detiene al llegar. Con prisa: corre más, como en un trabajo contra el reloj, pero sigue parando en rojo. Con mucha prisa: va a todo lo que da el vehículo y no para en los semáforos, para huir de la policía o llegar a tiempo; frena solo lo justo para tomar las curvas y para no chocar con el de delante. Temerario: a toda la velocidad del vehículo, sin parar en los semáforos y sin frenar por el que va delante, así que choca a menudo; solo frena para las curvas. Si no te busca la policía, correr así te puede costar multas. Al volante se cambia también con Mayúsculas Y.": [
 "juego/menus_opciones.py"
+],
+"Normales": [
+"juego/llamar_encargado.py"
 ],
 "Normas de tráfico: multas y carné por puntos": [
 "juego/menus_opciones.py"
@@ -106838,6 +107212,9 @@
 "Otra cantidad": [
 "juego/menus_iglesia.py"
 ],
+"Otra cantidad, hasta {n}": [
+"juego/llamar_encargado.py"
+],
 "Otra curva justo después": [
 "editor/esquema_accesibilidad.py"
 ],
@@ -108514,6 +108891,9 @@
 "Para que la paga de los tuyos no te pille sin dinero encima.": [
 "juego/menus_banda.py",
 "juego/menus_banda.py"
+],
+"Para que los pitidos de cierre de la radio suenen al acabar de hablar la torre.": [
+"editor/esquema_vuelo.py"
 ],
 "Para que nadie llene la calle de ecos. Con cero, sin espera.": [
 "editor/esquema_servidor_social.py"
@@ -110518,6 +110898,9 @@
 "Pedir el divorcio. Régimen de {regimen}": [
 "juego/menus_mejoras.py"
 ],
+"Pedir el parte del tiempo": [
+"juego/torre.py"
+],
 "Pedir el pase a agente especial de la reserva": [
 "juego/reserva_policia.py"
 ],
@@ -110526,6 +110909,9 @@
 ],
 "Pedir el permiso de uso de {n}": [
 "juego/menus_constructor.py"
+],
+"Pedir género": [
+"juego/llamar_encargado.py"
 ],
 "Pedir hora en terapia": [
 "juego/mente.py",
@@ -110557,6 +110943,12 @@
 ],
 "Pedir perdón sale mal": [
 "editor/esquema.py"
+],
+"Pedir permiso para aterrizar": [
+"juego/torre.py"
+],
+"Pedir permiso para despegar": [
+"juego/torre.py"
 ],
 "Pedir piezas para llenar la estantería: {euros}": [
 "juego/menus_taller.py"
@@ -111150,6 +111542,15 @@
 "Permiso en {v} días": [
 "editor/esquema_constructor.py"
 ],
+"Permiso para aterrizar": [
+"editor/esquema_vuelo.py"
+],
+"Permiso para despegar": [
+"editor/esquema_vuelo.py"
+],
+"Permiso para despegar a {get} metros de un campo; tráfico el {get2} por ciento de las veces": [
+"editor/esquema_vuelo.py"
+],
 "Permitir dos sesiones con la misma identidad": [
 "servidor/opciones.py"
 ],
@@ -111665,11 +112066,23 @@
 "Pides algo para tu acompañante. Le gusta el detalle y suma al paseo. Una vez por paseo.": [
 "juego/sistemas.py"
 ],
+"Pides aterrizar estando en tierra": [
+"editor/esquema_vuelo.py"
+],
 "Pides cambiar cartas. Si los cuatro piden mus, cada uno se descarta de las que quiera y roba otras.": [
 "juego/ocio_mesa.py"
 ],
 "Pides con calma posición, número de personas y si llevan chalecos, y lo repites hasta entenderlo": [
 "data/datos/evolucion.json"
+],
+"Pides despegar con una avioneta en un helipuerto": [
+"editor/esquema_vuelo.py"
+],
+"Pides despegar lejos de un campo": [
+"editor/esquema_vuelo.py"
+],
+"Pides despegar volando": [
+"editor/esquema_vuelo.py"
 ],
 "Pides hablar con la otra persona para convencerla también": [
 "data/datos/evolucion.json"
@@ -111767,6 +112180,9 @@
 ],
 "Pides {n} de {p}: {euros}.": [
 "juego/menus_taller.py"
+],
+"Pides {n} unidades de {seccion} por {euros}: ya están en los estantes de {local}.": [
+"juego/llamar_encargado.py"
 ],
 "Pidiendo al router que abra el puerto...": [
 "panel_servidor/ventana.py"
@@ -114735,6 +115151,9 @@
 "editor/esquema_alcaldia.py",
 "editor/esquema_poder.py"
 ],
+"Precios de {local}": [
+"juego/llamar_encargado.py"
+],
 "Precios del mercado negro: ": [
 "servidor/social.py",
 "servidor/social.py"
@@ -114764,6 +115183,7 @@
 "juego/menus_honrado.py"
 ],
 "Precios: {pre}": [
+"juego/llamar_encargado.py",
 "juego/locales.py",
 "juego/menus_taller.py"
 ],
@@ -114886,6 +115306,9 @@
 ],
 "Preguntar cómo le gustaría que siguierais": [
 "data/datos/escenas_privadas.json"
+],
+"Preguntar cómo va": [
+"juego/llamar_encargado.py"
 ],
 "Preguntar lo que no entiendes": [
 "juego/universidad.py"
@@ -116415,6 +116838,9 @@
 ],
 "Probabilidad de que haya control en cada intento": [
 "editor/esquema_ventanillas.py"
+],
+"Probabilidad de que haya tráfico al pedir permiso para despegar, por ciento": [
+"editor/esquema_vuelo.py"
 ],
 "Probabilidad de que haya un trabajo suelto, por ciento": [
 "editor/esquema_mecanico_mas.py"
@@ -118878,6 +119304,9 @@
 "Que esperen": [
 "data/datos/alcaldia.json"
 ],
+"Que espíen a la competencia: {euros}": [
+"juego/llamar_encargado.py"
+],
 "Que hable con sus amigos sin ti encima.": [
 "data/datos/familia_vida.json"
 ],
@@ -118917,6 +119346,9 @@
 ],
 "Que le traigan medio depósito a tu aeronave, esté donde esté": [
 "data/datos/vida.json"
+],
+"Que limpien a fondo: {euros}": [
+"juego/llamar_encargado.py"
 ],
 "Que llueva o que pare de llover": [
 "data/datos/trucos.json"
@@ -120795,6 +121227,9 @@
 "Radio apagada": [
 "juego/musica.py"
 ],
+"Radio con la torre. {torre} a la escucha": [
+"juego/torre.py"
+],
 "Radio de la caja": [
 "editor/esquema_golpes.py",
 "editor/esquema_golpes.py",
@@ -121377,6 +121812,10 @@
 ],
 "Recibido. Avisamos a los sanitarios: te esperan en {estacion}.": [
 "data/datos/ferrocarril.json"
+],
+"Recibido. {torre}: despegue autorizado. Tienes viento {viento}. Salida por {salida}. Buen vuelo.": [
+"juego/torre.py",
+"data/datos/vida.json"
 ],
 "Recibido: nuevo destino, {nombre}. {km_txt} kilómetros, rumbo {rumbo_txt}.": [
 "juego/vuelo_pantalla.py"
@@ -122848,6 +123287,9 @@
 "Rencor que baja si acepta una parte": [
 "editor/esquema_foro_banda.py"
 ],
+"Rencor que gana el antiguo dueño cuando se queja": [
+"editor/esquema_evolucion.py"
+],
 "Rencor que sube si te dice que no": [
 "editor/esquema_foro_banda.py"
 ],
@@ -123090,6 +123532,9 @@
 ],
 "Repetir el último mensaje": [
 "juego/mando.py"
+],
+"Repetir lo último que dijo la torre": [
+"juego/torre.py"
 ],
 "Repetir una serie": [
 "editor/esquema_golpes_oficios.py",
@@ -125373,6 +125818,9 @@
 "Sale de tu garaje y te lo devuelve en unos días. Os acerca.": [
 "juego/social_foro.py"
 ],
+"Sale del dinero que espera en la caja del local.": [
+"juego/llamar_encargado.py"
+],
 "Sale del estilo de la ropa, de ir conjuntado y de lo que valen las joyas y los complementos que llevas. Se nota en las citas, al vender y en los sitios elegantes.": [
 "juego/joyas_puestas.py"
 ],
@@ -126034,6 +126482,10 @@
 ],
 "Salta el automático cada dos por tres.": [
 "data/datos/constructor.json"
+],
+"Salta el buzón de voz de {n}. Por hoy, ya no te lo coge.": [
+"juego/llamar_encargado.py",
+"data/datos/evolucion.json"
 ],
 "Salta la alarma": [
 "editor/esquema_golpes.py"
@@ -127603,8 +128055,14 @@
 "Se fía un poco más de ti.": [
 "juego/menus_justicia.py"
 ],
+"Se gana menos en cada venta, pero entra más gente y el negocio gana nombre.": [
+"juego/llamar_encargado.py"
+],
 "Se gana menos en cada venta, pero la clientela lo agradece: el nombre del negocio sube poco a poco.": [
 "juego/honrado.py"
+],
+"Se gana más en cada venta, pero entra menos gente y hay quien se queja.": [
+"juego/llamar_encargado.py"
 ],
 "Se gana más en cada venta, pero la clientela protesta: el nombre del negocio baja poco a poco.": [
 "juego/honrado.py"
@@ -129547,6 +130005,9 @@
 ],
 "Segundos de espera entre una pelea buscada y la siguiente": [
 "editor/esquema.py"
+],
+"Segundos de espera por tráfico, como poco": [
+"editor/esquema_vuelo.py"
 ],
 "Segundos de juego hasta que alguien tire basura, como poco": [
 "editor/esquema_limpieza.py"
@@ -132559,6 +133020,9 @@
 "Sin empleados.": [
 "juego/negocios_vida.py"
 ],
+"Sin encargado ni nadie de tu banda llevándolo, no hay a quién llamar. Se pone en el propio local.": [
+"juego/llamar_encargado.py"
+],
 "Sin encargo de suministro": [
 "juego/tactica.py",
 "juego/tactica.py"
@@ -133280,6 +133744,9 @@
 ],
 "Sobre los que trae la misión. Con 50, donde había cuatro puede haber seis.": [
 "editor/esquema.py"
+],
+"Sobre qué estás, tu rumbo, tu altura y a qué distancia y con qué rumbo queda el campo más cercano.": [
+"juego/torre.py"
 ],
 "Sobre sus estudios, su trabajo, su pareja o lo que le preocupa. Te hace caso según lo que te quiere y cómo le criaste; si no, se enfada un poco.": [
 "juego/familia_vida.py"
@@ -135709,6 +136176,9 @@
 "Suena el teléfono en el piso de la abuela. Algo va mal.": [
 "data/datos/misiones.json"
 ],
+"Suena el teléfono y contesta. De madrugada o si llamas mucho, se queja.": [
+"juego/llamar_encargado.py"
+],
 "Suena el tercer aviso y la sala se queda a oscuras.": [
 "juego/espectaculos.py",
 "data/datos/foro_183.json"
@@ -135815,6 +136285,10 @@
 ],
 "Suena una nota a la izquierda, en el centro o a la derecha: pulsa la flecha izquierda, arriba o derecha antes de que llegue la siguiente. Más grave a la izquierda, más aguda a la derecha.": [
 "juego/menus_vida_prot.py"
+],
+"Suena y suena, pero {n} no coge el teléfono: hoy ya le has llamado demasiadas veces.": [
+"juego/llamar_encargado.py",
+"data/datos/evolucion.json"
 ],
 "Suenan como un tintineo que sube y baja. Si oyes algo así, acércate y pulsa Intro. Y si te aburres, en la bodega La Cepa se contratan guardaespaldas.": [
 "data/datos/misiones_extra.json"
@@ -136778,6 +137252,9 @@
 "También se usa si no hay de su edad. ": [
 "editor/esquema_familia_vida.py"
 ],
+"También son emergencia el motor parado o averiado y el combustible en la reserva.": [
+"editor/esquema_vuelo.py"
+],
 "Tan de cerca, el gas te llega también a ti: toses y te lloran los ojos unos segundos.": [
 "juego/defensa.py",
 "data/datos/vida.json"
@@ -136873,6 +137350,9 @@
 "editor/esquema.py"
 ],
 "Tanto por ciento de la multa que se lleva el agente": [
+"editor/esquema.py"
+],
+"Tanto por ciento de margen si el reloj se para o va hacia atrás": [
 "editor/esquema.py"
 ],
 "Tanto por ciento de salud con el que un sospechoso se rinde": [
@@ -141651,6 +142131,9 @@
 "Termina la historia del buen camino con el final honrado.": [
 "juego/extras2.py"
 ],
+"Termina la llamada. También sirve Escape.": [
+"juego/llamar_encargado.py"
+],
 "Termina o abandona antes la misión que tienes en curso.": [
 "juego/menus_movil.py",
 "juego/menus_movil.py",
@@ -142086,6 +142569,9 @@
 "Tiene surtidor": [
 "editor/esquema_constructor.py"
 ],
+"Tiene un aviso esperando tu respuesta": [
+"juego/llamar_encargado.py"
+],
 "Tiene un cajero automático": [
 "editor/esquema.py"
 ],
@@ -142110,6 +142596,9 @@
 "Tiene una ventana.": [
 "juego/constructor.py"
 ],
+"Tiene {n} avisos esperando tu respuesta": [
+"juego/llamar_encargado.py"
+],
 "Tiene {n} ventanas.": [
 "juego/constructor.py"
 ],
@@ -142121,6 +142610,9 @@
 ],
 "Tienen un trabajo difícil. Yo no lo querría.": [
 "juego/respuestas_datos1.py"
+],
+"Tienen una versión nueva que pide un juego más nuevo que el tuyo, así que no se ofrecen para instalar: actualiza antes el juego. Intro abre las novedades de los componentes, donde se dice qué versión pide cada uno.": [
+"juego/menus_componentes.py"
 ],
 "Tienes a toda la ciudad detrás. Despístalos.": [
 "data/mods/bahia_del_ocaso.json"
@@ -142226,6 +142718,9 @@
 ],
 "Tienes la versión {VERSION}.": [
 "juego/menus_actualizar.py"
+],
+"Tienes la versión {tuya} y hay la {version}, que pide el juego {requiere} o posterior.": [
+"juego/menus_componentes.py"
 ],
 "Tienes la última versión, la {VERSION}.": [
 "juego/menus_actualizar.py"
@@ -144299,6 +144794,9 @@
 "Tractor de Anselmo": [
 "data/datos/misiones_extra.json"
 ],
+"Traducción nueva: tienes la versión {tuya} y hay la {version}, que pide el juego {requiere} o posterior.": [
+"juego/menus_componentes.py"
+],
 "Trae aquí el vehículo con la carga.": [
 "juego/constructor.py"
 ],
@@ -145583,6 +146081,9 @@
 "Tu contrato: ": [
 "juego/menus_trabajos_mundo.py"
 ],
+"Tu copia es más nueva: tienes la versión {tuya}, y la publicada es la {version}.": [
+"juego/menus_componentes.py"
+],
 "Tu crédito: debes {euros}": [
 "juego/vida_mas.py"
 ],
@@ -146305,6 +146806,9 @@
 "Tu partida se ha guardado ya sin esa vida en {donde}; lo que había queda como copia anterior y se recupera en Cargar partida.": [
 "juego/vida_protagonista.py"
 ],
+"Tu pedido de {local} está a punto de llegar a {donde}.": [
+"juego/domicilio.py"
+],
 "Tu pedido de {local} llega a {donde} en unos {falta} minutos.": [
 "juego/domicilio.py"
 ],
@@ -147016,6 +147520,9 @@
 "Tus negocios": [
 "juego/menus_honrado.py",
 "juego/menus_mente_vida.py"
+],
+"Tus negocios con encargado o con alguien de tu banda llevándolos. Al llamar, le mandas género eligiendo cuánto, cambias precios y horario, cierras o abres hoy, mandas limpiar y preguntas cómo va, sin ir al local.": [
+"juego/llamar_encargado.py"
 ],
 "Tus negocios con gente, especialidad y barrio": [
 "juego/negocios_vida.py"
@@ -148656,6 +149163,9 @@
 ],
 "Un cuartelillo pequeño junto a los muelles.": [
 "data/datos/ciudad.json"
+],
+"Un cuarto": [
+"juego/llamar_encargado.py"
 ],
 "Un cuarto de hora de gato y llave: rueda cambiada. {nombre} vuelve a rodar bien.": [
 "juego/realismo.py"
@@ -154247,6 +154757,9 @@
 "Una por línea. {n} es cuántos de los tuyos van contigo.": [
 "editor/esquema.py"
 ],
+"Una por línea. {n} es quien contesta, {local} el negocio y {o} la o o la a de dormido o dormida, según sea hombre o mujer.": [
+"editor/esquema_evolucion.py"
+],
 "Una por línea. {n} es su nombre.": [
 "editor/esquema.py",
 "editor/esquema.py"
@@ -154369,6 +154882,9 @@
 "Una por línea; salen dos al azar, y en la primera se elige qué haces.": [
 "editor/esquema_mundo_cuenta.py"
 ],
+"Una por línea; se dice una al azar al coger el teléfono. {n} es quien contesta y {local}, el negocio.": [
+"editor/esquema_evolucion.py"
+],
 "Una por línea; se dice una al azar al salir. {nombre} es quien te esperaba junto a la puerta.": [
 "editor/esquema_evolucion.py"
 ],
@@ -154446,6 +154962,7 @@
 "editor/esquema_vida_protagonista.py",
 "editor/esquema_vida_protagonista.py",
 "editor/esquema_vida_protagonista.py",
+"editor/esquema_vuelo.py",
 "editor/esquema_vuelo.py"
 ],
 "Una por línea; se dice una al azar. Hueco: {juez}.": [
@@ -155971,6 +156488,7 @@
 "juego/clientela.py"
 ],
 "Unos días de ventaja: viene algo más de gente.": [
+"juego/llamar_encargado.py",
 "juego/negocios_vivos.py"
 ],
 "Unos días después de prometeros. Una ceremonia sencilla con la familia y los amigos. Los vecinos lo ven con buenos ojos.": [
@@ -156068,6 +156586,12 @@
 ],
 "Urgencias abiertas día y noche. Aquí te remiendan cuando las cosas salen mal.": [
 "data/datos/ciudad.json"
+],
+"Urgente, de la caja del local: {euros}. Llega en menos de una hora": [
+"juego/llamar_encargado.py"
+],
+"Urgente, lo pagas tú: {euros}. Llega en menos de una hora": [
+"juego/llamar_encargado.py"
 ],
 "Usa las flechas arriba y abajo para moverte y pulsa Intro para elegir": [
 "juego/menus_juego.py"
@@ -158842,6 +159366,9 @@
 "Viene el tren: esperas a que pase antes de cruzar la vía.": [
 "juego/partida.py"
 ],
+"Viene género de camino": [
+"juego/llamar_encargado.py"
+],
 "Viene tormenta y tengo media cosecha en la Viña Vieja. ¿Sabes llevar un tractor? Da igual, se aprende.": [
 "data/mods/valdeolmos.json"
 ],
@@ -160508,6 +161035,9 @@
 "Vuelves a la puerta.": [
 "juego/inquilinos_trato.py"
 ],
+"Vuelves a pedirlo mientras esperas": [
+"editor/esquema_vuelo.py"
+],
 "Vuelves a preguntar a la misma persona": [
 "editor/esquema_policia.py"
 ],
@@ -160826,6 +161356,7 @@
 "editor/esquema_trabajos_mundo.py",
 "editor/esquema_vehiculos_calle.py",
 "editor/esquema_vuelo.py",
+"editor/esquema_vuelo.py",
 "editor/esquema_vuelo.py"
 ],
 "Y como mucho de golpe": [
@@ -161003,6 +161534,9 @@
 ],
 "Y durante la misa": [
 "editor/esquema_iglesias.py"
+],
+"Y dónde queda el campo más cercano": [
+"editor/esquema_vuelo.py"
 ],
 "Y echa a correr": [
 "editor/esquema_ventanillas.py"
@@ -163071,6 +163605,9 @@
 "a la ": [
 "juego/mundo.py"
 ],
+"a la altura de siempre": [
+"juego/torre.py"
+],
 "a la caja": [
 "juego/sedes_banda.py"
 ],
@@ -163249,6 +163786,9 @@
 ],
 "a {m}": [
 "juego/ayudas_juego.py"
+],
+"a {m} metros": [
+"juego/torre.py"
 ],
 "a {m}, al {c}": [
 "juego/orientacion.py"
@@ -163837,6 +164377,10 @@
 ],
 "apagar la radio": [
 "juego/mando.py"
+],
+"aparato dañado": [
+"juego/torre.py",
+"data/datos/vida.json"
 ],
 "aparcado a tu lado": [
 "juego/misvehiculos.py"
@@ -164992,11 +165536,11 @@
 "clasificar": [
 "juego/menus_museo.py"
 ],
-"claxon": [
-"juego/ayuda.py"
-],
 "claxon de serie": [
 "juego/tuneo.py"
+],
+"claxon. En un helicóptero o una avioneta, la radio con la torre de control: permiso para despegar y para aterrizar, el parte del tiempo, declarar una emergencia y dónde estás. En Opciones, Movimiento y conducción, se puede volver a poner el claxon": [
+"juego/ayuda.py"
 ],
 "claxon: {nombre}": [
 "juego/tuneo.py"
@@ -165700,6 +166244,9 @@
 "continuidad, mano_dura, turismo, puerto...": [
 "editor/esquema_alcaldia.py"
 ],
+"contra el viento, hacia el {cardinal}": [
+"juego/torre.py"
+],
 "contrabando de armas": [
 "data/datos/evolucion.json"
 ],
@@ -166254,6 +166801,9 @@
 "de {epoca}: {cosas}": [
 "juego/epocas.py"
 ],
+"de {kmh} kilómetros por hora del {cardinal}": [
+"juego/torre.py"
+],
 "de {turno}, {n}": [
 "juego/banda_negocios.py"
 ],
@@ -166749,6 +167299,9 @@
 ],
 "donde lo encontraron": [
 "juego/robo_vehiculos.py"
+],
+"donde prefieras: no hay viento": [
+"juego/torre.py"
 ],
 "dos": [
 "juego/menus_opciones.py",
@@ -167508,6 +168061,9 @@
 "el cine|una pelicula|las peliculas|la tele|la television|una serie|las series|que ves|has visto|un libro|los libros|leer|lees": [
 "juego/respuestas_datos2.py"
 ],
+"el claxon, como antes": [
+"juego/torre.py"
+],
 "el cliente": [
 "juego/menus_taller.py"
 ],
@@ -167783,6 +168339,7 @@
 ],
 "el dueño": [
 "juego/antiguo_dueno.py",
+"juego/llamar_encargado.py",
 "juego/locales.py",
 "juego/locales.py",
 "juego/locales.py"
@@ -168874,7 +169431,8 @@
 "juego/menus_opciones.py"
 ],
 "en calma": [
-"juego/acrobacias.py"
+"juego/acrobacias.py",
+"juego/torre.py"
 ],
 "en campaña. ": [
 "juego/menus_poder.py"
@@ -169128,6 +169686,9 @@
 ],
 "en su pasillo, a {n} de la meta": [
 "juego/parchis.py"
+],
+"en tierra": [
+"juego/torre.py"
 ],
 "en todas las tablas": [
 "servidor/clasificaciones.py"
@@ -170277,6 +170838,9 @@
 ],
 "hablar con la persona que tengas al lado. Cada una tiene su nombre, su oficio y su carácter: puedes saludar, preguntar por un sitio, invitar a un café, hacer amigos o escribir lo que quieras decirle. Si a tu lado solo están los tuyos, tu banda, tus guardaespaldas o quien te acompaña, abre lo mismo que Mayúsculas J; si quien está al lado no quiere hablar, dice por qué": [
 "juego/ayuda.py"
+],
+"hablar con la torre": [
+"juego/torre.py"
 ],
 "hablar con quien sabe algo": [
 "juego/grabaciones.py"
@@ -172246,6 +172810,9 @@
 "la pista medio vacía": [
 "juego/imperio.py"
 ],
+"la pista {n}, hacia el {cardinal}": [
+"juego/torre.py"
+],
 "la placa con el nombre del submarino": [
 "data/datos/vida.json"
 ],
@@ -174199,6 +174766,14 @@
 "moto: vehiculo": [
 "juego/novatos.py"
 ],
+"motor averiado": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"motor parado": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
 "motor=solo el motor": [
 "data/datos/golpes_oficios.json"
 ],
@@ -174870,6 +175445,9 @@
 "juego/menus_trabajos_mundo.py"
 ],
 "no lo tienes": [
+"juego/menus_componentes.py"
+],
+"no lo tienes, y no es compatible con esta versión del juego: pide el juego {requiere}": [
 "juego/menus_componentes.py"
 ],
 "no molestar": [
@@ -175872,6 +176450,10 @@
 "juego/menus_vida_prot.py",
 "editor/esquema_accesibilidad.py",
 "editor/esquema_accesibilidad.py"
+],
+"poco combustible": [
+"juego/torre.py",
+"data/datos/vida.json"
 ],
 "poco corriente": [
 "juego/imperio.py"
@@ -178547,6 +179129,9 @@
 "tienes la versión {v}": [
 "juego/menus_componentes.py"
 ],
+"tienes la versión {v}, y la nueva no es compatible con esta versión del juego: pide el juego {requiere}": [
+"juego/menus_componentes.py"
+],
 "tienes miedo|me da miedo|que miedo|de noche|por la noche|la noche|es peligroso de noche|sales de noche|a oscuras|la madrugada": [
 "juego/respuestas_datos2.py"
 ],
@@ -178570,6 +179155,12 @@
 ],
 "tienes una ciudad entera: las bandas quieren recuperarla": [
 "juego/reconquista.py"
+],
+"tienes una copia de versión desconocida": [
+"juego/menus_componentes.py"
+],
+"tienes una copia de versión desconocida, y esta no es compatible con esta versión del juego: pide el juego {requiere}": [
+"juego/menus_componentes.py"
 ],
 "timbre": [
 "juego/movil_vivo.py"
@@ -178877,6 +179468,9 @@
 "juego/contactos_carcel.py",
 "juego/contactos_carcel.py",
 "juego/misiones.py"
+],
+"tu copia es más nueva: tienes la versión {v}": [
+"juego/menus_componentes.py"
 ],
 "tu crédito": [
 "juego/agenda.py"
@@ -181481,7 +182075,7 @@
 "editor/esquema_familia.py",
 "editor/esquema_familia.py"
 ],
-"y avioneta: vuelan por encima de edificios y tráfico y se pilotan a mano, como un barco. Con el vuelo real, flecha arriba despega, la D sube, la A baja y una nota dice la altura; para aterrizar, frena y pulsa F. Al llegar al borde de la localidad, o con Intro en un helipuerto o un aeropuerto, eliges destino y haces la travesía: allí, las flechas llevan el rumbo y la altitud, Tabulador es el piloto automático, Intro dice cómo va el vuelo, la N lo acelera y F1 lo explica. Con el vuelo real quitado en Opciones, se vuela siempre a la misma altura e Intro en un helipuerto te lleva de un salto": [
+"y avioneta: vuelan por encima de edificios y tráfico y se pilotan a mano, como un barco. Con el vuelo real, flecha arriba despega, la D sube, la A baja y una nota dice la altura; para aterrizar, frena y pulsa F. Al llegar al borde de la localidad, o con Intro en un helipuerto o un aeropuerto, eliges destino y haces la travesía: allí, las flechas llevan el rumbo y la altitud, Tabulador es el piloto automático, Intro dice cómo va el vuelo, la N lo acelera y F1 lo explica. La H, en el aparato, habla con la torre de control. Con el vuelo real quitado en Opciones, se vuela siempre a la misma altura e Intro en un helipuerto te lleva de un salto": [
 "juego/ayuda.py"
 ],
 "y deja los archivos en la carpeta data, voces del juego. Las frases sin archivo las dice el lector de pantalla.": [
@@ -182622,6 +183216,10 @@
 "{calle} en la calle": [
 "juego/misvehiculos.py"
 ],
+"{campo} te queda a {distancia}, rumbo {rumbo}.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
 "{campo}, aproximación. Estás a {km} kilómetros: desciende a {alt} metros, rumbo {rumbo}.": [
 "juego/vuelo.py",
 "data/datos/vida.json"
@@ -182631,6 +183229,9 @@
 "data/datos/vida.json"
 ],
 "{campo}, {destino}, {km}, {rumbo} y {viento}": [
+"editor/esquema_vuelo.py"
+],
+"{campo}, {distancia} y {rumbo}": [
 "editor/esquema_vuelo.py"
 ],
 "{campo}, {km}, {alt} y {rumbo}": [
@@ -184324,7 +184925,8 @@
 "juego/ocio_poquer.py"
 ],
 "{km} kilómetros": [
-"juego/ferrocarril.py"
+"juego/ferrocarril.py",
+"juego/torre.py"
 ],
 "{k} {r}": [
 "juego/menus_banda.py"
@@ -184400,6 +185002,9 @@
 "{local} blanquea {euros} euros.": [
 "juego/locales.py"
 ],
+"{local} cerró ayer a las {hora} por orden tuya: desde entonces no entró nadie ni se gastó género.": [
+"juego/clientela.py"
+],
 "{local} contra {visitante}": [
 "juego/estadio.py",
 "juego/menus_estadio.py"
@@ -184465,6 +185070,12 @@
 "{local}. Marchando: {cosas}. Tardamos unos {minutos} minutos, que hoy hay faena.": [
 "juego/domicilio.py",
 "data/datos/vida.json"
+],
+"{local}: llamar a {n}": [
+"juego/llamar_encargado.py"
+],
+"{local}: no hay encargado a quien llamar": [
+"juego/llamar_encargado.py"
 ],
 "{local}: tomado, {modo}, {euros} euros al día": [
 "juego/locales.py"
@@ -189936,6 +190547,9 @@
 "{n} tuerce el gesto: «Interesante».": [
 "data/datos/ocio_mesa.json"
 ],
+"{n} unidades de {seccion}. ¿Cómo lo pides?": [
+"juego/llamar_encargado.py"
+],
 "{n} va a por ti.": [
 "juego/menus_trucos.py"
 ],
@@ -192063,6 +192677,9 @@
 "{que}: {donde}.": [
 "juego/ayuda_teclas.py"
 ],
+"{que}: {n} unidades, {euros}": [
+"juego/llamar_encargado.py"
+],
 "{que}: {t}. {q}, en {l}, {e}": [
 "juego/mecanico_mas.py"
 ],
@@ -192465,6 +193082,9 @@
 "juego/persecucion.py",
 "data/datos/vida.json"
 ],
+"{seccion}: quedan {n} de {tope}": [
+"juego/llamar_encargado.py"
+],
 "{seccion}: {n} titulares": [
 "juego/menus_mundo_cuenta.py"
 ],
@@ -192610,13 +193230,22 @@
 "juego/menus_componentes.py",
 "juego/menus_componentes.py"
 ],
-"{tipo}: {nombre}, actualización a la versión {version}, {tamano}": [
+"{tipo}: {nombre}, actualización a la versión {version}: tienes la {tuya}, pide el juego {requiere} o posterior, {tamano}": [
+"juego/menus_componentes.py"
+],
+"{tipo}: {nombre}, actualización de compatibilidad a la versión {version}: tienes la {tuya}, pide el juego {requiere} o posterior, {tamano}": [
 "juego/menus_componentes.py"
 ],
 "{tipo}: {nombre}, nuevo, {tamano}": [
 "juego/menus_componentes.py"
 ],
+"{tipo}: {nombre}, traducción nueva, versión {version}: tienes la {tuya}, pide el juego {requiere} o posterior, {tamano}": [
+"juego/menus_componentes.py"
+],
 "{tipo}: {nombre}, versión {version}, {estado}": [
+"juego/menus_componentes.py"
+],
+"{tipo}: {nombre}, versión {version}: la que tienes es de versión desconocida, pide el juego {requiere} o posterior, {tamano}": [
 "juego/menus_componentes.py"
 ],
 "{tipo}: {n} para instalar o actualizar, {tamano}": [
@@ -192662,6 +193291,103 @@
 ],
 "{titulo}: {parte}. Momento {n} de {total}.": [
 "juego/menus_iglesia.py"
+],
+"{torre} al habla. Pista libre: puedes despegar. Viento {viento}; sal por {salida}.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"{torre} y {localidad}": [
+"editor/esquema_vuelo.py"
+],
+"{torre} y {motivo}": [
+"editor/esquema_vuelo.py"
+],
+"{torre} y {seg}": [
+"editor/esquema_vuelo.py",
+"editor/esquema_vuelo.py"
+],
+"{torre}, el tiempo: {cielo} Tienes viento {viento}. {luz}": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"{torre}, {campo}, {distancia}, {rumbo} y {viento}": [
+"editor/esquema_vuelo.py"
+],
+"{torre}, {cielo}, {viento} y {luz}": [
+"editor/esquema_vuelo.py"
+],
+"{torre}, {lugar}, {rumbo} y {altura}": [
+"editor/esquema_vuelo.py"
+],
+"{torre}, {motivo} y {localidad}": [
+"editor/esquema_vuelo.py"
+],
+"{torre}, {motivo}, {campo}, {distancia} y {rumbo}": [
+"editor/esquema_vuelo.py"
+],
+"{torre}, {viento} y {salida}": [
+"editor/esquema_vuelo.py",
+"editor/esquema_vuelo.py"
+],
+"{torre}: aquí no hay pista para tu aparato. Necesitas la de un aeropuerto o un aeródromo; si sales de aquí, es bajo tu responsabilidad.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"{torre}: emergencia recibida, {motivo}. No tienes campo cerca: posa el aparato en el primer espacio abierto que encuentres.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"{torre}: emergencia recibida, {motivo}. Pista de {campo} despejada para ti, a {distancia}, rumbo {rumbo}. Lo tienes en el GPS. Tranquilidad: te esperamos abajo.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"{torre}: espera, hay un aparato en final. Unos {seg} segundos y te doy paso.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"{torre}: estás en {lugar}. Llevas rumbo {rumbo}, {altura}.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"{torre}: no te tengo en ningún helipuerto ni en ninguna pista. Si despegas de ahí, es cosa tuya: vuela con cuidado.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"{torre}: no tengo campo para ti en {localidad}. Para aterrizar en un campo, vuela a otra localidad.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"{torre}: recibido, {motivo}. Estás en tierra: apaga el motor y baja del aparato. Que lo revisen antes de volver a volar.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"{torre}: recibido. {campo} está a {distancia}, rumbo {rumbo}. Viento {viento}. Lo tienes en el GPS; frena encima y baja con la F.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"{torre}: sigue en espera, todavía tengo tráfico. Te llamo en unos {seg} segundos.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"{torre}: tráfico despejado. Autorizado a despegar. Viento {viento}. Sal por {salida}.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"{torre}: tu aparato está bien y vuela bien. Deja libre la frecuencia de emergencia, por favor.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"{torre}: ya estás en tierra. Si vas a volver a salir, pide permiso para despegar.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"{torre}: ya te tengo en el aire. El permiso de despegue se pide en tierra.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"{torre}: ¿emergencia? Aquí no consta nada. Si vuelves a usar la frecuencia en vano, te abrimos un expediente.": [
+"juego/torre.py",
+"data/datos/vida.json"
 ],
 "{total_g} euros a los {guardias} guardias de tus barrios": [
 "juego/reconquista.py"
@@ -194155,6 +194881,14 @@
 "juego/ferrocarril.py",
 "data/datos/ferrocarril.json"
 ],
+"¡Recibido, {motivo}! Aquí {torre}: despejamos la pista de {campo}. Te queda a {distancia}, rumbo {rumbo}. Te lo marco en el GPS; los servicios de emergencia te esperan.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
+"¡Recibido, {motivo}! Aquí {torre}: en {localidad} no hay campo para ti. Busca una calle ancha o un espacio abierto y baja ya, con la F.": [
+"juego/torre.py",
+"data/datos/vida.json"
+],
 "¡Recta final! {a} y {b} se lo juegan, y cuidado con {c}.": [
 "juego/ocio.py"
 ],
@@ -194733,6 +195467,10 @@
 "«Ayúdame a ordenar la biblioteca esta tarde. El funcionario dice que no, pero lo dice sin ganas».": [
 "data/datos/justicia.json"
 ],
+"«Bajo la persiana y hasta mañana.» {local} cierra por hoy.": [
+"juego/llamar_encargado.py",
+"data/datos/evolucion.json"
+],
 "«Bien aquí», dice {n} por fin. Dos palabras y el pulgar que te roza la muñeca. Empiezas a cogerle el gusto a esta manera de conversar.": [
 "data/datos/relatos_privados.json"
 ],
@@ -194787,6 +195525,10 @@
 ],
 "«Come aunque no tengas hambre y duerme aunque no tengas sueño. Lo demás, poco a poco».": [
 "data/datos/justicia.json"
+],
+"«Como digas.»": [
+"juego/llamar_encargado.py",
+"data/datos/evolucion.json"
 ],
 "«Como lo dejé. Así da gusto prestarlo», te dice {n}.": [
 "data/datos/social_foro.json"
@@ -194863,6 +195605,10 @@
 "«Detrás de cada mostrador hay alguien que se levanta a las seis. Piensa en esa persona la próxima vez».": [
 "data/datos/iglesias.json"
 ],
+"«Dime, jefe», contesta {n} desde {local}.": [
+"juego/llamar_encargado.py",
+"data/datos/evolucion.json"
+],
 "«Dime, ¿qué te pesa?»": [
 "juego/iglesias.py",
 "data/datos/iglesias.json"
@@ -194924,6 +195670,10 @@
 "juego/suplantacion.py",
 "data/datos/policia_golpes.json"
 ],
+"«Entendido, me pongo con ello.»": [
+"juego/llamar_encargado.py",
+"data/datos/evolucion.json"
+],
 "«Eres un sol», dice al despedirse.": [
 "data/datos/vida.json"
 ],
@@ -194958,6 +195708,10 @@
 ],
 "«Eso sí que lo recuerdo», dice cuando le recuerdas cómo se buscaron vuestras manos hace un rato. Os quedáis así, con los dedos enlazados. Esta vez nadie abre ningún caramelo.": [
 "data/datos/relatos_privados.json"
+],
+"«Eso tendrás que venir a verlo en persona.»": [
+"juego/llamar_encargado.py",
+"data/datos/evolucion.json"
 ],
 "«Eso, eso, lo más barato». Le pones una pieza de desguace.": [
 "juego/menus_taller.py"
@@ -195114,6 +195868,10 @@
 "«He vuelto a ver a los de antes», te cuenta {apodo}. «Algunos no han cambiado nada.»": [
 "data/datos/social_foro.json"
 ],
+"«Hecho.»": [
+"juego/llamar_encargado.py",
+"data/datos/evolucion.json"
+],
 "«Hecho: voy a por ti», te dice {n}.": [
 "juego/recogida.py",
 "data/datos/vida.json"
@@ -195180,6 +195938,10 @@
 "«Jefe, necesito {euros}. Es para algo de casa. Te lo devuelvo, de verdad».": [
 "juego/banda_viva.py"
 ],
+"«Jefe, que me llamas cada rato y tengo la tienda llena», protesta {n}.": [
+"juego/llamar_encargado.py",
+"data/datos/evolucion.json"
+],
 "«Jefe, se nos ha acabado {seccion} y la gente se va sin ello. ¿Pido más?»": [
 "juego/clientela.py",
 "data/datos/evolucion.json"
@@ -195216,6 +195978,10 @@
 ],
 "«Ladrones, sois todos unos ladrones», dice al irse.": [
 "data/datos/talleres.json"
+],
+"«Las estanterías de {seccion} están llenas, o lo que falta ya viene de camino. No cabe más.»": [
+"juego/llamar_encargado.py",
+"data/datos/evolucion.json"
 ],
 "«Le doy {euros} euros, y es mi última oferta».": [
 "data/datos/vida.json"
@@ -195613,6 +196379,10 @@
 "«Pues mira, no eres como los demás. Volveré».": [
 "data/datos/talleres.json"
 ],
+"«Pues mira», empieza {n}.": [
+"juego/llamar_encargado.py",
+"data/datos/evolucion.json"
+],
 "«Pues no, gracias». Se va.": [
 "juego/locales.py",
 "data/datos/vida.json"
@@ -195724,8 +196494,16 @@
 "«Solo quería decirte que hoy ha sido un buen día».": [
 "juego/banda_viva.py"
 ],
+"«Son las tantas, jefe. Esto podía esperar a mañana», se queja {n}.": [
+"juego/llamar_encargado.py",
+"data/datos/evolucion.json"
+],
 "«Sorpréndeme. Hazme reír.»": [
 "juego/laboratorio.py"
+],
+"«Subo la persiana otra vez.» {local} vuelve a abrir hoy.": [
+"juego/llamar_encargado.py",
+"data/datos/evolucion.json"
 ],
 "«Sucio y caro.»": [
 "juego/negocios_vivos.py"
@@ -195742,6 +196520,10 @@
 ],
 "«Te acordarás de mí», dice, y escupe en el suelo.": [
 "data/datos/talleres.json"
+],
+"«Te cuento cómo va», dice {n}.": [
+"juego/llamar_encargado.py",
+"data/datos/evolucion.json"
 ],
 "«Te debo una», te dice {apodo}. «En {lugar} alguien ha dejado algo que no debería. Es tuyo si llegas antes que otros.»": [
 "data/datos/social_foro.json"
@@ -195984,6 +196766,14 @@
 "«{e}» tiene que ser un número": [
 "editor/formulario.py"
 ],
+"«{local}, dígame.» Es {n}, tu encargado.": [
+"juego/llamar_encargado.py",
+"data/datos/evolucion.json"
+],
+"«{local}, dígame», contesta {n}, sin muchas ganas: todavía no te lo perdona del todo.": [
+"juego/llamar_encargado.py",
+"data/datos/evolucion.json"
+],
 "«{nombre}», con {n} sonidos": [
 "herramientas/generar_datos.py"
 ],
@@ -196052,6 +196842,10 @@
 ],
 "«¡Ha prendido algo en el almacén! ¡Sale humo por todas partes!»": [
 "juego/clientela.py",
+"data/datos/evolucion.json"
+],
+"«¡Jefe! Aquí {n}, en {local}. Tú dirás.»": [
+"juego/llamar_encargado.py",
 "data/datos/evolucion.json"
 ],
 "«¡Mi coche!». {h:El dueño|La dueña} se te echa encima.": [
@@ -196195,6 +196989,10 @@
 "«¿Normal para quién?» Recoge su funda y se va.": [
 "data/datos/vida_cotidiana.json"
 ],
+"«¿Otra vez tú? Así no hay quien atienda a la clientela», se queja {n}.": [
+"juego/llamar_encargado.py",
+"data/datos/evolucion.json"
+],
 "«¿Otra vez tú? Estoy liad{o}», te suelta {apodo}, cortante.": [
 "data/datos/social_foro.json"
 ],
@@ -196232,6 +197030,10 @@
 "«¿Sabes cuántos pasos hay de la lavandería al muelle de carga? Yo sí».": [
 "data/datos/justicia.json"
 ],
+"«¿Sabes la hora que es? Estaba dormid{o}», protesta {n}. «Bueno, dime.»": [
+"juego/llamar_encargado.py",
+"data/datos/evolucion.json"
+],
 "«¿Sabes lo que le ha pasado a la del tercero? Ay, perdona: ponme {cosas}».": [
 "data/datos/vida.json"
 ],
@@ -196240,6 +197042,10 @@
 ],
 "«¿Sea lo que sea?» Te mira como si te tasara. «Cuidado con lo que ofreces. Me lo puedo creer.»": [
 "data/datos/vida_cotidiana.json"
+],
+"«¿Sí? Aquí {n}, en {local}. ¿Qué necesitas?»": [
+"juego/llamar_encargado.py",
+"data/datos/evolucion.json"
 ],
 "«¿Tanto? Eso me lo arreglan en otro sitio por la mitad».": [
 "data/datos/talleres.json"
@@ -196406,6 +197212,9 @@
 "¿Cuántas patas tiene una araña?": [
 "data/datos/vida_protagonista.json"
 ],
+"¿Cuántas unidades de {seccion}? Hasta {n}": [
+"juego/llamar_encargado.py"
+],
 "¿Cuánto cuesta?": [
 "data/datos/golpes_oficios.json"
 ],
@@ -196430,6 +197239,9 @@
 ],
 "¿Cuánto tiempo dejas pasar?": [
 "juego/menus_justicia.py"
+],
+"¿Cuánto {seccion}? Hay {hay} y caben {n} más": [
+"juego/llamar_encargado.py"
 ],
 "¿Cuántos días tiene un año bisiesto?": [
 "data/datos/vida_protagonista.json"
@@ -196523,6 +197335,9 @@
 ],
 "¿De qué hablas en el mitin?": [
 "juego/menus_alcaldia.py"
+],
+"¿De qué sección?": [
+"juego/llamar_encargado.py"
 ],
 "¿Dejar el alquiler de {n}? Lo construido se queda con el dueño.": [
 "juego/menus_constructor.py"
