@@ -1058,20 +1058,20 @@ class Honrado:
         sueldo = int(int(l.get("ingresos", 0)) * AJ("empleado_sueldo") / 100.0)
         self.decir((tr('Contratas a una persona: cobra {sueldo} euros al día, que salen de la caja. ').format(sueldo=(sueldo)) if d > 0 else tr("Despides a una persona. ")) + tr('Tienes {n}. El negocio da ahora {ingreso_negocio} euros al día.').format(n=(n), ingreso_negocio=(self.ingreso_negocio(l))), True)
 
-    def hon_precios(self, l):
-        e = self.hon_emp(l)
-        orden = list(PRECIOS)
-        e["precios"] = orden[(orden.index(e["precios"]) + 1) % len(orden)] if e["precios"] in orden else "normales"
+    def hon_precios(self, l, valor=None):
+        e, orden = self.hon_emp(l), list(PRECIOS)                # con valor, ese; sin él, el siguiente (el móvil, llamar_encargado.py)
+        e["precios"] = valor if valor in orden else orden[(orden.index(e["precios"]) + 1) % len(orden)] if e["precios"] in orden else "normales"
         ayuda = {"bajos": tr("Se gana menos en cada venta, pero la clientela lo agradece: el nombre del negocio sube poco a poco."), "normales": tr("Lo de siempre."),
                  "altos": tr("Se gana más en cada venta, pero la clientela protesta: el nombre del negocio baja poco a poco.")}[e["precios"]]
         self.decir(tr('Precios {precios}. {ayuda} Ahora da {ingreso_negocio} euros al día.').format(precios=(e['precios']), ayuda=(ayuda), ingreso_negocio=(self.ingreso_negocio(l))), True)
 
-    def hon_horario(self, l):
+    def hon_horario(self, l, valor=None):
         e = self.hon_emp(l)
-        if e["horario"] == "normal" and not e["emp"]:
+        valor = valor if valor in ("normal", "ampliado") else "ampliado" if e["horario"] == "normal" else "normal"
+        if valor == "ampliado" and not e["emp"]:
             self.app.son("error")
             return self.decir(tr("Para abrir más horas necesitas al menos un empleado."), True)
-        e["horario"] = "ampliado" if e["horario"] == "normal" else "normal"
+        e["horario"] = valor
         self.decir(tr('Horario {horario}. Ahora da {ingreso_negocio} euros al día.').format(horario=(e['horario']), ingreso_negocio=(self.ingreso_negocio(l))), True)
 
     def hon_tapadera(self, l):

@@ -131,6 +131,13 @@ class EstadoClientela(Estado):
               ("t_sonido", "cl_t_sonido", 0.0))      # segundos hasta el siguiente sonido de clientela, si estás dentro
 
 
+class EstadoLlamarEncargado(Estado):
+    """j.llamar_encargado (llamar_encargado.py, 1.8.7): las veces que has llamado hoy a cada encargado y quién es cada uno."""
+    CAMPOS = (("dia", "le_dia", -1),                 # el día al que se refieren las llamadas
+              ("llamadas", "le_llamadas", {}),       # {id del negocio: veces que le has llamado ese día}
+              ("nombres", "le_nombres", {}))         # {id del negocio: {"n": nombre, "g": "h" | "m"}}: el encargado que contrataste
+
+
 class EstadoBandaNegocios(Estado):
     """j.banda_negocios (banda_negocios.py, 1.8.6): los turnos de los tuyos en tus negocios y las sisas que esperan."""
     CAMPOS = (("ultima", "bn_ultima", None),         # el último minuto del juego en que se miraron los turnos

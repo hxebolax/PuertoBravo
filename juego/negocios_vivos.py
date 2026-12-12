@@ -105,7 +105,7 @@ class NegociosVivos(Subsistema):
                 precios = p.sis.clientela._empresa(l)[0]
             except (AttributeError, TypeError, IndexError):
                 precios = "normales"
-            if precios == "baratos":                             # le plantas cara: el rival no se lleva a nadie
+            if precios == "bajos":                               # le plantas cara: el rival no se lleva a nadie
                 f /= max(0.1, 1 - clientela.AJ("rival_resta") / 100.0)
         return f * contenido.agregado(p, "negocios")             # en un servidor que la lleva en común: la demanda de todos
 
@@ -198,11 +198,12 @@ class NegociosVivos(Subsistema):
             self._aviso(AJ.frase("frases_premio", local=l.nombre, euros=euros(AJ.entero("premio_dinero"))))
 
     # ------------------------------------------------------------------ lo que se hace en el local
-    def limpiar(self, l):
+    def limpiar(self, l, a_distancia=False):
+        """Limpiar a fondo: en persona te lleva unas horas; mandado por teléfono (llamar_encargado.py), lo hace tu plantilla."""
         p = self.p
         if not p.pagar(AJ.entero("limpiar_precio")):
             return ""
-        if hasattr(p, "pasar_horas"):
+        if hasattr(p, "pasar_horas") and not a_distancia:
             p.pasar_horas(AJ("limpiar_horas"))
         self.st().limpieza[l.id] = 100.0
         p.son("agua_limpia", vol=0.6)

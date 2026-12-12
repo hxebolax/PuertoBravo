@@ -4,7 +4,7 @@ modelos (taller_modelos.py: números, modelos y mejoras), los que esperan un asc
 banco (banco_intereses.py)."""
 from juego.i18n import tr
 from juego import (apagones, arsenal_banda, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas as reglas_mundo, vigia, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas, adultos_ciudad, cruces, banda_chofer, banda_negocios, banda_romance, banda_tareas, banda_viva, clientela, negocios_mas, tragaperras, ascensos, avisos_juego, banco_intereses, banda_heridos, desgaste, habilidades_mas, joyas_puestas, mascotas_mas, mercado_vivo,
-                   mundo_abierto, negocios_vida, ninera, novatos, ropa_hijos, sedes_banda, seguridad_privada, taller_modelos, calle_ausencia)
+                   mundo_abierto, negocios_vida, ninera, novatos, ropa_hijos, sedes_banda, seguridad_privada, taller_modelos, calle_ausencia, llamar_encargado)
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -152,6 +152,15 @@ _NUMEROS["clientela"] = {
     "famoso_prestigio": (tr("Prestigio por un cliente famoso"), "", 0, 100), "ladron_prestigio": (tr("Prestigio por dejar ir al ladrón, o que pierdes por el susto"), "", 0, 100),
     "susto_fama": (tr("Fama en la calle por darle un susto"), "", 0, 100),
     "taller_piezas_mecanico": (tr("Piezas que gasta cada mecánico tuyo al día"), "", 0, 50)}
+_NUMEROS["llamar_encargado"] = {
+    "madrugada_desde": (tr("Hora desde la que llamar es de madrugada y tu encargado se queja"), "", 0, 23),
+    "madrugada_hasta": (tr("Hora hasta la que es de madrugada"), "", 0, 23),
+    "llamadas_dia": (tr("Llamadas al día a un mismo encargado sin que se queje"), "", 0, 50),
+    "llamadas_tope": (tr("Llamadas al día a partir de las que ya no coge el teléfono"), "", 1, 100),
+    "queja_lealtad": (tr("Lealtad que pierde uno de tu banda cuando se queja"), "", 0, 100),
+    "queja_rencor": (tr("Rencor que gana el antiguo dueño cuando se queja"), "", 0, 100),
+    "cuarto_pct": (tr("La cantidad rápida pequeña, por ciento de lo que cabe en una sección"), _PCT, 1, 100),
+    "mitad_pct": (tr("La cantidad rápida mediana, por ciento de lo que cabe en una sección"), _PCT, 1, 100)}
 _NUMEROS["banda_negocios"] = {
     "dia_desde": (tr("Hora a la que empieza el turno de día"), "", 0, 23), "noche_desde": (tr("Hora a la que empieza el turno de noche"), "", 0, 23),
     "dia_pct": (tr("Lo que deja un turno de día, por ciento de lo que da el negocio en un día"), _PCT, 0, 500),
@@ -476,6 +485,8 @@ _LISTAS = {
     "jugadas": tr("Las jugadas de un partido, una por línea."), "rivales_liga": tr("Los equipos rivales de la liga, uno por línea."),
     "preguntas_conducir": tr("Las preguntas del examen teórico, una por línea, como pregunta|respuesta buena|mala|mala."),
     "frases_acecha": tr("Una por línea; se dice una al azar al salir. {nombre} es quien te esperaba junto a la puerta."),
+    "frases_contesta": tr("Una por línea; se dice una al azar al coger el teléfono. {n} es quien contesta y {local}, el negocio."),
+    "frases_madrugada": tr("Una por línea. {n} es quien contesta, {local} el negocio y {o} la o o la a de dormido o dormida, según sea hombre o mujer."),
 }
 _NUMEROS["calle_ausencia"] = {"horas_min": (tr("Horas que tienen que pasar para que se vayan los que te atacaban"), "", 1, 24),
                               "acecho_min": (tr("Metros de la puerta a los que te espera quien te buscaba, como poco"), "", 1, 50),
@@ -484,7 +495,7 @@ _NUMEROS["calle_ausencia"] = {"horas_min": (tr("Horas que tienen que pasar para 
 _MODULOS = {"calle_ausencia": calle_ausencia, "joyas_puestas": joyas_puestas, "arsenal_banda": arsenal_banda, "taller_modelos": taller_modelos, "ascensos_banda": ascensos, "intereses_banco": banco_intereses,
             "avisos_juego": avisos_juego, "apagones": apagones, "sedes_mapa": sedes_banda, "seguridad_privada": seguridad_privada,
             "habilidades_mas": habilidades_mas, "mascotas_mas": mascotas_mas, "desgaste": desgaste, "mercado_vivo": mercado_vivo, "negocios_vida": negocios_vida, "mundo_abierto": mundo_abierto, "novatos": novatos, "banda_heridos": banda_heridos, "ninera": ninera, "ropa_hijos": ropa_hijos, "clientela": clientela, "negocios_mas": negocios_mas, "tragaperras": tragaperras, "banda_negocios": banda_negocios,
-            "banda_viva": banda_viva, "banda_tareas": banda_tareas, "banda_romance": banda_romance, "banda_chofer": banda_chofer, "salud_vida": salud, "movil_vivo": movil_vivo, "fiestas_mas": fiestas_mas, "carnes": carnes, "oficios_jugados_aj": oficios_jugados, "deportes": deportes, "metas_aj": metas, "alquileres": alquileres, "familia_prota_aj": familia_prota, "robo_casas": robo_casas, "bajos_fondos": bajos_fondos, "heridas": heridas, "combate_mas": combate_mas, "vehiculos_mas": vehiculos_mas, "negocios_vivos": negocios_vivos, "pesca_mas": pesca_mas, "ciudad_mas": ciudad_mas, "vida_mas": vida_mas, "mundo_vida": mundo_vida, "sonido_mas": sonido_mas, "historia_mas": historia_mas, "adultos_ciudad": adultos_ciudad, "cruces": cruces}
+            "llamar_encargado": llamar_encargado, "banda_viva": banda_viva, "banda_tareas": banda_tareas, "banda_romance": banda_romance, "banda_chofer": banda_chofer, "salud_vida": salud, "movil_vivo": movil_vivo, "fiestas_mas": fiestas_mas, "carnes": carnes, "oficios_jugados_aj": oficios_jugados, "deportes": deportes, "metas_aj": metas, "alquileres": alquileres, "familia_prota_aj": familia_prota, "robo_casas": robo_casas, "bajos_fondos": bajos_fondos, "heridas": heridas, "combate_mas": combate_mas, "vehiculos_mas": vehiculos_mas, "negocios_vivos": negocios_vivos, "pesca_mas": pesca_mas, "ciudad_mas": ciudad_mas, "vida_mas": vida_mas, "mundo_vida": mundo_vida, "sonido_mas": sonido_mas, "historia_mas": historia_mas, "adultos_ciudad": adultos_ciudad, "cruces": cruces}
 _TITULOS = {"calle_ausencia": tr("La calle mientras pasan horas sin ti: quién se va y quién te espera"),
             "joyas_puestas": tr("Las joyas que llevas puestas y tu elegancia"), "arsenal_banda": tr("El armero de tu banda"),
             "taller_modelos": tr("El taller de armas por modelos: números y frases"), "ascensos_banda": tr("Los que esperan un ascenso"),
@@ -498,6 +509,7 @@ _TITULOS = {"calle_ausencia": tr("La calle mientras pasan horas sin ti: quién s
             "banda_heridos": tr("Los tuyos reciben en los tiroteos: noqueados y bajas"),
             "ninera": tr("La niñera y la guardería"), "ropa_hijos": tr("La ropa de tus hijos: números y frases"),
             "clientela": tr("La clientela de tus negocios, los repartidores y las llamadas de tu plantilla"),
+            "llamar_encargado": tr("Llamar a tus encargados desde el móvil: quejas, llamadas y cantidades"),
             "negocios_mas": tr("Los negocios nuevos: números y frases"), "tragaperras": tr("Las tragaperras: números"),
             "banda_negocios": tr("Los tuyos llevan tus negocios: turnos, riesgos y sisas"),
             "banda_viva": tr("Una banda viva: charlas, relaciones, llamadas y momentos juntos"), "banda_tareas": tr("Más tareas para tu banda"),
@@ -725,6 +737,7 @@ SECCIONES = [("joyas_puestas", _TITULOS["joyas_puestas"], "ajuste_joyas_puestas"
              ("ninera", _TITULOS["ninera"], "ajuste_ninera"), ("ropa_hijos", _TITULOS["ropa_hijos"], "ajuste_ropa_hijos"),
              ("prendas_hijos", tr("La ropa de tus hijos: las prendas"), "prenda_hijo"),
              ("clientela", _TITULOS["clientela"], "ajuste_clientela"),
+             ("llamar_encargado", _TITULOS["llamar_encargado"], "ajuste_llamar_encargado"),
              ("negocios_mas", _TITULOS["negocios_mas"], "ajuste_negocios_mas"), ("tipos_negocio_mas", tr("Los negocios nuevos: cada clase"), "tipo_negocio_mas"),
              ("banda_negocios", _TITULOS["banda_negocios"], "ajuste_banda_negocios"),
              ("banda_viva", _TITULOS["banda_viva"], "ajuste_banda_viva"), ("banda_tareas", _TITULOS["banda_tareas"], "ajuste_banda_tareas"),

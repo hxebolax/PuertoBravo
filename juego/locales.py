@@ -19,6 +19,7 @@ tomar_locales, concesionario_propio y compradores_coches).
 from .i18n import tr
 import random
 
+from . import dependiente
 from .ajustes import Ajustes
 from .menus import Menu, Opcion, SALIDAS
 from .suenos import limpiar_regalados, regalado_a
@@ -145,7 +146,6 @@ def valor(p, l):
 
 def mostrador_local(p, l):
     """El mostrador con el que se lleva en persona: el de su clase, o el que tenga la tienda de comida."""
-    from . import dependiente
     c = clase_de(p, l) or {}
     if c.get("concesionario"):
         return None
@@ -216,7 +216,6 @@ def motivo_no(p, l):
 
 
 def _estado_nuevo(p, l, como):
-    from . import dependiente
     bid = barrio_de(p, l)
     previo = p.j.locales.get(l.id) or {}
     e = {"modo": "", "como": como, "dia": p.dia, "dueno": dueno_de(p, l), "rencor": 0.0 if como == "sin_dueno" else AJ("rencor_" + {"amenaza": "fuerza"}.get(como, como)),
@@ -699,18 +698,25 @@ def encargado(p, l):
             + tr("Ahora da {euros} euros al día.").format(euros=ingreso(p, l)), True)
 
 
-def precios(p, l):
+def precios(p, l, valor=None):
+    """Con valor, pone esos precios (desde el móvil, llamar_encargado.py); sin él, pasa a los siguientes."""
     e = estado(p, l)
-    e["precios"] = PRECIOS[(PRECIOS.index(e.get("precios", "normales")) + 1) % len(PRECIOS)] if e.get("precios") in PRECIOS else "normales"
+    if valor in PRECIOS:
+        e["precios"] = valor
+    else:
+        e["precios"] = PRECIOS[(PRECIOS.index(e.get("precios", "normales")) + 1) % len(PRECIOS)] if e.get("precios") in PRECIOS else "normales"
     p.decir(tr("Precios {pre}. Ahora da {euros} euros al día.").format(pre=e["precios"], euros=ingreso(p, l)), True)
 
 
-def horario(p, l):
+def horario(p, l, valor=None):
+    """Con valor, pone ese horario; sin él, cambia al otro. El ampliado pide al menos un empleado."""
     e = estado(p, l)
-    if e.get("horario") == "normal" and not int(e.get("emp", 0)):
+    if valor not in ("normal", "ampliado"):
+        valor = "ampliado" if e.get("horario") == "normal" else "normal"
+    if valor == "ampliado" and not int(e.get("emp", 0)):
         p.app.son("error")
         return p.decir(tr("Para abrir más horas necesitas al menos un empleado."), True)
-    e["horario"] = "ampliado" if e.get("horario") == "normal" else "normal"
+    e["horario"] = valor
     p.decir(tr("Horario {h}. Ahora da {euros} euros al día.").format(h=e["horario"], euros=ingreso(p, l)), True)
 
 
@@ -723,7 +729,6 @@ def tapadera(p, l):
 
 def estado_comprado(p, l):
     """Para llevar en persona un negocio comprado: lo suyo de llevarlo (el género y qué vendes) se guarda aparte."""
-    from . import dependiente
     e = p.j.locales.get(l.id)
     if not e or e.get("modo") not in ("comprado",) + MODOS:
         mo = mostrador_local(p, l)
@@ -733,24 +738,36 @@ def estado_comprado(p, l):
     return e
 
 
-def coste_genero(p, l, e):
-    from . import dependiente
+def secciones_genero(p, l, e=None):
+    """Las secciones que vende tu local, con sus artículos: [(sección, artículos)]. Sin mostrador, ninguna."""
     mo = mostrador_local(p, l)
     if not mo:
-        return 0
+        return []
+    return [(s, arts) for s, arts in dependiente.catalogo(p, l, mo) if e is None or e.get("vendes") is None or s["id"] in e["vendes"]]
+
+
+def coste_unidad(arts):
+    """Lo que cuesta encargar una unidad de género de una sección: su precio medio por lo que cuesta el género."""
+    return sum(a["precio"] for a in arts) / max(1, len(arts)) * dependiente.AJ("genero_coste") / 100.0
+
+
+def coste_unidades(p, l, sid, n):
+    """Lo que cuestan n unidades de género de una sección del local (el menú del local, las llamadas de la plantilla y el móvil)."""
+    for s, arts in secciones_genero(p, l):
+        if s["id"] == sid:
+            return int(round(max(0, n) * coste_unidad(arts)))
+    return 0
+
+
+def coste_genero(p, l, e):
     tope = dependiente.AJ.entero("genero_tope")
     total = 0.0
-    for s, arts in dependiente.catalogo(p, l, mo):
-        if e.get("vendes") is not None and s["id"] not in e["vendes"]:
-            continue
-        falta = max(0, tope - int((e.get("genero") or {}).get(s["id"], 0)))
-        media = sum(a["precio"] for a in arts) / max(1, len(arts))
-        total += falta * media * dependiente.AJ("genero_coste") / 100.0
+    for s, arts in secciones_genero(p, l, e):
+        total += max(0, tope - int((e.get("genero") or {}).get(s["id"], 0))) * coste_unidad(arts)
     return int(round(total))
 
 
 def encargar_genero(p, l):
-    from . import dependiente
     e = estado(p, l) or estado_comprado(p, l)
     coste = coste_genero(p, l, e)
     if coste <= 0:
@@ -772,7 +789,6 @@ def encargar_genero(p, l):
 
 
 def genero_txt(p, l, e):
-    from . import dependiente
     mo = mostrador_local(p, l)
     if not mo:
         return ""
@@ -786,7 +802,6 @@ def genero_txt(p, l, e):
 
 def menu_vendes(p, l):
     """Qué secciones vendes: una casilla por sección."""
-    from . import dependiente
     app = p.app
     e = estado(p, l) or estado_comprado(p, l)
     mo = mostrador_local(p, l)
@@ -814,7 +829,6 @@ def menu_vendes(p, l):
 
 def en_persona(p, l):
     """Trabajar hoy en tu local: detrás del mostrador, o atendiendo la exposición si es un concesionario."""
-    from . import dependiente
     e = estado(p, l) if es_tomado(p, l) else estado_comprado(p, l)
     if e.get("en_persona") == p.dia:
         p.app.son("error")
@@ -842,7 +856,6 @@ def en_persona(p, l):
 
 def cobrar_en_persona(p, t, nota):
     """Lo que te llevas de un día en tu local: lo vendido menos el género, y un extra sobre lo que da el local."""
-    from . import dependiente
     e, l = t.propio, t.l
     euros = int(t.ventas * dependiente.AJ("margen_propio") / 100.0 + base(p, l) * dependiente.AJ("en_persona_pct") / 100.0 * nota / 100.0) + t.propinas
     p.dar_dinero(euros)
@@ -1282,7 +1295,6 @@ def menu_presionar(p, l):
 
 def opciones_lugar(p, l, menu):
     """Lo que añade esto al menú de un lugar: trabajar de dependiente y, si se puede tomar, tomarlo o llevarlo."""
-    from . import dependiente
     if not isinstance(menu, Menu) or menu is p:
         return
     j = p.j
