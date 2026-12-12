@@ -18,7 +18,7 @@ import socket
 import threading
 import time
 
-from . import ajustes_servidor, contenido, contenido_techos, ed25519, palmares, piloto_vehiculos, red, registro, rutas
+from . import ajustes_servidor, contenido, contenido_techos, ed25519, mercado_precios, palmares, piloto_vehiculos, red, registro, rutas
 from . import mundo as M
 from .entidades import Persona
 from .online import Remoto
@@ -159,6 +159,7 @@ def _mundo_servidor():
     if social:
         out["social"] = social
     out["techos"] = contenido_techos.para_servidor(datos)      # lo más que da cada fuente de lo privado (contenido en línea)
+    out["mercado"] = mercado_precios.para_servidor(datos, mapas)      # el mercado de casas, negocios, armas y vehículos (issue 171)
     return out
 
 
@@ -1150,6 +1151,8 @@ class EnLinea:
     def _svm_cn(self, m):                        # lo del contenido en línea: contenido_red.py
         self.sis.contenido.mensaje(m)
 
+    def _svm_mk(self, m): self.sis.mercado_precios.del_servidor(m)       # las cotizaciones del mercado: mercado_precios.py
+
     def _svm_clasif(self, m):                    # las clasificaciones del servidor: clasif_partida.py
         self.sis.clasif.mensaje(m)
 
@@ -1956,7 +1959,7 @@ class EnLinea:
         """Has comprado una casa o un negocio: en un servidor queda a tu nombre para todos."""
         if self.en_servidor and int(l.get("precio", 0) or 0) > 0:
             self.sv["props"][l.id] = {"cuenta": self.sv.get("cuenta"), "nombre": self.red.nombre}
-            self.red.enviar({"t": "prop_comprar", "lugar": l.id})
+            self.red.enviar(dict({"t": "prop_comprar", "lugar": l.id}, **self.sis.mercado_precios.cot_red()))      # y la versión del precio, si hay mercado
 
     def _sv_cuadrar_propiedades(self):
         """Al entrar: lo tuyo que el servidor aún no tiene apuntado se apunta, y lo que ya es de otro se te devuelve."""
@@ -1973,7 +1976,7 @@ class EnLinea:
     def _sv_devolver(self, l, nombre):
         if l.id in self.j.propiedades:
             self.j.propiedades.remove(l.id)
-            precio = int(l.get("precio", 0) or 0)
+            precio = self.sis.mercado_precios.pagado(l)              # lo que pagaste, con el precio del mercado si lo hay
             self.j.dinero += precio
             self.app.son("error")
             self.decir(tr('{nombre} ya es de {nombre2}: se te ha adelantado. Te devuelven los {precio} euros.').format(nombre=(l.nombre), nombre2=(nombre), precio=(precio)))
@@ -2008,7 +2011,7 @@ class EnLinea:
         if l is not None and m.get("tope"):                      # el tope de negocios del servidor: sigue en venta para otros
             if l.id in self.j.propiedades:
                 self.j.propiedades.remove(l.id)
-                self.j.dinero += int(l.get("precio", 0) or 0)
+                self.j.dinero += self.sis.mercado_precios.pagado(l)     # lo que pagaste, con el precio del mercado si lo hay
             self.app.son("error")
             self.decir(tr('En este servidor nadie puede tener más de {n} negocios. {nombre} no es tuyo: te devuelven lo que pagaste.').format(n=int(m["tope"]), nombre=l.nombre))
             return

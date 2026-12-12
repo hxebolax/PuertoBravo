@@ -327,6 +327,7 @@ POR_DEFECTO = {
     "llamar_encargados": True,     # llamar a tus encargados desde el móvil y mandarles cosas (llamar_encargado.py)
     "averias_locales": True,       # averías en tus casas y negocios (desgaste.py)
     "mercado_vivo": True,          # vender mucho de lo mismo baja su precio, y la bolsa nota tus compras (mercado_vivo.py)
+    "mercado_precios": "consulta",  # el mercado de casas, negocios, armas y vehículos: no | consulta | vivo (mercado_precios.py)
     "bolsa_ritmo": "normal",       # cuánto se mueve la bolsa: normal | tranquila | loca (mercado_vivo.py)
     "negocios_vida": True,         # plantilla con nombres, especialidad y nivel de barrio (negocios_vida.py)
     "mundo_se_abre": False,        # algunas localidades se abren al cumplir algo (1.8.5, mundo_abierto.py)
@@ -786,6 +787,7 @@ OPCIONES = {
     "clientela_repone": ["pregunta", "solo", "nadie"],
     "ninera": ["suave", "normal", "no"],
     "bolsa_ritmo": ["normal", "tranquila", "loca"],
+    "mercado_precios": ["consulta", "vivo", "no"],
     "autoguardado_minutos": ["no", "10", "20", "30"],
     "confirmar_robo": ["preguntar", "no"],
     "asaltos_sede": ["raros", "normales", "frecuentes", "no"],

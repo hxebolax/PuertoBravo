@@ -38,6 +38,7 @@ from .contenido import AYUDA_CONTENIDO, Contenido, ORDENES_EN_CONTENIDO
 from .ajustes import AYUDA_AJUSTES, AjustesServidor, ORDENES_EN_AJUSTES
 from .clasificaciones import AYUDA_CLASIF, Clasificaciones, ORDENES_EN_CLASIF
 from .seguridad import Seguridad, ident
+from .mercado import MercadoPrecios
 from .economia import DIAS_FUERA_MAX, Economia, ENCARGOS_DE_SERIE  # noqa: F401  (ENCARGOS_DE_SERIE: lo leen las pruebas por nucleo)
 
 VERSION_RED = 2                   # la versión del protocolo que habla este servidor
@@ -278,7 +279,7 @@ class Jugador:
         return {"id": self.id, "nombre": self.nombre, "banda": self.banda, "ia": self.bot}
 
 
-class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comunidad, Seguridad, Economia, Contenido, AjustesServidor, Clasificaciones):
+class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comunidad, Seguridad, Economia, Contenido, AjustesServidor, Clasificaciones, MercadoPrecios):
     def __init__(self, config=None, mundo=None, reloj_real=time.time):
         self.cfg = dict(CONFIG)
         self.cfg.update(config or {})
@@ -362,6 +363,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
         self.talleres_iniciar()
         self.social_iniciar()
         self.contenido_iniciar()
+        self.mercado_iniciar()                                # el mercado de casas, negocios, armas y vehículos (mercado.py)
         try:                                                  # a quién buscaba la policía cuando el servidor se paró: no se libra por el reinicio
             for cuenta, puntos in dict(self.alm.meta("buscados", {})).items():
                 self.buscados_fuera[int(cuenta)] = (float(puntos), time.monotonic())
@@ -1964,6 +1966,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
         self._misiones_grupo_paso(dt)
         self.talleres_paso()
         self.social_paso(k)                                   # notas, ecos, lonja, boletín y sucesos de temporada (1.8.3)
+        self.mercado_paso()                                   # el mercado: cada quince segundos (mercado.py)
         if k % 50 == 0:
             self.comunidad_paso()                             # las subastas que cierran (comunidad.py, 1.8.6)
         if k % 5 == 0:
@@ -2421,15 +2424,15 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
             return
         f = self.alm.propiedad(l["id"])
         if f is not None and f["cuenta"] != j.cuenta:
-            self._devolucion(j, int(l.get("precio", 0)))       # su juego le devuelve lo pagado: es dinero que ya era suyo
+            self._devolucion(j, self.mk_precio_lugar(l, m))    # su juego le devuelve lo pagado: es dinero que ya era suyo
             return self._enviar(j, {"t": "prop_no", "lugar": l["id"], "nombre": f["nombre"]})
         if f is None and self._sin_sitio_negocio(j, l):         # el tope de negocios: su juego también se lo devuelve
-            self._devolucion(j, int(l.get("precio", 0)))
+            self._devolucion(j, self.mk_precio_lugar(l, m))
             return self._enviar(j, {"t": "prop_no", "lugar": l["id"], "nombre": "", "tope": int(self.cfg["negocios_max"])})
         if f is None:
             self.alm.poner_propiedad(l["id"], j.cuenta, pagada=not si(self.cfg["economia"]) or j.bot)
             if si(self.cfg["economia"]) and not j.bot and int(l.get("precio", 0) or 0) > 0:
-                j.prop_pend[l["id"]] = [time.monotonic(), int(l["precio"])]     # el juego la paga por su cuenta: hay que verlo
+                j.prop_pend[l["id"]] = [time.monotonic(), self.mk_precio_lugar(l, m)]     # lo que paga su juego, con el precio del mercado si lo hay
                 self._ver_pagos(j)
             self._prop_difundir(l["id"])
             self._a_todos({"t": "aviso", "texto": es("%s compra %s, en %s.") % (j.nombre, l["nombre"], self.mundo["mapas"][l["mapa"]]["nombre"])}, menos=j)

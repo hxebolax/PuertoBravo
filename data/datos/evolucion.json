@@ -735,6 +735,225 @@
       ]
     }
   ],
+  "mercado_precios": [
+    {
+      "id": "general",
+      "cambio_max_pct": 4,
+      "min_pct": 60,
+      "max_pct": 160,
+      "vuelta_pct": 25,
+      "demanda_max_pct": 30,
+      "oferta_max_pct": 30,
+      "dias_max": 30,
+      "vol_casa": 0.6,
+      "vol_negocio": 0.9,
+      "vol_arma": 1.5,
+      "vol_vehiculo": 1.0,
+      "moda_pct": 6,
+      "decae_pct": -6,
+      "genero_pct": 30,
+      "margen_pct": 15,
+      "usado_arma_min": 55,
+      "usado_arma_max": 80,
+      "usado_vehiculo_min": 45,
+      "usado_vehiculo_max": 75,
+      "ventana_minutos": 60,
+      "vende_presion": 1,
+      "comparar_max": 3,
+      "espera_red": 6,
+      "frases_baja": [
+        "Mercado: {nombre} ha bajado a {euros}, por debajo de los {umbral} que vigilabas."
+      ],
+      "frases_sube": [
+        "Mercado: {nombre} ha subido a {euros}, por encima de los {umbral} que vigilabas."
+      ],
+      "frases_cambiado": [
+        "El precio ha cambiado desde que lo miraste: ahora es {euros}. Vuelve a pulsar para comprar."
+      ],
+      "frases_caducado": [
+        "El precio que tenías ha caducado: se lo pido al servidor. Vuelve a pulsar en un momento."
+      ]
+    }
+  ],
+  "eventos_mercado": [
+    {
+      "id": "fiesta",
+      "nombre": "Fiestas en la ciudad",
+      "senal": "fiesta",
+      "casa": 2,
+      "negocio": 5,
+      "arma": 0,
+      "vehiculo": 0,
+      "distritos": []
+    },
+    {
+      "id": "lluvia",
+      "nombre": "Días de lluvia",
+      "senal": "lluvia",
+      "casa": -1,
+      "negocio": -2,
+      "arma": 0,
+      "vehiculo": 1,
+      "distritos": []
+    },
+    {
+      "id": "temporal",
+      "nombre": "Temporal",
+      "senal": "tormenta",
+      "casa": -3,
+      "negocio": -4,
+      "arma": 0,
+      "vehiculo": 3,
+      "distritos": []
+    },
+    {
+      "id": "combustible",
+      "nombre": "Combustible caro",
+      "senal": "combustible",
+      "casa": 0,
+      "negocio": -2,
+      "arma": 0,
+      "vehiculo": -6,
+      "distritos": []
+    },
+    {
+      "id": "mano_dura",
+      "nombre": "Mano dura de la policía",
+      "senal": "redada",
+      "casa": 0,
+      "negocio": -3,
+      "arma": 12,
+      "vehiculo": 0,
+      "distritos": []
+    },
+    {
+      "id": "turistas",
+      "nombre": "Temporada de turistas",
+      "senal": "turistas",
+      "casa": 4,
+      "negocio": 6,
+      "arma": 0,
+      "vehiculo": 0,
+      "distritos": [
+        "playa",
+        "puerto",
+        "sl_marina",
+        "cd_marina",
+        "cala_brava",
+        "isla_tortuga"
+      ]
+    },
+    {
+      "id": "rebajas",
+      "nombre": "Rebajas en las armerías",
+      "senal": "rebajas",
+      "casa": 0,
+      "negocio": 0,
+      "arma": -15,
+      "vehiculo": 0,
+      "distritos": []
+    },
+    {
+      "id": "escasez",
+      "nombre": "No llega género",
+      "senal": "escasez",
+      "casa": 0,
+      "negocio": 0,
+      "arma": 15,
+      "vehiculo": 5,
+      "distritos": []
+    }
+  ],
+  "distritos_mercado": [
+    {
+      "id": "puerto",
+      "pct": 85
+    },
+    {
+      "id": "playa",
+      "pct": 115
+    },
+    {
+      "id": "viejo",
+      "pct": 90
+    },
+    {
+      "id": "centro",
+      "pct": 105
+    },
+    {
+      "id": "torres",
+      "pct": 125
+    },
+    {
+      "id": "poligono",
+      "pct": 80
+    },
+    {
+      "id": "jardines",
+      "pct": 100
+    },
+    {
+      "id": "colina",
+      "pct": 135
+    },
+    {
+      "id": "sl_casco",
+      "pct": 100
+    },
+    {
+      "id": "sl_ensanche",
+      "pct": 105
+    },
+    {
+      "id": "sl_campus",
+      "pct": 95
+    },
+    {
+      "id": "sl_marina",
+      "pct": 115
+    },
+    {
+      "id": "mf_fundicion",
+      "pct": 85
+    },
+    {
+      "id": "mf_alto",
+      "pct": 110
+    },
+    {
+      "id": "villaseca",
+      "pct": 85
+    },
+    {
+      "id": "fuentefria",
+      "pct": 90
+    },
+    {
+      "id": "cala_brava",
+      "pct": 110
+    },
+    {
+      "id": "isla_tortuga",
+      "pct": 120
+    },
+    {
+      "id": "cd_marina",
+      "pct": 115
+    },
+    {
+      "id": "cd_pueblo",
+      "pct": 95
+    },
+    {
+      "id": "oc_centro",
+      "pct": 100
+    },
+    {
+      "id": "oc_muelles",
+      "pct": 90
+    }
+  ],
   "negocios_vida": [
     {
       "id": "general",

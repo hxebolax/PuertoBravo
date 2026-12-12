@@ -304,6 +304,15 @@ OPCIONES = (
     _o("forzosa_dias", "negocios", tr("Días de protección de un negocio recién comprado"),
        tr("Durante estos días de verdad después de comprarlo, nadie puede quedarse a la fuerza con ese negocio."),
        ENTERO, 3, 0, 365),
+    _o("mercado_precios", "negocios", tr("Mercado de casas, negocios, armas y vehículos"),
+       tr("Con si, el servidor lleva los precios: cada casa, negocio, arma y vehículo en venta vale según su distrito, la demanda y "
+       "la oferta, la lluvia, las fiestas, los sucesos de temporada y la demanda de los negocios, y cambia poco cada día. Los "
+       "jugadores lo consultan en el Mercado del móvil y del portátil y pagan ese precio en la tienda; al comprar una casa o un "
+       "negocio, el servidor comprueba que es el que le dijo. Hace falta la versión 1.8.7 del juego o una posterior. Con no, los "
+       "precios son los de siempre."), SINO, "no"),
+    _o("mercado_ventana", "negocios", tr("Minutos que vale un precio del mercado"),
+       tr("Cada cuántos minutos de verdad saca el servidor precios nuevos, y cuánto tiempo después vale todavía uno anterior "
+       "al comprar. Con el mercado apagado no cuenta."), ENTERO, 10, 1, 1440),
     _o("vehiculos_horas", "economia", tr("Horas que dura un vehículo en la calle"),
        tr("Horas de verdad que un vehículo dejado en la calle sigue ahí."), ENTERO, 12, 1, 8760),
     _o("vehiculos_por_jugador", "economia", tr("Vehículos aparcados por jugador"),

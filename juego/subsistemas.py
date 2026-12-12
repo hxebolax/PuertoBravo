@@ -35,7 +35,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "habilidades_mas", "mascotas_mas", "desgaste", "mercado_vivo", "negocios_vida", "mundo_abierto", "novatos", "banda_heridos", "ninera", "ropa_hijos", "clientela", "negocios_mas", "banda_negocios", "banda_viva", "banda_tareas", "banda_romance", "banda_chofer", "salud", "movil_vivo", "fiestas_mas", "carnes", "oficios_jugados", "deportes", "metas", "alquileres", "familia_prota", "vigia", "reglas", "robo_casas", "bajos_fondos", "heridas", "combate_mas", "vehiculos_mas", "negocios_vivos", "pesca_mas", "ciudad_mas", "vida_mas", "mundo_vida", "sonido_mas", "historia_mas", "adultos_ciudad", "noqueo",
            "calle_ausencia", "agente_servicio", "carretera", "parque_rampas", "contenido_red",
            "suenos_noche", "voluntad", "tiempo_real", "palmares", "clasif_partida", "llamar_encargado", "torre",
-           "coche_funebre", "sepulturero", "carpinteria_ataudes", "funeraria_propia")
+           "coche_funebre", "sepulturero", "carpinteria_ataudes", "funeraria_propia", "mercado_precios")
 
 _CLASES = []
 
