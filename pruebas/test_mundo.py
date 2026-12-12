@@ -29,8 +29,9 @@ def _elegir(robot, texto):
 
 
 def _cerrar_menus(robot):
-    while robot.app.pila[-1] is not robot.p:
-        robot.tecla(pygame.K_ESCAPE)
+    """Con Escape hasta la partida, con tope (ayudas.al_juego): en un sueño, Escape abre su pausa y el siguiente la cierra,
+    y el bucle de antes no acababa nunca cuando un comercio (la casa, al dormir) abría uno."""
+    ayudas.al_juego(robot)
 
 
 def test_datos_coherentes(app):
