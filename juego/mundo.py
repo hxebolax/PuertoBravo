@@ -11,7 +11,7 @@ import math
 import os
 import random
 
-from . import ambito, campos_mods, reparto, rutas, tipos_lugar, venta_lugares
+from . import ambito, campos_mods, categorias_lugar, reparto, rutas, tipos_lugar, venta_lugares
 
 B = 90.0          # separación entre vías
 CALZADA = 6.0     # media anchura de la calzada
@@ -90,7 +90,9 @@ SECCIONES_VIDA = ("recogida_pareja", "sucesos", "prendas", "complementos", "prot
                   # trabajar detrás del mostrador y los locales tuyos (issue 55, 1.8.0)
                   "dependiente", "clientes_tienda", "mostradores", "locales_propios", "tomar_locales", "concesionario_propio", "compradores_coches",
                   # el gas pimienta y el suceso de noche en que alguien te sigue (1.8.1, defensa.py)
-                  "defensa")
+                  "defensa",
+                  # los grupos de la lista de lugares (categorias_lugar.py, issues 188 y 189)
+                  "categorias_lugar")
 # El tiempo libre (1.8.0, ocio.json): billar, dardos, bolos, golf, tenis, pulsos, póquer, caballos, caza y carreras deportivas.
 # Cómo suena el mundo (acustica.json, acustica.py): los ajustes, los grupos de la mezcla, el eco de cada sitio y las suelas
 SECCIONES_ACUSTICA = ("ajustes_acustica", "grupos_sonido", "ecos_lugares", "suelas_sonido")
@@ -908,6 +910,7 @@ def cargar_datos(con_mods=True, traducir=True):
             revisar_bloques(c, d["errores_mods"], tr('Localidad {mapa}').format(mapa=c.get("nombre") or c.get("id", "?")))
     venta_lugares.revisar(d)                                   # los lugares de compra sin precio o sin lo que dan: no se venden, y se avisa (issue 178)
     d["errores_mods"] += tipos_lugar.revisar(d)                  # un menú que no existe, un tipo que nadie conoce (issue 174)
+    d["errores_mods"] += categorias_lugar.revisar(d)             # un grupo de la lista de lugares que no existe (issues 188 y 189)
     if traducir:
         from . import i18n
         i18n.traducir_datos(d)
