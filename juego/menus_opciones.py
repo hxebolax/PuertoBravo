@@ -12,6 +12,7 @@ from . import alcaldia_red      # la alcaldía de un servidor en línea (issue 1
 from . import arsenal_red, golpes_red      # el armero, el taller de armas y los golpes grandes de las bandas en línea (issue 171)
 from . import accesibilidad, alcaldia, apagones, arsenal_banda, ascensos, asistente, avisos_juego, banco_intereses, banda_heridos, bano, cafeina, caos, constructor, defensa, desarme, desgaste, epocas, gestor_mods, golpes_oficios, habilidades_mas, inquilinos_trato, joyas_puestas, mascotas_mas, menus_actualizar, menus_charla, menus_registro, menus_trucos, mercado_vivo, mision_al_entrar, mundo_abierto, musica, negocios_vida, ninera, nochevieja, novatos, pareja_se_entera, policia_golpes, portatil, ropa_hijos, sedes_banda, seguridad_privada, suplantacion, taller_modelos, venta_casa, ventanillas, votar, vozgen      # las opciones de la 1.8.5
 from . import agente_servicio, clasificaciones, menus_contenido, reserva_policia
+from . import opciones_propias      # las opciones de juego propias de cada partida
 from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, el tiempo real y las sustancias que quitan la voluntad
 from .config import OPCIONES
 from .menus import Menu, Opcion
@@ -1804,18 +1805,21 @@ def opciones(app, abrir=True, construir=False):
                        "Con solo durmiendo en casa, en un hotel o en tu tienda, también cuenta dormir en los hoteles, los hostales y las pensiones (los sitios de los datos) y en la tienda de campaña. "
                        "Nunca se quita la recuperación tras un cierre inesperado del juego o al actualizar: eso sigue funcionando con cualquier valor. "
                        "En un servidor en línea tu personaje lo guarda el servidor y esta opción no cuenta.")),
+            *opciones_propias.opciones(app, si_no, D),
             lista_p("opciones_partida", tr("Al cargar una partida, sus opciones de juego"),
                     {"avisar": tr("avisar si son otras que las de ahora"), "recuperar": tr("ponerlas, para jugarla como la dejaste"), "no": tr("no decir nada")},
                     tr("Las opciones son tuyas y valen para todas tus partidas, pero cada partida guarda además las opciones de juego que tenías al guardarla: "
                        "la dificultad, la vida realista con el hambre y la sed, la policía, el combustible y las demás de Combate y dificultad, Movimiento y conducción, "
                        "La calle y Vida, reputación y consecuencias. Las de voz, sonido y orientación no. Con avisar, que es lo de serie, al cargarla el juego te dice cuáles "
                        "son distintas de las de ahora, y las pones cuando quieras con la opción de debajo. Con ponerlas, se ponen solas al cargarla y te dice cuáles ha cambiado. "
-                       "Con no decir nada, juegas con las de ahora sin aviso. Una partida guardada antes de la versión 1.8.3 no tiene las suyas.")),
+                       "Con no decir nada, juegas con las de ahora sin aviso. Una partida guardada antes de la versión 1.8.3 no tiene las suyas."),
+                    depende=D("opciones_propias", cuando=lambda c: not c["opciones_propias"])),
             dep.marcar(Opcion(lambda: tr("Usar las opciones de juego de esta partida: {n} distintas").format(n=len(dep.pendientes(app))),
                               lambda: dep.usar_las_de_la_partida(app),
                               ayuda=tr("Pone las opciones de juego que tenía la partida que juegas cuando la guardaste, y dice cuáles cambia. Solo se ve con una partida cargada "
                                        "cuyas opciones de juego son distintas de las de ahora.")),
-                       None, tr("Usar las opciones de juego de esta partida"), D(cuando=lambda c: bool(dep.pendientes(app)))),
+                       None, tr("Usar las opciones de juego de esta partida"),
+                       D("opciones_propias", cuando=lambda c: not c["opciones_propias"] and bool(dep.pendientes(app)))),
         ], tr("Dónde se guarda cada partida.")),
         seccion(tr("Contenido para adultos"), [
             dep.marcar(Opcion(lambda: tr('Contenido para mayores de 18 años: {v}').format(v=(tr('activado') if cfg['adultos'] else tr('desactivado'))), ajuste=adultos,
@@ -1912,11 +1916,12 @@ def opciones(app, abrir=True, construir=False):
                   Opcion(tr("Sí, restablecerlas"), si, ayuda=tr("Todas las opciones vuelven a como vienen de serie, también las teclas y los volúmenes de cada sonido. "
                                                              "Se conservan tu idioma, tus servidores guardados, tu nombre en la red y tus datos de la inteligencia artificial. Tus partidas no se tocan."))])
         app.abrir(c)
-    principal_ = Menu(app, tr("Opciones"), secciones + [Opcion(tr("Restablecer todas las opciones de serie"), restablecer,
+    principal_ = Menu(app, lambda: opciones_propias.titulo(app), secciones + [Opcion(tr("Restablecer todas las opciones de serie"), restablecer,
                                                               ayuda=tr("Deja todas las opciones como vienen con el juego, después de preguntarte. Se conservan tu idioma, tus servidores y tu nombre en la red.")),
                                                        Opcion(tr("Volver"), lambda: app.cerrar(principal_), ayuda=tr("Cierra las opciones. También sirve Escape."))],
                       al_cerrar=cfg.guardar, intro=tr("Las opciones están agrupadas por secciones. Pulsa Intro para entrar en una"))
     reg.preparar(secciones)
+    opciones_propias.marcar_ayudas(app, reg)              # F1 dice si cada opción es de esta partida o general
     principal_.registro = reg
     if abrir:
         app.abrir(principal_)

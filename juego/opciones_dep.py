@@ -303,7 +303,9 @@ FOTO = ("dificultad", "velocidad_juego", "tiempo_extra", "reflejos_solos", "punt
         "narrador_sucesos", "narrador_buenos_dias", "calma_peligro", "periodico_manana", "tertulia_radio", "cronica_ciudad", "tiempo_variado", "temporales",
         "niebla_radar", "estaciones_ciudad", "fiestas_calendario", "nochevieja_plaza", "mision_al_entrar", "protector_bordes", "avisos_amenaza",
         "caos_peatones", "caos_vehiculos", "caos_reacciones", "caos_consecuencias",
-        "pareja_se_entera", "cafeina", "venta_casas", "inquilinos_trato")
+        "pareja_se_entera", "cafeina", "venta_casas", "inquilinos_trato",
+        "permitir_trucos", "trucos_amigos", "aliados_policia", "busqueda_laboratorio", "atracos_noche", "desarmar", "familia_ritmo", "familia_cuidados",
+        "epoca_presente", "ventanillas")
 
 
 def foto(cfg):
@@ -370,9 +372,11 @@ def al_cargar(p, d):
     Una partida de antes de la 1.8.3 no trae ninguna: no se dice nada."""
     guardadas = d.get("opciones_juego") if isinstance(d, dict) else None
     p.opciones_guardadas = dict(guardadas) if isinstance(guardadas, dict) else None
+    app = p.app
+    if app.cfg["opciones_propias"]:              # ya se han puesto las suyas al empezarla (opciones_propias.py)
+        return
     if not p.opciones_guardadas:
         return
-    app = p.app
     modo = app.cfg["opciones_partida"]
     claves = diferencias(app.cfg, p.opciones_guardadas)
     if not claves or modo == "no":
