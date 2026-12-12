@@ -11,7 +11,7 @@ import math
 import os
 import random
 
-from . import rutas
+from . import ambito, campos_mods, rutas, tipos_lugar
 
 B = 90.0          # separación entre vías
 CALZADA = 6.0     # media anchura de la calzada
@@ -82,7 +82,7 @@ def _es_dato(nombre):
 
 SECCIONES_VIDA = ("recogida_pareja", "sucesos", "prendas", "complementos", "protecciones", "jornadas", "combates", "combustible", "muebles", "mejoras", "realismo", "ambiente", "tarifas", "vehiculos_propios", "calle", "guerra_barrios",
                   "carta_domicilio", "cartas", "domicilio", "atracos", "pactos", "reconquista", "contratos", "reacciones", "planes_pareja", "convivencia", "alquiler", "desguace", "mochila", "objetos_valor", "encuentros", "horarios_locales", "calzado", "vestuario", "bolsa", "bolsa_empresas", "necesidades", "capo", "policia_oficio", "avisos_policia", "policia_persecucion", "cazarrecompensas", "buscados",
-                  "pasillos", "productos", "tipos_tienda", "recetas", "cocina", "escolta_misiones", "persecuciones", "golpes", "papeles_golpe", "vuelo", "aeronaves", "mapa_aire", "torre",
+                  "pasillos", "productos", "tipos_tienda", "tipos_lugar", "recetas", "cocina", "escolta_misiones", "persecuciones", "golpes", "papeles_golpe", "vuelo", "aeronaves", "mapa_aire", "torre",
                   "vida_honrada", "titulos", "empleos_fijos", "mejoras_negocio", "incidencias_trabajo", "buenas_acciones",
                   "exportacion", "encargos_exportacion", "contrabando", "rutas_contrabando", "taller_armas", "pedidos_armas", "discoteca", "discoteca_opciones",
                   # más para los vehículos (issue 58, 1.8.0): tuneo, saltos, paracaídas, escuelas y buceo
@@ -820,6 +820,7 @@ def cargar_datos(con_mods=True, traducir=True):
         secciones_mod += SECCIONES_CLASIFICACIONES
         secciones_mod += SECCIONES_SUENOS_NOCHE
         nombres = sorted(os.listdir(rutas.MODS))
+        origen_mods = {}                                         # (sección, id, ámbito): el mod que la puso, para avisar si otro la pisa
         for nombre in nombres:
             if not nombre.lower().endswith((".json", rutas.EXT_MOD)):
                 continue
@@ -850,20 +851,15 @@ def cargar_datos(con_mods=True, traducir=True):
             if problema:
                 d["errores_mods"].append(problema)
                 continue
+            d["errores_mods"] += campos_mods.sin_uso(nombre, mod)   # lo que el mod trae y el juego no lee (issue 176)
             if isinstance(mod.get("info"), dict) and (mod["info"].get("sin_conexion") or mod["info"].get("capacidades")):
                 apuntar_sin_conexion(d, mod)
                 apuntar_capacidades(d, mod, mod["info"].get("capacidades"))
             for nuevo in mod.get("gente", []) if isinstance(mod.get("gente", []), list) else []:      # las listas de la gente se suman, o se sustituyen si el mod lo pide
-                d["gente"] = [gente.fusionar_gente(d["gente"][0] if d["gente"] else {}, nuevo)]
-            for clave in secciones_mod:
+                ambito.poner_gente(d["gente"], nuevo, gente.fusionar_gente)      # con «mapas», «epocas» o «perfil», aparte (ambito.py)
+            for clave in secciones_mod:                          # cada entrada sustituye a la de su id y su ámbito, o se añade (ambito.py)
                 for nuevo in mod.get(clave, []):
-                    lista = d[clave]
-                    ident = nuevo.get("id")
-                    pos = next((k for k, x in enumerate(lista) if ident and x.get("id") == ident), None)
-                    if pos is None:
-                        lista.append(nuevo)
-                    else:
-                        lista[pos] = nuevo
+                    ambito.poner(d[clave], nuevo, clave, nombre, origen_mods, d["errores_mods"])
             for clave in ("personas", "actividades", "regalos", "sustancias"):
                 for nuevo in mod.get(clave, []):
                     lista = d["adultos"].setdefault(clave, [])
@@ -907,9 +903,11 @@ def cargar_datos(con_mods=True, traducir=True):
     for c in d["mapas"]:
         if isinstance(c, dict) and c.get("tipo") != "mar" and c.get("bloques"):
             revisar_bloques(c, d["errores_mods"], tr('Localidad {mapa}').format(mapa=c.get("nombre") or c.get("id", "?")))
+    d["errores_mods"] += tipos_lugar.revisar(d)                  # un menú que no existe, un tipo que nadie conoce (issue 174)
     if traducir:
         from . import i18n
         i18n.traducir_datos(d)
+    ambito.preparar(d, propio=traducir)                          # lo que vale donde estás, de las entradas con ámbito (issue 173)
     configurar_modulos(d)
     global _ULTIMOS_DEL_JUEGO
     if traducir:
@@ -1099,6 +1097,25 @@ def configurar_modulos(d):
     return d
 
 
+# El sonido de cada tipo de lugar, si el lugar no dice el suyo (también los tipos que declaran los mods: tipos_lugar.py)
+SONIDOS_TIPO = {
+    "casa": "lugar_casa", "bar": "lugar_bar", "tienda": "lugar_tienda", "farmacia": "lugar_hospital",
+    "comisaria": "lugar_comisaria", "hospital": "lugar_hospital", "armeria": "lugar_armeria",
+    "periodico": "lugar_periodico", "pizzeria": "lugar_comida", "comida": "lugar_comida",
+    "taxi": "lugar_taxi", "casino": "lugar_casino", "taller": "lugar_taller",
+    "desguace": "lugar_taller", "negocio": "lugar_bar", "carrera": "lugar_taxi",
+    "banco": "lugar_banco", "gimnasio": "lugar_gimnasio", "ropa": "lugar_tienda", "cine": "lugar_cine",
+    "hotel": "lugar_casa", "concesionario": "lugar_taller", "nautica": "lugar_embarcadero",
+    "estacion": "lugar_estacion", "embarcadero": "lugar_embarcadero", "muelle": "lugar_boya",
+    "salida": "lugar_salida", "loteria": "lugar_tienda", "empenos": "lugar_banco", "pescaderia": "lugar_comida",
+    "taberna": "lugar_bar", "pesca": "lugar_boya", "helipuerto": "lugar_helipuerto",
+    "protectora": "lugar_protectora", "feria": "lugar_casino", "tesoro": "lugar_boya", "club": "lugar_club", "proveedor": "lugar_proveedor",
+    "empleo": "lugar_empleo", "academia": "lugar_academia", "ong": "lugar_ong",
+    "tranvia": "lugar_tranvia", "tren": "lugar_tren", "aeropuerto": "lugar_aeropuerto",
+    "exportacion": "lugar_taller", "taller_armas": "lugar_taller",
+}
+
+
 class Lugar:
     cambiado = None            # función(id de barrio): ¿ha dejado el barrio de ser de la banda de siempre? La pone la partida
 
@@ -1155,22 +1172,7 @@ class Lugar:
                 self.x, self.y = bi * B + 7.5, bj * B + ACERA + pos
             else:
                 self.x, self.y = (bi + 1) * B - 7.5, bj * B + ACERA + pos
-        self.sonido = d.get("sonido") or {
-            "casa": "lugar_casa", "bar": "lugar_bar", "tienda": "lugar_tienda", "farmacia": "lugar_hospital",
-            "comisaria": "lugar_comisaria", "hospital": "lugar_hospital", "armeria": "lugar_armeria",
-            "periodico": "lugar_periodico", "pizzeria": "lugar_comida", "comida": "lugar_comida",
-            "taxi": "lugar_taxi", "casino": "lugar_casino", "taller": "lugar_taller",
-            "desguace": "lugar_taller", "negocio": "lugar_bar", "carrera": "lugar_taxi",
-            "banco": "lugar_banco", "gimnasio": "lugar_gimnasio", "ropa": "lugar_tienda", "cine": "lugar_cine",
-            "hotel": "lugar_casa", "concesionario": "lugar_taller", "nautica": "lugar_embarcadero",
-            "estacion": "lugar_estacion", "embarcadero": "lugar_embarcadero", "muelle": "lugar_boya",
-            "salida": "lugar_salida", "loteria": "lugar_tienda", "empenos": "lugar_banco", "pescaderia": "lugar_comida",
-            "taberna": "lugar_bar", "pesca": "lugar_boya", "helipuerto": "lugar_helipuerto",
-            "protectora": "lugar_protectora", "feria": "lugar_casino", "tesoro": "lugar_boya", "club": "lugar_club", "proveedor": "lugar_proveedor",
-            "empleo": "lugar_empleo", "academia": "lugar_academia", "ong": "lugar_ong",
-            "tranvia": "lugar_tranvia", "tren": "lugar_tren", "aeropuerto": "lugar_aeropuerto",
-            "exportacion": "lugar_taller", "taller_armas": "lugar_taller",
-        }.get(self.tipo, "lugar_generico")
+        self.sonido = d.get("sonido") or SONIDOS_TIPO.get(self.tipo, "lugar_generico")
 
     def get(self, k, defecto=None):
         return self.d.get(k, defecto)
@@ -1254,6 +1256,7 @@ def crear_mapas(datos):
             mapas[m.id] = m
         except (KeyError, ValueError, TypeError, IndexError) as e:
             datos["errores_mods"].append(tr('mapa {get}: {e}').format(get=(c.get('id', '?')), e=(e)))
+    tipos_lugar.aplicar(mapas, datos)                          # los tipos de lugar que declaran los mods (issue 174)
     return mapas
 
 
@@ -1271,6 +1274,7 @@ class Mundo:
         except (TypeError, ValueError):
             self.epoca = None
         # self.epoca: el año de una localidad de otro tiempo (New Calder, 1929): no se llega volando, solo por sus salidas
+        self.perfil = str(c.get("perfil") or "").strip() or None      # el perfil de los datos con ámbito que usa esta localidad (ambito.py)
         self.guia_llegada = str(c.get("guia_llegada") or "")      # lo que el diario cuenta al llegar a otra época: qué se puede hacer allí (epocas.py, 1.8.4)
         self.sucesos = [] if c.get("sin_sucesos") else c.get("sucesos") if isinstance(c.get("sucesos"), list) else None    # los sucesos callejeros que admite; None, todos
         self.nombre_objeto = c.get("nombre_objeto", tr("Cinta de casete"))

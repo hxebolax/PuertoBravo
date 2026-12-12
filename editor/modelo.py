@@ -11,7 +11,9 @@ from juego import rutas
 from juego import vigia
 from juego.mundo_abierto import FORMATO_MODS
 
+from . import comprobar_ambito
 from .esquema import ESQUEMAS, SECCIONES
+from .esquema_ambito import todos_los_campos
 
 VACIOS = (None, "", [], {})
 
@@ -21,7 +23,7 @@ def desempaquetar(nombre_esq, crudo):
     esq = ESQUEMAS[nombre_esq]
     d = {}
     conocidas = set()
-    for cp in esq["campos"]:
+    for cp in todos_los_campos(esq):
         k = cp["k"]
         conocidas.add(k)
         if k not in crudo:
@@ -58,7 +60,7 @@ def empaquetar(nombre_esq, d):
     """Convierte la forma editable en el dato que se guarda en el archivo. Omite lo que está vacío."""
     esq = ESQUEMAS[nombre_esq]
     crudo = {}
-    for cp in esq["campos"]:
+    for cp in todos_los_campos(esq):
         k = cp["k"]
         if k not in d:
             continue
@@ -89,7 +91,7 @@ def empaquetar(nombre_esq, d):
 def nuevo_elemento(nombre_esq):
     """Elemento nuevo con los valores por defecto del esquema."""
     d = {}
-    for cp in ESQUEMAS[nombre_esq]["campos"]:
+    for cp in todos_los_campos(ESQUEMAS[nombre_esq]):
         if "defecto" in cp:
             d[cp["k"]] = copy.deepcopy(cp["defecto"])
     return d
@@ -231,6 +233,8 @@ class Catalogo:
                 if x.get("id"):
                     out[x["id"]] = str(x.get("nombre", x["id"])) + tr(", del mod")
             return sorted(out.items(), key=lambda e: e[1].lower())
+        if ref == "objeto_suceso":                               # lo que se encuentra en un suceso: un objeto de tienda o de valor (issue 176)
+            return sorted(dict(self.opciones("objeto", mod) + self.opciones("objeto_valor", mod)).items(), key=lambda e: e[1].lower())
         if ref == "habilidad":
             return [("conduccion", tr("Conducción")), ("punteria", tr("Puntería")), ("resistencia", tr("Resistencia")), ("pesca", tr("Pesca"))]
         if ref == "vendible":                                    # lo que una tienda puede vender además de comida
@@ -387,7 +391,7 @@ def renombrar_referencias_mapa(mod, viejo, nuevo):
 # ================================================================== comprobación
 def _recorrer(nombre_esq, d, cat, mod, donde, errores, avisos):
     esq = ESQUEMAS[nombre_esq]
-    for cp in esq["campos"]:
+    for cp in todos_los_campos(esq):
         k, t = cp["k"], cp["t"]
         visible = cp.get("si") is None or cp["si"](d)
         v = d.get(k)
@@ -407,7 +411,7 @@ def _recorrer(nombre_esq, d, cat, mod, donde, errores, avisos):
                 if "maximo" in cp and v > cp["maximo"]:
                     errores.append(tr('{donde}: «{e}» no puede ser mayor que {maximo}.').format(donde=(donde), e=(cp['e']), maximo=(cp['maximo'])))
         elif t == "opcion":
-            if v not in [o[0] for o in cp["ops"]]:
+            if v not in [o[0] for o in cp["ops"]] + [o[0] for o in (cp["mas"](cat, mod) if cp.get("mas") else [])]:
                 errores.append(tr('{donde}: «{e}» tiene un valor desconocido: {v}.').format(donde=(donde), e=(cp['e']), v=(v)))
         elif t == "ref":
             if v not in dict(cat.opciones(cp["ref"], mod)):
@@ -487,9 +491,8 @@ def comprobar(mod, cat):
             ident = d.get("id") or d.get("clave") or d.get("nombre") or tr("sin nombre")
             donde = f"{titulo}, «{ident}»"
             if "id" in [cp["k"] for cp in ESQUEMAS[esq]["campos"]]:
-                if d.get("id") in vistos:
-                    errores.append(tr('{donde}: el identificador está repetido dentro del mod.').format(donde=(donde)))
-                vistos.add(d.get("id"))
+                if comprobar_ambito.repetido(d, clave, vistos):         # el mismo id en otra localidad o época no se repite (issue 173)
+                    errores.append(tr('{donde}: el identificador está repetido dentro del mod, con el mismo ámbito.').format(donde=(donde)))
                 if d.get("id") and not re.fullmatch(r"[a-z0-9_]+", str(d["id"])):
                     avisos.append(tr('{donde}: conviene que el identificador solo tenga minúsculas, números y guiones bajos.').format(donde=(donde)))
             _recorrer(esq, d, cat, mod, donde, errores, avisos)
@@ -623,6 +626,11 @@ def comprobar(mod, cat):
         if isinstance(pe.get("edad"), (int, float)) and pe["edad"] < 18:
             errores.append(tr('Personas, «{get}»: tiene que ser una persona adulta, de 18 años o más.').format(get=(pe.get('id', ''))))
     _comprobar_reglas(mod, cat, errores, avisos)
+    comprobar_ambito.campos_sin_uso(mod, SECCIONES, avisos)     # lo que el juego no lee (issue 176)
+    comprobar_ambito.choques(mod, SECCIONES, avisos, mod.ruta)  # lo que otro mod también cambia para todo el juego (issue 173)
+    comprobar_ambito.tipos(mod, cat, empaquetar, avisos)        # los tipos de lugar del mod (issue 174)
+    for k in sorted(mod.extra):
+        avisos.append(tr("La sección {seccion} no la conoce el juego: lo que tenga no hará nada.").format(seccion=k))
     return errores, avisos
 
 

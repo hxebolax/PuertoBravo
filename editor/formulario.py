@@ -13,6 +13,7 @@ from . import modelo
 from .accesibilidad.dialogos import confirmar, crear_botonera, enfocar, mostrar_error, preparar_dialogo
 from .accesibilidad.nombres import crear_campo
 from .esquema import ESQUEMAS
+from .esquema_ambito import DONDE, todos_los_campos
 
 SIN_VALOR = tr("(sin valor)")
 LETRAS = "abcdefghijklmnopqrstuvwxyz"
@@ -234,7 +235,7 @@ class DialogoFormulario(wx.Dialog):
 
     # ------------------------------------------------------------ construcción
     def _visibles(self):
-        return [cp for cp in self.esq["campos"] if cp.get("si") is None or cp["si"](self.datos)]
+        return [cp for cp in todos_los_campos(self.esq) if cp.get("si") is None or cp["si"](self.datos)]
 
     def _construir(self, foco=None):
         self.Freeze()
@@ -245,6 +246,8 @@ class DialogoFormulario(wx.Dialog):
             self.lectores = {}
             self.controles = {}
             visibles = self._visibles()
+            donde = [cp for cp in visibles if cp.get("grupo") == DONDE]      # dónde vale la entrada (esquema_ambito.py): siempre en su pestaña, al final
+            visibles = [cp for cp in visibles if cp not in donde]
             grupos = []
             for cp in visibles:
                 g = cp.get("grupo", tr("General"))
@@ -254,6 +257,8 @@ class DialogoFormulario(wx.Dialog):
             if len(grupos) == 1 and len(visibles) > 11:
                 # formulario largo sin pestañas definidas: se reparte para que cada página tenga pocas letras de acceso
                 reparto = [(tr("General") if n == 0 else tr("Más datos") if n == 10 else tr('Más datos, {v}').format(v=(n // 10)), visibles[n:n + 10]) for n in range(0, len(visibles), 10)]
+            reparto += [(DONDE, donde)] if donde else []
+            visibles += donde
             if len(reparto) > 1:
                 self.cuerpo = wx.Notebook(self)
                 for g, campos in reparto:
@@ -294,7 +299,7 @@ class DialogoFormulario(wx.Dialog):
 
     def _opciones(self, cp):
         if cp["t"] in ("opcion",):
-            return list(cp["ops"])
+            return list(cp["ops"]) + [o for o in (cp["mas"](self.cat, self.mod) if cp.get("mas") else []) if o[0] not in dict(cp["ops"])]
         return self.cat.opciones(cp["ref"], self.mod)
 
     def _campo(self, panel, sizer, cp, usadas):
@@ -449,7 +454,7 @@ class DialogoFormulario(wx.Dialog):
                 enfocar(ctrl)
             return
         visibles = {cp["k"] for cp in self._visibles()}
-        for cp in self.esq["campos"]:
+        for cp in todos_los_campos(self.esq):
             if cp["k"] not in visibles:
                 self.datos.pop(cp["k"], None)       # campos de otro tipo que ya no proceden
         self.EndModal(wx.ID_OK)
