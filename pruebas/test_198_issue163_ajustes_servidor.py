@@ -162,6 +162,7 @@ def test_el_panel_de_ajustes_en_el_juego(robot, banco, tmp_path):
     fin = time.time() + 8
     while time.time() < fin and _st(p)["secciones"] is None:
         robot.frames(2)
+        time.sleep(0.01)                                     # al ritmo de un juego de verdad: sin pausa, sus estados pasan del tope de mensajes por segundo
     assert _st(p)["secciones"] is not None
     panel.refrescar(False)
     textos = [_texto(o) for o in panel.opciones]
@@ -202,6 +203,7 @@ def test_el_panel_de_ajustes_en_el_juego(robot, banco, tmp_path):
     fin = time.time() + 8
     while time.time() < fin and _st(p)["cambios"]:
         robot.frames(2)
+        time.sleep(0.01)
     assert not _st(p)["cambios"], _st(p)["cambios"]
     assert banco.srv.cfg["rol_metros"] == 70 and banco.srv.cfg["radio_coches"] == "no"
     guardado = opciones.leer(str(tmp_path / "servidor.conf"))[0]

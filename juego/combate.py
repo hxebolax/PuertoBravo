@@ -1222,6 +1222,7 @@ class Combate:
         self.transicion = True
         j = self.j
         self.sv_al_morir()
+        self.sis.arsenal_red.al_caer("muerte")                  # el arma del armero de tu banda de jugadores vuelve al armero
         self.guerra_retirada(tr("Caes en mitad de la pelea."))       # si había una guerra de barrio en marcha, se acaba
         j.stats["muertes"] += 1
         self.son("mision_fallo", cat="interfaz")
@@ -1317,6 +1318,7 @@ class Combate:
             self._trato_policia()                                # con poca búsqueda y dinero en el bolsillo, se puede arreglar
             return
         self.transicion = True
+        self.sis.arsenal_red.al_caer("detenido")
         self.guerra_retirada(tr("Te detienen en mitad de la pelea."))
         j.stats["detenciones"] += 1
         self.son("esposas", cat="interfaz")

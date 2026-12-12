@@ -571,6 +571,7 @@ def banda(p):
                Opcion(tr('La caja: {caja} euros').format(caja=(b['caja'])), caja, ayuda=tr("Lo que hay, ingresar o sacar dinero y los últimos apuntes.")),
                Opcion(tr("Mensaje para la banda"), lambda: chat(p, "banda", None, tr("Mensaje para tu banda")),
                       ayuda=tr("Lo leen solo los de tu banda que estén conectados, estén donde estén."))]
+        out += p.sis.arsenal_red.opciones_banda(Opcion)       # el armero y el taller de armas de la banda (arsenal_red.py)
         if barrio and sv["rango"] in ("jefe", "mano"):
             nombre_b = barrio.get("nombre", barrio["id"])
             if dueno is None:

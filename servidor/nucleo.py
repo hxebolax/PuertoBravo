@@ -2864,6 +2864,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
         self._a_todos({"t": "de_banda", "id": j.id, "banda": j.banda})
 
     def _fuera_de_banda(self, cuenta):
+        self.arsenal_fuera(cuenta)                            # el arma del armero que llevaba vuelve al armero (arsenal_bandas.py)
         self.alm.sacar_miembro(cuenta)
         for o in self.jugadores.values():
             if o.cuenta == cuenta:
@@ -2897,6 +2898,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
     def _disolver(self, banda):
         f = self.alm.banda(banda)
         self.alm.borrar_banda(banda)
+        self.arsenal_disolver(banda)
         self.guerras = [g for g in self.guerras if banda not in (g["ataca"], g["defiende"])]
         if f is not None:
             self._a_todos({"t": "aviso", "texto": es("La banda %s se ha disuelto. Sus barrios quedan libres.") % f["nombre"]})

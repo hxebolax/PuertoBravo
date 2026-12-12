@@ -35,7 +35,7 @@ SISTEMAS = {
     "robo_casas": "delitos", "trabajos_turbios": "delitos", "bajos_fondos": "delitos", "disfraces": "delitos", "suplantacion": "delitos",
     "robo_vehiculos": "delitos", "carreras_ilegales": "delitos", "duelos": "delitos", "fraude_seguro": "delitos", "reconocimiento": "delitos",
     "tactica": "delitos", "crimen_memoria": "delitos", "testigos": "delitos", "poder": "delitos", "sitios_abandonados": "delitos",
-    "torneos": "delitos", "joyeria": "delitos", "menus_crimen": "delitos",
+    "torneos": "delitos", "joyeria": "delitos", "menus_crimen": "delitos", "golpes_grandes": "delitos",
     "heridas": "heridas", "combate_mas": "heridas", "caos": "heridas", "guerra": "heridas",
     "vehiculos_mas": "vehiculos", "realismo": "vehiculos", "combustible": "vehiculos", "desgaste": "vehiculos", "destinos": "vehiculos",
     # la vida
@@ -58,7 +58,7 @@ SISTEMAS = {
 FUENTES = {"negocios": "negocios", "clientela": "clientela", "banda": "banda", "robo_casas": "delitos", "trabajos_turbios": "delitos",
            "bajos_fondos": "delitos", "joyeria": "delitos", "oficios": "oficios", "deportes": "vida", "vida": "vida", "alquileres": "vida",
            "pesca": "pesca", "historias": "historias", "tragaperras": "azar", "caballos": "azar", "fiestas": "fiestas", "reglas": "reglas",
-           "ciudad": "ciudad"}
+           "ciudad": "ciudad", "golpes": "delitos"}
 
 
 def nombre_cap(cap):

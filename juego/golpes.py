@@ -275,7 +275,7 @@ class Golpes:
     def golpe_bloqueo(self):
         """Por qué no se puede preparar un golpe ahora, o una cadena vacía."""
         if self.en_servidor:
-            return tr("En un servidor en línea los golpes no se preparan con la banda: allí tu gente son los demás jugadores, y el botín y la policía los lleva el servidor. El atraco de siempre sigue funcionando.")
+            return tr("En un servidor en línea los golpes no se preparan con la banda de personajes: allí tu gente son los demás jugadores. En la puerta del local, Preparar un golpe grande con tu grupo o tu banda; el botín y la policía los lleva el servidor. El atraco de siempre sigue funcionando.")
         if self.online_activo():
             return tr("Jugando con amigos los golpes no se preparan con la banda. El atraco de siempre sigue funcionando.")
         if not self.j.banda:

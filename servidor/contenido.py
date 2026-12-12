@@ -16,13 +16,16 @@ ya arbitrado, los robos en grupo en su instancia).
   en estado y en el panel.
 
 La liquidación del dinero está en liquidacion.py; las instancias, en instancias.py; lo que arbitra del combate, el azar de
-los caballos y el botín que valora, en arbitro.py. Solo la biblioteca de serie.
+los caballos y el botín que valora, en arbitro.py; el taller y el armero de las bandas, en arsenal_bandas.py; los golpes
+grandes en grupo, en golpes_grandes.py. Solo la biblioteca de serie.
 """
 import hashlib
 import json
 import time
 
 from .arbitro import Arbitro
+from .arsenal_bandas import ArsenalBandas
+from .golpes_grandes import GolpesGrandes
 from .idioma import es, tr
 from .instancias import Instancias
 from .liquidacion import Liquidacion
@@ -109,8 +112,9 @@ class CnJugador:
         self.guerra = None                     # la pelea con una banda que lleva en marcha (arbitro.py)
 
 
-class Contenido(Liquidacion, Instancias, Arbitro):
-    """Mixin de Servidor, con la liquidación, las escenas privadas y lo que arbitra del combate y del azar."""
+class Contenido(Liquidacion, Instancias, Arbitro, ArsenalBandas, GolpesGrandes):
+    """Mixin de Servidor, con la liquidación, las escenas privadas, lo que arbitra del combate y del azar, el armero de las
+    bandas y los golpes grandes."""
 
     def contenido_iniciar(self):
         self.cn_tel = {k: 0 for k in TELEMETRIA}
@@ -120,6 +124,8 @@ class Contenido(Liquidacion, Instancias, Arbitro):
         self.liquidacion_iniciar()
         self.instancias_iniciar()
         self.arbitro_iniciar()
+        self.arsenal_iniciar()
+        self.golpes_iniciar()
 
     # ------------------------------------------------------------------ el perfil
     def cn_matriz(self):
@@ -144,7 +150,7 @@ class Contenido(Liquidacion, Instancias, Arbitro):
 
     def contenido_publico(self, j=None):
         return {"v": 1, "perfil": str(self.cfg.get("perfil_contenido", "basico")), "nivel": self.cn_nivel(), "sis": dict(self.cn_matriz()),
-                "limites": self.cn_limites(), "agregados": self.cn_agregados(), "arbitra": self.cn_arbitra(),
+                "limites": self.cn_limites(), "agregados": self.cn_agregados(), "arbitra": self.cn_arbitra(), "bandas": self.golpes_publico(),
                 "repite": [x for x in REPITE if x != "caballos" or self.cn_caballos() is not None]}
 
     def contenido_ok(self, j):
@@ -180,12 +186,15 @@ class Contenido(Liquidacion, Instancias, Arbitro):
             libro["revertir"] = 0
         self.alm.poner_privado(j.cuenta, libro)
         self.instancias_entra(j)
+        self.arsenal_entra(j)
+        self.golpes_entra(j)
 
     def contenido_sale(self, j):
         if j.cn is None:
             return
         if not j.cn.fin and self.cn_modo_algo(j):
             self.cn_tel["cortes_liquidando"] += 1             # se ha ido sin la última liquidación: vale la última aceptada (R11)
+        self.golpes_sale(j)
         self.instancias_sale(j)
 
     def cn_modo_algo(self, j):
@@ -252,9 +261,11 @@ class Contenido(Liquidacion, Instancias, Arbitro):
         t[2] = max(t[2], ms)
         if k % 30 == 0:
             self.instancias_paso()
+            self.golpes_paso()
         hora = int(self.reloj // 60) % 24
         if hora != getattr(self, "_cn_hora", hora):
             self.cn_reglas_hora()
+            self.arsenal_hora()
         self._cn_hora = hora
 
     def contenido_medianoche(self):
@@ -343,5 +354,5 @@ class Contenido(Liquidacion, Instancias, Arbitro):
             except ValueError:
                 return tr("Escribe revertir, el nombre del jugador y los euros.")
         if que == "instancias":
-            return self.instancias_texto()
+            return " ".join((self.instancias_texto(), self.golpes_texto(), self.arsenal_texto()))
         return ""

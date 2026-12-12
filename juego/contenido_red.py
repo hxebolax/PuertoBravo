@@ -6,7 +6,8 @@ Lo que decide qué se juega está en contenido.py (permite, motivo...). Aquí, l
 - cada hora del juego, y al salir, la liquidación ({"t": "liq"}), con su número, que no se repite, y la firma de la sesión;
   la que no tiene respuesta se guarda en j.contenido y se vuelve a mandar al volver a entrar;
 - los negocios propios que compras se apuntan en el libro del servidor;
-- las escenas privadas (instancia_abrir, instancia_punto, instancia_cerrar);
+- las escenas privadas (instancia_abrir, instancia_punto, instancia_cerrar); los golpes grandes y el armero de la banda
+  tienen sus mensajes en golpes_red.py y arsenal_red.py;
 - la semilla del azar de las tragaperras y de los caballos, y las apuestas a los caballos que acepta el servidor;
 - lo que el servidor cuenta: el perfil nuevo, lo liberado, las fiestas y los sucesos comunes;
 - lo que arbitra del combate (las heridas, los destrozos y las peleas con las bandas), en contenido_arbitro.py.
@@ -129,6 +130,11 @@ class ContenidoRed(Subsistema):
         a[0] += int(n)
         a[2] += 1
         return self.enviar("ing", f=fuente, n=int(n), **mas)
+
+    def cobrado(self, fuente, n):
+        """Dinero que ha pagado el propio servidor (el botín de un golpe grande): va en la liquidación de la hora."""
+        if contenido.sabe(self.p) and fuente in contenido.FUENTES and n > 0:
+            self._acum.setdefault(fuente, [0, 0, 0])[0] += int(n)
 
     def gasto(self, fuente, n):
         if contenido.sabe(self.p) and fuente in contenido.FUENTES and n > 0:
@@ -300,6 +306,8 @@ class ContenidoRed(Subsistema):
                 self.botes[str(m.get("m"))] = int(m["bote"])
         elif que == "ins_ok":
             self.j.contenido.ins = {"id": m.get("id"), "tipo": m.get("tipo"), "n": len(m.get("miembros") or [1])}
+        elif que == "recuperar" and m.get("tipo") == "golpe":
+            p.sis.golpes_red.recuperar(m)                       # un golpe grande va por su cuenta (golpes_red.py)
         elif que == "recuperar":
             self.j.contenido.ins = {"id": m.get("id"), "tipo": m.get("tipo")}
             p.decir(tr("Tenías una escena privada a medias: sigue donde la dejaste."))
@@ -322,8 +330,8 @@ class ContenidoRed(Subsistema):
             p.decir(tr_servidor(str(m["texto"])))
         elif que == "azar_no":
             self._azar_no.add(str(m.get("m")))
-        else:
-            contenido_arbitro.mensaje(self, m)
+        elif not contenido_arbitro.mensaje(self, m) and not p.sis.arsenal_red.mensaje(m):
+            p.sis.golpes_red.mensaje(m)                         # el armero de la banda y los golpes grandes (arsenal_red.py, golpes_red.py)
 
 
 def consultar(servidor, timeout=6):
