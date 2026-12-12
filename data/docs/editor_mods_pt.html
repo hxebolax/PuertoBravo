@@ -865,6 +865,38 @@ li { margin-bottom: .3em; }
 <li>Na gangue viva (evolucion.json): as horas a mais que dá pedir tempo a quem te pede dinheiro, a lealdade que custa, a probabilidade de o problema dele se resolver sozinho e as frases de cada desfecho.</li>
 <li>Nos golpes, os papéis de um golpe grande online, com o que cada um faz.</li>
 </ul>
+<h3>Onde vale cada entrada (1.8.7)</h3>
+<p>Cada seção de números, frases e listas tem no seu formulário a aba Onde vale:</p>
+<ul>
+<li>Só nestas localidades: a entrada só vale quando você joga ali. Sem nenhuma marcada, em todas.</li>
+<li>Só nestas épocas: um ano por linha, como 1929; a palavra presente é a época de hoje. Conta a época da localidade onde você está.</li>
+<li>Só com este perfil: um nome que você põe no campo Perfil dos dados das suas localidades, para que várias compartilhem a mesma coisa.</li>
+<li>Minhas listas substituem as da entrada geral: com não, as suas listas se somam às do jogo e as suas vão na frente; com sim, ocupam o lugar delas.</li>
+</ul>
+<p>Você pode repetir o mesmo identificador, por exemplo general, com um Onde vale diferente: não conta como repetido. Vale a entrada mais concreta, nesta ordem: localidade e época, localidade, perfil, época e a geral. Os números e textos dela substituem os do jogo; o que você não escrever vale o de sempre. As missões também têm a sua aba Onde vale: só são oferecidas ali.</p>
+<h3>Tipos de lugar dos mods (1.8.7)</h3>
+<p>Na seção Tipos de lugar dos mods você declara um tipo novo para os seus lugares: o Tipo, o nome que você escreve no campo Tipo do lugar, como biblioteca_1937; o Menu que abre, um tipo do jogo (tienda, bar, gimnasio…) ou biblioteca, universidad ou estadio, e o lugar se comporta em tudo como um desse tipo; o Serviço que é; a Prioridade, se outro mod declarar o mesmo tipo; Onde vale; a classe de loja de comida e o cardápio; os campos que cada lugar desse tipo precisa ter; e o Grupo na lista de lugares. Os tipos que você declara aparecem no fim da lista do campo Tipo dos seus lugares.</p>
+<h3>O elenco e o protagonista de uma missão (1.8.7)</h3>
+<p>No formulário de uma missão, Elenco é a lista de papéis. Cada papel tem o seu Identificador do papel (uma palavra em minúsculas, sem acentos nem espaços, como jefa; não valem jugador, narrador, protagonista, nombre nem apellido), o seu nome e sobrenome, de que personagem ou pessoa sai, se falam com ele no masculino ou no feminino, a sua voz, e o retrato e quem o grava, que são notas para a sua equipe. Protagonista da cena diz quem a história acompanha: Jogador, o de sempre; um papel do elenco, um protagonista fixo que não depende de como quem joga fez o seu personagem; ou Narrador. Um passo de diálogo pode ter o seu próprio elenco e o seu próprio protagonista. Em cada frase, Quem fala oferece os papéis declarados. Nos textos, {jefa} é trocado pelo nome desse papel; {nombre}, {apellido} e {protagonista}, pelos do protagonista; e [jefa:o|a], pela forma do sexo desse papel. Com um protagonista fixo, escreva {nombre} e {apellido} em vez de Dani Roca: o jogo troca Dani, mas não um Roca solto, e a verificação avisa.</p>
+<h3>Que o seu mod não atrapalhe os outros (1.8.7)</h3>
+<ul>
+<li>Em Dados de modificação, preencha Identificador do mod com algo fixo, como autor.mipueblo. Os outros mods o usam em Mods de que precisa e Mods com os quais conflita, e ele continua valendo mesmo que você renomeie o arquivo.</li>
+<li>Ao adicionar algo novo, o editor propõe um identificador que começa pelo do seu mod. Você pode mudá-lo, mas convém deixar o prefixo.</li>
+<li>Ao verificar o mod, o editor avisa se algo seu tem o mesmo identificador que algo do jogo ou de outro mod da pasta, e dos campos que o jogo não usa. Se você substitui coisas do jogo de propósito, marque Muda coisas do jogo de propósito; se o seu mod completa outro, coloque-o em Mods de que precisa.</li>
+<li>Na recompensa de uma missão, Karma, de -100 a 100, muda o seu prestígio entre os vizinhos. Num acontecimento de algo perdido, O que se encontra, de verdade, é um item de loja ou de valor, com Quantos.</li>
+</ul>
+<h3>A polícia de cada localidade (1.8.7)</h3>
+<p>Nos dados de uma localidade, Há polícia e, se quiser, Como é a polícia daqui: quantas patrulhas, como multiplicador (1 é o padrão); o nível de procura mais alto que alcança, de 1 a 5; os segundos a mais que a primeira patrulha demora; se tem bloqueios e espetos, helicóptero, cães, lanchas e unidades especiais; como se chama; e o que acontece se você chega procurado de outra localidade: sigue, control ou frontera. A verificação avisa se uma localidade sem polícia tem um banco ou um local cujo assalto dá muito nível de procura. Em Perseguições, a aba Jurisdição tem os segundos até perder a procura onde não há polícia e as suas frases.</p>
+<h3>O que um lugar precisa para estar à venda (1.8.7)</h3>
+<p>As casas, as empresas, a oficina de armas, o galpão de exportação e o armazém de contrabando são comprados pelo seu Preço, que precisa ser maior que zero; uma empresa precisa também da sua Renda diária, também maior que zero. Se faltar algo, o lugar não está à venda: o menu dele diz que não está à venda e por quê, e ao carregar o mod há um aviso com a localidade e o lugar. Uma casa com preço 0 escrito de propósito é uma moradia que não se vende, sem aviso. O que cada tipo precisa está na seção O que as casas e as empresas precisam para estar à venda, e um mod pode mudar isso.</p>
+<h3>A moeda, a produção e as margens (1.8.7)</h3>
+<ul>
+<li>A moeda: em evolucion.json, A moeda, uma única entrada com o identificador moneda. Para que a do seu mod valha só na sua localidade ou na sua época, use esse mesmo identificador e preencha Onde vale. Tem como se diz uma e várias, o símbolo, as casas decimais que são ditas (o dinheiro continua em unidades inteiras: com 2, 15 é dito 15,00), os separadores e o formato, com {n}, {nombre} e {simbolo}. Tudo o que o jogo diz é convertido para essa moeda ao ser dito.</li>
+<li>Numa classe de empresa nova, grupo Produção: o que custa cada noite, o material que gasta, as unidades a cada noite (com 0, não gasta material), o preço de cada unidade no atacado e as unidades que cabem.</li>
+<li>No balcão, na seção, no artigo e no tipo de loja de comida: quanto custa a mercadoria no atacado, em porcentagem (com 0, o geral, 45); e no artigo, quanto custa ao dono.</li>
+</ul>
+<h3>Os grupos da lista de lugares (1.8.7)</h3>
+<p>Os grupos da lista de lugares, a L, estão na seção Grupos da lista de lugares. Cada grupo tem um identificador que não muda (viajes, salud…), o seu nome, a sua ordem (os do jogo vão de 10 em 10, e Outros lugares no 900), os tipos de lugar que leva (um por linha; também os do seu mod e os serviços biblioteca, universidad e estadio) e, se não for um grupo de tipos, um filtro: todos, os seus, não visitados, à venda ou outros. Não aparece se não tiver lugares o esconde quando está vazio, e Tirar este grupo o tira de vez. Com um identificador novo você adiciona um grupo; com o de um do jogo e Onde vale, você o muda só naquela localidade ou época. Num lugar, e num tipo de lugar de um mod, o campo Grupo na lista de lugares o coloca nesse grupo.</p>
 <h3>O histórico de corridas dos veículos (1.8.7)</h3>
 <p>Carros estacionados e ferros-velhos (vida.json, seção desguace) tem um grupo novo, Histórico de corridas dos veículos: os números do quanto vale no ferro-velho o histórico que cada veículo anota ao vencer corridas e corridas de rua, os da polícia com um carro roubado conhecido e as suas frases. O padrão vai entre parênteses.</p>
 <ul>

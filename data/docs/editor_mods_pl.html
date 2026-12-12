@@ -870,6 +870,38 @@ li { margin-bottom: .3em; }
 <li>W żywej bandzie (evolucion.json): dodatkowe godziny, które daje prośba o czas, gdy ktoś prosi cię o pieniądze, lojalność, którą to kosztuje, prawdopodobieństwo, że jego problem sam się rozwiąże, i zdania każdego zakończenia.</li>
 <li>W skokach: role dużego skoku online, z tym, co robi każda z nich.</li>
 </ul>
+<h3>Gdzie działa każdy wpis (1.8.7)</h3>
+<p>Każda sekcja liczb, zdań i list ma w swoim formularzu kartę Gdzie działa:</p>
+<ul>
+<li>Tylko w tych miejscowościach: wpis działa tylko wtedy, gdy grasz w tej miejscowości. Gdy żadna nie jest zaznaczona, we wszystkich.</li>
+<li>Tylko w tych epokach: jeden rok w wierszu, na przykład 1929; słowo presente to dzisiejsza epoka. Liczy się epoka miejscowości, w której jesteś.</li>
+<li>Tylko z tym profilem: nazwa, którą wpisujesz w polu Profil w danych twoich miejscowości, żeby kilka z nich miało to samo.</li>
+<li>Moje listy zastępują listy wpisu ogólnego: na nie twoje listy dodają się do list z gry, a twoje idą na początku; na tak zajmują ich miejsce.</li>
+</ul>
+<p>Ten sam identyfikator, na przykład general, możesz powtórzyć z innym Gdzie działa: nie liczy się to jako powtórzenie. Obowiązuje najbardziej konkretny wpis, w tej kolejności: miejscowość i epoka, miejscowość, profil, epoka i ogólny. Jego liczby i teksty zastępują te z gry; to, czego nie wpiszesz, ma zwykłą wartość. Misje też mają kartę Gdzie działa: są oferowane tylko tam.</p>
+<h3>Rodzaje miejsc z modów (1.8.7)</h3>
+<p>W sekcji Rodzaje miejsc z modów deklarujesz nowy rodzaj dla swoich miejsc: Rodzaj, czyli nazwę, którą wpisujesz w polu Rodzaj miejsca, na przykład biblioteca_1937; Menu, które otwiera, czyli rodzaj z gry (tienda, bar, gimnasio…) albo biblioteca, universidad lub estadio, a miejsce zachowuje się pod każdym względem jak miejsce tego rodzaju; Jaką jest usługą; Priorytet, jeśli inny mod deklaruje ten sam rodzaj; Gdzie działa; rodzaj sklepu z jedzeniem i kartę; pola, które musi mieć każde miejsce tego rodzaju; oraz Grupę na liście miejsc. Zadeklarowane rodzaje pojawiają się na końcu listy pola Rodzaj twoich miejsc.</p>
+<h3>Obsada i bohater misji (1.8.7)</h3>
+<p>W formularzu misji Obsada to lista ról. Każda rola ma swój identyfikator (Rola, jej identyfikator: jedno słowo małymi literami, bez akcentów i spacji, na przykład jefa; nie wolno użyć jugador, narrador, protagonista, nombre ani apellido), imię i nazwisko, to, z jakiej postaci lub osoby pochodzi, czy zwraca się do niej w rodzaju męskim czy żeńskim, głos oraz portret i kto go nagrywa, co jest notatką dla twojego zespołu. Bohater sceny mówi, za kim podąża historia: Gracz, jak zawsze; rola z obsady, czyli stały bohater, który nie zależy od tego, jak grający stworzył swoją postać; albo Narrator. Krok dialogu może mieć własną obsadę i własnego bohatera. Przy każdym zdaniu Kto mówi podaje zadeklarowane role. W tekstach {jefa} zamienia się na imię tej roli; {nombre}, {apellido} i {protagonista} na dane bohatera; a [jefa:o|a] na formę odpowiednią dla płci tej roli. Przy stałym bohaterze pisz {nombre} i {apellido} zamiast Dani Roca: gra zamienia Dani, ale nie samotne Roca, i sprawdzanie moda o tym ostrzega.</p>
+<h3>Żeby twój mod nie wchodził w drogę innym (1.8.7)</h3>
+<ul>
+<li>W Dane moda wpisz w Identyfikator moda coś stałego, na przykład autor.mipueblo. Inne mody używają go w Wymagane mody i Mody, z którymi koliduje, i działa nadal, nawet jeśli zmienisz nazwę pliku.</li>
+<li>Gdy dodajesz coś nowego, edytor proponuje identyfikator zaczynający się od identyfikatora twojego moda. Możesz go zmienić, ale lepiej zostawić przedrostek.</li>
+<li>Przy sprawdzaniu moda edytor ostrzega, jeśli coś twojego ma ten sam identyfikator co coś z gry albo z innego moda w folderze, oraz o polach, których gra nie używa. Jeśli celowo zastępujesz rzeczy z gry, zaznacz Celowo zmienia rzeczy z gry; jeśli twój mod uzupełnia inny, wpisz go w Wymagane mody.</li>
+<li>W nagrodzie za misję Karma, od -100 do 100, zmienia twój prestiż wśród sąsiadów. W zdarzeniu ze zgubioną rzeczą Co się naprawdę znajduje to przedmiot ze sklepu albo kosztowność, z polem Ilu.</li>
+</ul>
+<h3>Policja każdej miejscowości (1.8.7)</h3>
+<p>W danych miejscowości są Jest policja oraz, jeśli chcesz, Jaka jest tutejsza policja: ile patroli, jako mnożnik (1 to wartość domyślna); najwyższy poziom poszukiwania, jaki osiąga, od 1 do 5; o ile sekund dłużej jedzie pierwszy patrol; czy ma blokady i kolczatki, śmigłowiec, psy, łodzie i jednostki specjalne; jak się nazywa; oraz co się dzieje, gdy przyjeżdżasz poszukiwany z innej miejscowości: sigue, control albo frontera. Sprawdzanie ostrzega, jeśli miejscowość bez policji ma bank albo lokal, którego napad daje wysoki poziom poszukiwania. W Pościgach karta Obszar działania ma liczbę sekund do wygaśnięcia poszukiwań tam, gdzie nie ma policji, i swoje zdania.</p>
+<h3>Czego potrzebuje miejsce, żeby było na sprzedaż (1.8.7)</h3>
+<p>Domy, interesy, warsztat broni, halę eksportu i magazyn przemytu kupuje się za ich Cenę, która musi być większa od zera; interes potrzebuje też Dziennego dochodu, również większego od zera. Jeśli czegoś brakuje, miejsce nie jest na sprzedaż: jego menu mówi, że nie jest na sprzedaż i dlaczego, a przy wczytywaniu moda pojawia się komunikat z miejscowością i miejscem. Dom z ceną 0 wpisaną celowo to mieszkanie, którego się nie sprzedaje, bez komunikatu. Czego potrzebuje każdy rodzaj, jest w sekcji Czego potrzebują domy i interesy, żeby być na sprzedaż, i mod może to zmienić.</p>
+<h3>Waluta, produkcja i marże (1.8.7)</h3>
+<ul>
+<li>Waluta: w evolucion.json, Waluta, jeden wpis z identyfikatorem moneda. Żeby waluta twojego moda działała tylko w jego miejscowości albo jego epoce, użyj tego samego identyfikatora i wypełnij Gdzie działa. Ma to, jak mówi się o jednej sztuce i o kilku, symbol, wypowiadane miejsca po przecinku (pieniądze nadal są w całych jednostkach: przy 2 kwota 15 brzmi 15,00), separatory i wzór z {n}, {nombre} i {simbolo}. Wszystko, co mówi gra, jest przeliczane na tę walutę w chwili wypowiadania.</li>
+<li>W nowej klasie interesu grupa Produkcja: koszt każdej nocy, zużywany materiał, jednostki na noc (przy 0 nie zużywa materiału), hurtowa cena każdej jednostki i liczba jednostek, które się mieszczą.</li>
+<li>W ladzie, dziale, artykule i rodzaju sklepu z jedzeniem: ile kosztuje towar w hurcie, w procentach (przy 0 ogólna wartość, 45); a w artykule ile kosztuje on właściciela.</li>
+</ul>
+<h3>Grupy listy miejsc (1.8.7)</h3>
+<p>Grupy listy miejsc, tej pod L, są w sekcji Grupy listy miejsc. Każda grupa ma niezmienny identyfikator (viajes, salud…), nazwę, kolejność (grupy z gry idą co 10, a Inne miejsca ma 900), rodzaje miejsc, które obejmuje (jeden w wierszu; także rodzaje z twojego moda i usługi biblioteca, universidad i estadio) oraz, jeśli nie jest grupą rodzajów, filtr: wszystkie, twoje, nieodwiedzone, na sprzedaż albo inne. Nie pojawia się, jeśli nie ma miejsc ukrywa ją, gdy jest pusta, a Usuń tę grupę usuwa ją całkiem. Nowym identyfikatorem dodajesz grupę; identyfikatorem grupy z gry i z Gdzie działa zmieniasz ją tylko w tej miejscowości albo epoce. W miejscu i w rodzaju miejsca z moda pole Grupa na liście miejsc umieszcza je w tej grupie.</p>
 <h3>Dorobek wyścigowy pojazdów (1.8.7)</h3>
 <p>Zaparkowane samochody i złomowiska (vida.json, sekcja desguace) mają nową grupę, Dorobek wyścigowy pojazdów: liczby tego, ile na złomowisku jest wart dorobek, który każdy pojazd zapisuje, wygrywając wyścigi i wyścigi uliczne, liczby policji przy znanym skradzionym samochodzie i ich zdania. Wartość domyślna jest w nawiasie.</p>
 <ul>

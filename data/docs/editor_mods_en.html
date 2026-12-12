@@ -865,6 +865,38 @@ li { margin-bottom: .3em; }
 <li>In the living gang (evolucion.json): the extra hours that asking for time gives when someone asks you for money, the loyalty it costs, the probability that their problem sorts itself out and the phrases of each outcome.</li>
 <li>In the heists, the roles of a big online heist, with what each one does.</li>
 </ul>
+<h3>Where each entry works (1.8.7)</h3>
+<p>Every section of numbers, phrases and lists has the Where it works tab in its form:</p>
+<ul>
+<li>Only in these towns: the entry only works when you play there. With none checked, in all of them.</li>
+<li>Only in these eras: one year per line, such as 1929; the word presente is today's era. What counts is the era of the town you're in.</li>
+<li>Only with this profile: a name you put in the Profile field of your towns' data, so that several of them share the same thing.</li>
+<li>My lists replace those of the general entry: with no, your lists are added to the game's and yours go first; with yes, they take their place.</li>
+</ul>
+<p>You can repeat the same identifier, for example general, with a different Where it works: it doesn't count as repeated. The most specific entry wins, in this order: town and era, town, profile, era and the general one. Its numbers and texts replace the game's; whatever you don't write keeps the usual value. Missions also have their Where it works tab: they are only offered there.</p>
+<h3>Mod place types (1.8.7)</h3>
+<p>In the Mod place types section you declare a new type for your places: the Type, the name you write in the place's Type field, such as biblioteca_1937; the Menu it opens, a game type (tienda, bar, gimnasio…) or biblioteca, universidad or estadio, and the place behaves in every way like one of that type; the Service it is; the Priority, if another mod declares the same type; Where it works; the kind of food shop and the menu; the fields every place of that type must have; and the Group in the list of places. The types you declare appear at the end of the list of the Type field of your places.</p>
+<h3>The cast and the protagonist of a mission (1.8.7)</h3>
+<p>In a mission's form, Cast is the list of roles. Each role has its Role identifier (a lowercase word, without accents or spaces, such as jefa; jugador, narrador, protagonista, nombre and apellido are not allowed), its first name and surname, which character or person it comes from, whether they are addressed in the masculine or the feminine, its voice, and the portrait and who records it, which are notes for your team. Scene protagonist says whom the story follows: Player, as always; a role from the cast, a fixed protagonist who doesn't depend on how the player made their character; or Narrator. A dialogue step can have its own cast and its own protagonist. In each line, Who speaks offers the declared roles. In the texts, {jefa} is replaced by the name of that role; {nombre}, {apellido} and {protagonista}, by those of the protagonist; and [jefa:o|a], by the form for that role's sex. With a fixed protagonist, write {nombre} and {apellido} instead of Dani Roca: the game replaces Dani, but not a loose Roca, and the checker warns about it.</p>
+<h3>Keeping your mod from stepping on others (1.8.7)</h3>
+<ul>
+<li>In Mod data, fill in Mod identifier with something fixed, such as autor.mipueblo. Other mods use it in Mods it needs and Mods it clashes with, and it keeps working even if you rename the file.</li>
+<li>When you add something new, the editor suggests an identifier that starts with your mod's. You can change it, but it's best to keep the prefix.</li>
+<li>When checking the mod, the editor warns you if something of yours has the same identifier as something from the game or from another mod in the folder, and about the fields the game doesn't use. If you replace game things on purpose, check Changes game things on purpose; if your mod completes another one, put that one in Mods it needs.</li>
+<li>In a mission's reward, Karma, from -100 to 100, changes your standing among the neighbors. In a lost-item event, What is actually found is a shop item or a valuable, with How many.</li>
+</ul>
+<h3>The police of each town (1.8.7)</h3>
+<p>In a town's data, There are police, and if you want, What the police here are like: how many patrols, as a multiplier (1 is the default); the highest wanted level they reach, from 1 to 5; the extra seconds the first patrol takes; whether they have roadblocks and spike strips, a helicopter, dogs, boats and special units; what they're called; and what happens if you arrive wanted from another town: sigue, control or frontera. The checker warns if a town without police has a bank or a venue whose robbery brings a high wanted level. In Chases, the Jurisdiction tab has the seconds until the search is lost where there are no police, and its phrases.</p>
+<h3>What a place needs to be for sale (1.8.7)</h3>
+<p>Homes, businesses, the weapons workshop, the export depot and the smuggling warehouse are bought for their Price, which must be greater than zero; a business also needs its Daily income, also greater than zero. If something is missing, the place is not for sale: its menu says it isn't for sale and why, and when the mod loads you are warned with the town and the place. A home with a price of 0 written on purpose is a dwelling that isn't sold, with no warning. What each type needs is in the section What homes and businesses need to be for sale, and a mod can change it.</p>
+<h3>The currency, production and margins (1.8.7)</h3>
+<ul>
+<li>The currency: in evolucion.json, The currency, a single entry with the identifier moneda. For your mod's currency to apply only in its town or its era, use that same identifier and fill in Where it works. It has how one and several are said, the symbol, the decimals that are said (money is still in whole units: with 2, 15 is said as 15.00), the separators and the format, with {n}, {nombre} and {simbolo}. Everything the game says is converted to that currency when it is said.</li>
+<li>In a new business class, the Production group: what each night costs, the material it uses, the units each night (with 0, it uses no material), the wholesale price of each unit and the units that fit.</li>
+<li>In the counter, the section, the item and the type of food shop: what the goods cost wholesale, as a percent (with 0, the general one, 45); and in the item, what it costs the owner.</li>
+</ul>
+<h3>The groups of the list of places (1.8.7)</h3>
+<p>The groups of the list of places, the L, are in the Groups of the list of places section. Each group has an identifier that doesn't change (viajes, salud…), its name, its order (the game's go in steps of 10, and Other places at 900), the place types it holds (one per line; also those of your mod and the services biblioteca, universidad and estadio) and, if it isn't a group of types, a filter: all, yours, not visited, for sale or others. Hidden if it has no places hides it when it's empty, and Remove this group removes it entirely. With a new identifier you add a group; with that of one of the game's and Where it works, you change it only in that town or era. In a place, and in a mod place type, the Group in the list of places field puts it in that group.</p>
 <h3>The vehicle race records (1.8.7)</h3>
 <p>Parked cars and scrapyards (vida.json, section desguace) has a new group, Vehicle race records: the numbers for what the race record each vehicle notes when winning races and street races is worth at the scrapyard, the ones for the police with a known stolen car, and its phrases. The default is in brackets.</p>
 <ul>
