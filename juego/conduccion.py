@@ -700,6 +700,8 @@ class Conduccion:
         elif k == pygame.K_s:
             self.usar_nitro()                                    # el nitro del taller (tuneo.py)
         elif k == pygame.K_h:
+            if self.sis.torre.tecla_h(v):                        # en una aeronave, la radio con la torre de control (torre.py)
+                return
             self.son(self.claxon_de(v), vol=0.8)                 # el claxon que elegiste en el taller, o el suyo
             self.enviar_evento("claxon")
             for p in self.personas:

@@ -304,6 +304,8 @@ class Vuelo:
         t += tr(": con este aparato hace falta una pista, la de un aeropuerto o un aeródromo.") if a["pista"] else tr(" sobre una calle, un helipuerto o un espacio abierto.")
         if self.vuelo_con_combustible():
             t += tr(' Combustible, {int} por ciento.').format(int=(int(v.queroseno)))
+        if self.cfg["torre_h"] == "torre":
+            t += tr(" La H abre la radio con la torre de control.")
         return t + tr(" En el borde de la localidad, o con Intro en un helipuerto o un aeropuerto, empiezas una travesía a otra localidad.")
 
     # ------------------------------------------------------------------ volar dentro de una localidad

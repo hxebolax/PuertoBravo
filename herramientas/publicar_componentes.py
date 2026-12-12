@@ -30,6 +30,12 @@ Cada componente pide la versión del juego compilada (requiere_juego). Para arre
 repartidas, herramientas\\componentes_requiere.json puede pedir una más antigua, solo mientras la compilación sea la
 que dice (con_la_version): al compilar la siguiente ya no vale y hay que decidirlo otra vez. Lo que vaya así tiene
 que servir en todas esas versiones (para un idioma, el catálogo de herramientas\\catalogo_union.py).
+
+Cada idioma lleva su identidad dentro de su carpeta, data\\idiomas\\<código>\\componente.json: {"id", "version",
+"requiere_juego"} (issue 167). La escribe esta herramienta, nunca a mano: en el ZIP del componente al publicar y, con
+de-serie, en la compilación, marcada "de_serie". No cuenta en la huella (llevaría su propia versión dentro). Antes de
+publicar se comprueba que cada componente tiene id, versión entera y requiere_juego, que no se repite ningún id y que
+ninguno pide un juego más nuevo que el que lo publica (comprobar_manifiestos).
 """
 import base64
 import hashlib
@@ -67,6 +73,53 @@ def requiere(cid):
     return VERSION
 
 
+def manifiesto_idioma(cid, version, de_serie=False):
+    """La identidad que va dentro de la carpeta de un idioma: qué componente es, qué versión y qué juego pide."""
+    d = {"id": cid, "version": int(version), "requiere_juego": VERSION if de_serie else requiere(cid)}
+    if de_serie:
+        d["de_serie"] = True
+    return d
+
+
+def ruta_manifiesto(cid):
+    """Dónde va el manifiesto de un idioma, relativo a la carpeta del juego."""
+    return f"data/idiomas/{cid[len(C.PREFIJO_IDIOMA):]}/{C.MANIFIESTO}"
+
+
+def comprobar_manifiestos(entradas, version_juego=VERSION):
+    """Los fallos de una lista de manifiestos ({"id", "version", "requiere_juego"}): falta alguno de los tres, un id
+    repetido, una versión que no es un entero, o un requiere_juego mal escrito o más nuevo que el juego que publica.
+    [] si todo está bien."""
+    fallos, vistos = [], set()
+    try:
+        juego = A.clave_version(version_juego)
+    except ValueError:
+        return [f"la versión del juego que publica no es válida: {version_juego!r}"]
+    for e in entradas:
+        cid = e.get("id") if isinstance(e, dict) else None
+        if not isinstance(cid, str) or not cid:
+            fallos.append(f"un componente sin id: {e!r}")
+            continue
+        if cid in vistos:
+            fallos.append(f"{cid}: id repetido")
+        vistos.add(cid)
+        v = e.get("version")
+        if "version" not in e:
+            fallos.append(f"{cid}: le falta la versión")
+        elif isinstance(v, bool) or not isinstance(v, int) or v < 1:
+            fallos.append(f"{cid}: la versión no es un entero: {v!r}")
+        req = e.get("requiere_juego")
+        if not req:
+            fallos.append(f"{cid}: le falta requiere_juego")
+            continue
+        try:
+            if A.clave_version(req) > juego:
+                fallos.append(f"{cid}: pide el juego {req}, más nuevo que el {version_juego} que lo publica")
+        except ValueError:
+            fallos.append(f"{cid}: requiere_juego no es una versión: {req!r}")
+    return fallos
+
+
 def _archivos(base, *prefijos, excluir=()):
     r = []
     for pre in prefijos:
@@ -93,7 +146,7 @@ def definir(base=DIST):
             if not os.path.isdir(os.path.join(idiomas, cod)):
                 continue
             nombre = i18n.NOMBRES.get(cod, cod)
-            arch = _archivos(base, f"data/idiomas/{cod}")
+            arch = [a for a in _archivos(base, f"data/idiomas/{cod}") if a != f"data/idiomas/{cod}/{C.MANIFIESTO}"]   # se escribe al publicar
             arch += [f"data/docs/{a}" for a in sorted(os.listdir(docs)) if a.endswith(f"_{cod}.html")] if os.path.isdir(docs) else []
             r.append((f"idioma-{cod}", "idioma", nombre, arch))
     for cod in sorted({"es"} | (set(os.listdir(idiomas)) if os.path.isdir(idiomas) else set())):
@@ -298,6 +351,24 @@ def huella(base, archivos):
     return h.hexdigest()
 
 
+def escribir_zip(zruta, arch, cid, propio=None, base=None):
+    """El ZIP de un componente; el de un idioma, con su manifiesto dentro de su carpeta."""
+    with zipfile.ZipFile(zruta, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        for a in arch:
+            z.write(_fuente(base or DIST, a), destino_de(a))
+        if propio:
+            z.writestr(ruta_manifiesto(cid), json.dumps(propio, ensure_ascii=False, indent=1))
+
+
+def _lleva_manifiesto(zruta, cid, propio):
+    """¿El ZIP ya hecho lleva este mismo manifiesto? Los de antes no lo llevaban."""
+    try:
+        with zipfile.ZipFile(zruta) as z:
+            return json.loads(z.read(ruta_manifiesto(cid)).decode("utf-8")) == propio
+    except (OSError, KeyError, ValueError, zipfile.BadZipFile):
+        return False
+
+
 def main(args):
     if not os.path.isdir(DIST):
         raise SystemExit("No hay compilación en dist\\PuertoBravo. Compila primero.")
@@ -323,7 +394,16 @@ def main(args):
         antes = estado.get(cid, {})
         version = int(antes.get("version", 0)) + (0 if antes.get("huella") == hu else 1)
         cambios.append((cid, tipo, nombre, arch, hu, version, antes.get("huella") != hu, antes.get("archivos", [])))
+    fallos = comprobar_manifiestos([{"id": cid, "version": v, "requiere_juego": requiere(cid)} for cid, _t, _n, _a, _h, v, _x, _y in cambios])
+    if fallos:
+        raise SystemExit("Los componentes no se pueden publicar:\n" + "\n".join(fallos))
     if "de-serie" in args:                                            # la misma versión que tendrá cada uno al publicarlo
+        for cid, tipo, _n, _a, _h, v, _x, _y in cambios:
+            if tipo == "idioma" and cid not in EXTRAS:                # cada idioma de serie dice quién es, por si se copia a mano
+                ruta = os.path.join(DIST, *ruta_manifiesto(cid).split("/"))
+                if os.path.isdir(os.path.dirname(ruta)):
+                    with open(ruta, "w", encoding="utf-8") as f:
+                        json.dump(manifiesto_idioma(cid, v, de_serie=True), f, ensure_ascii=False, indent=1)
         with open(os.path.join(DIST, "data", C.ARCHIVO_SERIE), "w", encoding="utf-8") as f:
             json.dump({"de_serie": {cid: v for cid, _t, _n, _a, _h, v, _x, _y in cambios if cid not in EXTRAS},
                        "archivos": {cid: [destino_de(a) for a in arch] for cid, _t, _n, arch, _h, _v, _x, _y in cambios if cid not in EXTRAS}},
@@ -346,10 +426,9 @@ def main(args):
     for cid, tipo, nombre, arch, hu, version, nuevo, viejos in cambios:
         archivo = f"{cid}_{version}.zip"
         zruta = os.path.join(SALIDA, archivo)
-        if not os.path.exists(zruta) or nuevo:
-            with zipfile.ZipFile(zruta, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
-                for a in arch:
-                    z.write(_fuente(DIST, a), destino_de(a))
+        propio = manifiesto_idioma(cid, version) if tipo == "idioma" else None
+        if not os.path.exists(zruta) or nuevo or (propio and not _lleva_manifiesto(zruta, cid, propio)):
+            escribir_zip(zruta, arch, cid, propio)
         sha = A.sha256_de(zruta)
         tam = os.path.getsize(zruta)
         destino_zip = os.path.join(carpeta, archivo)

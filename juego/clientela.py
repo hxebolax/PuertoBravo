@@ -50,6 +50,7 @@ AJ = Ajustes("clientela", {
     "frases_parte_agotado": [tr("Se ha acabado: {lista}.")],
     "frases_parte_quejas": [tr("{q} quejas por lo que faltaba.")],
     "frases_parte_elogios": [tr("{e} clientes salen encantados.")],
+    "frases_parte_cerrado": [tr("{local} cerró ayer a las {hora} por orden tuya: desde entonces no entró nadie ni se gastó género.")],
     "frases_sin_genero": [tr("Un cliente pide {seccion} y se va sin nada: no queda."), tr("«¿No os queda {seccion}?». Se va refunfuñando.")],
     "frases_encargo": [tr("Encargas género por {euros}. Lo trae {empresa} en unas {horas} horas.")],
     "frases_encargo_urgente": [tr("Encargas género urgente por {euros}. {empresa} lo trae en menos de una hora.")],
@@ -149,6 +150,8 @@ class Clientela(Subsistema):
         return x.get("precios", "normales"), x.get("horario", "normal"), float(x.get("rep", 50)), plantilla
 
     def abierto(self, l, hora):
+        if self.cerrado_hoy(l):
+            return False                                       # lo has mandado cerrar hoy (llamar_encargado.py)
         _, horario, _, _ = self._empresa(l)
         cierra = AJ("cierra_ampliado") if horario == "ampliado" else AJ("cierra")
         return AJ("abre") <= hora < cierra or self.p.sis.banda_negocios.abierto_noche(l)     # con los tuyos de noche, no cierra (issue 140)
@@ -156,14 +159,40 @@ class Clientela(Subsistema):
     def _hoy(self, l):
         return self.j.clientela.hoy.setdefault(l.id, {"c": 0, "v": 0, "p": 0, "agot": [], "q": 0, "e": 0})
 
+    # ------------------------------------------------------------------ cerrar hoy
+    def cerrado_hoy(self, l):
+        """¿Lo has mandado cerrar hoy? Se apunta en el día de hoy, así que mañana vuelve a abrir solo."""
+        d = self.j.clientela.hoy.get(getattr(l, "id", l))
+        return bool(d) and d.get("cerrado") is not None
+
+    def cerrar_hoy(self, l):
+        """Bajar la persiana hasta mañana: no entra nadie, no se gasta género y lo de hoy se queda en lo vendido hasta ahora."""
+        self._hoy(l)["cerrado"] = int(self.p.reloj // 60) % 24
+
+    def abrir_hoy(self, l):
+        d = self.j.clientela.hoy.get(l.id)
+        if d:
+            d.pop("cerrado", None)
+
+    def factor_cierre(self, l):
+        """Lo que da un negocio que has mandado cerrar hoy: la parte del día que estuvo abierto antes de cerrarlo."""
+        d = self.j.clientela.hoy.get(l.id)
+        if not d or d.get("cerrado") is None:
+            return 1.0
+        _, horario, _, _ = self._empresa(l)
+        cierra = AJ("cierra_ampliado") if horario == "ampliado" else AJ("cierra")
+        horas = max(1.0, cierra - AJ("abre"))
+        return max(0.0, min(1.0, (int(d["cerrado"]) - AJ("abre")) / horas))
+
     # ------------------------------------------------------------------ lo que da
     def factor(self, l):
         """Lo que multiplica lo que da un negocio esta medianoche (partida._cobrar_negocios y locales.dia): lo vendido frente
-        a lo pedido, con su suelo, las averías sin arreglar, un incendio y un rival que abre cerca."""
+        a lo pedido, con su suelo, las averías sin arreglar, un incendio, un rival que abre cerca y si lo has mandado cerrar."""
+        cierre = self.factor_cierre(l)
         if not self.activa():
-            return 1.0
+            return cierre
         st = self.j.clientela
-        f = 1.0
+        f = cierre
         d = st.hoy.get(l.id)
         if d and d["v"] + d["p"] > 0:
             suelo = AJ("suelo_pct") / 100.0
@@ -294,25 +323,27 @@ class Clientela(Subsistema):
         self._llamada(l, "genero", seccion=s["nombre"].lower(), sid=s["id"])
 
     def _coste_seccion(self, l, s):
-        mo = locales.mostrador_local(self.p, l)
-        for x, arts in dependiente.catalogo(self.p, l, mo):
-            if x["id"] == s["id"]:
-                e = locales.estado(self.p, l) or {}
-                falta = max(0, dependiente.AJ.entero("genero_tope") - int((e.get("genero") or {}).get(x["id"], 0)))
-                media = sum(a["precio"] for a in arts) / max(1, len(arts))
-                return int(round(falta * media * dependiente.AJ("genero_coste") / 100.0))
-        return 0
+        e = locales.estado(self.p, l) or {}
+        falta = max(0, dependiente.AJ.entero("genero_tope") - int((e.get("genero") or {}).get(s["id"], 0)))
+        return locales.coste_unidades(self.p, l, s["id"], falta)
 
     # ------------------------------------------------------------------ los repartidores
     def con_repartidor(self):
         return self.activa() and _cfg(self.p, "reparto_negocios", "repartidor") == "repartidor"
+
+    def precio_urgente(self, coste):
+        return int(round(coste * (1 + AJ("urgente_pct") / 100.0)))
+
+    def encargar_unidades(self, l, sid, n, urgente=False, coste=0):
+        """Un pedido de n unidades de una sección, ya pagado (el móvil, llamar_encargado.py): lo trae el repartidor."""
+        self._pedir(l, {}, urgente=urgente, coste=coste, sumar={sid: int(n)})
 
     def encargar(self, l, e, coste, llenar):
         """locales.encargar_genero: con repartidor, se elige normal o urgente y el género llega después. True si lo lleva."""
         if not self.con_repartidor():
             return False
         p = self.p
-        urgente_coste = int(round(coste * (1 + AJ("urgente_pct") / 100.0)))
+        urgente_coste = self.precio_urgente(coste)
 
         def pedir(urgente):
             def f():
@@ -332,12 +363,13 @@ class Clientela(Subsistema):
         p.app.abrir(m)
         return True
 
-    def _pedir(self, l, llenar, urgente=False, callado=False, coste=0):
+    def _pedir(self, l, llenar, urgente=False, callado=False, coste=0, sumar=None):
+        """Un pedido al repartidor: «llenar» deja cada sección en esas unidades; «sumar» añade esas unidades a lo que haya."""
         p, st = self.p, self.j.clientela
         a, b = (AJ.entero("urgente_min"), AJ.entero("urgente_max")) if urgente else (AJ.entero("reparto_min"), AJ.entero("reparto_max"))
         llega = _minuto(p) + random.randint(min(a, b), max(a, b))
         empresa = random.choice(AJ.lista("repartidores") or [tr("una empresa de reparto")])
-        st.repartos.append({"local": l.id, "llenar": dict(llenar), "llega": llega, "empresa": empresa})
+        st.repartos.append({"local": l.id, "llenar": dict(llenar), "llega": llega, "empresa": empresa, **({"sumar": dict(sumar)} if sumar else {})})
         if callado:
             return
         p.son("reponer", cat="interfaz", vol=0.5)
@@ -348,6 +380,10 @@ class Clientela(Subsistema):
 
     def en_camino(self, l):
         return [r for r in self.j.clientela.repartos if r["local"] == l.id]
+
+    def en_camino_de(self, l, sid):
+        """Las unidades de una sección que ya vienen de camino en pedidos que suman (los del móvil)."""
+        return sum(int((r.get("sumar") or {}).get(sid, 0)) for r in self.en_camino(l))
 
     def _repartos(self, ahora):
         p, st = self.p, self.j.clientela
@@ -360,6 +396,8 @@ class Clientela(Subsistema):
             g = e.setdefault("genero", {})
             for k, v in r["llenar"].items():
                 g[k] = max(int(g.get(k, 0)), int(v))
+            for k, v in (r.get("sumar") or {}).items():
+                g[k] = min(dependiente.AJ.entero("genero_tope"), int(g.get(k, 0)) + int(v))
             if getattr(p, "_local", None) is l:
                 p.son("motor_furgoneta", cat="ambiente", vol=0.5)
                 p.son("carga_cajas", cat="ambiente", vol=0.6)
@@ -373,6 +411,9 @@ class Clientela(Subsistema):
         f = p.sis.banda_negocios.ahora(l)
         if f is not None:
             return f["n"]                                      # quien de los tuyos lleva ahora el turno (issue 140)
+        enc = p.sis.llamar_encargado.encargado(l)
+        if enc is not None:
+            return enc["n"]                                    # tu encargado, el mismo que contesta cuando le llamas tú
         try:
             gente = p.sis.negocios.plantilla(l)
         except (AttributeError, KeyError, TypeError):
@@ -625,6 +666,8 @@ class Clientela(Subsistema):
         if self.activa():
             for lid, d in st.hoy.items():
                 l = p.lugares.get(lid)
+                if l is not None and d.get("cerrado") is not None:
+                    partes.append(AJ.frase("frases_parte_cerrado", local=l.nombre, hora=int(d["cerrado"])))
                 if l is None or not d["c"]:
                     continue
                 t = AJ.frase("frases_parte", local=l.nombre, c=d["c"], v=d["v"])
@@ -670,7 +713,12 @@ class Clientela(Subsistema):
             t += " " + tr("{empresa} lleva género a {local}: llega en {m} minutos.").format(empresa=r["empresa"], local=l.nombre if l else "", m=max(1, r["llega"] - _minuto(self.p)))
         return t
 
-    def menu_avisos(self):
+    def avisos_de(self, l):
+        """Los avisos de tu plantilla que esperan respuesta en un negocio."""
+        return [a for a in self.j.clientela.avisos if a["local"] == l.id]
+
+    def menu_avisos(self, local=None):
+        """Los avisos que esperan tu respuesta: todos, o los de un negocio (desde la llamada a su encargado)."""
         p = self.p
         app = p.app
 
@@ -688,11 +736,11 @@ class Clientela(Subsistema):
                 app.abrir(sub)
             return f
         ops = []
-        for a in list(self.j.clientela.avisos):
+        for a in (self.avisos_de(local) if local is not None else list(self.j.clientela.avisos)):
             l = p.lugares.get(a["local"])
             ops.append(Opcion(tr("{local}: {texto}").format(local=l.nombre if l else "", texto=a["texto"]), abrir_aviso(a), ayuda=tr("Intro para decidir qué hacer.")))
         ops.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))
-        m = Menu(app, tr("Avisos de tus negocios"), ops)
+        m = Menu(app, tr("Avisos de tus negocios") if local is None else tr("Avisos de {local}").format(local=local.nombre), ops)
         app.abrir(m)
 
 
