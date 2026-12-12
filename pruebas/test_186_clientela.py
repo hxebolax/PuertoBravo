@@ -77,6 +77,7 @@ def test_cuando_se_acaba_te_llaman_y_decides_en_el_movil(robot):
     p, l, e = _tienda(robot)
     st = p.j.clientela
     s = {"id": next(iter(e["genero"])), "nombre": "Fruta"}
+    e["genero"][s["id"]] = 0                                     # se llama cuando la sección se queda a cero
     p.sis.clientela._agotado(l, e, s)
     assert st.avisos and st.avisos[0]["tipo"] == "genero"
     assert "Avisos de tus negocios" in robot.dicho() or "Avisos de tus negocios" in str(robot.app.voz.historial)
