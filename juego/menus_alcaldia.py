@@ -4,7 +4,7 @@ llegan al móvil, las crisis y la valoración; con un títere, todo) y tomar un 
 from .i18n import tr
 
 from .menus import Menu, Opcion
-from . import alcaldia as AL, poder as PO
+from . import alcaldia as AL, menus_alcaldia_red, poder as PO
 
 
 def _decir(p, t, error=False):
@@ -162,10 +162,8 @@ def menu_lugar(p, l):
     app = p.app
     mid = l.mapa
     ops = [Opcion(l.desc or l.nombre, ayuda=tr("Cómo es este sitio. Intro lo vuelve a leer."))]
-    if getattr(p, "en_servidor", False):
-        ops.append(Opcion(tr("La alcaldía: en un servidor en línea no se puede"),
-                          ayuda=tr("En un servidor no hay alcaldía: el dinero del ayuntamiento y los votos los tendría que arbitrar el servidor, y no los lleva. "
-                                   "Presentarte, gobernar y las obras se juegan sin conexión, en tu partida.")))
+    if getattr(p, "en_servidor", False):                        # la del servidor, o por qué no la hay (menus_alcaldia_red.py)
+        ops += menus_alcaldia_red.opciones_lugar(p)
     else:
         a = p.alc_alcalde(mid)
         ops.append(Opcion(PO.huecos(tr("El ayuntamiento de {loc}. Manda {n}.").format(loc=p.alc_nombre_loc(mid), n=tr("tú") if a.get("tu") and p.alc_eres_alcalde(mid) else a["nombre"])),

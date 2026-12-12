@@ -46,6 +46,10 @@ SECCIONES = (
                                                                     "cada ciudad.")),
     ("clasificaciones_tablas", tr("Clasificaciones: las tablas"), tr("Qué tablas de las clasificaciones están encendidas. Apagar una no borra lo "
                                                                       "que tiene guardado.")),
+    ("alcaldia", tr("La alcaldía en línea"), tr("Si hay alcaldía en el servidor, cómo se llega a ella, cuánto dura el mandato y quién puede votar y "
+                                               "presentarse.")),
+    ("alcaldia_dinero", tr("La alcaldía en línea: dinero y proyectos"), tr("El presupuesto de la ciudad, el impuesto de las nóminas y los topes de "
+                                                                          "lo que puede gastar quien gobierna.")),
 )
 
 SI_NO = (("si", "sí"), ("no", "no"))
@@ -590,6 +594,46 @@ OPCIONES = (
        "llegó antes a la cifra."), SINO, "si"),
     _o("clasif_duelos", "clasificaciones_tablas", tr("Tabla: duelos entre jugadores"),
        tr("Los jugadores que cada uno ha tumbado en peleas que ha arbitrado el servidor. Desempata quien ha caído menos veces."), SINO, "si"),
+    # ---------------------------------------------------------- la alcaldía en línea (alcaldia.py)
+    _o("alcaldia", "alcaldia", tr("Alcaldía en línea"),
+       tr("Con si, el servidor tiene alcaldía: un jugador gobierna la ciudad con las reglas de esta sección, propone el impuesto y los proyectos de "
+       "alcaldia.json (en la carpeta de datos, que se escribe con los de serie la primera vez) y el servidor comprueba cada gasto con el presupuesto "
+       "y lo apunta en su libro. Nadie crea dinero ni toca el mundo: los proyectos que salen bien abaratan tarifas o suben las nóminas de todos "
+       "unos días. Quien administra lo lleva con la orden alcaldia (vetar, suspender, nombrar, reiniciar, registro). Hace falta la versión 1.8.7 "
+       "del juego o una posterior. Con no, que es lo de serie, la alcaldía solo se juega sin conexión, y el juego lo explica en el ayuntamiento "
+       "y en el móvil; lo guardado se conserva."), SINO, "no"),
+    _o("alcaldia_metodo", "alcaldia", tr("Cómo se llega a la alcaldía"),
+       tr("Con elecciones, cuando no gobierna nadie se convocan solas: quien puede se presenta en el ayuntamiento, se vota durante las horas de "
+       "abajo y gana quien más votos saca (si empatan, quien se presentó antes). Con nombramiento, solo quien administra pone a alguien, con la "
+       "orden alcaldia nombrar; también puede convocar elecciones cuando quiera."),
+       ELECCION, "elecciones", valores=(("elecciones", tr("elecciones entre quienes se presentan")), ("nombramiento", tr("lo nombra quien administra")))),
+    _o("alcaldia_mandato_dias", "alcaldia", tr("Días que dura un mandato"),
+       tr("Días de reloj desde que alguien gana o es nombrado. Al acabar, la alcaldía queda libre."), ENTERO, 14, 1, 365),
+    _o("alcaldia_eleccion_horas", "alcaldia", tr("Horas que duran unas elecciones"),
+       tr("Horas de reloj para presentarse y votar. Al cerrarse se hace el recuento."), ENTERO, 48, 1, 720),
+    _o("alcaldia_antiguedad_dias", "alcaldia", tr("Días de cuenta para votar y presentarse"),
+       tr("Cuántos días tiene que tener la cuenta de un jugador en este servidor para votar o presentarse. Con 0, puede cualquiera."), ENTERO, 0, 0, 365),
+    _o("alcaldia_reeleccion", "alcaldia", tr("Repetir mandato"),
+       tr("Con si, que es lo de serie, quien gobierna puede presentarse otra vez. Con no, no."), SINO, "si"),
+    _o("alcaldia_presupuesto_inicial", "alcaldia_dinero", tr("Presupuesto inicial"),
+       tr("Los euros que tiene la ciudad al encender la alcaldía o al reiniciarla. No son de nadie: solo se gastan en proyectos."),
+       ENTERO, 50000, 0, 100000000),
+    _o("alcaldia_ingreso_dia", "alcaldia_dinero", tr("Ingreso de cada día"),
+       tr("Los euros que recibe la ciudad cada día de reloj, además del impuesto. Con el servidor parado se recuperan tres días como mucho."),
+       ENTERO, 10000, 0, 10000000),
+    _o("alcaldia_presupuesto_max", "alcaldia_dinero", tr("Presupuesto máximo"),
+       tr("Lo más que puede tener la ciudad en sus arcas. Lo que pase de aquí no entra."), ENTERO, 500000, 0, 1000000000),
+    _o("alcaldia_impuesto_min", "alcaldia_dinero", tr("Impuesto mínimo"),
+       tr("El tanto por ciento más bajo que puede poner quien gobierna. Es lo que el ayuntamiento retiene de las nóminas que paga el servidor; "
+       "al empezar, el impuesto está aquí."), ENTERO, 0, 0, 50),
+    _o("alcaldia_impuesto_max", "alcaldia_dinero", tr("Impuesto máximo"),
+       tr("El tanto por ciento más alto que puede poner quien gobierna. Si es menor que el mínimo, vale el mínimo."), ENTERO, 15, 0, 50),
+    _o("alcaldia_gasto_max", "alcaldia_dinero", tr("Tope de cada gasto"),
+       tr("Lo más que puede costar un proyecto. Uno más caro no se puede empezar."), ENTERO, 60000, 0, 100000000),
+    _o("alcaldia_gasto_dia", "alcaldia_dinero", tr("Tope de gasto de cada día"),
+       tr("Lo más que puede gastar quien gobierna en un día de reloj, sumando todos los proyectos."), ENTERO, 80000, 0, 100000000),
+    _o("alcaldia_obras_a_la_vez", "alcaldia_dinero", tr("Proyectos en obras a la vez"),
+       tr("Cuántos proyectos puede haber en obras al mismo tiempo."), ENTERO, 2, 1, 10),
 )
 
 POR_CLAVE = {o.clave: o for o in OPCIONES}

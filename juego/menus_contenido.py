@@ -8,7 +8,7 @@
 La lista sistema a sistema es el contrato de paridad de la issue 171 (paridad.py).
 """
 from .i18n import tr
-from . import contenido, contenido_red, paridad
+from . import contenido, contenido_red, menus_alcaldia_red, paridad
 from .menus import Menu, Opcion
 from .formato import euros
 
@@ -84,6 +84,9 @@ def opciones_info(p):
     if sis.fiestas:
         out.append(Opcion(tr("Hoy es fiesta en la ciudad: {f}").format(f=", ".join(sis.fiestas)), ayuda=tr("Lo dice el servidor, para todos.")))
     for x in (p.datos.get("nunca_en_linea") or []):
+        if x.get("modulo") == "alcaldia":                     # la alcaldía, si el servidor la enciende (menus_alcaldia_red.py)
+            out.append(menus_alcaldia_red.opcion_info(p))
+            continue
         out.append(Opcion(tr("Nunca en línea: {n}").format(n=x.get("nombre", "")), ayuda=str(x.get("motivo", ""))))
     return out
 
