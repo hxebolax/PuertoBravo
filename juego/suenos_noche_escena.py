@@ -73,7 +73,7 @@ class PantallaSueno:
             self.empezado = True
             self._sonar("sueno_entrar", 0.8)
             self._poner_bucle(SN.BUCLE_TONO.get(self.ficha.get("tono"), "amb_sueno"))
-            ayuda = tr(" El sueño se cuenta solo: Espacio lo para, Escape te despierta y F1 dice las teclas.") if self.solo else \
+            ayuda = tr(" El sueño se cuenta solo: Espacio lo para, Escape lo pone en pausa, donde puedes despertarte, y F1 dice las teclas.") if self.solo else \
                 tr(" Intro sigue, Escape para el sueño y F1 dice las teclas.")
             self._contar(SN.AJ.frase("frases_empieza") + ayuda + " ")
             return
