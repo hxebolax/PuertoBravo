@@ -393,6 +393,7 @@ a { color: #9fd0ff; }
 <li><code>instances (instancias)</code>: 进行中的私密场景，以及可以恢复的.</li>
 <li><code>settings (ajustes)</code>: 不用改文件就能调整服务器的选项：不加参数，列出分区；ajustes 加分区，列出其选项和当前值；ajustes 加选项，显示其说明和当前值；ajustes 加选项和值，修改它，能不重启就立即应用，并保存到 servidor.conf。要把文本设为空，输入两个连续的引号.</li>
 <li><code>leaderboard (clasificacion)</code>: 排行榜：显示是否开启、有哪些榜单、当前赛季以及有多少人显示；clasificacion ver 加榜单名显示其前几名；clasificacion ocultar、descalificar 或 rehabilitar 加名字，需要时后面再加榜单名；clasificacion borrar 加榜单名将其清零（须在末尾加 confirmar 再输入一次）；clasificacion temporada cerrar 结束当前赛季并保存其快照.</li>
+<li><code>mayor (alcaldia)</code>: la alcaldía en línea, si está encendida: sola, cómo está; alcaldia nombrar y un nombre lo nombra alcalde o alcaldesa; alcaldia cesar; alcaldia elecciones las convoca; alcaldia vetar y el número de un proyecto lo para y devuelve lo gastado, o le quita su efecto si ya acabó; alcaldia suspender y alcaldia reanudar; alcaldia ajustar y unos euros (con un menos delante, quita) cambia el presupuesto; alcaldia registro y un número dice las últimas cuentas; alcaldia proyectos y alcaldia recargar, la lista de alcaldia.json; alcaldia reiniciar confirmar la deja como nueva, sin tocar a ningún personaje.</li>
 </ul>
 <!-- ORDENES:FIN -->
 <p>输入玩家名称时，必须保留名称本身及其中的空格。例如：<code>expulsar Ana la Rápida</code>或<code>decir Ana la Rápida: 把音乐调小声一点</code>。</p>
@@ -1275,6 +1276,20 @@ a { color: #9fd0ff; }
 <li>默认：<code>3</code>。</li>
 <li>无需重启服务器即可生效。</li>
 </ul>
+<h4>Mercado de casas, negocios, armas y vehículos: <code>mercado_precios</code></h4>
+<p>Con si, el servidor lleva los precios: cada casa, negocio, arma y vehículo en venta vale según su distrito, la demanda y la oferta, la lluvia, las fiestas, los sucesos de temporada y la demanda de los negocios, y cambia poco cada día. Los jugadores lo consultan en el Mercado del móvil y del portátil y pagan ese precio en la tienda; al comprar una casa o un negocio, el servidor comprueba que es el que le dijo. Hace falta la versión 1.8.7 del juego o una posterior. Con no, los precios son los de siempre.</p>
+<ul>
+<li>可选值为 si（是）或 no（否）。</li>
+<li>默认：<code>no</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h4>Minutos que vale un precio del mercado: <code>mercado_ventana</code></h4>
+<p>Cada cuántos minutos de verdad saca el servidor precios nuevos, y cuánto tiempo después vale todavía uno anterior al comprar. Con el mercado apagado no cuenta.</p>
+<ul>
+<li>一个介于 1 和 1440 之间的整数。</li>
+<li>默认：<code>10</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
 <h3>帮派与地盘</h3>
 <p>创建帮派、占领街区及宣战所需的费用。</p>
 <h4>创建帮派费用: <code>precio_banda</code></h4>
@@ -1779,6 +1794,71 @@ a { color: #9fd0ff; }
 <li>默认：<code>8</code>。</li>
 <li>无需重启服务器即可生效。</li>
 </ul>
+<h3>Taller, armero y golpes grandes de las bandas</h3>
+<p>El taller de armas y el armero que comparte cada banda de jugadores, y los golpes grandes preparados en grupo, que lleva el servidor.</p>
+<h4>Taller de armas y armero de las bandas: <code>taller_bandas</code></h4>
+<p>Con si, cada banda de jugadores tiene su armero y su taller de armas, que lleva el servidor: todos los de la banda ven lo mismo, en En línea, Tu banda. El jefe y la mano derecha compran el material con la caja, encargan modelos al banco y reparten las armas; cada uno puede llevar una, que vuelve al armero si la devuelve, deja la banda, cae o le detienen. Solo salen armas del taller: el juego de nadie puede meterlas. Con no, no hay ni taller ni armero, y quien lo busca oye por qué. Lo nota quien juega con la versión 1.8.7 o posterior.</p>
+<ul>
+<li>可选值为 si（是）或 no（否）。</li>
+<li>默认：<code>si</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h4>Horas de banco al día: <code>taller_horas_dia</code></h4>
+<p>Las horas que trabaja el banco del taller de cada banda en cada día del servidor, repartidas por horas. Cada modelo pide las suyas: una pistola, dos; un rifle, seis; con el acabado fino, la mitad más.</p>
+<ul>
+<li>一个介于 1 和 24 之间的整数。</li>
+<li>默认：<code>6</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h4>Encargos en la cola del taller: <code>taller_cola_max</code></h4>
+<p>Cuántos encargos caben a la vez en la cola del banco de cada banda. Cada encargo es de un modelo, de una a diez armas.</p>
+<ul>
+<li>一个介于 1 和 100 之间的整数。</li>
+<li>默认：<code>10</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h4>Armas en el armero, como mucho: <code>armero_max</code></h4>
+<p>Las armas que puede guardar el armero de una banda. Con el armero lleno, el taller para lo que va al armero hasta que haya sitio.</p>
+<ul>
+<li>一个介于 1 和 10000 之间的整数。</li>
+<li>默认：<code>200</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h4>Golpes grandes en grupo: <code>golpes_grandes</code></h4>
+<p>Con si, quien tiene los delitos encendidos en el contenido en línea puede preparar un golpe grande en la puerta de un local con caja, con los de su grupo o su banda que tenga al lado, cada uno con su papel. Va en una escena privada: el servidor valora el botín, lo reparte a partes iguales y pone la búsqueda. Si quien lo lleva se va o se cae el servidor, espera los minutos de las escenas privadas y, si no vuelve, se cierra sin botín ni búsqueda. Con no, quien lo busca oye por qué. Lo nota quien juega con la versión 1.8.7 o posterior.</p>
+<ul>
+<li>可选值为 si（是）或 no（否）。</li>
+<li>默认：<code>si</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h4>Gente para un golpe grande, como poco: <code>golpe_grupo_min</code></h4>
+<p>Cuántas personas hacen falta como poco, contando a quien lo prepara. Como mucho, las que caben en una escena privada.</p>
+<ul>
+<li>一个介于 1 和 16 之间的整数。</li>
+<li>默认：<code>2</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h4>Botín de un golpe grande, por ciento: <code>golpe_botin_pct</code></h4>
+<p>El botín sale de la caja de ese tipo de local en los datos del juego, al azar entre lo poco y lo mucho que tiene, por este tanto por ciento. Con 150, la mitad más que un atraco de los de siempre.</p>
+<ul>
+<li>一个介于 10 和 1000 之间的整数。</li>
+<li>默认：<code>150</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h4>Minutos de espera entre golpes grandes: <code>golpe_espera_minutos</code></h4>
+<p>Minutos de reloj que el local queda en alerta, y que cada uno tiene que esperar para otro golpe grande, desde que empieza uno, salga bien o mal.</p>
+<ul>
+<li>一个介于 0 和 10080 之间的整数。</li>
+<li>默认：<code>60</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h4>Segundos que dura un golpe grande, como poco: <code>golpe_segundos_min</code></h4>
+<p>Un golpe que se da por acabado antes de estos segundos, o sin llegar a la huida, no se paga y queda en el registro.</p>
+<ul>
+<li>一个介于 0 和 3600 之间的整数。</li>
+<li>默认：<code>45</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
 <h3>排行榜与名人堂</h3>
 <p>服务器是否设有排行榜、赛季以及每座城市的名人堂。</p>
 <h4>服务器排行榜: <code>clasificaciones</code></h4>
@@ -1874,6 +1954,189 @@ a { color: #9fd0ff; }
 <li>默认：<code>si</code>。</li>
 <li>无需重启服务器即可生效。</li>
 </ul>
+<h3>La alcaldía en línea</h3>
+<p>Si hay alcaldía en el servidor, cómo se llega a ella, cuánto dura el mandato y quién puede votar y presentarse.</p>
+<h4>Alcaldía en línea: <code>alcaldia</code></h4>
+<p>Con si, el servidor tiene alcaldía: un jugador gobierna la ciudad con las reglas de esta sección, propone el impuesto y los proyectos de alcaldia.json (en la carpeta de datos, que se escribe con los de serie la primera vez) y el servidor comprueba cada gasto con el presupuesto y lo apunta en su libro. Nadie crea dinero ni toca el mundo: los proyectos que salen bien abaratan tarifas o suben las nóminas de todos unos días. Quien administra lo lleva con la orden alcaldia (vetar, suspender, nombrar, reiniciar, registro). Hace falta la versión 1.8.7 del juego o una posterior. Con no, que es lo de serie, la alcaldía solo se juega sin conexión, y el juego lo explica en el ayuntamiento y en el móvil; lo guardado se conserva.</p>
+<ul>
+<li>可选值为 si（是）或 no（否）。</li>
+<li>默认：<code>no</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h4>Cómo se llega a la alcaldía: <code>alcaldia_metodo</code></h4>
+<p>Con elecciones, cuando no gobierna nadie se convocan solas: quien puede se presenta en el ayuntamiento, se vota durante las horas de abajo y gana quien más votos saca (si empatan, quien se presentó antes). Con nombramiento, solo quien administra pone a alguien, con la orden alcaldia nombrar; también puede convocar elecciones cuando quiera.</p>
+<ul>
+<li>可选值：<ul>
+<li><code>elecciones</code>: elecciones entre quienes se presentan.</li>
+<li><code>nombramiento</code>: lo nombra quien administra.</li>
+</ul></li>
+<li>默认：<code>elecciones</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h4>Días que dura un mandato: <code>alcaldia_mandato_dias</code></h4>
+<p>Días de reloj desde que alguien gana o es nombrado. Al acabar, la alcaldía queda libre.</p>
+<ul>
+<li>一个介于 1 和 365 之间的整数。</li>
+<li>默认：<code>14</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h4>Horas que duran unas elecciones: <code>alcaldia_eleccion_horas</code></h4>
+<p>Horas de reloj para presentarse y votar. Al cerrarse se hace el recuento.</p>
+<ul>
+<li>一个介于 1 和 720 之间的整数。</li>
+<li>默认：<code>48</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h4>Días de cuenta para votar y presentarse: <code>alcaldia_antiguedad_dias</code></h4>
+<p>Cuántos días tiene que tener la cuenta de un jugador en este servidor para votar o presentarse. Con 0, puede cualquiera.</p>
+<ul>
+<li>一个介于 0 和 365 之间的整数。</li>
+<li>默认：<code>0</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h4>Repetir mandato: <code>alcaldia_reeleccion</code></h4>
+<p>Con si, que es lo de serie, quien gobierna puede presentarse otra vez. Con no, no.</p>
+<ul>
+<li>可选值为 si（是）或 no（否）。</li>
+<li>默认：<code>si</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h3>La alcaldía en línea: dinero y proyectos</h3>
+<p>El presupuesto de la ciudad, el impuesto de las nóminas y los topes de lo que puede gastar quien gobierna.</p>
+<h4>Presupuesto inicial: <code>alcaldia_presupuesto_inicial</code></h4>
+<p>Los euros que tiene la ciudad al encender la alcaldía o al reiniciarla. No son de nadie: solo se gastan en proyectos.</p>
+<ul>
+<li>一个介于 0 和 100000000 之间的整数。</li>
+<li>默认：<code>50000</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h4>Ingreso de cada día: <code>alcaldia_ingreso_dia</code></h4>
+<p>Los euros que recibe la ciudad cada día de reloj, además del impuesto. Con el servidor parado se recuperan tres días como mucho.</p>
+<ul>
+<li>一个介于 0 和 10000000 之间的整数。</li>
+<li>默认：<code>10000</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h4>Presupuesto máximo: <code>alcaldia_presupuesto_max</code></h4>
+<p>Lo más que puede tener la ciudad en sus arcas. Lo que pase de aquí no entra.</p>
+<ul>
+<li>一个介于 0 和 1000000000 之间的整数。</li>
+<li>默认：<code>500000</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h4>Impuesto mínimo: <code>alcaldia_impuesto_min</code></h4>
+<p>El tanto por ciento más bajo que puede poner quien gobierna. Es lo que el ayuntamiento retiene de las nóminas que paga el servidor; al empezar, el impuesto está aquí.</p>
+<ul>
+<li>一个介于 0 和 50 之间的整数。</li>
+<li>默认：<code>0</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h4>Impuesto máximo: <code>alcaldia_impuesto_max</code></h4>
+<p>El tanto por ciento más alto que puede poner quien gobierna. Si es menor que el mínimo, vale el mínimo.</p>
+<ul>
+<li>一个介于 0 和 50 之间的整数。</li>
+<li>默认：<code>15</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h4>Tope de cada gasto: <code>alcaldia_gasto_max</code></h4>
+<p>Lo más que puede costar un proyecto. Uno más caro no se puede empezar.</p>
+<ul>
+<li>一个介于 0 和 100000000 之间的整数。</li>
+<li>默认：<code>60000</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h4>Tope de gasto de cada día: <code>alcaldia_gasto_dia</code></h4>
+<p>Lo más que puede gastar quien gobierna en un día de reloj, sumando todos los proyectos.</p>
+<ul>
+<li>一个介于 0 和 100000000 之间的整数。</li>
+<li>默认：<code>80000</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h4>Proyectos en obras a la vez: <code>alcaldia_obras_a_la_vez</code></h4>
+<p>Cuántos proyectos puede haber en obras al mismo tiempo.</p>
+<ul>
+<li>一个介于 1 和 10 之间的整数。</li>
+<li>默认：<code>2</code>。</li>
+<li>无需重启服务器即可生效。</li>
+</ul>
+<h3 id="paridad">Lo que se juega en línea, sistema a sistema</h3>
+<p>Cada sistema del juego con su estado en un servidor: se juega en línea, en una escena privada, en parte, solo sin conexión o no aplica. El perfil es el más sencillo de los de perfil_contenido en que se juega; con a_medida, lo que enciendas. Los jugadores ven esta lista en el móvil, En línea, Datos y reglas de este servidor, y en la lista de servidores, al preguntar qué se juega en uno sin entrar. Donde algo no se juega, el juego dice por qué.</p>
+<table>
+<tr><th>Sistema</th><th>状态</th><th>版本</th><th>Perfil mínimo</th><th>Dónde se entra</th><th>Por qué</th></tr>
+<tr><td>日常健康、疾病与药品</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el centro de salud, la farmacia y el dentista</td><td></td></tr>
+<tr><td>智能手机：联系人与应用</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>rol completo</td><td>En el móvil: Notificaciones, el buzón de voz y los ajustes del móvil</td><td></td></tr>
+<tr><td>驾照及其考试</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En la autoescuela y en el club de tiro</td><td></td></tr>
+<tr><td>十三种可玩的职业</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En cada sitio de trabajo; los turbios, desde el móvil</td><td></td></tr>
+<tr><td>运动与健身房的比赛</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el gimnasio, las playas y la cuadra</td><td></td></tr>
+<tr><td>人生目标</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, Tus metas de vida</td><td></td></tr>
+<tr><td>租房</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En los aeropuertos, las estaciones, la plaza Mayor, la Playa Dorada y los embarcaderos</td><td></td></tr>
+<tr><td>主角的家人</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>rol completo</td><td>En el móvil, Tu familia, y en los pueblos donde viven</td><td></td></tr>
+<tr><td>继续的生活：压力、日记、喜好、生日与衰老</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>Por todo el juego; el diario, en el móvil</td><td></td></tr>
+<tr><td>主角的故事与人际关系</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, tu historia y tus relaciones</td><td></td></tr>
+<tr><td>城市的成人之夜</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En tus locales, de noche, con el contenido para adultos</td><td></td></tr>
+<tr><td>保姆和托儿所</td><td>se juega en línea</td><td>1.8.5</td><td>rol completo</td><td>En el móvil y en tu casa</td><td></td></tr>
+<tr><td>孩子们的衣服</td><td>se juega en línea</td><td>1.8.5</td><td>rol completo</td><td>En las tiendas de ropa</td><td></td></tr>
+<tr><td>外貌：理发、纹身与身材</td><td>se juega en línea</td><td>1.8.2</td><td>基础</td><td>En la peluquería, el tatuador y el gimnasio</td><td></td></tr>
+<tr><td>让伴侣来接你、伴侣的车与当面约见</td><td>se juega en línea</td><td>1.8.1</td><td>rol completo</td><td>En el móvil, Vida social</td><td></td></tr>
+<tr><td>心情、压力与声望</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>Por todo el juego</td><td></td></tr>
+<tr><td>课程成绩与大学</td><td>se juega en línea</td><td>1.8.4</td><td>rol completo</td><td>En la universidad y en la escuela de adultos</td><td></td></tr>
+<tr><td>剧院、音乐会与葬礼</td><td>se juega en línea</td><td>1.8.3</td><td>基础</td><td>En el teatro, la sala de conciertos y el cementerio</td><td></td></tr>
+<tr><td>真实的顾客与商品</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En tus negocios con mostrador, y su parte en el móvil</td><td></td></tr>
+<tr><td>十六种新生意</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En cada negocio en venta</td><td></td></tr>
+<tr><td>活生生的生意：评价、检查与价格战</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En tus negocios y en el móvil</td><td></td></tr>
+<tr><td>真实的捕鱼与水产市场</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el muelle, en tu barco y en la lonja</td><td></td></tr>
+<tr><td>城市生活与街区经济</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>Por la ciudad; las compras por internet, en el móvil</td><td></td></tr>
+<tr><td>十三种不法勾当</td><td>en línea, en una escena privada</td><td>1.8.6</td><td>rol completo</td><td>En el móvil y en cada sitio</td><td></td></tr>
+<tr><td>入室盗窃</td><td>en línea, en una escena privada</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, Robar en una casa</td><td></td></tr>
+<tr><td>地下世界</td><td>en línea, en una escena privada</td><td>1.8.6, cambió en la 1.8.7</td><td>rol completo</td><td>En el móvil, Bajos fondos</td><td></td></tr>
+<tr><td>城市的八个故事</td><td>en línea, en una escena privada</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, Misiones disponibles</td><td></td></tr>
+<tr><td>《票箱》的七个任务</td><td>en línea, en una escena privada</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, Misiones disponibles</td><td></td></tr>
+<tr><td>精心策划的大案、黑活与委托</td><td>en línea, en una escena privada</td><td>1.8.3</td><td>rol completo</td><td>En los sitios de la calle y en el móvil</td><td></td></tr>
+<tr><td>珠宝店与抢劫珠宝店</td><td>en línea, en una escena privada</td><td>1.8.4</td><td>rol completo</td><td>En la joyería</td><td></td></tr>
+<tr><td>偷车与保险</td><td>se juega en línea</td><td>1.8.4, cambió en la 1.8.7</td><td>rol completo</td><td>En la calle, junto a un coche aparcado; la alarma, en el taller</td><td></td></tr>
+<tr><td>节日与日历</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>Por el calendario del servidor, que es el de todos</td><td></td></tr>
+<tr><td>世界规则及其事件</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>Por todo el juego</td><td></td></tr>
+<tr><td>报纸、电台座谈与时事报道</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>En el quiosco y en el móvil</td><td></td></tr>
+<tr><td>城市里的团体、权贵的秘密与投票</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>En el ayuntamiento y en los colegios electorales</td><td></td></tr>
+<tr><td>谣言、阴谋、销赃人与监视</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>Por la calle y en la comisaría</td><td></td></tr>
+<tr><td>调查犯罪现场</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>En tu oficio de detective</td><td></td></tr>
+<tr><td>锦标赛与对手的记忆</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>En los bares y en el club social</td><td></td></tr>
+<tr><td>市政厅与市长选举</td><td>solo sin conexión</td><td>1.8.4</td><td>无</td><td>En el ayuntamiento</td><td>en este servidor la alcaldía solo se juega sin conexión: la ciudad de todos la lleva quien administra el servidor, y no ha encendido la alcaldía en línea. Presentarte, gobernar y las obras se juegan en tu partida, sin conexión.</td></tr>
+<tr><td>你的帮派：据点、成员、任务、恋情与司机</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>rol completo</td><td>En el móvil, Tu banda y Lo que te piden los tuyos</td><td></td></tr>
+<tr><td>你的帮派经营的生意</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, Sisas en tus negocios, y en cada negocio</td><td></td></tr>
+<tr><td>打击帮派的警察部队</td><td>se juega en línea</td><td>1.8.4</td><td>rol completo</td><td>En el móvil, Territorios</td><td></td></tr>
+<tr><td>伤口、弹药、消音、跳弹与风</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>realismo sin combate entre jugadores</td><td>En cualquier pelea</td><td></td></tr>
+<tr><td>车辆深度玩法：挡位、载重、路面、故障与燃油</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>Al volante, y en el móvil, Tu vehículo ahora</td><td></td></tr>
+<tr><td>破坏车辆与路人的反应</td><td>se juega en línea</td><td>1.8.4, cambió en la 1.8.7</td><td>realismo sin combate entre jugadores</td><td>En la calle, contra los coches aparcados y los que pasan</td><td></td></tr>
+<tr><td>街头帮派战、救护车、巡逻队与投降</td><td>se juega en línea</td><td>1.7.1, cambió en la 1.8.7</td><td>realismo sin combate entre jugadores</td><td>En la calle, contra las bandas</td><td></td></tr>
+<tr><td>穿越到其他年代与新卡尔德，1929</td><td>en línea, en una escena privada</td><td>1.8.3</td><td>rol completo</td><td>En el baúl del desván y en la estación de 1929</td><td></td></tr>
+<tr><td>极端存档、永久死亡与一天的时长</td><td>solo sin conexión</td><td>1.8.3</td><td>无</td><td>Al empezar una partida</td><td>在服务器上，角色由服务器保存，时钟对所有人都一样。</td></tr>
+<tr><td>Las tragaperras, los caballos y la bolsa</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>rol completo</td><td>En los bares, el casino, el hipódromo y la bolsa</td><td></td></tr>
+<tr><td>用手机给店长打电话</td><td>se juega en línea</td><td>1.8.7</td><td>rol completo</td><td>En el móvil, Llamar a tus encargados</td><td></td></tr>
+<tr><td>Lo que se sabe de ti en la calle y en la policía</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>En los sitios de la calle</td><td></td></tr>
+<tr><td>El palmarés de cada vehículo</td><td>en línea, en parte</td><td>1.8.7</td><td>基础</td><td>En el móvil, Mis vehículos, y en el garaje</td><td>las carreras que gana se apuntan y se guardan con el vehículo también en un servidor, pero lo que la policía sabe de los piques de un coche robado solo cuenta sin conexión: en un servidor la búsqueda la lleva la policía común.</td></tr>
+<tr><td>Las clasificaciones y el Salón de la Fama</td><td>se juega en línea</td><td>1.8.7</td><td>基础</td><td>En el menú principal, Clasificaciones</td><td></td></tr>
+<tr><td>La torre de control, con la H en un helicóptero o una avioneta</td><td>se juega en línea</td><td>1.8.7</td><td>基础</td><td>Al mando de un helicóptero o una avioneta, la H</td><td></td></tr>
+<tr><td>El piloto del GPS en barcos y aeronaves</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>基础</td><td>Al timón o a los mandos, la Y</td><td></td></tr>
+<tr><td>Los ajustes del servidor desde el juego, para quien lo administra</td><td>se juega en línea</td><td>1.8.7</td><td>基础</td><td>En el móvil, En línea, Ajustes del servidor</td><td></td></tr>
+<tr><td>La comunidad de un servidor: alianzas, prensa, fondo mutuo, padrinos, contratos y subastas</td><td>se juega en línea</td><td>1.8.6</td><td>基础</td><td>En el móvil, En línea, La calle</td><td></td></tr>
+<tr><td>建造模式</td><td>solo sin conexión</td><td>1.8.4</td><td>无</td><td>En el modo de construcción</td><td>建造会改变所有人的地图；在服务器上无法建造。</td></tr>
+<tr><td>天气与一天的时长</td><td>solo sin conexión</td><td>1.8.3</td><td>无</td><td>En Opciones, el tiempo y la duración del día</td><td>时间和钟点由服务器的公共时钟决定。</td></tr>
+<tr><td>逐步展开的世界</td><td>solo sin conexión</td><td>1.8.5</td><td>无</td><td>Al empezar una partida</td><td>在服务器上，完整的世界对所有人开放。</td></tr>
+<tr><td>监狱与警察这一行</td><td>solo sin conexión</td><td>1.8.1</td><td>无</td><td>Al ir a la cárcel</td><td>会与由服务器负责的普通警察发生冲突。</td></tr>
+<tr><td>你的角色帮派的街区</td><td>solo sin conexión</td><td>1.7.1</td><td>无</td><td>En el móvil, Territorios</td><td>街区属于玩家们的帮派，并由服务器管理。</td></tr>
+<tr><td>救护车</td><td>solo sin conexión</td><td>1.7.1</td><td>无</td><td>Al caer herido</td><td>在服务器上倒下的人，由服务器来处理。</td></tr>
+<tr><td>贷款、税收与抵押贷款</td><td>solo sin conexión</td><td>1.8.1</td><td>无</td><td>En el banco</td><td>银行里的钱由服务器管理，而且不放贷。</td></tr>
+<tr><td>穿越到其他年代时让现在暂停</td><td>solo sin conexión</td><td>1.8.5</td><td>无</td><td>Al viajar a otra época</td><td>服务器的时钟不会为任何人停下。</td></tr>
+<tr><td>Conducir la carretera entre localidades</td><td>solo sin conexión</td><td>1.8.6</td><td>无</td><td>En una salida de la localidad, al volante</td><td>en un servidor el viaje entre localidades es el mismo para todos y la carretera de cada uno no la vería nadie más: se toma la carretera como siempre, sin conducirla kilómetro a kilómetro.</td></tr>
+<tr><td>在公路上下车探索</td><td>no aplica en línea</td><td>1.8.7</td><td>无</td><td>En la carretera, la F</td><td>va con conducir la carretera, que no se juega en línea.</td></tr>
+<tr><td>公路上的车窗</td><td>no aplica en línea</td><td>1.8.7</td><td>无</td><td>En la carretera, Mayúsculas P</td><td>van con conducir la carretera, que no se juega en línea. En la ciudad, Mayúsculas P sí sube y baja las ventanillas.</td></tr>
+<tr><td>Los tráileres y los encargos de carga</td><td>solo sin conexión</td><td>1.8.6</td><td>无</td><td>En las centrales de cargas</td><td>los encargos se llevan por la carretera entre localidades, que en un servidor no se conduce.</td></tr>
+<tr><td>El parque de rampas La Colina</td><td>solo sin conexión</td><td>1.8.6</td><td>无</td><td>En lo alto de La Colina</td><td>es un recinto para ti solo, sin tráfico ni policía, con sus saltos pagados; en un servidor la calle y la policía son de todos.</td></tr>
+<tr><td>睡眠中的梦</td><td>solo sin conexión</td><td>1.8.6</td><td>无</td><td>Al dormir unas horas</td><td>en un servidor el mundo no se para mientras duermes: los sueños que se juegan son para jugar sin conexión.</td></tr>
+<tr><td>El tiempo real y la hora del ordenador</td><td>solo sin conexión</td><td>1.8.6</td><td>无</td><td>En Opciones, la duración del día</td><td>la hora la manda el reloj común del servidor.</td></tr>
+<tr><td>Los golpes preparados con tu banda</td><td>solo sin conexión</td><td>1.7.1</td><td>无</td><td>En el móvil, Golpes</td><td>en un servidor tu gente son los demás jugadores, y el botín y la policía los lleva el servidor. Allí, si quien lo lleva los enciende, se juegan los golpes grandes con tu grupo o tu banda de jugadores, desde la puerta de un local con caja o el banco; y el atraco de siempre también.</td></tr>
+</table>
 <!-- OPCIONES:FIN -->
 </body>
 </html>
