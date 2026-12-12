@@ -27,6 +27,7 @@ from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
 from .menus import Menu, Opcion
 from .formato import euros
+from .familia_prota import parentesco_txt
 
 AJ = Ajustes("historia_mas", {
     "origen_dias": 7, "impuesto_herencia": 20, "caso_paga": 600, "caso_fama": 1, "caso_fallo_animo": 5,
@@ -152,22 +153,39 @@ class HistoriaMas(Subsistema):
         except AttributeError:
             pass
         if p.j.pareja:
-            lineas.append(tr("{n}: tu pareja").format(n=p.j.pareja))
+            pers = p.persona_social(p.j.pareja) if hasattr(p, "persona_social") else None
+            lineas.append(tr("{n}: tu pareja").format(n=pers["nombre"] if pers else p.j.pareja))
         for h in (p.j.familia or {}).get("hijos", []) if isinstance(p.j.familia, dict) else []:
             if isinstance(h, dict) and h.get("nombre"):
-                lineas.append(tr("{n}: {h}").format(n=h["nombre"], h=tr("tu hija") if h.get("genero") == "f" else tr("tu hijo")))
+                if h.get("tutela"):                              # un hermano o un sobrino a tu cargo (familia_prota.al_relevo)
+                    que = parentesco_txt(h["tutela"], h.get("genero"))
+                else:
+                    que = tr("tu hija") if h.get("genero") == "m" else tr("tu hijo")
+                lineas.append(tr("{n}: {h}").format(n=h["nombre"], h=que))
         return lineas
 
     def candidatos(self):
+        """Quien puede tomar el testigo: tus hijas e hijos mayores de edad."""
         p = self.p
-        out = []
-        for h in (p.j.familia or {}).get("hijos", []) if isinstance(p.j.familia, dict) else []:
-            if isinstance(h, dict) and h.get("nombre"):
-                out.append({"nombre": h["nombre"], "genero": "m" if h.get("genero") == "f" else "h"})
-        return out
+        return [{"nombre": h["nombre"], "genero": "m" if h.get("genero") == "m" else "h", "id": h.get("id")}
+                for h in p.fam_hijos() if h.get("nombre") and not h.get("tutela") and p.fam_es_adulto(h)]
 
     def pasar_testigo(self, c):
+        """Sigues como tu hija o tu hijo: deja de ser tu hijo, y sus hermanos son tus hermanos (familia_prota.al_relevo)."""
         p, st, j = self.p, self.st(), self.j
+        h = next((h for h in p.fam_hijos() if h.get("id") == c.get("id")), None)
+        if h is not None:
+            p.fam()["hijos"].remove(h)
+            if j.pareja:                                         # la pareja de quien pasa el testigo es tu madre o tu padre
+                r = j.relaciones.get(j.pareja)
+                if isinstance(r, dict):
+                    r["estado"] = "conocida"
+                    r["parentesco"] = "progenitor"
+                if j.convive == j.pareja:
+                    j.convive, j.convive_casa, j.convive_desde = "", "", 0
+                j.pareja = ""
+            p.sis.familia_prota.al_relevo("hijo")
+            j.personaje = "propio"
         imp = AJ("impuesto_herencia") / 100.0
         j.dinero = int(j.dinero * (1 - imp))
         j.banco = int(j.banco * (1 - imp))
@@ -313,7 +331,7 @@ class HistoriaMas(Subsistema):
                 lista.append(Opcion(tr("Tu árbol de familia"), lista_menu(tr("Tu árbol de familia"), lambda: [Opcion(t, ayuda=tr("Alguien de tu familia.")) for t in self.arbol()] + [
                     Opcion(tr("Pasar el testigo a {n}").format(n=c["nombre"]), (lambda c=c: (p.app.cerrar(p.app.pila[-1]), p.app.decir(self.pasar_testigo(c), True))),
                            ayuda=tr("Sigues jugando como esa persona, con lo tuyo menos el impuesto. No se deshace.")) for c in self.candidatos()]),
-                                    ayuda=tr("Tus padres y hermanos, tu pareja y tus hijos. Con hijos, puedes seguir con tu heredero.")))
+                                    ayuda=tr("Tus padres y hermanos, tu pareja y tus hijos. Con hijos mayores de edad, puedes seguir con tu heredero.")))
             if self.si("casos_investigacion"):
                 if not st.caso:
                     lista.append(Opcion(tr("Pedir un caso al detective"), decir(self.nuevo_caso), ayuda=tr("Tres testigos, tres versiones, un culpable.")))

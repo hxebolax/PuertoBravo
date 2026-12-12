@@ -1480,9 +1480,9 @@ def opciones(app, abrir=True, construir=False):
                                                tr("Muerte permanente desactivada: al morir, despiertas en el hospital."), True)),
             lista_p("muerte_permanente_relevo", tr("Al morir con muerte permanente"),
                     {"preguntar": tr("preguntar"), "heredero": tr("seguir con el heredero")},
-                    tr("Qué pasa al morir con la muerte permanente. Con preguntar, que es lo de serie, tras la lectura del testamento eliges en un menú: seguir como tu "
-                       "heredero, si lo hay, empezar una partida nueva o terminar aquí con el resumen de tu vida. Con seguir con el heredero, la historia sigue "
-                       "directamente con quien hereda, sin preguntar; si no hay nadie, la partida termina con el resumen de tu vida."),
+                    tr("Qué pasa al morir con la muerte permanente. Con preguntar, que es lo de serie, tras la lectura del testamento eliges en un menú quién sigue tu historia: cada hija o hijo mayor de edad, tu pareja o, si no hay hijos mayores, tus hermanos adultos, cada uno con su nombre, lo que es de ti, si es hombre o mujer y su edad; "
+                       "o empezar una partida nueva o terminar aquí con el resumen de tu vida. Escape sigue con el primero de la lista: quien dice tu testamento o, si no, el mayor. Los demás hijos pasan a ser hermanos de quien sigue, no sus hijos. Con seguir con el heredero, la historia sigue "
+                       "directamente con ese primero, sin preguntar, como antes; si no hay nadie, la partida termina con el resumen de tu vida."),
                     depende=D("muerte_permanente", cuando=lambda c: c["muerte_permanente"])),
             si_no("fans_prensa", tr("Fans y prensa del corazón"),
                   tr("Con sí, que es lo de serie, cuando tienes muchos seguidores en El Muelle hay gente que te para por la calle para hacerse una foto o pedirte un "

@@ -235,7 +235,7 @@ def menu_testamento(p):
            + ((("joyas", tr("Tus joyas")),) if __import__("juego.joyeria", fromlist=["x"]).activo(p) else ())]      # las joyas de tu joyero (joyeria.py, 1.8.4)
     ops.append(Opcion(lambda: tr("Quién sigue tu historia: {n}").format(n=nombre(rep["relevo"], relevos) if relevos else tr("nadie, aún no hay quien pueda")),
                       ajuste=cambiar("relevo", relevos) if relevos else None,
-                      ayuda=tr("Solo cuenta con la muerte permanente. Puede ser una hija o un hijo adulto, o tu pareja. Lo que no le dejes a quien sigue, lo pierde.")))
+                      ayuda=tr("Solo cuenta con la muerte permanente. Puede ser una hija o un hijo mayor de edad, tu pareja o, si no tienes hijos mayores de edad, una hermana o un hermano adulto. Lo que no le dejes a quien sigue, lo pierde.")))
     ops.append(Opcion(tr("Firmar ante notario: {e} euros").format(e=VS.AJV.entero("notario_precio")), firmar, callado=True,
                       ayuda=tr("Firmas el testamento ante notario y se queda como lo has dejado.")))
     ops.append(Opcion(tr("Volver sin firmar"), lambda: app.cerrar(m)))

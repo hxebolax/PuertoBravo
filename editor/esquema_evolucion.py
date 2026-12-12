@@ -596,7 +596,11 @@ ESQUEMAS["miembro_familia"] = {"titulo": tr("Miembro de la familia del protagoni
     c("personaje", tr("De qué protagonista"), req=True, ayuda=tr("dani, alex, sam, cris o el de un mod.")), c("id", tr("Identificador"), req=True),
     c("nombre", tr("Nombre"), req=True), c("parentesco", tr("Parentesco, como se dice"), req=True, ayuda=tr("tu madre, tu hermano pequeño, tu prima...")),
     c("genero", tr("Género"), "opcion", ops=[("h", tr("hombre")), ("m", tr("mujer"))], req=True),
-    c("lugar", tr("Dónde está de día"), "ref", tr("Allí se le visita."), ref="lugar"), c("desc", tr("Quién es"), "largo")]}
+    c("lugar", tr("Dónde está de día"), "ref", tr("Allí se le visita."), ref="lugar"), c("desc", tr("Quién es"), "largo"),
+    c("rol", tr("Qué es del protagonista"), "opcion", tr("Para saber qué es de quien sigue la historia cuando muere el protagonista. Vacío: se deduce del identificador (madre, padre, hermano, prima...)."),
+      ops=[("", tr("según el identificador")), ("progenitor", tr("madre o padre")), ("hermano", tr("hermano o hermana")), ("abuelo", tr("abuelo o abuela")),
+           ("tio", tr("tío o tía")), ("primo", tr("primo o prima")), ("sobrino", tr("sobrino o sobrina")), ("pariente", tr("otro pariente"))], defecto=""),
+    c("edad", tr("Edad"), "entero", tr("Sus años. Un hermano o una hermana mayor de edad puede seguir la historia si el protagonista muere sin hijos mayores de edad."), minimo=0, maximo=120)]}
 ESQUEMAS["condicion_regla"] = {"titulo": tr("Condición de una regla"), "resumen": lambda d: "{q} {o} {v}".format(q=d.get("que", "?"), o=d.get("op", "=="), v=d.get("valor", "")), "campos": [
     c("que", tr("Qué se mira"), "opcion", req=True, ops=sorted(reglas_mundo.CONDICIONES.items())),
     c("dato", tr("Cuál"), "texto", tr("Para una marca, una estadística, una opción o un dato del evento: su nombre.")),

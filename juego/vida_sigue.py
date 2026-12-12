@@ -16,8 +16,10 @@ el testamento, la herencia y el relevo, y los fans y la prensa del corazón.
   como tu hija o tu hijo adulto (o quien elegiste), con su apellido, lo heredado, las deudas y los enemigos; si no hay
   nadie, la partida acaba con el resumen de la vida. Quien queda vive el duelo unos días. Desde la 1.8.4 (foro), quien
   hereda es otra persona: su salud, su edad y su aspecto, sin lo personal de quien murió, y deja de estar por la ciudad
-  como alguien aparte; con «Al morir con muerte permanente» en preguntar, un menú deja elegir entre seguir como el
-  heredero, una partida nueva o terminar con el resumen.
+  como alguien aparte; con «Al morir con muerte permanente» en preguntar, un menú deja elegir quién sigue (cada hija o
+  hijo mayor de edad, tu pareja y, si no hay hijos mayores, tus hermanos adultos; Escape sigue con el primero), una
+  partida nueva o terminar con el resumen. Los demás hijos de quien murió pasan a ser hermanos de quien sigue, no sus
+  hijos (familia_prota.al_relevo).
 - Fans y prensa del corazón (opción «Fans y prensa del corazón»): con muchos seguidores en El Muelle, gente que te para
   por la calle para una foto o un autógrafo, y titulares de cotilleo sobre tus citas en El Muelle.
 
@@ -29,8 +31,11 @@ import math
 import random
 import zlib
 
+import pygame
+
 from .ajustes import Ajustes, quien_es
 from .mente import huecos, _num, _textos
+from .menus import Menu, Opcion, Dialogo
 from . import registro
 
 AJG = Ajustes("gustos", {
@@ -512,18 +517,54 @@ class VidaSigue:
         return out
 
     def vs_relevos(self):
-        """Quien puede seguir tu historia: tus hijos adultos y tu pareja. [(clave, nombre)]"""
+        """Quien puede seguir tu historia: [(clave, nombre)], como vs_candidatos."""
+        return [(c["clave"], c["nombre"]) for c in self.vs_candidatos()]
+
+    def vs_anios_hijo(self, h):
+        """Los años de un hijo: los de su etapa y, ya mayor de edad, los que cumple después si se envejece."""
+        a = self.fam_anios(h)
+        if self.fam_es_adulto(h) and envejecer_activo(self):
+            a += int(max(0.0, self.fam_edad_dias(h) - self.fam_dias_para(a)) / self._vs_dias_anio())
+        return a
+
+    def vs_candidatos(self):
+        """Quien puede seguir tu historia, del primero al último: tus hijas e hijos mayores de edad (del mayor al menor), tu
+        pareja y, si no tienes hijos mayores de edad, tus hermanos adultos. Quien dice tu testamento va el primero.
+        [{"clave", "nombre", "genero", "edad", "que"}]"""
         out = []
-        if hasattr(self, "fam_hijos"):
-            for h in self.fam_hijos():
-                if self.fam_es_adulto(h):
-                    out.append(("h:" + str(h.get("id")), h.get("nombre") or tr("tu hijo")))
-        if self.j.pareja and self.persona_social(self.j.pareja):
-            out.append(("p:" + self.j.pareja, self.persona_social(self.j.pareja)["nombre"]))
+        hijos = [h for h in self.fam_hijos() if self.fam_es_adulto(h) and not h.get("tutela")] if hasattr(self, "fam_hijos") else []
+        for h in sorted(hijos, key=lambda h: -self.fam_edad_dias(h)):
+            out.append({"clave": "h:" + str(h.get("id")), "nombre": h.get("nombre") or (tr("tu hija") if h.get("genero") == "m" else tr("tu hijo")),
+                        "genero": h.get("genero", "h"), "edad": self.vs_anios_hijo(h), "que": tr("tu hija") if h.get("genero") == "m" else tr("tu hijo")})
+        pers = self.persona_social(self.j.pareja) if self.j.pareja else None
+        if pers:
+            out.append({"clave": "p:" + self.j.pareja, "nombre": pers["nombre"], "genero": pers.get("genero", "h"),
+                        "edad": int(_num(pers.get("edad"), AJV("edad_inicial"))), "que": tr("tu pareja")})
+        if not hijos and hasattr(self, "sis") and hasattr(self.sis, "familia_prota"):
+            fp = self.sis.familia_prota
+            for x in fp.hermanos_adultos():
+                out.append({"clave": "f:" + str(x["id"]), "nombre": x["nombre"], "genero": x.get("genero", "h"), "edad": fp.edad(x),
+                            "que": x.get("parentesco") or (tr("tu hermana") if x.get("genero") == "m" else tr("tu hermano"))})
+        t = self.vs_testamento() or {}
+        elegido = next((c for c in out if c["clave"] == t.get("relevo")), None)
+        if elegido is not None:
+            out.remove(elegido)
+            out.insert(0, elegido)
         return out
 
+    def vs_candidato(self, clave):
+        return next((c for c in self.vs_candidatos() if c["clave"] == clave), None)
+
+    def vs_candidato_txt(self, c):
+        """Quién es, para el menú: «Nora: tu hija, mujer de 30 años»."""
+        return tr("{n}: {que}, {sexo} de {edad} años").format(n=c["nombre"], que=c["que"], sexo=tr("mujer") if c["genero"] == "m" else tr("hombre"), edad=c["edad"])
+
     def vs_nombre_de(self, clave):
-        return next((n for k, n in self.vs_herederos() if k == clave), tr("nadie"))
+        n = next((n for k, n in self.vs_herederos() if k == clave), None)
+        if n is None:
+            c = self.vs_candidato(clave) if clave else None
+            n = c["nombre"] if c else tr("nadie")
+        return n
 
     def vs_firmar_testamento(self, reparto):
         """Firmas el testamento ante notario. Devuelve (hecho, frase)."""
@@ -534,16 +575,10 @@ class VidaSigue:
         return True, tr("Firmas el testamento ante notario. Queda guardado en la notaría, y lo puedes cambiar cuando quieras.")
 
     def vs_relevo_elegido(self):
-        """Quien sigue tu historia: el del testamento si aún puede; si no, tu hijo adulto mayor; si no, tu pareja; o None."""
-        rel = self.vs_relevos()
-        t = self.vs_testamento() or {}
-        if t.get("relevo") and any(k == t["relevo"] for k, _ in rel):
-            return t["relevo"]
-        hijos = [k for k, _ in rel if k.startswith("h:")]
-        if hijos:
-            mayor = max((h for h in self.fam_hijos() if "h:" + str(h.get("id")) in hijos), key=self.fam_edad_dias)
-            return "h:" + str(mayor.get("id"))
-        return rel[0][0] if rel else None
+        """Quien sigue tu historia si no se elige otro: el del testamento si aún puede; si no, tu hija o tu hijo mayor de
+        edad de más edad; si no, tu pareja; si no, tu hermano adulto mayor; o None."""
+        rel = self.vs_candidatos()
+        return rel[0]["clave"] if rel else None
 
     def vs_al_morir(self):
         """Con la muerte permanente: se lee el testamento y, según la opción «Al morir con muerte permanente», se pregunta en
@@ -551,7 +586,6 @@ class VidaSigue:
         Sin nadie que siga, la partida acaba. True si se encarga."""
         if not muerte_permanente(self):
             return False
-        from .menus import Dialogo
         difunto = (self.j.nombre + " " + self.j.apellido).strip()
         relevo = self.vs_relevo_elegido()
         self.son("testamento_lectura", cat="interfaz", vol=0.7)
@@ -569,27 +603,22 @@ class VidaSigue:
 
     def vs_relevo_txt(self, relevo):
         """Quien puede seguir tu historia, dicho para el menú de la muerte: «Lucía, tu pareja, de 29 años»."""
-        nombre = self.vs_nombre_de(relevo)
-        if relevo.startswith("h:"):
-            h = next((h for h in self.fam_hijos() if "h:" + str(h.get("id")) == relevo), {})
-            que = tr("tu hija") if h.get("genero") == "m" else tr("tu hijo")
-            edad = self.fam_anios(h) if h else AJV.entero("edad_inicial")
-        else:
-            pers = self.persona_social(relevo[2:]) or {}
-            que = tr("tu pareja")
-            edad = int(_num(pers.get("edad"), AJV("edad_inicial")))
-        return tr("Puede seguir tu historia {n}, {que}, de {edad} años.").format(n=nombre, que=que, edad=edad)
+        c = self.vs_candidato(relevo) or {"nombre": self.vs_nombre_de(relevo), "que": tr("tu familia"), "edad": AJV.entero("edad_inicial")}
+        return tr("Puede seguir tu historia {n}, {que}, de {edad} años.").format(n=c["nombre"], que=c["que"], edad=c["edad"])
 
     def vs_menu_muerte(self, relevo, difunto):
-        """El menú tras la lectura del testamento: seguir como tu heredero (si lo hay), empezar una partida nueva o terminar
-        con el resumen de tu vida. No se sale con Escape: hay que elegir."""
-        from .menus import Menu, Opcion, Dialogo
+        """El menú tras la lectura del testamento: seguir como cada uno de los que pueden seguir tu historia (el primero, el
+        de serie), empezar una partida nueva o terminar con el resumen de tu vida. Escape sigue como el primero; sin nadie
+        que siga, hay que elegir."""
         app = self.app
         m = None
+        cands = self.vs_candidatos()
 
-        def seguir():
-            app.cerrar(m)
-            app.abrir(Dialogo(app, self.vs_hacer_relevo(relevo, difunto)))
+        def seguir(clave):
+            def f():
+                app.cerrar(m)
+                app.abrir(Dialogo(app, self.vs_hacer_relevo(clave, difunto)))
+            return f
 
         def nueva():
             app.cerrar(m)
@@ -605,21 +634,26 @@ class VidaSigue:
             app.cerrar(m)
             self._vs_terminar([], difunto, AJV.frase("frases_fin_elegido" if relevo else "frases_fin", difunto=difunto))
         ops = []
-        if relevo:
-            ops.append(Opcion(tr("Seguir como {n}").format(n=self.vs_nombre_de(relevo)), seguir,
-                              ayuda=self.vs_relevo_txt(relevo) + " " + tr("Empieza con su propia salud, su edad y su aspecto, y con lo que le dejas en el "
-                                                                          "testamento, las deudas y los enemigos.")))
+        for c in cands:
+            ops.append(Opcion(tr("Seguir como {quien}").format(quien=self.vs_candidato_txt(c)), seguir(c["clave"]),
+                              ayuda=tr("Empieza con su propia salud, su edad y su aspecto, y con lo que le dejas en el testamento, las deudas y los "
+                                       "enemigos. Tus otros hijos son sus hermanos, no sus hijos.")))
         ops.append(Opcion(tr("Empezar una partida nueva"), nueva,
                           ayuda=tr("Esta vida termina aquí y eliges personaje para empezar la historia desde el principio. Tus partidas guardadas no se tocan.")))
         ops.append(Opcion(tr("Terminar con el resumen de tu vida"), terminar,
                           ayuda=tr("Esta vida termina aquí: oyes el resumen de tu vida y vuelves al menú principal. Tus partidas guardadas no se tocan.")))
-        m = Menu(app, tr("Has muerto. ¿Cómo sigue la historia?"), ops, escapable=False,
-                 intro=self.vs_relevo_txt(relevo) if relevo else tr("No hay nadie que pueda seguir tu historia."))
+        if len(cands) > 1:
+            intro = tr("Pueden seguir tu historia {n} personas: elige con quién sigues. Escape sigue con {quien}, la primera de la lista.").format(
+                n=len(cands), quien=cands[0]["nombre"])
+        elif cands:
+            intro = tr("Solo puede seguir tu historia {quien}.").format(quien=self.vs_candidato_txt(cands[0]))
+        else:
+            intro = tr("No hay nadie que pueda seguir tu historia.")
+        m = MenuMuerte(app, tr("Has muerto. ¿Cómo sigue la historia?"), ops, intro=intro, al_escape=seguir(cands[0]["clave"]) if cands else None)
         app.abrir(m)
 
     def _vs_terminar(self, lineas, difunto, frase):
         """Aquí acaba la partida: la frase del final y el resumen de la vida, y al menú principal."""
-        from .menus import Dialogo
         lineas = list(lineas) + [(tr("Narrador"), quien_es(frase)), (tr("Narrador"), self.vs_resumen_vida())]
         self.transicion = True
         self.app.abrir(Dialogo(self.app, lineas, self.app.volver_al_menu))
@@ -661,7 +695,24 @@ class VidaSigue:
         edad = AJV.entero("edad_inicial")
         aspecto, parentesco = {}, "hijo"
         superviviente = None
-        if relevo.startswith("h:"):
+        familia_txt = []
+        fp = self.sis.familia_prota
+        if relevo.startswith("f:"):                              # tu hermana o tu hermano adulto
+            x = fp.miembro(relevo[2:]) or {}
+            parentesco = "hermano"
+            nuevo = {"nombre": x.get("nombre") or tr("tu hermano"), "genero": x.get("genero", "h")}
+            edad = fp.edad(x) or edad
+            if j.pareja:                                         # la pareja de quien murió es tu cuñada o tu cuñado
+                superviviente = self.persona_social(j.pareja)
+                r = j.relaciones.get(j.pareja)
+                if isinstance(r, dict):
+                    r["estado"] = "conocida"
+                    r["parentesco"] = "cunado"
+                if j.convive == j.pareja:
+                    j.convive, j.convive_casa, j.convive_desde = "", "", 0
+                j.pareja = ""
+            familia_txt = fp.al_relevo("hermano", quita=relevo[2:])
+        elif relevo.startswith("h:"):
             h = next((h for h in self.fam_hijos() if "h:" + str(h.get("id")) == relevo), None)
             if h is not None:
                 nuevo = {"nombre": h.get("nombre") or (tr("tu hija") if h.get("genero") == "m" else tr("tu hijo")), "genero": h.get("genero", "h")}
@@ -684,6 +735,7 @@ class VidaSigue:
                 if j.convive == j.pareja:
                     j.convive, j.convive_casa, j.convive_desde = "", "", 0
                 j.pareja = ""
+            familia_txt = fp.al_relevo("hijo")                   # sus otros hijos son tus hermanos, no tus hijos
         else:
             pid = relevo[2:]
             pers = self.persona_social(pid) or {}
@@ -706,6 +758,7 @@ class VidaSigue:
             for h in self.fam_hijos(pid):                        # sus hijos con quien murió ya son solo tuyos
                 h["pareja"] = ""
                 h["custodia"] = "tuya"
+            familia_txt = fp.al_relevo("pareja")                 # la familia de quien murió es tu familia política
         self._vs_relaciones_heredadas(difunto)
         f = self.fam()
         e = f.get("embarazo")
@@ -750,7 +803,7 @@ class VidaSigue:
         d.pop("fan_min", None)
         genero.poner(j.genero)
         self._vs_aspecto_nuevo(aspecto, edad)
-        if parentesco == "hijo" and j.nombre:
+        if parentesco in ("hijo", "hermano") and j.nombre:
             try:
                 registro.ocultar(j.nombre)                       # el nombre de un hijo lo puso el jugador
             except Exception:
@@ -766,7 +819,7 @@ class VidaSigue:
         frase = huecos(AJV.frase("frases_relevo"), nuevo)
         if superviviente:
             frase += " " + huecos(AJV.frase("frases_duelo_pareja"), superviviente, difunto=difunto)
-        return frase, self.vs_quien_eres(difunto, parentesco, antes, donde)
+        return frase, self.vs_quien_eres(difunto, parentesco, antes, donde) + familia_txt
 
     # lo de una relación que era de quien murió y no pasa a quien sigue: el romance, las citas y la historia juntos
     ROMANCE = ("compromiso", "compromiso_dia", "boda_dia", "pareja_dia", "ruptura_dia", "desconfia_hasta", "hoy", "citas", "contrato_boda", "sep")
@@ -828,7 +881,7 @@ class VidaSigue:
     def vs_quien_eres(self, difunto, parentesco, antes, donde=None):
         """Las frases de quién eres ahora y qué ha cambiado: tu nombre y tu edad, tu salud, tu aspecto y lo heredado."""
         j = self.j
-        que = tr("hij[o|a] de {d}") if parentesco == "hijo" else tr("quien fue la pareja de {d}")
+        que = {"hijo": tr("hij[o|a] de {d}"), "hermano": tr("herman[o|a] de {d}")}.get(parentesco, tr("quien fue la pareja de {d}"))
         out = [quien_es(tr("Ahora eres {n}, {que}, de {edad} años.").format(n=(j.nombre + " " + j.apellido).strip(), que=que.format(d=difunto),
                                                                               edad=self.vs_edad()))]
         out.append(quien_es(tr("Tu salud es tuya: {s} de {m}, sin las heridas, las enfermedades, las adicciones, el cansancio ni los antecedentes de {d}. "
@@ -948,6 +1001,22 @@ class VidaSigue:
             e["g"] = min(100.0, antes + AJR("desgaste_dia") * self._vs_factor())
             if antes < AJR("gastada") <= e["g"]:
                 self.decir(quien_es(AJR.frase("frases_gastada")))
+
+
+class MenuMuerte(Menu):
+    """El menú de cómo sigue la historia al morir: no tiene «Volver»; Escape sigue como el primero de los que pueden seguir
+    tu historia, y sin nadie que siga no hace nada (hay que elegir)."""
+
+    def __init__(self, app, titulo, opciones, intro=None, al_escape=None):
+        self.al_escape = al_escape
+        super().__init__(app, titulo, opciones, escapable=False, intro=intro)
+
+    def tecla(self, ev):
+        if ev.key == pygame.K_ESCAPE and self.al_escape is not None:
+            self.app.son("menu_ok")
+            self.al_escape()
+            return
+        super().tecla(ev)
 
 
 def AJD_frase(clave, **kw):

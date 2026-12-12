@@ -48,8 +48,15 @@ def test_relaciones_y_heredero(robot):
     hm = p.sis.historia_mas
     p.j.pareja = "Lucía"
     assert any(n == "Lucía" for n, _, _ in hm.gente())
-    p.j.familia = {"hijos": [{"nombre": "Alba", "genero": "f"}]}
+    from juego import familia as F
+    p.fam_nacer("Bebé", sexo="h")                                  # un bebé no puede tomar el testigo
+    alba = p.fam_nacer("Alba", sexo="m", edad=p.fam_dias_para(F.ETAPAS[-1]["edad_desde"]) + 1)
+    hugo = p.fam_nacer("Hugo", sexo="h", edad=p.fam_dias_para(F.ETAPAS[-1]["edad_desde"]) + 1)
+    assert [c["nombre"] for c in hm.candidatos()] == ["Alba", "Hugo"]
+    assert "Alba: tu hija" in hm.arbol()
     c = hm.candidatos()[0]
     p.j.dinero = 1000
     hm.pasar_testigo(c)
-    assert p.j.nombre == "Alba" and p.j.dinero < 1000 and p.j.historia_mas.antes
+    assert p.j.nombre == "Alba" and p.j.genero == "m" and p.j.dinero < 1000 and p.j.historia_mas.antes
+    assert alba not in p.fam_hijos() and hugo not in p.fam_hijos()  # Hugo es su hermano, no su hijo
+    assert "Hugo: tu hermano" in hm.arbol()
