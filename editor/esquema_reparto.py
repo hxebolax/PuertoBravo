@@ -32,8 +32,8 @@ PAPEL = {"titulo": tr("Papel del reparto"),
                                              "Sin valor, el del personaje o la persona de los que sale, o en masculino."), ops=[("h", tr("En masculino")), ("m", tr("En femenino"))]),
     c("voz", tr("Voz"), "ref", tr("Con qué voz se le generan las frases que nombran al jugador: la de un protagonista de la historia o la de un personaje de las historias. "
                                  "Las grabaciones de tu mod llevan una sola versión de cada frase de este papel."), ref="voz_papel"),
-    c("retrato", tr("Retrato"), ayuda=tr("Opcional: el identificador de su retrato, para quien haga los gráficos de tu mod. El juego aún no muestra retratos; "
-                                        "va en el guion de voces.")),
+    c("retrato", tr("Retrato"), ayuda=tr("Opcional: el identificador de su retrato, para quien haga los gráficos de tu mod. El juego no muestra retratos: "
+                                        "solo se guarda con el mod, como nota para tu equipo.")),
     c("actor", tr("Quién lo graba"), ayuda=tr("Opcional: quien pone la voz. Sale en el guion de voces, junto al papel.")),
 ]}
 
