@@ -3,11 +3,12 @@
 - En Opciones, Jugar en línea: lo que quieres jugar en un servidor de lo que hay sin conexión, con «a tu medida» una opción
   de sí o no por capacidad (menu).
 - En el móvil, En línea, Datos y reglas de este servidor: el nivel del servidor, cada capacidad con su estado y su ayuda,
-  los topes y lo que nunca se juega en línea (opciones_info).
-- En la lista de servidores: qué se juega en uno sin entrar (consulta).
+  los topes, lo que nunca se juega en línea y la lista entera, sistema a sistema (opciones_info, menu_lista).
+- En la lista de servidores: qué se juega en uno sin entrar, en una frase y con la lista entera (consulta).
+La lista sistema a sistema es el contrato de paridad de la issue 171 (paridad.py).
 """
 from .i18n import tr
-from . import contenido, contenido_red
+from . import contenido, contenido_red, paridad
 from .menus import Menu, Opcion
 from .formato import euros
 
@@ -58,7 +59,8 @@ def opciones_info(p):
                        ayuda=tr("Un servidor de antes de la 1.8.6 no reparte lo que se juega en línea de lo que hay sin conexión: juegas como siempre."))]
     out = [Opcion(tr("Contenido en línea: {r}").format(r=contenido.resumen(c)),
                   ayuda=tr("Lo que se juega aquí de lo que el juego tiene sin conexión. Básico es lo de siempre; mixto, cosas que lleva tu juego con el dinero "
-                           "justificado; ampliado, además algunas que lleva el servidor para todos. Debajo, cada cosa con su estado."))]
+                           "justificado; ampliado, además algunas que lleva el servidor para todos. Debajo, cada cosa con su estado.")),
+           opcion_lista(p.app, p, p.datos, tr("Lo que se juega en este servidor"))]
     for cap in contenido.CAPACIDADES:
         out.append(Opcion((lambda cap=cap: contenido.nombre_cap(cap).capitalize() + ": " + contenido.nombre_modo(contenido.nivel(p, cap))),
                           ayuda=AYUDA_CAP[cap] + " " + (contenido.motivo(p, cap) or "")))
@@ -93,5 +95,32 @@ def consulta(app, s, conectar_con_espera):
             app.decir(tr("Ese servidor no lo dice sin entrar: es de una versión anterior, o no contesta. Se sabrá al entrar."), True)
             return
         s["contenido"] = contenido.resumen(r.get("contenido"))
-        app.decir(tr("{nombre}: {r}. Hay {n} dentro.").format(nombre=str(r.get("nombre") or s.get("nombre") or ""), r=s["contenido"], n=int(r.get("jugadores") or 0)), True)
+        vista = paridad.Vista(r.get("contenido"), app.cfg, app.datos)
+        nombre = str(r.get("nombre") or s.get("nombre") or "")
+        app.decir(tr("{nombre}: {r}. Hay {n} dentro.").format(nombre=nombre, r=s["contenido"], n=int(r.get("jugadores") or 0)), True)
+        m = Menu(app, tr("Lo que se juega en {nombre}").format(nombre=nombre), [
+            Opcion(paridad.resumen(vista, app.datos), ayuda=tr("Cuántos sistemas del juego se juegan en este servidor con lo que tiene encendido y lo que has elegido en "
+                                                               "Opciones, Jugar en línea; cuántos solo en parte, cuántos tiene apagados y cuántos son solo sin conexión.")),
+            opcion_lista(app, vista, app.datos, tr("Lo que se juega en {nombre}").format(nombre=nombre)),
+            Opcion(tr("Volver"), lambda: app.cerrar(m), ayuda=tr("Vuelve a la lista de servidores. También sirve Escape."))])
+        app.abrir(m)
     conectar_con_espera(app, s.get("nombre") or tr("el servidor"), lambda: (contenido_red.consultar(s), ""), hecho)
+
+
+def opcion_lista(app, p, datos, titulo):
+    """La entrada que abre la lista entera, sistema a sistema."""
+    return Opcion(lambda: tr("La lista entera, sistema a sistema: {r}").format(r=paridad.resumen(p, datos)), lambda: menu_lista(app, p, datos, titulo),
+                  ayuda=tr("Cada sistema del juego con lo que pasa con él en este servidor: se juega, en una escena privada, en parte, apagado aquí o solo sin "
+                           "conexión. F1 en cada uno dice desde qué versión está, dónde se entra, el perfil de servidor más sencillo que lo tiene y, si no es "
+                           "entero, por qué."))
+
+
+def menu_lista(app, p, datos, titulo):
+    """La lista del contrato de paridad: primero lo que se juega aquí, luego lo que no y lo que es solo sin conexión."""
+    orden = {"si": 0, "parte": 1, "no": 2, "nunca": 3}
+    fichas = sorted(paridad.fichas(datos), key=lambda e: orden[paridad.aqui(p, e)])
+    m = Menu(app, titulo, [Opcion(paridad.linea(p, e), ayuda=paridad.ayuda(p, e)) for e in fichas]
+             + [Opcion(tr("Volver"), lambda: app.cerrar(m), ayuda=tr("Vuelve atrás. También sirve Escape."))],
+             intro=tr("F1 en cada uno explica desde cuándo está, dónde se entra y, si no es entero, por qué"))
+    app.abrir(m)
+    return m

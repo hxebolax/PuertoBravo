@@ -3,7 +3,7 @@ from .i18n import tr
 import math
 import random
 
-from . import banco_intereses, contratos, epocas, ficha_vehiculo, mundo as M, cruces, carretera, carretera_viaje
+from . import banco_intereses, contenido, contratos, epocas, ficha_vehiculo, mundo as M, cruces, carretera, carretera_viaje
 from .extras import agua_de
 from .menus import Menu, Opcion, pedir_numero
 
@@ -83,6 +83,8 @@ def salida(p, l):
                           lambda: (app.cerrar(m), carretera_viaje.empezar(p, l, dest, mapa)),
                           ayuda=tr("Con sus carriles, sus cuestas, el tráfico y las paradas por el camino. El Tabulador pone el piloto automático y F1 lo explica todo."))
         ops = [conducir] if p.cfg["carretera_conducir"] == "siempre" else ops + [conducir]
+    elif p.en_servidor and j.veh is not None and not j.veh.modelo.get("vuela") and not j.veh.modelo.get("barco"):
+        ops += contenido.opciones_fuera(p, "carretera", Opcion, tr("Conducir la carretera"))      # en un servidor no se conduce: dice por qué
     m = _menu(p, l, ops)
 
 

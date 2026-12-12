@@ -1,6 +1,6 @@
 """Los menús de los sitios del issue 156: la central de cargas (encargos y tráileres) y el parque de rampas."""
 from .i18n import tr
-from . import carretera as C, ficha_vehiculo, parque_rampas
+from . import carretera as C, contenido, ficha_vehiculo, parque_rampas
 from .formato import euros
 from .menus import Menu, Opcion
 
@@ -19,7 +19,7 @@ def central(p, l):
     app, car = p.app, p.sis.carretera
     if not car.trailers():
         app.son("error")
-        app.decir(f"{l.nombre}. " + (tr("En un servidor en línea no hay encargos de carga.") if car.en_linea()
+        app.decir(f"{l.nombre}. " + ((contenido.fuera(p, "trailers") or tr("En un servidor en línea no hay encargos de carga.")) if car.en_linea()
                                      else tr("Con los tráileres quitados en Opciones, aquí no te dan trabajo.")), True)
         return
 

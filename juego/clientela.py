@@ -480,8 +480,10 @@ class Clientela(Subsistema):
         if tipo in ("record", "pedido", "famoso", "enfermo"):
             return p.decir(cab + " " + self._noticia(l, tipo))
         texto = kw.pop("texto", None) or AJ.frase("frases_" + tipo, local=l.nombre, **kw)
-        st.avisos.append({"local": l.id, "tipo": tipo, "hasta": _minuto(p) + AJ.entero("plazo_horas") * 60, "texto": texto, **kw})
+        ref = "{m}.{l}.{t}".format(m=_minuto(p), l=l.id, t=tipo)
+        st.avisos.append({"local": l.id, "tipo": tipo, "hasta": _minuto(p) + AJ.entero("plazo_horas") * 60, "texto": texto, "uid": ref, **kw})
         p.decir(cab + " " + texto + " " + AJ.frase("frases_decide"))
+        p.sis.movil.peticion(cab + " " + texto + " " + AJ.frase("frases_decide"), self.nombre, ref)      # Intro en Notificaciones lo contesta
 
     def _noticia(self, l, tipo):
         """Lo que solo se cuenta, sin nada que decidir: pasa al momento."""
@@ -553,9 +555,33 @@ class Clientela(Subsistema):
                     (tr("Aguantar"), tr("Unos días darás algo menos."), lambda: self._rival(a, False))]
         return [(tr("Entendido"), "", lambda: self._cerrar(a, ""))]
 
-    def _quitar(self, a):
+    def _quitar(self, a, estado=""):
         if a in self.j.clientela.avisos:
             self.j.clientela.avisos.remove(a)
+        if a.get("uid"):
+            self.p.sis.movil.resuelta(self.nombre, a["uid"], estado or tr("Ya está decidido."))
+
+    def abrir_peticion(self, ref, al_resolver=None):
+        """Desde la notificación del móvil: lo que se puede hacer con ese aviso. False si ya no espera respuesta."""
+        a = next((x for x in self.j.clientela.avisos if x.get("uid") == str(ref)), None)
+        if a is None:
+            return False
+        app = self.p.app
+
+        def hacer(fn):
+            def g():
+                app.cerrar(sub)
+                texto = fn()
+                if texto:
+                    app.decir(texto, True)
+                if a.get("uid"):
+                    self.p.sis.movil.resuelta(self.nombre, a["uid"], texto or tr("Ya está decidido."))
+                if al_resolver:
+                    al_resolver()
+            return g
+        sub = Menu(app, a["texto"], [Opcion(t, hacer(fn), ayuda=ay or None, callado=True) for t, ay, fn in self.opciones_aviso(a)] + [Opcion(tr("Volver"), lambda: app.cerrar(sub))])
+        app.abrir(sub)
+        return True
 
     def _cerrar(self, a, texto):
         self._quitar(a)
@@ -684,6 +710,8 @@ class Clientela(Subsistema):
             elif a["tipo"] == "inspector":
                 p.j.banco -= AJ.entero("inspector_multa")
             p.decir(AJ.frase("frases_caduca", local=l.nombre if l else "", que=que))
+            if a.get("uid"):
+                p.sis.movil.resuelta(self.nombre, a["uid"], AJ.frase("frases_caduca", local=l.nombre if l else "", que=que))
 
     # ------------------------------------------------------------------ se oye
     def _sonar(self, dt):
