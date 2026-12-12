@@ -221,6 +221,21 @@ class Resultado:
         self.segundos = 0.0
         self.salida = ""
         self.codigo = 0
+        self.colgada = False         # pasó del límite de tiempo y se paró (LIMITE_MIN)
+
+
+LIMITE_MIN = 60      # minutos que puede tardar un archivo (o un trozo) antes de darlo por colgado; --limite lo cambia
+
+
+def _parar_arbol(p):
+    """Para un pytest colgado y lo que haya lanzado él (servidores de prueba, hilos de sonido en otro proceso)."""
+    try:
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        else:
+            p.kill()
+    except OSError:
+        pass
 
 
 def _nodeid(caso):
@@ -261,7 +276,10 @@ def clasificar(res, completo):
     prueba que ejecutar, son una salida normal."""
     nombre = res.archivo + (f" (trozo {res.trozo})" if res.trozo else "")
     cola = "\n".join(res.salida.strip().splitlines()[-60:])
-    if res.codigo == 1 and res.fallidas:
+    if res.colgada:
+        # se ha colgado: se para y se dice, para que la batería acabe siempre y se sepa qué archivo no terminó
+        res.fallidas.append((nombre, f"se colgó: pasó de {LIMITE_MIN} minutos sin acabar y se ha parado", cola))
+    elif res.codigo == 1 and res.fallidas:
         pass                         # pytest dice que algo ha fallado, y está apuntado prueba a prueba
     elif res.codigo == 5 and completo and not (res.pasadas or res.fallidas or res.omitidas):
         pass                         # ninguna prueba que ejecutar (un -k que no casa con nada de este archivo)
@@ -293,7 +311,16 @@ def ejecutar(trabajo, ident, carpeta, extra, k_expr, tb):
     p = subprocess.Popen(orden, cwd=RAIZ, env=entorno, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8", errors="replace")
     EN_MARCHA.add(p)
     try:
-        salida, _ = p.communicate()
+        try:
+            salida, _ = p.communicate(timeout=LIMITE_MIN * 60)
+        except subprocess.TimeoutExpired:
+            res.colgada = True
+            _parar_arbol(p)
+            try:
+                salida, _ = p.communicate(timeout=60)
+            except subprocess.TimeoutExpired:
+                p.kill()
+                salida = ""
     finally:
         EN_MARCHA.discard(p)
     res.segundos = time.time() - t
@@ -323,11 +350,13 @@ def _duracion(s):
 
 
 def main(argv=None):
+    global LIMITE_MIN
     ap = argparse.ArgumentParser(description="Lanza las pruebas repartidas entre varios procesos.",
                                  epilog="Lo que vaya después de «--» se pasa tal cual a cada pytest.")
     ap.add_argument("rutas", nargs="*", help="archivos, carpetas o pruebas sueltas (archivo::prueba); sin nada, toda la carpeta pruebas")
     ap.add_argument("-k", dest="k", default=None, help="expresión de pytest para elegir pruebas por su nombre")
     ap.add_argument("-n", dest="n", type=int, default=max(1, (os.cpu_count() or 4) - 2), help="cuántos procesos a la vez (de serie, núcleos menos dos)")
+    ap.add_argument("--limite", type=float, default=LIMITE_MIN, help=f"minutos que puede tardar un archivo antes de darlo por colgado y pararlo; de serie, {LIMITE_MIN}")
     ap.add_argument("--tb", default="short", help="cómo de larga es la traza de cada fallo (short, long, line...); de serie, short")
     argv = list(sys.argv[1:] if argv is None else argv)
     extra = []
@@ -335,6 +364,7 @@ def main(argv=None):
         corte = argv.index("--")
         argv, extra = argv[:corte], argv[corte + 1:]
     args = ap.parse_args(argv)
+    LIMITE_MIN = args.limite
 
     dur = leer_duraciones()
     objetivos = recoger_objetivos(args.rutas)
