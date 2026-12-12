@@ -42,6 +42,8 @@ SECCIONES = (
     ("liquidacion", tr("Liquidación y escenas privadas"), tr("Los topes del dinero de lo privado, la auditoría, las anomalías y las escenas privadas.")),
     ("arbitro", tr("Contenido en línea: combate"), tr("Con las heridas encendidas en el contenido en línea, los destrozos de vehículos y las peleas con las "
                                                      "bandas de la calle, que arbitra el servidor.")),
+    ("bandas_golpes", tr("Taller, armero y golpes grandes de las bandas"), tr("El taller de armas y el armero que comparte cada banda de jugadores, y "
+                                                                              "los golpes grandes preparados en grupo, que lleva el servidor.")),
     ("clasificaciones", tr("Clasificaciones y Salón de la Fama"), tr("Si hay clasificaciones en el servidor, las temporadas y el Salón de la Fama de "
                                                                     "cada ciudad.")),
     ("clasificaciones_tablas", tr("Clasificaciones: las tablas"), tr("Qué tablas de las clasificaciones están encendidas. Apagar una no borra lo "
@@ -556,6 +558,35 @@ OPCIONES = (
     _o("guerra_calle_segundos", "arbitro", tr("Segundos por tanda, como poco"),
        tr("Una pelea que se gana en menos de estos segundos por cada tanda de la banda no se da por buena: no se paga y se apunta en el "
        "registro."), ENTERO, 8, 0, 600),
+    # ---------------------------------------------------------- bandas_golpes
+    _o("taller_bandas", "bandas_golpes", tr("Taller de armas y armero de las bandas"),
+       tr("Con si, cada banda de jugadores tiene su armero y su taller de armas, que lleva el servidor: todos los de la banda ven lo mismo, en "
+       "En línea, Tu banda. El jefe y la mano derecha compran el material con la caja, encargan modelos al banco y reparten las armas; cada "
+       "uno puede llevar una, que vuelve al armero si la devuelve, deja la banda, cae o le detienen. Solo salen armas del taller: el juego de "
+       "nadie puede meterlas. Con no, no hay ni taller ni armero, y quien lo busca oye por qué. Lo nota quien juega con la versión 1.8.7 o posterior."), SINO, "si"),
+    _o("taller_horas_dia", "bandas_golpes", tr("Horas de banco al día"),
+       tr("Las horas que trabaja el banco del taller de cada banda en cada día del servidor, repartidas por horas. Cada modelo pide las suyas: "
+       "una pistola, dos; un rifle, seis; con el acabado fino, la mitad más."), ENTERO, 6, 1, 24),
+    _o("taller_cola_max", "bandas_golpes", tr("Encargos en la cola del taller"),
+       tr("Cuántos encargos caben a la vez en la cola del banco de cada banda. Cada encargo es de un modelo, de una a diez armas."), ENTERO, 10, 1, 100),
+    _o("armero_max", "bandas_golpes", tr("Armas en el armero, como mucho"),
+       tr("Las armas que puede guardar el armero de una banda. Con el armero lleno, el taller para lo que va al armero hasta que haya sitio."),
+       ENTERO, 200, 1, 10000),
+    _o("golpes_grandes", "bandas_golpes", tr("Golpes grandes en grupo"),
+       tr("Con si, quien tiene los delitos encendidos en el contenido en línea puede preparar un golpe grande en la puerta de un local con caja, "
+       "con los de su grupo o su banda que tenga al lado, cada uno con su papel. Va en una escena privada: el servidor valora el botín, lo "
+       "reparte a partes iguales y pone la búsqueda. Si quien lo lleva se va o se cae el servidor, espera los minutos de las escenas privadas y, "
+       "si no vuelve, se cierra sin botín ni búsqueda. Con no, quien lo busca oye por qué. Lo nota quien juega con la versión 1.8.7 o posterior."), SINO, "si"),
+    _o("golpe_grupo_min", "bandas_golpes", tr("Gente para un golpe grande, como poco"),
+       tr("Cuántas personas hacen falta como poco, contando a quien lo prepara. Como mucho, las que caben en una escena privada."), ENTERO, 2, 1, 16),
+    _o("golpe_botin_pct", "bandas_golpes", tr("Botín de un golpe grande, por ciento"),
+       tr("El botín sale de la caja de ese tipo de local en los datos del juego, al azar entre lo poco y lo mucho que tiene, por este tanto por "
+       "ciento. Con 150, la mitad más que un atraco de los de siempre."), ENTERO, 150, 10, 1000),
+    _o("golpe_espera_minutos", "bandas_golpes", tr("Minutos de espera entre golpes grandes"),
+       tr("Minutos de reloj que el local queda en alerta, y que cada uno tiene que esperar para otro golpe grande, desde que empieza uno, salga "
+       "bien o mal."), ENTERO, 60, 0, 10080),
+    _o("golpe_segundos_min", "bandas_golpes", tr("Segundos que dura un golpe grande, como poco"),
+       tr("Un golpe que se da por acabado antes de estos segundos, o sin llegar a la huida, no se paga y queda en el registro."), ENTERO, 45, 0, 3600),
     # ---------------------------------------------------------- clasificaciones
     _o("clasificaciones", "clasificaciones", tr("Clasificaciones del servidor"),
        tr("Con si, el servidor lleva clasificaciones de sus jugadores: las calcula él con lo que guarda y comprueba (las misiones que ha pagado, "

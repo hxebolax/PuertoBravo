@@ -30,11 +30,13 @@ from .idioma import es, tr
 FUENTES = {"negocios": "negocios", "clientela": "clientela", "banda": "banda", "robo_casas": "delitos", "trabajos_turbios": "delitos",
            "bajos_fondos": "delitos", "joyeria": "delitos", "oficios": "oficios", "deportes": "vida", "vida": "vida", "alquileres": "vida",
            "pesca": "pesca", "historias": "historias", "tragaperras": "azar", "caballos": "azar", "fiestas": "fiestas", "reglas": "reglas",
-           "ciudad": "ciudad"}
+           "ciudad": "ciudad", "golpes": "delitos"}
 # Lo más que da cada fuente en una hora del juego si el mundo del servidor no lo dice (uno de un juego anterior a la 1.8.6).
 TECHOS_DE_SERIE = {"negocios": 3000, "clientela": 1000, "banda": 2000, "robo_casas": 3000, "trabajos_turbios": 2500, "bajos_fondos": 3000,
                    "joyeria": 6000, "oficios": 800, "deportes": 1500, "vida": 800, "alquileres": 1000, "pesca": 2000, "historias": 5000,
-                   "tragaperras": 6000, "caballos": 4000, "fiestas": 600, "reglas": 600, "ciudad": 600}
+                   "tragaperras": 6000, "caballos": 4000, "fiestas": 600, "reglas": 600, "ciudad": 600, "golpes": 130000}
+# Las fuentes que solo paga el servidor (el botín de un golpe grande, golpes_grandes.py): el juego no las puede justificar él.
+SOLO_SERVIDOR = ("golpes",)
 DELITO_DE_SERIE = 6.0             # puntos de búsqueda por hora del juego de una fuente privada
 OBJETO_DE_SERIE = 12              # unidades de un objeto por hora del juego
 HORAS_JUEGO = 30                  # una hora de reloj son treinta horas del juego (un minuto del juego, dos segundos)
@@ -101,7 +103,7 @@ class Liquidacion:
         f = str(m.get("f", ""))[:30]
         n = max(0, _entero(m.get("n")))
         cap = FUENTES.get(f)
-        if cap is None or n <= 0 or self.cn_modo(j, cap) == "no":
+        if cap is None or f in SOLO_SERVIDOR or n <= 0 or self.cn_modo(j, cap) == "no":
             self.cn_tel["ingresos_no"] += 1
             return
         if j.bot or j.cuenta is None or str(self.cfg["economia"]).lower() not in ("si", "sí"):

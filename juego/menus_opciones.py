@@ -9,6 +9,7 @@ from . import llamar_encargado      # llamar a tus encargados desde el móvil
 from . import coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, funeraria_comun      # noqa: F401  el trabajo en la funeraria (issue 168)
 from . import mercado_precios       # el mercado de casas, negocios, armas y vehículos (issue 171)
 from . import alcaldia_red      # la alcaldía de un servidor en línea (issue 171)
+from . import arsenal_red, golpes_red      # el armero, el taller de armas y los golpes grandes de las bandas en línea (issue 171)
 from . import accesibilidad, alcaldia, apagones, arsenal_banda, ascensos, asistente, avisos_juego, banco_intereses, banda_heridos, bano, cafeina, caos, constructor, defensa, desarme, desgaste, epocas, gestor_mods, golpes_oficios, habilidades_mas, inquilinos_trato, joyas_puestas, mascotas_mas, menus_actualizar, menus_charla, menus_registro, menus_trucos, mercado_vivo, mision_al_entrar, mundo_abierto, musica, negocios_vida, ninera, nochevieja, novatos, pareja_se_entera, policia_golpes, portatil, ropa_hijos, sedes_banda, seguridad_privada, suplantacion, taller_modelos, venta_casa, ventanillas, votar, vozgen      # las opciones de la 1.8.5
 from . import agente_servicio, clasificaciones, menus_contenido, reserva_policia
 from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, el tiempo real y las sustancias que quitan la voluntad
@@ -1636,6 +1637,8 @@ def opciones(app, abrir=True, construir=False):
         seccion(tr("Tu banda, tu armero y tu taller de armas"), [
             *arsenal_banda.opciones(lista_p),
             *taller_modelos.opciones(lista_p),
+            *arsenal_red.opciones(si_no),                 # en un servidor: el taller de la banda de jugadores y los golpes grandes (issue 171)
+            *golpes_red.opciones(lista_p),
             *ascensos.opciones(lista_p),
             *sedes_banda.opciones(lista_p),
             *banda_negocios.opciones(lista_p),

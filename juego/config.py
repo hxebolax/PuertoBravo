@@ -196,6 +196,8 @@ POR_DEFECTO = {
     "persona_esquiva": "dificil",  # la persona que no se deja conquistar: dificil | muy_dificil | normal | no (1.8.5, foro 999 a 1001, esquiva.py)
     "joyas_puestas": "riesgo",     # las joyas que llevas puestas: riesgo | elegancia | adorno (1.8.5, foro 1012, joyas_puestas.py)
     "arsenal_banda": "municion",   # las armas de tu banda: municion | sin_municion | no (1.8.5, foro 1012, arsenal_banda.py)
+    "avisos_taller_banda": True,   # en un servidor, decir al momento lo que saca el taller de la banda de jugadores (arsenal_red.py)
+    "golpes_en_linea": "preguntar",      # cuando te proponen un golpe grande en línea: preguntar | aceptar | no (golpes_red.py)
     "taller_armas_modelos": "modelos",   # el taller de armas: modelos | antes (1.8.5, foro 1012, taller_modelos.py)
     "ascensos_espera": "paciencia",      # los que esperan un ascenso que no cabe: paciencia | quejas | se_van (1.8.5, foro 1013, ascensos.py)
     "intereses_banco": "realistas",      # los intereses del banco: realistas | generosos | no (1.8.5, banco_intereses.py)
@@ -774,6 +776,7 @@ OPCIONES = {
     "persona_esquiva": ["dificil", "muy_dificil", "normal", "no"],
     "joyas_puestas": ["riesgo", "elegancia", "adorno"],
     "arsenal_banda": ["municion", "sin_municion", "no"],
+    "golpes_en_linea": ["preguntar", "aceptar", "no"],
     "taller_armas_modelos": ["modelos", "antes"],
     "ascensos_espera": ["paciencia", "quejas", "se_van"],
     "intereses_banco": ["realistas", "generosos", "no"],

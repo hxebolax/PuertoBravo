@@ -81,6 +81,8 @@ class Instancias:
         ins = self.cn_ins.get(_entero(m.get("id"), -1))
         if ins is None or j.cuenta not in ins["miembros"]:
             return self._cn_enviar(j, "ins_no", id=m.get("id"), motivo=es("Esa escena ya no existe."))
+        if ins["tipo"] not in TIPOS:                            # un golpe grande va por sus mensajes (golpes_grandes.py)
+            return self._cn_m_golpe(j, dict(m, op="salir")) if op in ("salir", "abandonar") else None
         if op == "punto":
             if self.ahora() - ins.get("t_punto", 0) >= 60:
                 ins["t_punto"] = self.ahora()
@@ -189,7 +191,7 @@ class Instancias:
                 if j.cuenta == ins["lider"]:
                     ins["estado"] = "activa"
                     ins["creada"] = self.ahora()
-                self._cn_enviar(j, "recuperar", id=ins["id"], tipo=ins["tipo"], punto=ins.get("punto", 0))
+                self._cn_enviar(j, "recuperar", id=ins["id"], tipo=ins["tipo"], punto=ins.get("punto", 0), lider=j.cuenta == ins["lider"])
 
     def instancias_sale(self, j):
         for ins in self.cn_ins.values():
@@ -210,6 +212,8 @@ class Instancias:
 
     def _ins_caducar(self, ins):
         """Una escena que nadie ha acabado: se reconoce su último punto de control, sin búsqueda, y queda apuntado."""
+        if ins["tipo"] not in TIPOS:                            # un golpe grande se cierra sin botín (golpes_grandes.py)
+            return self._gg_cerrar(ins, "caducada")
         n = max(1, len(ins["miembros"]))
         parte = min(int(ins.get("punto", 0)), ins["techo_botin"] * n) // n
         fuente = TIPOS[ins["tipo"]][1]

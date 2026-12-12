@@ -543,7 +543,8 @@
     "tactica",
     "carreras_ilegales",
     "duelos",
-    "sitios_abandonados"
+    "sitios_abandonados",
+    "golpes_grandes"
    ],
    "estado": "private",
    "version_cambio": "",
@@ -1231,7 +1232,7 @@
   {
    "id": "golpes_preparados",
    "nombre": "Los golpes preparados con tu banda",
-   "motivo": "en un servidor tu gente son los demás jugadores, y el botín y la policía los lleva el servidor. El atraco de siempre sí se juega.",
+   "motivo": "en un servidor tu gente son los demás jugadores, y el botín y la policía los lleva el servidor. Allí, si quien lo lleva los enciende, se juegan los golpes grandes con tu grupo o tu banda de jugadores, desde la puerta de un local con caja o el banco; y el atraco de siempre también.",
    "estado": "offline_by_design",
    "version": "1.7.1",
    "entrada": "En el móvil, Golpes",
