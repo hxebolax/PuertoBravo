@@ -21,7 +21,7 @@ import random
 from . import contenido
 from .ajustes import Ajustes, hueco
 from .i18n import tr
-from . import pareja_se_entera as PSE, sistemas
+from . import encuentros, pareja_se_entera as PSE, sistemas
 
 AJ = Ajustes("ajustes_noches", {
     "afinidad_noche": 5, "afinidad_preferida": 9, "articulo_animo": 6, "articulo_afinidad": 4,
@@ -205,19 +205,22 @@ def casa_para_la_noche(p, pid=None):
 
 def ir_juntos(p, pers, det):
     """No estáis en la puerta del sitio de la noche: os lo marca el GPS y vais juntos, a pie o en el vehículo; la noche empieza
-    al llegar, desde su ficha (1.8.6, foro 1075: nada de aparecer de golpe en otra parte)."""
+    al llegar, desde su ficha: nada de aparecer de golpe en otra parte."""
+    cumplida = encuentros.ya_juntos(p, pers["id"], decir=False)  # la quedada que teníais para más tarde ya está hecha
     if not (p.acompanante and p.acompanante.get("pid") == pers["id"]):
         sistemas.empezar_paseo(p, pers)
     if det.get("lugar") is not None:
         p.gps_a_lugar(det["lugar"])
-    p.decir(AJ.frase("frases_ir_juntos", n=pers["nombre"], donde=det["donde"]), True)
+    p.decir(AJ.frase("frases_ir_juntos", n=pers["nombre"], donde=det["donde"]) + (" " + cumplida if cumplida else ""), True)
     return False
 
 
 def despues_de_la_noche(p, pid, det):
     """Por la mañana, cada uno a lo suyo: quien iba contigo se despide y vuelve a su vida. Y si era la casa que compartes con tu
-    pareja y estaba en casa, os encuentra (con la opción de arriesgarse)."""
+    pareja y estaba en casa, os encuentra (con la opción de arriesgarse). La quedada que teníais para más tarde queda hecha:
+    se llama al empezar la noche, así que nunca llega a ser un plantón."""
     j = p.j
+    encuentros.ya_juntos(p, pid)
     if det.get("sitio") == "casa" and _de_tu_pareja(p, det.get("lugar"), pid) and p.pareja_en_casa():
         pers = p.persona_social(pid) or {}
         asunto = {"dia": p.dia, "min": int(PSE.ahora(p)), "mapa": p.mundo.id, "pid": pid, "quien": pers.get("nombre", ""), "tipo": "noche"}
