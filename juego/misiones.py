@@ -15,6 +15,17 @@ from . import registro, reparto
 from . import contenido
 
 
+KARMA_MAX = 100                  # «karma» de una recompensa: cuánto cambia tu prestigio entre los vecinos, de -100 a 100
+
+
+def karma_de(r):
+    """El karma de una recompensa, con su signo y dentro de los topes; 0 si no tiene o no es un número."""
+    try:
+        return max(-KARMA_MAX, min(KARMA_MAX, float((r or {}).get("karma") or 0)))
+    except (TypeError, ValueError):
+        return 0.0
+
+
 def paso_seguro(pasos, k):
     """¿Se puede poner un punto de control al empezar el paso k? No, si a esas alturas llevas un vehículo de la misión
     que todavía hay que entregar: al volver, ese vehículo ya no existiría."""
@@ -1796,6 +1807,8 @@ class Misiones:
         if r.get("chaleco"):
             self.j.blindaje = 100.0
             self.decir(tr("Te pones un chaleco antibalas."))
+        if karma_de(r):                                          # prestigio entre los vecinos, de -100 a 100 (issue 176)
+            self.cambiar_ciudadania(karma_de(r))
         if r.get("barco"):
             b = r["barco"]
             mo = self.modelos.get(b["modelo"])

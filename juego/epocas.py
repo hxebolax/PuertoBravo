@@ -28,7 +28,7 @@ respeta:
 
 Los números y las frases están en los datos (foro_183.json, sección epocas) y en el editor de mods.
 """
-from . import contenido
+from . import ambito, contenido
 from .i18n import tr
 import random
 
@@ -337,10 +337,18 @@ def guia_llegada(p, mapa):
     return quien_es(tr(texto))
 
 
+def situar(p):
+    """La partida está en una localidad (al empezar, al cargarla y al cambiar): las bandas de su época y los datos con
+    ámbito (ambito.py) que valen allí, con su localidad, su época y su perfil."""
+    from . import gente
+    m = getattr(p, "mundo", None)
+    ambito.situar(getattr(m, "id", None), actual(p), getattr(m, "perfil", None))      # puede reconfigurar los módulos
+    gente.EPOCA[0] = actual(p)
+
+
 def al_cambiar_mapa(p, antes_id):
     """Lo llama la partida después de cambiar de localidad. Si ha cambiado la época, el baúl y la guía hablada."""
-    from . import gente
-    gente.EPOCA[0] = actual(p)
+    situar(p)
     antes = epoca_mapa(p, antes_id) if antes_id in p.mapas else None
     despues = actual(p)
     if antes == despues:

@@ -1248,6 +1248,7 @@
     {"id": "patatas_fritas", "nombre": "Bolsa de patatas fritas", "pasillo": "preparados", "precio": 2, "sitio": "despensa", "hambre": 14, "animo": 1, "desc": "Para picar. Llena poco."},
     {"id": "chocolatina", "nombre": "Chocolatina", "pasillo": "preparados", "precio": 1, "sitio": "despensa", "hambre": 10, "animo": 2, "desc": "Un capricho: llena poco y anima."}
   ],
+  "tipos_lugar": [],
   "tipos_tienda": [
     {"id": "supermercado", "nombre": "Supermercado", "pasillos": ["fruteria", "carniceria", "pescaderia", "lacteos", "panaderia", "despensa", "bebidas", "preparados", "drogueria"], "palabras": ["súper", "super", "hipermercado"], "recargo": 100},
     {"id": "mercado", "nombre": "Mercado de abastos", "pasillos": ["fruteria", "carniceria", "pescaderia", "lacteos", "panaderia"], "palabras": ["mercado"], "recargo": 90},

@@ -20,6 +20,7 @@ no se puede esperar a que abra. En un servidor anterior se escucha y se estudia 
 préstamos, ni multas.
 """
 from .i18n import tr
+from . import tipos_lugar
 
 from .ajustes import Ajustes
 from . import registro
@@ -88,7 +89,8 @@ def activo(p):
 
 
 def es_biblioteca(p, l):
-    return l is not None and activo(p) and getattr(l, "id", l) in AJ.lista("lugares")
+    """¿Abre este lugar el menú? Si está en la lista de los datos, o si su tipo dice que es este servicio (tipos_lugar.py)."""
+    return l is not None and activo(p) and (getattr(l, "id", l) in AJ.lista("lugares") or tipos_lugar.servicio(l) == "biblioteca")
 
 
 def libro(ident):
