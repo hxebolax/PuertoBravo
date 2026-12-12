@@ -3,6 +3,7 @@ escondites del contrabando, la gestión de la discoteca y el sabotaje de las emp
 from .i18n import tr
 from .menus import Menu, Opcion
 from . import imperio as I
+from . import venta_lugares
 
 
 def _volver_al_juego(p):
@@ -35,13 +36,16 @@ def _menu_lugar(p, l, ops, intro=None):
 
 
 def _comprar(p, l, que):
+    if not venta_lugares.se_vende(l):                            # sin precio no se vende, y menos por cero (issue 178)
+        return [Opcion(venta_lugares.no_en_venta_txt(l), ayuda=tr("Aquí no hay nada que comprar. Si es de un mod, a quien lo hizo le falta ponerle precio.")), _como(p)]
+
     def comprar():
         ok, texto = p.imp_comprar(l)
         if ok:
             p.app.cerrar(p.app.pila[-1])
         if texto:
             p.app.decir(texto + (" " + tr("Vuelve a entrar para gestionarlo.") if ok else ""), True)
-    return [Opcion(tr('Comprar {que} por {precio} euros').format(que=que, precio=int(l.get("precio", 0) or 0)), comprar, ayuda=l.desc),
+    return [Opcion(tr('Comprar {que} por {precio} euros').format(que=que, precio=venta_lugares.precio_valido(l)), comprar, ayuda=l.desc),
             Opcion(tr("Cómo funcionan los negocios del crimen"), lambda: p.app.decir(I.como_funciona(p), True),
                    ayuda=tr("Te explica de una vez la nave de exportación, el almacén de contrabando, el taller de armas y la discoteca."))]
 

@@ -95,11 +95,13 @@ ESQUEMAS = {
         c("vehiculo_texto", tr("Opción del menú para coger ese vehículo y trabajar"), ayuda=tr(
             "Si el vehículo de la puerta es de un oficio (el de los helados, el taxi...), el menú del local ofrece cogerlo, como tuyo de servicio, "
             "y empezar a trabajar al momento. Esto es lo que dice esa opción; vacío, «Coger» y el vehículo. Solo en los locales de comida, como la heladería.")),
-        c("precio", tr("Precio"), "entero", tr("De compra en casas y negocios; del billete o del vuelo en estaciones y helipuertos."), si=_es("casa", "negocio", "estacion", "helipuerto", "aeropuerto")),
+        c("precio", tr("Precio"), "entero", tr("De compra en casas, negocios y negocios del crimen; del billete o del vuelo en estaciones y helipuertos. "
+          "Una casa o un negocio sin precio, o con cero o menos, no se vende: su menú dice que no está en venta, y el editor y el juego lo avisan."),
+          si=_es("casa", "negocio", "estacion", "helipuerto", "aeropuerto", "taller_armas", "exportacion", "contrabando")),
         c("aerodromo", tr("Es un aeródromo, con pista corta"), "si_no", tr("Con sí, es la pista pequeña de un pueblo: llegan y salen avionetas de línea, no aviones grandes, y solo se alquilan avionetas. "
           "Con no, es un aeropuerto de ciudad."), si=_es("aeropuerto")),
         c("garaje", tr("Plazas de garaje"), "entero", si=_es("casa")),
-        c("ingresos", tr("Ingresos diarios"), "entero", si=_es("negocio")),
+        c("ingresos", tr("Ingresos diarios"), "entero", tr("Lo que da cada medianoche. Un negocio sin ingresos, o con cero o menos, no se vende."), si=_es("negocio")),
         c("especial", tr("Clase de negocio nuevo"), "texto", tr("El identificador de una clase de los negocios nuevos (lavado, taxis, cine, casino...), con lo suyo: flota, programas, producción, servicios y juegos. Vacío: un negocio como los de siempre."), si=_es("negocio")),
         c("casino", tr("Tiene mesas y máquinas de casino"), "si_no", tr("Sus tragaperras son las del casino y tiene mesas de póquer."), defecto=False, si=_es("negocio")),
         c("recreativo", tr("Es un salón recreativo"), "si_no", tr("Sus tragaperras son las del salón recreativo."), defecto=False, si=_es("negocio")),

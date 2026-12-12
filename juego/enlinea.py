@@ -18,7 +18,7 @@ import socket
 import threading
 import time
 
-from . import ajustes_servidor, contenido, contenido_techos, ed25519, mercado_precios, palmares, piloto_vehiculos, red, registro, rutas
+from . import ajustes_servidor, contenido, contenido_techos, ed25519, mercado_precios, palmares, piloto_vehiculos, red, registro, rutas, venta_lugares
 from . import mundo as M
 from .entidades import Persona
 from .online import Remoto
@@ -104,7 +104,7 @@ def _mundo_servidor():
         out["mapas"][ident] = {
             "nombre": m.nombre, "tipo": m.tipo, "ancho": round(float(m.ancho), 1), "alto": round(float(m.alto), 1),
             "lugares": [{"id": l.id, "tipo": l.tipo, "nombre": l.nombre, "x": round(float(l.x), 1), "y": round(float(l.y), 1), "adultos": bool(l.get("adultos")),
-                         "precio": int(l.get("precio", 0) or 0), "ingresos": int(l.get("ingresos", 0) or 0)}
+                         "precio": venta_lugares.precio_valido(l), "ingresos": venta_lugares.entero(l, "ingresos")}
                         for l in m.lugares.values() if l.id not in fuera["lugares"]],
             # para el tráfico común: cuántas calles hay a lo largo y a lo ancho, cuánto tráfico y qué coches
             "nx": int(getattr(m, "NX", 0)) if m.tipo != "mar" else 0, "ny": int(getattr(m, "NY", 0)) if m.tipo != "mar" else 0,

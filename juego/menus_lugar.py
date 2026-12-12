@@ -11,6 +11,7 @@ from .suenos import regalado_a
 from . import oficios_jugados
 from . import tragaperras
 from . import menus_carretera
+from . import venta_lugares
 
 
 # ========================================================================= lugares
@@ -406,7 +407,7 @@ def _casa(p, l):
     if ajena and not mudanza.es_hogar(p, l):                 # y si era la última, te ha echado
         return
     if l.id not in j.propiedades and not ajena:
-        precio, aid = p.sis.mercado_precios.precio_compra("casa", l, l.id, int(l.get("precio", 0)))      # lo que dice el mercado, si se mueve
+        precio, aid = p.sis.mercado_precios.precio_compra("casa", l, l.id, venta_lugares.precio_valido(l))      # lo que dice el mercado, si se mueve
 
         dueno = p.sv_dueno(l)
         if dueno:                                            # en un servidor: ya es de otro jugador
@@ -425,8 +426,13 @@ def _casa(p, l):
                                Opcion(tr("Descripción"), lambda: app.decir(l.desc, True), ayuda=tr("Dice cómo es este sitio."))])
             return
 
+        if not venta_lugares.se_vende(l):                    # sin un precio válido no se vende, y menos por cero (issue 178)
+            _menu_lugar(p, l, [Opcion(venta_lugares.no_en_venta_txt(l), ayuda=tr("Aquí no hay nada que comprar. Si es de un mod, a quien lo hizo le falta ponerle precio.")),
+                               Opcion(tr("Descripción"), lambda: app.decir(l.desc, True), ayuda=tr("Dice cómo es este sitio."))])
+            return
+
         def comprar():
-            n, cual = p.sis.mercado_precios.precio_compra("casa", l, l.id, int(l.get("precio", 0)))      # el de ahora: si ha cambiado, se dice antes
+            n, cual = p.sis.mercado_precios.precio_compra("casa", l, l.id, venta_lugares.precio_valido(l))      # el de ahora: si ha cambiado, se dice antes
             if p.sis.mercado_precios.confirmar(cual, n) and p.pagar(n):
                 p.sis.mercado_precios.pagado(l, n)
                 j.propiedades.append(l.id)
@@ -1109,8 +1115,8 @@ def _desguace(p, l):
 def _negocio(p, l):
     app = p.app
     j = p.j
-    precio, aid = p.sis.mercado_precios.precio_compra("negocio", l, l.id, int(l.get("precio", 0)))      # lo que dice el mercado, si se mueve
-    ingresos = int(l.get("ingresos", 0))
+    precio, aid = p.sis.mercado_precios.precio_compra("negocio", l, l.id, venta_lugares.precio_valido(l))      # lo que dice el mercado, si se mueve
+    ingresos = venta_lugares.entero(l, "ingresos")
     if l.get("solo_sin_conexion") and not contenido.permite(p, "negocios_mas"):          # los negocios nuevos de la 1.8.6 no existen en el mundo común
         p.sis.contenido.avisar("negocios_mas")                   # por qué, una vez por sesión
         _menu_lugar(p, l, [Opcion(tr("Este negocio solo se lleva jugando sin conexión: en un servidor, los negocios son los del mundo común."),
@@ -1154,10 +1160,16 @@ def _negocio(p, l):
             Opcion(tr("Descripción"), lambda: app.decir(l.desc, True), ayuda=tr("Dice cómo es este sitio."))])
         return
 
+    if not venta_lugares.se_vende(l):                        # sin precio o sin lo que da no se vende, y menos por cero (issue 178)
+        _menu_lugar(p, l, p.sis.negocios_mas.opciones_cliente(l) + [
+            Opcion(venta_lugares.no_en_venta_txt(l), ayuda=tr("Puedes entrar como cliente, pero no comprarlo. Si es de un mod, a quien lo hizo le falta ponerle precio y lo que da al día.")),
+            Opcion(tr("Descripción"), lambda: app.decir(l.desc, True), ayuda=tr("Dice cómo es este sitio."))])
+        return
+
     def comprar():
         if p.sv_sin_sitio_negocio(l):
             return
-        n, cual = p.sis.mercado_precios.precio_compra("negocio", l, l.id, int(l.get("precio", 0)))      # el de ahora: si ha cambiado, se dice antes
+        n, cual = p.sis.mercado_precios.precio_compra("negocio", l, l.id, venta_lugares.precio_valido(l))      # el de ahora: si ha cambiado, se dice antes
         if p.sis.mercado_precios.confirmar(cual, n) and p.pagar(n):
             p.sis.mercado_precios.pagado(l, n)
             j.propiedades.append(l.id)

@@ -10,6 +10,7 @@ from juego import reparto
 from juego import cifrado
 from juego import rutas
 from juego import vigia
+from juego import venta_lugares
 from juego.mundo_abierto import FORMATO_MODS
 
 from .esquema import ESQUEMAS, SECCIONES
@@ -431,6 +432,13 @@ def _recorrer(nombre_esq, d, cat, mod, donde, errores, avisos):
             _recorrer(cp["sub"], v, cat, mod, f"{donde}, {cp['e'].lower()}", errores, avisos)
 
 
+def _por_id(base, propios):
+    """Una sección de los datos con la del mod encima, por identificador (como al cargar el juego)."""
+    out = {str(x.get("id")): x for x in base if isinstance(x, dict) and x.get("id")}
+    out.update({str(x.get("id")): x for x in propios if isinstance(x, dict) and x.get("id")})
+    return list(out.values())
+
+
 def _mapa_crudo(cat, mod, ident):
     for m in mod.secciones.get("mapas", []):
         if m.get("id") == ident:
@@ -551,8 +559,12 @@ def comprobar(mod, cat):
     lugares = [(l, l.get("mapa", "puerto_bravo")) for l in mod.secciones.get("lugares", [])]
     for m in mod.secciones.get("mapas", []):
         lugares += [(l, m.get("id")) for l in m.get("lugares", [])]
+    reglas_venta = venta_lugares.reglas_de(_por_id(cat.base.get("venta_lugares", []), mod.secciones.get("venta_lugares", [])))
     for l, mapa_id in lugares:
         donde = tr('Lugares, «{get}»').format(get=(l.get('id', tr('sin nombre'))))
+        for lid, tipo, txt in venta_lugares.problemas([empaquetar("lugar", l)], reglas_venta):      # nunca se vende por cero (issue 178)
+            avisos.append(tr('{donde}, en la localidad {mapa}, de tipo {tipo}: {motivo} No se venderá: ponle un precio mayor que cero, '
+                             'y en un negocio también los ingresos diarios.').format(donde=donde, mapa=mapa_id, tipo=tipo, motivo=txt))
         crudo = _mapa_crudo(cat, mod, mapa_id)
         if crudo is None:
             continue

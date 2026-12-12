@@ -23,7 +23,7 @@ eventos_mercado y lo que vale cada distrito en distritos_mercado, con su formula
 """
 import time
 
-from . import alquiler, clientela, cotizacion, contenido, epocas, fiestas, honrado, menus_mercado
+from . import alquiler, clientela, cotizacion, contenido, epocas, fiestas, honrado, menus_mercado, venta_lugares
 from . import mundo as M
 from .i18n import tr
 from .ajustes import Ajustes
@@ -87,8 +87,8 @@ def catalogo(mapas, armas, vehiculos, en_red=False, fuera=None):
                 continue
             dist, dnom = _distrito(m, l)
             base_l = {"lugar": l.id, "sitio": l.nombre, "dist": dist, "distrito": dnom, "mapa": mid}
-            if l.tipo in ("casa", "negocio") and int(l.get("precio", 0) or 0) > 0 and not (en_red and l.get("solo_sin_conexion")):
-                out.append(dict(base_l, id="%s:%s" % (l.tipo, l.id), cat=l.tipo, base=int(l.get("precio")), nombre=l.nombre, cosa=l.id))
+            if l.tipo in ("casa", "negocio") and venta_lugares.se_vende(l) and not (en_red and l.get("solo_sin_conexion")):
+                out.append(dict(base_l, id="%s:%s" % (l.tipo, l.id), cat=l.tipo, base=venta_lugares.precio_valido(l), nombre=l.nombre, cosa=l.id))
             elif l.tipo == "armeria":
                 desc = float(l.get("descuento", 1.0) or 1.0)
                 for a in armas:

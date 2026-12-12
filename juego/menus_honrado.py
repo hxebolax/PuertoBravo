@@ -3,6 +3,7 @@ la dirección de un negocio, los créditos y las obligaciones, los antecedentes 
 from .i18n import tr
 from .honrado import AJ, GRAVEDAD, NIVELES, _n
 from .menus import Menu, Opcion
+from . import venta_lugares
 
 NIVEL_TXT = {"apagado": tr("apagado, como en versiones anteriores"), "suave": "suave", "normal": "normal", "exigente": "exigente"}
 
@@ -381,7 +382,7 @@ def opciones_negocio(p, l, refrescar):
 
 def opcion_hipoteca(p, l, al_comprar):
     """La opción de comprar una casa o un negocio con hipoteca, para su menú de compra."""
-    if p.en_servidor or int(l.get("precio", 0)) <= 0:
+    if p.en_servidor or not venta_lugares.se_vende(l):
         return []
 
     def comprar():
