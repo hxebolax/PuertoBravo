@@ -124,14 +124,14 @@ def test_lo_que_no_se_juega_en_linea_dice_por_que_en_su_puerta(ident):
     assert contenido.fuera(SimpleNamespace(en_servidor=False), ident) == ""      # sin conexión, todo se juega
 
 
-def test_la_guia_del_servidor_lleva_la_tabla_con_cada_sistema():
+def test_la_guia_del_servidor_lleva_la_lista_con_cada_sistema():
     d = _datos()
     t = SP.html_paridad(3, d)
-    assert t.startswith("<h3") and "<table>" in t
+    assert t.startswith("<ul") and "<table" not in t           # una lista, que se lee bien con un lector; nada de tablas
     for e in paridad.fichas(d):
         import html
         assert html.escape(e["nombre"]) in t, e["id"]
-    assert t.count("<tr>") == len(paridad.fichas(d)) + 1
+    assert t.count("<li>") == len(paridad.fichas(d))
     assert SP.html_paridad(3) == t                              # la lee de la misma lista que el juego
     from herramientas import preparar_carpeta_servidor as PCS
     guia = "<!-- OPCIONES:INICIO -->x<!-- OPCIONES:FIN --><!-- ORDENES:INICIO --><!-- ORDENES:FIN -->"

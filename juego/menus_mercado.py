@@ -110,7 +110,7 @@ def abrir(p):
                    ayuda=tr("Intro pasa al siguiente distrito con algo en venta.")),
             Opcion(lambda: tr("Precio mínimo: {e}").format(e=euros(f["min"]) if f["min"] else tr("ninguno")), precio("min"), ayuda=tr("Escribe la cantidad.")),
             Opcion(lambda: tr("Precio máximo: {e}").format(e=euros(f["max"]) if f["max"] else tr("ninguno")), precio("max"), ayuda=tr("Escribe la cantidad.")),
-            Opcion(tr("Quitar los límites de precio"), quitar_precios),
+            Opcion(tr("Quitar los límites de precio"), quitar_precios, ayuda=tr("Vuelve a enseñar todos los precios, sin mínimo ni máximo.")),
             Opcion(lambda: tr("Lo que sigues: {n}").format(n=len(vig)), lambda: lista_ids(p, tr("Lo que sigues"), list(vig)),
                    ayuda=tr("Los precios que vigilas. El móvil avisa cuando uno cruza tu umbral.")),
             Opcion(lambda: tr("Comparar: {n} de {t}").format(n=len(comp), t=MP.AJ.entero("comparar_max")), lambda: comparar(p),
@@ -246,7 +246,8 @@ def ficha(p, aid):
         lista += [Opcion(tr("Marcarlo en el GPS"), gps, ayuda=tr("Te guía hasta el sitio, aunque esté en otra localidad.")),
                   Opcion(lambda: tr("Dejar de seguir este precio") if aid in st.vigila else tr("Seguir este precio"), seguir,
                          ayuda=tr("Eliges un precio y el móvil te avisa cuando lo cruce.")),
-                  Opcion(lambda: tr("Quitarlo de la comparación") if aid in st.comparar else tr("Añadirlo a la comparación"), comparar_lo)]
+                  Opcion(lambda: tr("Quitarlo de la comparación") if aid in st.comparar else tr("Añadirlo a la comparación"), comparar_lo,
+                         ayuda=tr("Se comparan hasta tres a la vez, en Comparar."))]
         return lista
     m = MenuMercado(app, mk.nombre_de(a), ops)
     app.abrir(m)
@@ -286,6 +287,6 @@ def comparar(p):
         app.decir(tr("Comparación vacía."), True)
 
     def ops():
-        return [Opcion(t) for t in lineas_comparar(p)] + [Opcion(tr("Vaciar la comparación"), vaciar)]
+        return [Opcion(t, ayuda=tr("Una de las cosas que comparas: su precio, lo que deja y cómo va.")) for t in lineas_comparar(p)] + [Opcion(tr("Vaciar la comparación"), vaciar, ayuda=tr("Quita todo lo que comparas."))]
     m = MenuMercado(app, tr("Comparar"), ops)
     app.abrir(m)

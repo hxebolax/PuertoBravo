@@ -409,7 +409,7 @@ a { color: #9fd0ff; }
 <li><code>instances (instancias)</code>: the private scenes running and those that can be recovered.</li>
 <li><code>settings (ajustes)</code>: the server options without editing files: on its own, the sections; ajustes and a section, its options with their value; ajustes and an option, its help and value; ajustes, the option and the value changes it, applies it if possible without restarting and saves it to servidor.conf. To leave a text empty, two quotes in a row.</li>
 <li><code>leaderboard (clasificacion)</code>: the standings: whether they&#x27;re on, their tables, the season and how many people appear; clasificacion ver and a table gives its leaders; clasificacion ocultar, descalificar or rehabilitar, a name and, optionally, a table after it; clasificacion borrar and a table resets it to zero (you have to repeat it with confirmar at the end); clasificacion temporada cerrar closes the season and saves its snapshot.</li>
-<li><code>mayor (alcaldia)</code>: la alcaldía en línea, si está encendida: sola, cómo está; alcaldia nombrar y un nombre lo nombra alcalde o alcaldesa; alcaldia cesar; alcaldia elecciones las convoca; alcaldia vetar y el número de un proyecto lo para y devuelve lo gastado, o le quita su efecto si ya acabó; alcaldia suspender y alcaldia reanudar; alcaldia ajustar y unos euros (con un menos delante, quita) cambia el presupuesto; alcaldia registro y un número dice las últimas cuentas; alcaldia proyectos y alcaldia recargar, la lista de alcaldia.json; alcaldia reiniciar confirmar la deja como nueva, sin tocar a ningún personaje.</li>
+<li><code>mayor (alcaldia)</code>: the online mayor&#x27;s office, if it&#x27;s turned on: alone, its status; alcaldia nombrar and a name appoints them mayor; alcaldia cesar; alcaldia elecciones calls an election; alcaldia vetar and a project&#x27;s number stops it and returns what was spent, or removes its effect if it already finished; alcaldia suspender and alcaldia reanudar; alcaldia ajustar and some euros (with a minus in front, it subtracts) changes the budget; alcaldia registro and a number reads the latest accounts; alcaldia proyectos and alcaldia recargar, the list in alcaldia.json; alcaldia reiniciar confirmar leaves it as new, without touching any character.</li>
 </ul>
 <!-- ORDENES:FIN -->
 <p>Player names are typed as they are, with their spaces. For example, <code>expulsar Ana la Rápida</code> or <code>decir Ana la Rápida: turn the music down</code>.</p>
@@ -774,6 +774,100 @@ a { color: #9fd0ff; }
 <li>It doesn&#x27;t change the world fingerprint: what is new is private. The caps of each source arrive with the 1.8.6 world, which the first player who joins with that version brings; meanwhile, the server uses its own default ones.</li>
 </ul>
 
+<h3>What is played online, system by system</h3>
+<p>Since 1.8.7, the table that follows comes from the same list the game uses. For each system it says whether it is played online, in a private scene, partly, whether it is offline only on purpose or whether it makes no sense online; the simplest profile in which it is played, where you get in and, if it is not whole, why. Players see it on the phone, in Online, Data and rules of this server, The whole list, system by system, and when they check your server from the list without joining.</p>
+<!-- PARIDAD:INICIO -->
+<ul id="paridad">
+<li><strong>Daily health, illnesses and medicines</strong>: played online. Version: 1.8.6. Minimum profile: full role-play. Where you enter: At the health center, the pharmacy and the dentist.</li>
+<li><strong>The living phone: contacts and apps</strong>: played online. Version: 1.8.6, changed in 1.8.7. Minimum profile: full role-play. Where you enter: On the phone: Notifications, voicemail and the phone settings.</li>
+<li><strong>Licenses and their tests</strong>: played online. Version: 1.8.6. Minimum profile: full role-play. Where you enter: At the driving school and at the shooting club.</li>
+<li><strong>The thirteen playable trades</strong>: played online. Version: 1.8.6. Minimum profile: full role-play. Where you enter: At each workplace; the shady ones, from the phone.</li>
+<li><strong>Sports and the gym competitions</strong>: played online. Version: 1.8.6. Minimum profile: full role-play. Where you enter: At the gym, the beaches and the stable.</li>
+<li><strong>Life goals</strong>: played online. Version: 1.8.6. Minimum profile: full role-play. Where you enter: On the phone, Your life goals.</li>
+<li><strong>Rentals</strong>: played online. Version: 1.8.6. Minimum profile: full role-play. Where you enter: At the airports, the stations, Plaza Mayor, Playa Dorada and the piers.</li>
+<li><strong>The main character&#x27;s family</strong>: played online. Version: 1.8.6, changed in 1.8.7. Minimum profile: full role-play. Where you enter: On the phone, Your family, and in the towns where they live.</li>
+<li><strong>Life goes on: stress, diary, tastes, birthdays and growing old</strong>: played online. Version: 1.8.3. Minimum profile: full role-play. Where you enter: Throughout the game; the journal, on the phone.</li>
+<li><strong>The main character&#x27;s story and relationships</strong>: played online. Version: 1.8.6. Minimum profile: full role-play. Where you enter: On the phone, your story and your relationships.</li>
+<li><strong>The city&#x27;s adult nightlife</strong>: played online. Version: 1.8.6. Minimum profile: full role-play. Where you enter: In your venues, at night, with the adult content.</li>
+<li><strong>The babysitter and the nursery</strong>: played online. Version: 1.8.5. Minimum profile: full role-play. Where you enter: On the phone and at your home.</li>
+<li><strong>The children&#x27;s clothes</strong>: played online. Version: 1.8.5. Minimum profile: full role-play. Where you enter: At the clothing stores.</li>
+<li><strong>Your look: hair salons, tattoos and the body</strong>: played online. Version: 1.8.2. Minimum profile: basic. Where you enter: At the hairdresser, the tattoo artist and the gym.</li>
+<li><strong>Having your partner pick you up, your partner&#x27;s car and meeting up in person</strong>: played online. Version: 1.8.1. Minimum profile: full role-play. Where you enter: On the phone, Social life.</li>
+<li><strong>Mood, stress and reputation</strong>: played online. Version: 1.8.3. Minimum profile: full role-play. Where you enter: Throughout the game.</li>
+<li><strong>Course grades and the university</strong>: played online. Version: 1.8.4. Minimum profile: full role-play. Where you enter: At the university and at the adult school.</li>
+<li><strong>The theater, concerts and funerals</strong>: played online. Version: 1.8.3. Minimum profile: basic. Where you enter: At the theater, the concert hall and the cemetery.</li>
+<li><strong>Real customers and gender</strong>: played online. Version: 1.8.6. Minimum profile: full role-play. Where you enter: In your businesses with a counter, and their part on the phone.</li>
+<li><strong>The sixteen new businesses</strong>: played online. Version: 1.8.6. Minimum profile: full role-play. Where you enter: At each business for sale.</li>
+<li><strong>Living businesses: reviews, inspections and price wars</strong>: played online. Version: 1.8.6. Minimum profile: full role-play. Where you enter: In your businesses and on the phone.</li>
+<li><strong>Real fishing and the fish market</strong>: played online. Version: 1.8.6. Minimum profile: full role-play. Where you enter: At the dock, on your boat and at the fish market.</li>
+<li><strong>City life and the neighborhood economy</strong>: played online. Version: 1.8.6. Minimum profile: full role-play. Where you enter: Around the city; online shopping, on the phone.</li>
+<li><strong>The thirteen shady jobs</strong>: online, in a private scene. Version: 1.8.6. Minimum profile: full role-play. Where you enter: On the phone and at each place.</li>
+<li><strong>House burglary</strong>: online, in a private scene. Version: 1.8.6. Minimum profile: full role-play. Where you enter: On the phone, Rob a house.</li>
+<li><strong>The underworld</strong>: online, in a private scene. Version: 1.8.6, changed in 1.8.7. Minimum profile: full role-play. Where you enter: On the phone, Underworld.</li>
+<li><strong>The eight City Stories</strong>: online, in a private scene. Version: 1.8.6. Minimum profile: full role-play. Where you enter: On the phone, Available missions.</li>
+<li><strong>The seven missions of The ballot box</strong>: online, in a private scene. Version: 1.8.6. Minimum profile: full role-play. Where you enter: On the phone, Available missions.</li>
+<li><strong>Prepared heists, scams and jobs</strong>: online, in a private scene. Version: 1.8.3. Minimum profile: full role-play. Where you enter: At the street places and on the phone.</li>
+<li><strong>The jewelry store and robbing it</strong>: online, in a private scene. Version: 1.8.4. Minimum profile: full role-play. Where you enter: At the jewelry store.</li>
+<li><strong>Vehicle theft and insurance</strong>: played online. Version: 1.8.4, changed in 1.8.7. Minimum profile: full role-play. Where you enter: On the street, next to a parked car; the alarm, at the garage.</li>
+<li><strong>Festivals and the calendar</strong>: played online. Version: 1.8.6. Minimum profile: full role-play. Where you enter: By the server&#x27;s calendar, which is everyone&#x27;s.</li>
+<li><strong>The rules of the world and its events</strong>: played online. Version: 1.8.6. Minimum profile: full role-play. Where you enter: Throughout the game.</li>
+<li><strong>The newspaper, the radio talk show and the news report</strong>: played online. Version: 1.8.3. Minimum profile: full role-play. Where you enter: At the newsstand and on the phone.</li>
+<li><strong>The city&#x27;s groups, the secrets of the powerful and voting</strong>: played online. Version: 1.8.3. Minimum profile: full role-play. Where you enter: At the town hall and at the polling stations.</li>
+<li><strong>Rumors, conspiracies, the fence and surveillance</strong>: played online. Version: 1.8.3. Minimum profile: full role-play. Where you enter: On the street and at the police station.</li>
+<li><strong>Investigating a crime scene</strong>: played online. Version: 1.8.3. Minimum profile: full role-play. Where you enter: In your detective work.</li>
+<li><strong>Tournaments and the memory of your rivals</strong>: played online. Version: 1.8.3. Minimum profile: full role-play. Where you enter: In the bars and at the social club.</li>
+<li><strong>City hall and the mayoral elections</strong>: offline only. Version: 1.8.4. Minimum profile: none. Where you enter: At the town hall. Why: on this server the mayor&#x27;s office is played offline only: everyone&#x27;s city is run by whoever administers the server, and they haven&#x27;t turned on the online mayor&#x27;s office. Running for office, governing and public works are played in your own game, offline.</li>
+<li><strong>Your gang: headquarters, crew, tasks, romance and driver</strong>: played online. Version: 1.8.6, changed in 1.8.7. Minimum profile: full role-play. Where you enter: On the phone, Your gang and What your people ask of you.</li>
+<li><strong>The businesses your gang runs</strong>: played online. Version: 1.8.6. Minimum profile: full role-play. Where you enter: On the phone, Skimming at your businesses, and at each business.</li>
+<li><strong>The police anti-gang unit</strong>: played online. Version: 1.8.4. Minimum profile: full role-play. Where you enter: On the phone, Territories.</li>
+<li><strong>Wounds, ammo, suppression, ricochets and wind</strong>: played online. Version: 1.8.6, changed in 1.8.7. Minimum profile: realism without player combat. Where you enter: In any fight.</li>
+<li><strong>Vehicles in depth: gears, cargo, road surface, breakdowns and fuel</strong>: played online. Version: 1.8.6. Minimum profile: full role-play. Where you enter: At the wheel, and on the phone, Your vehicle now.</li>
+<li><strong>Wrecking vehicles and how people react</strong>: played online. Version: 1.8.4, changed in 1.8.7. Minimum profile: realism without player combat. Where you enter: On the street, against parked cars and passing ones.</li>
+<li><strong>Gang wars in the street, ambulances, patrols and surrendering</strong>: played online. Version: 1.7.1, changed in 1.8.7. Minimum profile: realism without player combat. Where you enter: On the street, against the gangs.</li>
+<li><strong>Trips to other eras and New Calder, 1929</strong>: online, in a private scene. Version: 1.8.3. Minimum profile: full role-play. Where you enter: In the attic trunk and at the 1929 station.</li>
+<li><strong>Extreme games, permadeath and the length of the day</strong>: offline only. Version: 1.8.3. Minimum profile: none. Where you enter: When you start a game. Why: on a server the server keeps the character and the clock is the same for everyone.</li>
+<li><strong>The slot machines, the horses and the stock market</strong>: played online. Version: 1.8.6, changed in 1.8.7. Minimum profile: full role-play. Where you enter: In the bars, the casino, the racetrack and the stock market.</li>
+<li><strong>Call your managers from the phone</strong>: played online. Version: 1.8.7. Minimum profile: full role-play. Where you enter: On the phone, Call your managers.</li>
+<li><strong>What&#x27;s known about you on the street and by the police</strong>: played online. Version: 1.8.3. Minimum profile: full role-play. Where you enter: At the street places.</li>
+<li><strong>Each vehicle&#x27;s record</strong>: online, partly. Version: 1.8.7. Minimum profile: basic. Where you enter: On the phone, My vehicles, and in the garage. Why: the races it wins are recorded and saved with the vehicle on a server too, but what the police know about a stolen car&#x27;s street races only counts offline: on a server the wanted level is handled by the shared police.</li>
+<li><strong>The standings and the Hall of Fame</strong>: played online. Version: 1.8.7. Minimum profile: basic. Where you enter: In the main menu, Standings.</li>
+<li><strong>The control tower, with H in a helicopter or a light aircraft</strong>: played online. Version: 1.8.7. Minimum profile: basic. Where you enter: At the controls of a helicopter or a light aircraft, H.</li>
+<li><strong>The GPS autopilot on boats and aircraft</strong>: played online. Version: 1.8.6, changed in 1.8.7. Minimum profile: basic. Where you enter: At the helm or at the controls, Y.</li>
+<li><strong>The server settings from inside the game, for whoever runs it</strong>: played online. Version: 1.8.7. Minimum profile: basic. Where you enter: On the phone, Online, Server settings.</li>
+<li><strong>A server&#x27;s community: alliances, press, mutual fund, mentors, contracts and auctions</strong>: played online. Version: 1.8.6. Minimum profile: basic. Where you enter: On the phone, Online, The street.</li>
+<li><strong>Builder mode</strong>: offline only. Version: 1.8.4. Minimum profile: none. Where you enter: In builder mode. Why: building changes everyone&#x27;s map; on a server it can&#x27;t be done.</li>
+<li><strong>The weather and the length of the day</strong>: offline only. Version: 1.8.3. Minimum profile: none. Where you enter: In Options, the weather and the length of the day. Why: time and the hour are set by the server&#x27;s shared clock.</li>
+<li><strong>The world that opens up little by little</strong>: offline only. Version: 1.8.5. Minimum profile: none. Where you enter: When you start a game. Why: on a server the whole world is there for everyone.</li>
+<li><strong>Prison and the police career</strong>: offline only. Version: 1.8.1. Minimum profile: none. Where you enter: When you go to prison. Why: clash with the regular police that the server runs.</li>
+<li><strong>The neighborhoods of your gang of characters</strong>: offline only. Version: 1.7.1. Minimum profile: none. Where you enter: On the phone, Territories. Why: the neighborhoods belong to the players&#x27; gangs, and the server runs them.</li>
+<li><strong>The ambulances</strong>: offline only. Version: 1.7.1. Minimum profile: none. Where you enter: When you go down wounded. Why: whoever falls on a server is handled by the server.</li>
+<li><strong>Loans, taxes and mortgages</strong>: offline only. Version: 1.8.1. Minimum profile: none. Where you enter: At the bank. Why: the bank&#x27;s money is run by the server, and it doesn&#x27;t lend.</li>
+<li><strong>Stopping the present while you travel to another era</strong>: offline only. Version: 1.8.5. Minimum profile: none. Where you enter: When you travel to another era. Why: the server&#x27;s clock doesn&#x27;t stop for anyone.</li>
+<li><strong>Driving the road between towns</strong>: offline only. Version: 1.8.6. Minimum profile: none. Where you enter: At a town exit, at the wheel. Why: on a server the trip between towns is the same for everyone and nobody else would see your own road: you take the road as always, without driving it kilometer by kilometer.</li>
+<li><strong>Get out and explore on the road</strong>: not applicable online. Version: 1.8.7. Minimum profile: none. Where you enter: On the road, F. Why: it goes with driving the road, which isn&#x27;t played online.</li>
+<li><strong>Windows on the road</strong>: not applicable online. Version: 1.8.7. Minimum profile: none. Where you enter: On the road, Shift P. Why: they go with driving the road, which isn&#x27;t played online. In the city, Shift P does roll the windows up and down.</li>
+<li><strong>Semis and freight jobs</strong>: offline only. Version: 1.8.6. Minimum profile: none. Where you enter: At the freight centers. Why: the jobs are carried along the road between towns, which isn&#x27;t driven on a server.</li>
+<li><strong>The La Colina ramp park</strong>: offline only. Version: 1.8.6. Minimum profile: none. Where you enter: At the top of La Colina. Why: it&#x27;s a venue just for you, with no traffic or police, with its paid jumps; on a server the street and the police belong to everyone.</li>
+<li><strong>The dreams while you sleep</strong>: offline only. Version: 1.8.6. Minimum profile: none. Where you enter: When you sleep a few hours. Why: on a server the world doesn&#x27;t stop while you sleep: the playable dreams are for offline play.</li>
+<li><strong>Real weather and the computer&#x27;s time</strong>: offline only. Version: 1.8.6. Minimum profile: none. Where you enter: In Options, the length of the day. Why: the time is set by the server&#x27;s shared clock.</li>
+<li><strong>The heists prepared with your gang</strong>: offline only. Version: 1.7.1. Minimum profile: none. Where you enter: On the phone, Heists. Why: on a server your people are the other players, and the loot and the police are handled by the server. There, if whoever runs it turns them on, the big heists are played with your group or your player gang, from the door of a business with a register or the bank; and the usual robbery too.</li>
+</ul>
+<!-- PARIDAD:FIN -->
+<h3>The mayor's office online</h3>
+<p>Since 1.8.7, the mayor's office can be played on your server, but it comes turned off (<code>alcaldia = no</code>), because the city belongs to everyone. When you turn it on you choose the method, elections between players or appointment by whoever administers; the term; the hours of the elections and the days an account must have to vote and to stand. In its money and projects you set the starting budget, the daily income, the maximum of the coffers, the minimum and maximum tax (what the town hall keeps from the wages the server pays, so no money is created), the cap on each expense, the daily one and the works at the same time.</p>
+<ul>
+<li>The works are in the file alcaldia.json in the server's data folder: the first time it is written with the default ones for you to change, and the <code>alcaldia recargar</code> command reads it again. Each one has an identifier, name, cost, hours, probability of going well, what is returned if it goes badly, days of effect, town and effect: cheaper or dearer fees in its town, or a percentage more on wages.</li>
+<li>Whoever governs proposes the tax and the works; the server checks each expense against the budget and the caps, charges it only once even if it arrives repeated and writes it in its ledger.</li>
+<li>The <code>alcaldia</code> command (in English <code>mayor</code>) says how it stands, and also: <code>nombrar</code> and a name, <code>cesar</code>, <code>elecciones</code>, <code>vetar</code> and the number of a work (under way, it returns what was spent; finished, it removes its effect), <code>suspender</code>, <code>reanudar</code>, <code>ajustar</code> and some euros, <code>registro</code> and a number (the ledger), <code>proyectos</code> and <code>reiniciar confirmar</code>, which leaves it as new without touching any character and keeps the ledger.</li>
+<li>Everything is saved in the database and carries on after restarting. With the mayor's office turned off, the town hall, the phone and Data and rules tell players that on your server it is only played offline.</li>
+</ul>
+<h3>The market for houses, businesses, weapons and vehicles</h3>
+<p>Since 1.8.7 the game has a market app, on the phone and the laptop, with the price of each house, business, weapon and vehicle for sale and what each business or rented house brings in. On your server, with <code>mercado_precios = si</code> (off by default), the server handles the prices with the same formula as the game: they move little by little with the day, the rain, the shared festivals, the seasonal events and the demand of the businesses. The games only read the quotes; none can change a price. When buying a house or a business, the server honors the price of the quote the player saw if it is less than <code>mercado_ventana</code> minutes old (10 by default); if not, the current one, and the game says the new price before charging. With the market off, everything is as before.</p>
+<h3>The armory, the weapons workshop and the big heists of the gangs</h3>
+<ul>
+<li>With <code>taller_bandas</code>, each player gang has an armory and a weapons workshop run by the server. The boss and the right hand buy material with the gang's funds and order models, with a normal or fine finish; the workshop bench works <code>taller_horas_dia</code> hours a day, with up to <code>taller_cola_max</code> orders in the queue, and the armory holds up to <code>armero_max</code> weapons. Everyone sees the same, only weapons that come out of the workshop go in, and the weapon someone carries goes back to the armory if they return it, leave the gang, are thrown out, go down or are arrested. It is saved with the server and carries on after restarting.</li>
+<li>With <code>golpes_grandes</code> (and crimes turned on in the online content), a group or a gang can pull a big heist from the door of a place with a till or the bank, each one with their role, in a private scene. It takes <code>golpe_grupo_min</code> people; the server values the loot on the place's till according to the data (<code>golpe_botin_pct</code>), splits it equally and sets the wanted level, with one star less if someone keeps watch. It only pays if they reach the getaway and <code>golpe_segundos_min</code> seconds have passed, and the place and each person wait <code>golpe_espera_minutos</code> before the next one. If whoever leads it leaves or the server crashes, the scene waits <code>instancia_minutos</code>; if they don't come back, it is closed with no loot and no wanted level. The loot is the golpes source, which only the server pays and which stays in the audit; the <code>instancias</code> command shows the heists under way and the armories.</li>
+</ul>
 <h2 id="opciones">25. All the configuration options</h2>
 <p>Each option goes on one line of <code>servidor.conf</code>, in the form <code>nombre = valor</code> (name = value). Lines that start with a hash sign are comments. In the panel they are in Settings, Control+P, each group in its own tab.</p>
 <p>Most apply with the server running: from the panel, when you accept; in text mode, with the <code>reload</code> command. Some rules, such as traffic, police, pedestrians, combat, adult content and prices, reach each player's game when they come in: whoever is already in will fully notice them when they come back in. The ones that need a server restart say so.</p>
@@ -1303,15 +1397,15 @@ a { color: #9fd0ff; }
 <li>Default: <code>3</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Mercado de casas, negocios, armas y vehículos: <code>mercado_precios</code></h4>
-<p>Con si, el servidor lleva los precios: cada casa, negocio, arma y vehículo en venta vale según su distrito, la demanda y la oferta, la lluvia, las fiestas, los sucesos de temporada y la demanda de los negocios, y cambia poco cada día. Los jugadores lo consultan en el Mercado del móvil y del portátil y pagan ese precio en la tienda; al comprar una casa o un negocio, el servidor comprueba que es el que le dijo. Hace falta la versión 1.8.7 del juego o una posterior. Con no, los precios son los de siempre.</p>
+<h4>Market for houses, businesses, weapons and vehicles: <code>mercado_precios</code></h4>
+<p>With si, the server runs the prices: every house, business, weapon and vehicle for sale is worth according to its district, supply and demand, rain, festivals, seasonal events and business demand, and changes a little each day. Players check it in the Market on the phone and the laptop and pay that price in the shop; when buying a house or a business, the server checks it&#x27;s the one it told them. Version 1.8.7 of the game or later is needed. With no, prices are the usual ones.</p>
 <ul>
 <li>Values: si (on) or no (off).</li>
 <li>Default: <code>no</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Minutos que vale un precio del mercado: <code>mercado_ventana</code></h4>
-<p>Cada cuántos minutos de verdad saca el servidor precios nuevos, y cuánto tiempo después vale todavía uno anterior al comprar. Con el mercado apagado no cuenta.</p>
+<h4>Minutes a market price is valid: <code>mercado_ventana</code></h4>
+<p>How many real minutes between the server issuing new prices, and how long afterwards an earlier one is still valid when buying. With the market turned off it doesn&#x27;t count.</p>
 <ul>
 <li>A whole number between 1 and 1440.</li>
 <li>Default: <code>10</code>.</li>
@@ -1821,66 +1915,66 @@ a { color: #9fd0ff; }
 <li>Default: <code>8</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h3>Taller, armero y golpes grandes de las bandas</h3>
-<p>El taller de armas y el armero que comparte cada banda de jugadores, y los golpes grandes preparados en grupo, que lleva el servidor.</p>
-<h4>Taller de armas y armero de las bandas: <code>taller_bandas</code></h4>
-<p>Con si, cada banda de jugadores tiene su armero y su taller de armas, que lleva el servidor: todos los de la banda ven lo mismo, en En línea, Tu banda. El jefe y la mano derecha compran el material con la caja, encargan modelos al banco y reparten las armas; cada uno puede llevar una, que vuelve al armero si la devuelve, deja la banda, cae o le detienen. Solo salen armas del taller: el juego de nadie puede meterlas. Con no, no hay ni taller ni armero, y quien lo busca oye por qué. Lo nota quien juega con la versión 1.8.7 o posterior.</p>
+<h3>Gang workshop, armory and big heists</h3>
+<p>The weapons workshop and the armory each player gang shares, and the big heists planned in a group, run by the server.</p>
+<h4>Gang weapons workshop and armory: <code>taller_bandas</code></h4>
+<p>With si, each player gang has its armory and its weapons workshop, run by the server: everyone in the gang sees the same thing, in Online, Your gang. The boss and the right hand buy materials with the till, order models at the workbench and hand out the weapons; each member can carry one, which goes back to the armory if they return it, leave the gang, go down or get arrested. Only weapons from the workshop come out: nobody&#x27;s game can put them in. With no, there&#x27;s neither workshop nor armory, and whoever looks for it hears why. Noticed by those playing version 1.8.7 or later.</p>
 <ul>
 <li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Horas de banco al día: <code>taller_horas_dia</code></h4>
-<p>Las horas que trabaja el banco del taller de cada banda en cada día del servidor, repartidas por horas. Cada modelo pide las suyas: una pistola, dos; un rifle, seis; con el acabado fino, la mitad más.</p>
+<h4>Workbench hours per day: <code>taller_horas_dia</code></h4>
+<p>The hours each gang&#x27;s workshop bench works on each server day, spread across the hours. Each model needs its own: a pistol, two; a rifle, six; with the fine finish, half again as many.</p>
 <ul>
 <li>A whole number between 1 and 24.</li>
 <li>Default: <code>6</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Encargos en la cola del taller: <code>taller_cola_max</code></h4>
-<p>Cuántos encargos caben a la vez en la cola del banco de cada banda. Cada encargo es de un modelo, de una a diez armas.</p>
+<h4>Orders in the workshop queue: <code>taller_cola_max</code></h4>
+<p>How many orders fit at once in each gang&#x27;s workbench queue. Each order is for one model, from one to ten weapons.</p>
 <ul>
 <li>A whole number between 1 and 100.</li>
 <li>Default: <code>10</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Armas en el armero, como mucho: <code>armero_max</code></h4>
-<p>Las armas que puede guardar el armero de una banda. Con el armero lleno, el taller para lo que va al armero hasta que haya sitio.</p>
+<h4>Weapons in the armory, at most: <code>armero_max</code></h4>
+<p>The weapons a gang&#x27;s armory can store. With the armory full, the workshop stops what goes to the armory until there&#x27;s room.</p>
 <ul>
 <li>A whole number between 1 and 10000.</li>
 <li>Default: <code>200</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Golpes grandes en grupo: <code>golpes_grandes</code></h4>
-<p>Con si, quien tiene los delitos encendidos en el contenido en línea puede preparar un golpe grande en la puerta de un local con caja, con los de su grupo o su banda que tenga al lado, cada uno con su papel. Va en una escena privada: el servidor valora el botín, lo reparte a partes iguales y pone la búsqueda. Si quien lo lleva se va o se cae el servidor, espera los minutos de las escenas privadas y, si no vuelve, se cierra sin botín ni búsqueda. Con no, quien lo busca oye por qué. Lo nota quien juega con la versión 1.8.7 o posterior.</p>
+<h4>Big group heists: <code>golpes_grandes</code></h4>
+<p>With si, whoever has crimes turned on in the online content can plan a big heist at the door of a place with a till, with members of their group or gang beside them, each with their role. It takes place in a private scene: the server values the loot, splits it equally and sets the wanted level. If whoever leads it leaves or the server goes down, it waits the private scene minutes and, if they don&#x27;t come back, it closes with no loot and no wanted level. With no, whoever looks for it hears why. Noticed by those playing version 1.8.7 or later.</p>
 <ul>
 <li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Gente para un golpe grande, como poco: <code>golpe_grupo_min</code></h4>
-<p>Cuántas personas hacen falta como poco, contando a quien lo prepara. Como mucho, las que caben en una escena privada.</p>
+<h4>People for a big heist, at least: <code>golpe_grupo_min</code></h4>
+<p>How many people are needed at least, counting whoever plans it. At most, as many as fit in a private scene.</p>
 <ul>
 <li>A whole number between 1 and 16.</li>
 <li>Default: <code>2</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Botín de un golpe grande, por ciento: <code>golpe_botin_pct</code></h4>
-<p>El botín sale de la caja de ese tipo de local en los datos del juego, al azar entre lo poco y lo mucho que tiene, por este tanto por ciento. Con 150, la mitad más que un atraco de los de siempre.</p>
+<h4>Loot from a big heist, percent: <code>golpe_botin_pct</code></h4>
+<p>The loot comes from the till of that type of place in the game data, at random between the little and the lot it holds, by this percentage. With 150, half again as much as an ordinary robbery.</p>
 <ul>
 <li>A whole number between 10 and 1000.</li>
 <li>Default: <code>150</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Minutos de espera entre golpes grandes: <code>golpe_espera_minutos</code></h4>
-<p>Minutos de reloj que el local queda en alerta, y que cada uno tiene que esperar para otro golpe grande, desde que empieza uno, salga bien o mal.</p>
+<h4>Minutes of waiting between big heists: <code>golpe_espera_minutos</code></h4>
+<p>Real minutes the place stays on alert, and that each person has to wait for another big heist, from when one starts, whether it goes well or badly.</p>
 <ul>
 <li>A whole number between 0 and 10080.</li>
 <li>Default: <code>60</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Segundos que dura un golpe grande, como poco: <code>golpe_segundos_min</code></h4>
-<p>Un golpe que se da por acabado antes de estos segundos, o sin llegar a la huida, no se paga y queda en el registro.</p>
+<h4>Seconds a big heist lasts, at least: <code>golpe_segundos_min</code></h4>
+<p>A heist declared over before these seconds, or without reaching the getaway, doesn&#x27;t pay and is recorded in the log.</p>
 <ul>
 <li>A whole number between 0 and 3600.</li>
 <li>Default: <code>45</code>.</li>
@@ -1981,189 +2075,111 @@ a { color: #9fd0ff; }
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h3>La alcaldía en línea</h3>
-<p>Si hay alcaldía en el servidor, cómo se llega a ella, cuánto dura el mandato y quién puede votar y presentarse.</p>
-<h4>Alcaldía en línea: <code>alcaldia</code></h4>
-<p>Con si, el servidor tiene alcaldía: un jugador gobierna la ciudad con las reglas de esta sección, propone el impuesto y los proyectos de alcaldia.json (en la carpeta de datos, que se escribe con los de serie la primera vez) y el servidor comprueba cada gasto con el presupuesto y lo apunta en su libro. Nadie crea dinero ni toca el mundo: los proyectos que salen bien abaratan tarifas o suben las nóminas de todos unos días. Quien administra lo lleva con la orden alcaldia (vetar, suspender, nombrar, reiniciar, registro). Hace falta la versión 1.8.7 del juego o una posterior. Con no, que es lo de serie, la alcaldía solo se juega sin conexión, y el juego lo explica en el ayuntamiento y en el móvil; lo guardado se conserva.</p>
+<h3>The online mayor&#x27;s office</h3>
+<p>If there&#x27;s a mayor&#x27;s office on the server, how one reaches it, how long the term lasts and who can vote and run.</p>
+<h4>Online mayor&#x27;s office: <code>alcaldia</code></h4>
+<p>With si, the server has a mayor&#x27;s office: a player governs the city with the rules of this section, proposes the tax and the projects from alcaldia.json (in the data folder, written with the default ones the first time) and the server checks each expense against the budget and records it in its ledger. Nobody creates money or touches the world: projects that go well lower fees or raise everyone&#x27;s paychecks for a few days. The administrator manages it with the alcaldia command (vetar, suspender, nombrar, reiniciar, registro). Version 1.8.7 of the game or later is needed. With no, the default, the mayor&#x27;s office is only played offline, and the game explains it at the town hall and on the phone; what&#x27;s saved is kept.</p>
 <ul>
 <li>Values: si (on) or no (off).</li>
 <li>Default: <code>no</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Cómo se llega a la alcaldía: <code>alcaldia_metodo</code></h4>
-<p>Con elecciones, cuando no gobierna nadie se convocan solas: quien puede se presenta en el ayuntamiento, se vota durante las horas de abajo y gana quien más votos saca (si empatan, quien se presentó antes). Con nombramiento, solo quien administra pone a alguien, con la orden alcaldia nombrar; también puede convocar elecciones cuando quiera.</p>
+<h4>How one reaches the mayor&#x27;s office: <code>alcaldia_metodo</code></h4>
+<p>With elecciones, when nobody governs an election is called automatically: whoever can runs at the town hall, voting lasts the hours below and whoever gets the most votes wins (in a tie, whoever ran first). With nombramiento, only the administrator puts someone in, with the alcaldia nombrar command; they can also call an election whenever they like.</p>
 <ul>
 <li>Values:<ul>
-<li><code>elecciones</code>: elecciones entre quienes se presentan.</li>
-<li><code>nombramiento</code>: lo nombra quien administra.</li>
+<li><code>elecciones</code>: election among those who run.</li>
+<li><code>nombramiento</code>: appointed by the administrator.</li>
 </ul></li>
 <li>Default: <code>elecciones</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Días que dura un mandato: <code>alcaldia_mandato_dias</code></h4>
-<p>Días de reloj desde que alguien gana o es nombrado. Al acabar, la alcaldía queda libre.</p>
+<h4>Days a term lasts: <code>alcaldia_mandato_dias</code></h4>
+<p>Real days since someone wins or is appointed. When it ends, the mayor&#x27;s office is vacant.</p>
 <ul>
 <li>A whole number between 1 and 365.</li>
 <li>Default: <code>14</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Horas que duran unas elecciones: <code>alcaldia_eleccion_horas</code></h4>
-<p>Horas de reloj para presentarse y votar. Al cerrarse se hace el recuento.</p>
+<h4>Hours an election lasts: <code>alcaldia_eleccion_horas</code></h4>
+<p>Real hours to run and vote. When it closes, the count is held.</p>
 <ul>
 <li>A whole number between 1 and 720.</li>
 <li>Default: <code>48</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Días de cuenta para votar y presentarse: <code>alcaldia_antiguedad_dias</code></h4>
-<p>Cuántos días tiene que tener la cuenta de un jugador en este servidor para votar o presentarse. Con 0, puede cualquiera.</p>
+<h4>Account days to vote and run: <code>alcaldia_antiguedad_dias</code></h4>
+<p>How many days old a player&#x27;s account on this server must be to vote or run. With 0, anyone can.</p>
 <ul>
 <li>A whole number between 0 and 365.</li>
 <li>Default: <code>0</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Repetir mandato: <code>alcaldia_reeleccion</code></h4>
-<p>Con si, que es lo de serie, quien gobierna puede presentarse otra vez. Con no, no.</p>
+<h4>Repeat term: <code>alcaldia_reeleccion</code></h4>
+<p>With si, the default, whoever governs can run again. With no, they can&#x27;t.</p>
 <ul>
 <li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h3>La alcaldía en línea: dinero y proyectos</h3>
-<p>El presupuesto de la ciudad, el impuesto de las nóminas y los topes de lo que puede gastar quien gobierna.</p>
-<h4>Presupuesto inicial: <code>alcaldia_presupuesto_inicial</code></h4>
-<p>Los euros que tiene la ciudad al encender la alcaldía o al reiniciarla. No son de nadie: solo se gastan en proyectos.</p>
+<h3>The online mayor&#x27;s office: money and projects</h3>
+<p>The city&#x27;s budget, the payroll tax and the caps on what whoever governs can spend.</p>
+<h4>Starting budget: <code>alcaldia_presupuesto_inicial</code></h4>
+<p>The euros the city has when the mayor&#x27;s office is turned on or reset. They belong to nobody: they&#x27;re only spent on projects.</p>
 <ul>
 <li>A whole number between 0 and 100000000.</li>
 <li>Default: <code>50000</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Ingreso de cada día: <code>alcaldia_ingreso_dia</code></h4>
-<p>Los euros que recibe la ciudad cada día de reloj, además del impuesto. Con el servidor parado se recuperan tres días como mucho.</p>
+<h4>Daily income: <code>alcaldia_ingreso_dia</code></h4>
+<p>The euros the city receives each real day, in addition to the tax. With the server stopped, three days at most are recovered.</p>
 <ul>
 <li>A whole number between 0 and 10000000.</li>
 <li>Default: <code>10000</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Presupuesto máximo: <code>alcaldia_presupuesto_max</code></h4>
-<p>Lo más que puede tener la ciudad en sus arcas. Lo que pase de aquí no entra.</p>
+<h4>Maximum budget: <code>alcaldia_presupuesto_max</code></h4>
+<p>The most the city can hold in its coffers. Anything above this doesn&#x27;t come in.</p>
 <ul>
 <li>A whole number between 0 and 1000000000.</li>
 <li>Default: <code>500000</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Impuesto mínimo: <code>alcaldia_impuesto_min</code></h4>
-<p>El tanto por ciento más bajo que puede poner quien gobierna. Es lo que el ayuntamiento retiene de las nóminas que paga el servidor; al empezar, el impuesto está aquí.</p>
+<h4>Minimum tax: <code>alcaldia_impuesto_min</code></h4>
+<p>The lowest percentage whoever governs can set. It&#x27;s what the town hall withholds from the paychecks the server pays; at the start, the tax is here.</p>
 <ul>
 <li>A whole number between 0 and 50.</li>
 <li>Default: <code>0</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Impuesto máximo: <code>alcaldia_impuesto_max</code></h4>
-<p>El tanto por ciento más alto que puede poner quien gobierna. Si es menor que el mínimo, vale el mínimo.</p>
+<h4>Maximum tax: <code>alcaldia_impuesto_max</code></h4>
+<p>The highest percentage whoever governs can set. If it&#x27;s lower than the minimum, the minimum applies.</p>
 <ul>
 <li>A whole number between 0 and 50.</li>
 <li>Default: <code>15</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Tope de cada gasto: <code>alcaldia_gasto_max</code></h4>
-<p>Lo más que puede costar un proyecto. Uno más caro no se puede empezar.</p>
+<h4>Cap on each expense: <code>alcaldia_gasto_max</code></h4>
+<p>The most a project can cost. A more expensive one can&#x27;t be started.</p>
 <ul>
 <li>A whole number between 0 and 100000000.</li>
 <li>Default: <code>60000</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Tope de gasto de cada día: <code>alcaldia_gasto_dia</code></h4>
-<p>Lo más que puede gastar quien gobierna en un día de reloj, sumando todos los proyectos.</p>
+<h4>Daily spending cap: <code>alcaldia_gasto_dia</code></h4>
+<p>The most whoever governs can spend in a real day, adding up all the projects.</p>
 <ul>
 <li>A whole number between 0 and 100000000.</li>
 <li>Default: <code>80000</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Proyectos en obras a la vez: <code>alcaldia_obras_a_la_vez</code></h4>
-<p>Cuántos proyectos puede haber en obras al mismo tiempo.</p>
+<h4>Projects under construction at once: <code>alcaldia_obras_a_la_vez</code></h4>
+<p>How many projects can be under construction at the same time.</p>
 <ul>
 <li>A whole number between 1 and 10.</li>
 <li>Default: <code>2</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h3 id="paridad">Lo que se juega en línea, sistema a sistema</h3>
-<p>Cada sistema del juego con su estado en un servidor: se juega en línea, en una escena privada, en parte, solo sin conexión o no aplica. El perfil es el más sencillo de los de perfil_contenido en que se juega; con a_medida, lo que enciendas. Los jugadores ven esta lista en el móvil, En línea, Datos y reglas de este servidor, y en la lista de servidores, al preguntar qué se juega en uno sin entrar. Donde algo no se juega, el juego dice por qué.</p>
-<table>
-<tr><th>Sistema</th><th>Status</th><th>Version</th><th>Perfil mínimo</th><th>Dónde se entra</th><th>Por qué</th></tr>
-<tr><td>Daily health, illnesses and medicines</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el centro de salud, la farmacia y el dentista</td><td></td></tr>
-<tr><td>The living phone: contacts and apps</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>rol completo</td><td>En el móvil: Notificaciones, el buzón de voz y los ajustes del móvil</td><td></td></tr>
-<tr><td>Licenses and their tests</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En la autoescuela y en el club de tiro</td><td></td></tr>
-<tr><td>The thirteen playable trades</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En cada sitio de trabajo; los turbios, desde el móvil</td><td></td></tr>
-<tr><td>Sports and the gym competitions</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el gimnasio, las playas y la cuadra</td><td></td></tr>
-<tr><td>Life goals</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, Tus metas de vida</td><td></td></tr>
-<tr><td>Rentals</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En los aeropuertos, las estaciones, la plaza Mayor, la Playa Dorada y los embarcaderos</td><td></td></tr>
-<tr><td>The main character&#x27;s family</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>rol completo</td><td>En el móvil, Tu familia, y en los pueblos donde viven</td><td></td></tr>
-<tr><td>Life goes on: stress, diary, tastes, birthdays and growing old</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>Por todo el juego; el diario, en el móvil</td><td></td></tr>
-<tr><td>The main character&#x27;s story and relationships</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, tu historia y tus relaciones</td><td></td></tr>
-<tr><td>The city&#x27;s adult nightlife</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En tus locales, de noche, con el contenido para adultos</td><td></td></tr>
-<tr><td>The babysitter and the nursery</td><td>se juega en línea</td><td>1.8.5</td><td>rol completo</td><td>En el móvil y en tu casa</td><td></td></tr>
-<tr><td>The children&#x27;s clothes</td><td>se juega en línea</td><td>1.8.5</td><td>rol completo</td><td>En las tiendas de ropa</td><td></td></tr>
-<tr><td>Your look: hair salons, tattoos and the body</td><td>se juega en línea</td><td>1.8.2</td><td>basic</td><td>En la peluquería, el tatuador y el gimnasio</td><td></td></tr>
-<tr><td>Having your partner pick you up, your partner&#x27;s car and meeting up in person</td><td>se juega en línea</td><td>1.8.1</td><td>rol completo</td><td>En el móvil, Vida social</td><td></td></tr>
-<tr><td>Mood, stress and reputation</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>Por todo el juego</td><td></td></tr>
-<tr><td>Course grades and the university</td><td>se juega en línea</td><td>1.8.4</td><td>rol completo</td><td>En la universidad y en la escuela de adultos</td><td></td></tr>
-<tr><td>The theater, concerts and funerals</td><td>se juega en línea</td><td>1.8.3</td><td>basic</td><td>En el teatro, la sala de conciertos y el cementerio</td><td></td></tr>
-<tr><td>Real customers and gender</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En tus negocios con mostrador, y su parte en el móvil</td><td></td></tr>
-<tr><td>The sixteen new businesses</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En cada negocio en venta</td><td></td></tr>
-<tr><td>Living businesses: reviews, inspections and price wars</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En tus negocios y en el móvil</td><td></td></tr>
-<tr><td>Real fishing and the fish market</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el muelle, en tu barco y en la lonja</td><td></td></tr>
-<tr><td>City life and the neighborhood economy</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>Por la ciudad; las compras por internet, en el móvil</td><td></td></tr>
-<tr><td>The thirteen shady jobs</td><td>en línea, en una escena privada</td><td>1.8.6</td><td>rol completo</td><td>En el móvil y en cada sitio</td><td></td></tr>
-<tr><td>House burglary</td><td>en línea, en una escena privada</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, Robar en una casa</td><td></td></tr>
-<tr><td>The underworld</td><td>en línea, en una escena privada</td><td>1.8.6, cambió en la 1.8.7</td><td>rol completo</td><td>En el móvil, Bajos fondos</td><td></td></tr>
-<tr><td>The eight City Stories</td><td>en línea, en una escena privada</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, Misiones disponibles</td><td></td></tr>
-<tr><td>The seven missions of The ballot box</td><td>en línea, en una escena privada</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, Misiones disponibles</td><td></td></tr>
-<tr><td>Prepared heists, scams and jobs</td><td>en línea, en una escena privada</td><td>1.8.3</td><td>rol completo</td><td>En los sitios de la calle y en el móvil</td><td></td></tr>
-<tr><td>The jewelry store and robbing it</td><td>en línea, en una escena privada</td><td>1.8.4</td><td>rol completo</td><td>En la joyería</td><td></td></tr>
-<tr><td>Vehicle theft and insurance</td><td>se juega en línea</td><td>1.8.4, cambió en la 1.8.7</td><td>rol completo</td><td>En la calle, junto a un coche aparcado; la alarma, en el taller</td><td></td></tr>
-<tr><td>Festivals and the calendar</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>Por el calendario del servidor, que es el de todos</td><td></td></tr>
-<tr><td>The rules of the world and its events</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>Por todo el juego</td><td></td></tr>
-<tr><td>The newspaper, the radio talk show and the news report</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>En el quiosco y en el móvil</td><td></td></tr>
-<tr><td>The city&#x27;s groups, the secrets of the powerful and voting</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>En el ayuntamiento y en los colegios electorales</td><td></td></tr>
-<tr><td>Rumors, conspiracies, the fence and surveillance</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>Por la calle y en la comisaría</td><td></td></tr>
-<tr><td>Investigating a crime scene</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>En tu oficio de detective</td><td></td></tr>
-<tr><td>Tournaments and the memory of your rivals</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>En los bares y en el club social</td><td></td></tr>
-<tr><td>City hall and the mayoral elections</td><td>solo sin conexión</td><td>1.8.4</td><td>none</td><td>En el ayuntamiento</td><td>en este servidor la alcaldía solo se juega sin conexión: la ciudad de todos la lleva quien administra el servidor, y no ha encendido la alcaldía en línea. Presentarte, gobernar y las obras se juegan en tu partida, sin conexión.</td></tr>
-<tr><td>Your gang: headquarters, crew, tasks, romance and driver</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>rol completo</td><td>En el móvil, Tu banda y Lo que te piden los tuyos</td><td></td></tr>
-<tr><td>The businesses your gang runs</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, Sisas en tus negocios, y en cada negocio</td><td></td></tr>
-<tr><td>The police anti-gang unit</td><td>se juega en línea</td><td>1.8.4</td><td>rol completo</td><td>En el móvil, Territorios</td><td></td></tr>
-<tr><td>Wounds, ammo, suppression, ricochets and wind</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>realismo sin combate entre jugadores</td><td>En cualquier pelea</td><td></td></tr>
-<tr><td>Vehicles in depth: gears, cargo, road surface, breakdowns and fuel</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>Al volante, y en el móvil, Tu vehículo ahora</td><td></td></tr>
-<tr><td>Wrecking vehicles and how people react</td><td>se juega en línea</td><td>1.8.4, cambió en la 1.8.7</td><td>realismo sin combate entre jugadores</td><td>En la calle, contra los coches aparcados y los que pasan</td><td></td></tr>
-<tr><td>Gang wars in the street, ambulances, patrols and surrendering</td><td>se juega en línea</td><td>1.7.1, cambió en la 1.8.7</td><td>realismo sin combate entre jugadores</td><td>En la calle, contra las bandas</td><td></td></tr>
-<tr><td>Trips to other eras and New Calder, 1929</td><td>en línea, en una escena privada</td><td>1.8.3</td><td>rol completo</td><td>En el baúl del desván y en la estación de 1929</td><td></td></tr>
-<tr><td>Extreme games, permadeath and the length of the day</td><td>solo sin conexión</td><td>1.8.3</td><td>none</td><td>Al empezar una partida</td><td>on a server the server keeps the character and the clock is the same for everyone.</td></tr>
-<tr><td>Las tragaperras, los caballos y la bolsa</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>rol completo</td><td>En los bares, el casino, el hipódromo y la bolsa</td><td></td></tr>
-<tr><td>Call your managers from the phone</td><td>se juega en línea</td><td>1.8.7</td><td>rol completo</td><td>En el móvil, Llamar a tus encargados</td><td></td></tr>
-<tr><td>Lo que se sabe de ti en la calle y en la policía</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>En los sitios de la calle</td><td></td></tr>
-<tr><td>El palmarés de cada vehículo</td><td>en línea, en parte</td><td>1.8.7</td><td>basic</td><td>En el móvil, Mis vehículos, y en el garaje</td><td>las carreras que gana se apuntan y se guardan con el vehículo también en un servidor, pero lo que la policía sabe de los piques de un coche robado solo cuenta sin conexión: en un servidor la búsqueda la lleva la policía común.</td></tr>
-<tr><td>Las clasificaciones y el Salón de la Fama</td><td>se juega en línea</td><td>1.8.7</td><td>basic</td><td>En el menú principal, Clasificaciones</td><td></td></tr>
-<tr><td>La torre de control, con la H en un helicóptero o una avioneta</td><td>se juega en línea</td><td>1.8.7</td><td>basic</td><td>Al mando de un helicóptero o una avioneta, la H</td><td></td></tr>
-<tr><td>El piloto del GPS en barcos y aeronaves</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>basic</td><td>Al timón o a los mandos, la Y</td><td></td></tr>
-<tr><td>Los ajustes del servidor desde el juego, para quien lo administra</td><td>se juega en línea</td><td>1.8.7</td><td>basic</td><td>En el móvil, En línea, Ajustes del servidor</td><td></td></tr>
-<tr><td>La comunidad de un servidor: alianzas, prensa, fondo mutuo, padrinos, contratos y subastas</td><td>se juega en línea</td><td>1.8.6</td><td>basic</td><td>En el móvil, En línea, La calle</td><td></td></tr>
-<tr><td>Builder mode</td><td>solo sin conexión</td><td>1.8.4</td><td>none</td><td>En el modo de construcción</td><td>building changes everyone&#x27;s map; on a server it can&#x27;t be done.</td></tr>
-<tr><td>The weather and the length of the day</td><td>solo sin conexión</td><td>1.8.3</td><td>none</td><td>En Opciones, el tiempo y la duración del día</td><td>time and the hour are set by the server&#x27;s shared clock.</td></tr>
-<tr><td>The world that opens up little by little</td><td>solo sin conexión</td><td>1.8.5</td><td>none</td><td>Al empezar una partida</td><td>on a server the whole world is there for everyone.</td></tr>
-<tr><td>Prison and the police career</td><td>solo sin conexión</td><td>1.8.1</td><td>none</td><td>Al ir a la cárcel</td><td>clash with the regular police that the server runs.</td></tr>
-<tr><td>The neighborhoods of your gang of characters</td><td>solo sin conexión</td><td>1.7.1</td><td>none</td><td>En el móvil, Territorios</td><td>the neighborhoods belong to the players&#x27; gangs, and the server runs them.</td></tr>
-<tr><td>The ambulances</td><td>solo sin conexión</td><td>1.7.1</td><td>none</td><td>Al caer herido</td><td>whoever falls on a server is handled by the server.</td></tr>
-<tr><td>Loans, taxes and mortgages</td><td>solo sin conexión</td><td>1.8.1</td><td>none</td><td>En el banco</td><td>the bank&#x27;s money is run by the server, and it doesn&#x27;t lend.</td></tr>
-<tr><td>Stopping the present while you travel to another era</td><td>solo sin conexión</td><td>1.8.5</td><td>none</td><td>Al viajar a otra época</td><td>the server&#x27;s clock doesn&#x27;t stop for anyone.</td></tr>
-<tr><td>Conducir la carretera entre localidades</td><td>solo sin conexión</td><td>1.8.6</td><td>none</td><td>En una salida de la localidad, al volante</td><td>en un servidor el viaje entre localidades es el mismo para todos y la carretera de cada uno no la vería nadie más: se toma la carretera como siempre, sin conducirla kilómetro a kilómetro.</td></tr>
-<tr><td>Get out and explore on the road</td><td>no aplica en línea</td><td>1.8.7</td><td>none</td><td>En la carretera, la F</td><td>va con conducir la carretera, que no se juega en línea.</td></tr>
-<tr><td>Windows on the road</td><td>no aplica en línea</td><td>1.8.7</td><td>none</td><td>En la carretera, Mayúsculas P</td><td>van con conducir la carretera, que no se juega en línea. En la ciudad, Mayúsculas P sí sube y baja las ventanillas.</td></tr>
-<tr><td>Los tráileres y los encargos de carga</td><td>solo sin conexión</td><td>1.8.6</td><td>none</td><td>En las centrales de cargas</td><td>los encargos se llevan por la carretera entre localidades, que en un servidor no se conduce.</td></tr>
-<tr><td>El parque de rampas La Colina</td><td>solo sin conexión</td><td>1.8.6</td><td>none</td><td>En lo alto de La Colina</td><td>es un recinto para ti solo, sin tráfico ni policía, con sus saltos pagados; en un servidor la calle y la policía son de todos.</td></tr>
-<tr><td>The dreams while you sleep</td><td>solo sin conexión</td><td>1.8.6</td><td>none</td><td>Al dormir unas horas</td><td>en un servidor el mundo no se para mientras duermes: los sueños que se juegan son para jugar sin conexión.</td></tr>
-<tr><td>El tiempo real y la hora del ordenador</td><td>solo sin conexión</td><td>1.8.6</td><td>none</td><td>En Opciones, la duración del día</td><td>la hora la manda el reloj común del servidor.</td></tr>
-<tr><td>Los golpes preparados con tu banda</td><td>solo sin conexión</td><td>1.7.1</td><td>none</td><td>En el móvil, Golpes</td><td>en un servidor tu gente son los demás jugadores, y el botín y la policía los lleva el servidor. Allí, si quien lo lleva los enciende, se juegan los golpes grandes con tu grupo o tu banda de jugadores, desde la puerta de un local con caja o el banco; y el atraco de siempre también.</td></tr>
-</table>
 <!-- OPCIONES:FIN -->
 </body>
 </html>

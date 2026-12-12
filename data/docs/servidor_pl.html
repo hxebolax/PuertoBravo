@@ -409,7 +409,7 @@ a { color: #9fd0ff; }
 <li><code>instances (instancias)</code>: sceny prywatne w toku i te, które można odzyskać.</li>
 <li><code>settings (ajustes)</code>: opcje serwera bez grzebania w plikach: bez niczego, sekcje; ajustes i sekcja, jej opcje z wartościami; ajustes i opcja, jej pomoc i wartość; ajustes, opcja i wartość zmienia ją, stosuje, jeśli się da bez restartu, i zapisuje w servidor.conf. Żeby zostawić pusty tekst, dwa cudzysłowy jeden po drugim.</li>
 <li><code>leaderboard (clasificacion)</code>: rankingi: czy są włączone, ich tabele, sezon i ile osób się pojawia; clasificacion ver i tabela podaje jej czołówkę; clasificacion ocultar, descalificar albo rehabilitar, nazwa i, jeśli trzeba, tabela na końcu; clasificacion borrar i tabela ją zeruje (trzeba to powtórzyć z confirmar na końcu); clasificacion temporada cerrar zamyka sezon i zapisuje jego zdjęcie.</li>
-<li><code>mayor (alcaldia)</code>: la alcaldía en línea, si está encendida: sola, cómo está; alcaldia nombrar y un nombre lo nombra alcalde o alcaldesa; alcaldia cesar; alcaldia elecciones las convoca; alcaldia vetar y el número de un proyecto lo para y devuelve lo gastado, o le quita su efecto si ya acabó; alcaldia suspender y alcaldia reanudar; alcaldia ajustar y unos euros (con un menos delante, quita) cambia el presupuesto; alcaldia registro y un número dice las últimas cuentas; alcaldia proyectos y alcaldia recargar, la lista de alcaldia.json; alcaldia reiniciar confirmar la deja como nueva, sin tocar a ningún personaje.</li>
+<li><code>mayor (alcaldia)</code>: urząd burmistrza online, jeśli jest włączony: samo polecenie mówi, jaki ma stan; alcaldia nombrar i nazwa mianuje tę osobę burmistrzem; alcaldia cesar; alcaldia elecciones zwołuje wybory; alcaldia vetar i numer projektu zatrzymuje go i zwraca wydane pieniądze albo odbiera mu efekt, jeśli już się skończył; alcaldia suspender i alcaldia reanudar; alcaldia ajustar i kwota w euro (z minusem z przodu odejmuje) zmienia budżet; alcaldia registro i liczba podaje ostatnie rozliczenia; alcaldia proyectos i alcaldia recargar, lista z alcaldia.json; alcaldia reiniciar confirmar przywraca go do stanu początkowego, nie ruszając żadnej postaci.</li>
 </ul>
 <!-- ORDENES:FIN -->
 <p>Nazwy graczy wpisuje się dokładnie tak, jak brzmią, ze spacjami. Na przykład <code>expulsar Ana la Rápida</code> albo <code>decir Ana la Rápida: baja la música</code>.</p>
@@ -774,6 +774,100 @@ a { color: #9fd0ff; }
 <li>Nie zmienia odcisku świata: to, co nowe, jest prywatne. Limity każdego źródła przychodzą ze światem z 1.8.6, który przynosi pierwszy gracz wchodzący z tą wersją; do tego czasu serwer używa swoich domyślnych.</li>
 </ul>
 
+<h3>W co się gra online, system po systemie</h3>
+<p>Od wersji 1.8.7 tabela poniżej powstaje z tej samej listy, której używa gra. O każdym systemie mówi, czy gra się w niego online, w scenie prywatnej, częściowo, czy jest celowo tylko offline, czy online nie ma sensu; najprostszy profil, w którym się w niego gra, gdzie się wchodzi i, jeśli nie jest w całości, dlaczego. Gracze widzą ją w telefonie, w Online, Dane i zasady tego serwera, Cała lista, system po systemie, oraz gdy sprawdzają twój serwer z listy bez wchodzenia.</p>
+<!-- PARIDAD:INICIO -->
+<ul id="paridad">
+<li><strong>Codzienne zdrowie, choroby i leki</strong>: gra się online. Wersja: 1.8.6. Profil minimalny: pełna rola. Gdzie się wchodzi: W ośrodku zdrowia, aptece i u dentysty.</li>
+<li><strong>Żywy telefon: kontakty i aplikacje</strong>: gra się online. Wersja: 1.8.6, zmieniono w 1.8.7. Profil minimalny: pełna rola. Gdzie się wchodzi: W telefonie: Powiadomienia, poczta głosowa i ustawienia telefonu.</li>
+<li><strong>Prawa jazdy i egzaminy na nie</strong>: gra się online. Wersja: 1.8.6. Profil minimalny: pełna rola. Gdzie się wchodzi: W szkole jazdy i w klubie strzeleckim.</li>
+<li><strong>Trzynaście zawodów do gry</strong>: gra się online. Wersja: 1.8.6. Profil minimalny: pełna rola. Gdzie się wchodzi: W każdym miejscu pracy; ciemne interesy z telefonu.</li>
+<li><strong>Sport i zawody na siłowni</strong>: gra się online. Wersja: 1.8.6. Profil minimalny: pełna rola. Gdzie się wchodzi: Na siłowni, na plażach i w stajni.</li>
+<li><strong>Cele życiowe</strong>: gra się online. Wersja: 1.8.6. Profil minimalny: pełna rola. Gdzie się wchodzi: W telefonie, Twoje cele życiowe.</li>
+<li><strong>Wynajem mieszkań</strong>: gra się online. Wersja: 1.8.6. Profil minimalny: pełna rola. Gdzie się wchodzi: Na lotniskach, dworcach, Plaza Mayor, Playa Dorada i przystaniach.</li>
+<li><strong>Rodzina bohatera</strong>: gra się online. Wersja: 1.8.6, zmieniono w 1.8.7. Profil minimalny: pełna rola. Gdzie się wchodzi: W telefonie, Twoja rodzina, i w miejscowościach, gdzie mieszkają.</li>
+<li><strong>Życie toczy się dalej: stres, dziennik, upodobania, urodziny i starzenie się</strong>: gra się online. Wersja: 1.8.3. Profil minimalny: pełna rola. Gdzie się wchodzi: W całej grze; dziennik w telefonie.</li>
+<li><strong>Historia bohatera i jego relacje</strong>: gra się online. Wersja: 1.8.6. Profil minimalny: pełna rola. Gdzie się wchodzi: W telefonie, twoja historia i twoje relacje.</li>
+<li><strong>Nocne życie miasta dla dorosłych</strong>: gra się online. Wersja: 1.8.6. Profil minimalny: pełna rola. Gdzie się wchodzi: W twoich lokalach, nocą, z treściami dla dorosłych.</li>
+<li><strong>Niania i żłobek</strong>: gra się online. Wersja: 1.8.5. Profil minimalny: pełna rola. Gdzie się wchodzi: W telefonie i w twoim domu.</li>
+<li><strong>Ubrania dzieci</strong>: gra się online. Wersja: 1.8.5. Profil minimalny: pełna rola. Gdzie się wchodzi: W sklepach z ubraniami.</li>
+<li><strong>Wygląd: fryzjer, tatuaże i ciało</strong>: gra się online. Wersja: 1.8.2. Profil minimalny: podstawowy. Gdzie się wchodzi: U fryzjera, u tatuażysty i na siłowni.</li>
+<li><strong>Żeby odebrał cię partner lub partnerka, samochód partnera i spotkanie na żywo</strong>: gra się online. Wersja: 1.8.1. Profil minimalny: pełna rola. Gdzie się wchodzi: W telefonie, Życie towarzyskie.</li>
+<li><strong>Nastrój, stres i reputacja</strong>: gra się online. Wersja: 1.8.3. Profil minimalny: pełna rola. Gdzie się wchodzi: W całej grze.</li>
+<li><strong>Oceny z kursów i uniwersytet</strong>: gra się online. Wersja: 1.8.4. Profil minimalny: pełna rola. Gdzie się wchodzi: Na uniwersytecie i w szkole dla dorosłych.</li>
+<li><strong>Teatr, koncerty i pogrzeby</strong>: gra się online. Wersja: 1.8.3. Profil minimalny: podstawowy. Gdzie się wchodzi: W teatrze, w sali koncertowej i na cmentarzu.</li>
+<li><strong>Prawdziwi klienci i płeć</strong>: gra się online. Wersja: 1.8.6. Profil minimalny: pełna rola. Gdzie się wchodzi: W twoich interesach z ladą, a ich część w telefonie.</li>
+<li><strong>Szesnaście nowych interesów</strong>: gra się online. Wersja: 1.8.6. Profil minimalny: pełna rola. Gdzie się wchodzi: W każdym interesie na sprzedaż.</li>
+<li><strong>Żywe interesy: opinie, kontrole i wojna cenowa</strong>: gra się online. Wersja: 1.8.6. Profil minimalny: pełna rola. Gdzie się wchodzi: W twoich interesach i w telefonie.</li>
+<li><strong>Prawdziwe wędkarstwo i targ rybny</strong>: gra się online. Wersja: 1.8.6. Profil minimalny: pełna rola. Gdzie się wchodzi: Na nabrzeżu, na twojej łodzi i w hali rybnej.</li>
+<li><strong>Życie miasta i gospodarka dzielnic</strong>: gra się online. Wersja: 1.8.6. Profil minimalny: pełna rola. Gdzie się wchodzi: Po mieście; zakupy przez internet w telefonie.</li>
+<li><strong>Trzynaście ciemnych interesów</strong>: online, w scenie prywatnej. Wersja: 1.8.6. Profil minimalny: pełna rola. Gdzie się wchodzi: W telefonie i w każdym miejscu.</li>
+<li><strong>Włamania do domów</strong>: online, w scenie prywatnej. Wersja: 1.8.6. Profil minimalny: pełna rola. Gdzie się wchodzi: W telefonie, Okraść dom.</li>
+<li><strong>Półświatek</strong>: online, w scenie prywatnej. Wersja: 1.8.6, zmieniono w 1.8.7. Profil minimalny: pełna rola. Gdzie się wchodzi: W telefonie, Półświatek.</li>
+<li><strong>Osiem Historii miasta</strong>: online, w scenie prywatnej. Wersja: 1.8.6. Profil minimalny: pełna rola. Gdzie się wchodzi: W telefonie, Dostępne misje.</li>
+<li><strong>Siedem misji Urny</strong>: online, w scenie prywatnej. Wersja: 1.8.6. Profil minimalny: pełna rola. Gdzie się wchodzi: W telefonie, Dostępne misje.</li>
+<li><strong>Przygotowane skoki, szwindle i zlecenia</strong>: online, w scenie prywatnej. Wersja: 1.8.3. Profil minimalny: pełna rola. Gdzie się wchodzi: W miejscach na ulicy i w telefonie.</li>
+<li><strong>Jubiler i jego obrabowanie</strong>: online, w scenie prywatnej. Wersja: 1.8.4. Profil minimalny: pełna rola. Gdzie się wchodzi: W sklepie jubilerskim.</li>
+<li><strong>Kradzież pojazdów i ubezpieczenia</strong>: gra się online. Wersja: 1.8.4, zmieniono w 1.8.7. Profil minimalny: pełna rola. Gdzie się wchodzi: Na ulicy, przy zaparkowanym samochodzie; alarm w warsztacie.</li>
+<li><strong>Święta i kalendarz</strong>: gra się online. Wersja: 1.8.6. Profil minimalny: pełna rola. Gdzie się wchodzi: Według kalendarza serwera, który jest wspólny dla wszystkich.</li>
+<li><strong>Zasady świata i jego zdarzenia</strong>: gra się online. Wersja: 1.8.6. Profil minimalny: pełna rola. Gdzie się wchodzi: W całej grze.</li>
+<li><strong>Gazeta, audycja radiowa z dyskusją i kronika</strong>: gra się online. Wersja: 1.8.3. Profil minimalny: pełna rola. Gdzie się wchodzi: W kiosku i w telefonie.</li>
+<li><strong>Grupy miasta, sekrety możnych i głosowanie</strong>: gra się online. Wersja: 1.8.3. Profil minimalny: pełna rola. Gdzie się wchodzi: W ratuszu i w lokalach wyborczych.</li>
+<li><strong>Plotki, spiski, paser i inwigilacja</strong>: gra się online. Wersja: 1.8.3. Profil minimalny: pełna rola. Gdzie się wchodzi: Na ulicy i na komisariacie.</li>
+<li><strong>Badanie miejsca zbrodni</strong>: gra się online. Wersja: 1.8.3. Profil minimalny: pełna rola. Gdzie się wchodzi: W twoim zawodzie detektywa.</li>
+<li><strong>Turnieje i pamięć rywali</strong>: gra się online. Wersja: 1.8.3. Profil minimalny: pełna rola. Gdzie się wchodzi: W barach i w klubie towarzyskim.</li>
+<li><strong>Ratusz i wybory na burmistrza</strong>: tylko offline. Wersja: 1.8.4. Profil minimalny: żaden. Gdzie się wchodzi: W ratuszu. Dlaczego: na tym serwerze urząd burmistrza jest tylko offline: wspólne miasto prowadzi ten, kto administruje serwerem, i nie włączył urzędu burmistrza online. Kandydowanie, rządzenie i budowy są w twojej rozgrywce, offline.</li>
+<li><strong>Twoja banda: siedziby, ludzie, zadania, romans i kierowca</strong>: gra się online. Wersja: 1.8.6, zmieniono w 1.8.7. Profil minimalny: pełna rola. Gdzie się wchodzi: W telefonie, Twoja banda i Prośby twoich ludzi.</li>
+<li><strong>Interesy prowadzone przez twoją bandę</strong>: gra się online. Wersja: 1.8.6. Profil minimalny: pełna rola. Gdzie się wchodzi: W telefonie, Podkradanie w twoich interesach, i w każdym interesie.</li>
+<li><strong>Jednostka policji do walki z gangami</strong>: gra się online. Wersja: 1.8.4. Profil minimalny: pełna rola. Gdzie się wchodzi: W telefonie, Terytoria.</li>
+<li><strong>Rany, amunicja, tłumienie, rykoszety i wiatr</strong>: gra się online. Wersja: 1.8.6, zmieniono w 1.8.7. Profil minimalny: realizm bez walki między graczami. Gdzie się wchodzi: W każdej bójce.</li>
+<li><strong>Pojazdy w szczegółach: biegi, ładunek, nawierzchnia, awarie i paliwo</strong>: gra się online. Wersja: 1.8.6. Profil minimalny: pełna rola. Gdzie się wchodzi: Za kierownicą, a w telefonie Twój pojazd teraz.</li>
+<li><strong>Niszczenie pojazdów i reakcja ludzi</strong>: gra się online. Wersja: 1.8.4, zmieniono w 1.8.7. Profil minimalny: realizm bez walki między graczami. Gdzie się wchodzi: Na ulicy, przeciwko zaparkowanym i przejeżdżającym samochodom.</li>
+<li><strong>Wojny gangów na ulicy, karetki, patrole i poddawanie się</strong>: gra się online. Wersja: 1.7.1, zmieniono w 1.8.7. Profil minimalny: realizm bez walki między graczami. Gdzie się wchodzi: Na ulicy, przeciwko bandom.</li>
+<li><strong>Podróże do innych epok i New Calder, 1929</strong>: online, w scenie prywatnej. Wersja: 1.8.3. Profil minimalny: pełna rola. Gdzie się wchodzi: W kufrze na strychu i na stacji z 1929 roku.</li>
+<li><strong>Gry ekstremalne, śmierć ostateczna i długość dnia</strong>: tylko offline. Wersja: 1.8.3. Profil minimalny: żaden. Gdzie się wchodzi: Na początku rozgrywki. Dlaczego: na serwerze postać zapisuje serwer, a zegar jest ten sam dla wszystkich.</li>
+<li><strong>Jednoręcy bandyci, konie i giełda</strong>: gra się online. Wersja: 1.8.6, zmieniono w 1.8.7. Profil minimalny: pełna rola. Gdzie się wchodzi: W barach, kasynie, na torze wyścigów konnych i na giełdzie.</li>
+<li><strong>Telefon do kierowników z komórki</strong>: gra się online. Wersja: 1.8.7. Profil minimalny: pełna rola. Gdzie się wchodzi: W telefonie, Telefon do kierowników.</li>
+<li><strong>Co o tobie wiadomo na ulicy i na policji</strong>: gra się online. Wersja: 1.8.3. Profil minimalny: pełna rola. Gdzie się wchodzi: W miejscach na ulicy.</li>
+<li><strong>Dorobek wyścigowy każdego pojazdu</strong>: online, częściowo. Wersja: 1.8.7. Profil minimalny: podstawowy. Gdzie się wchodzi: W telefonie, Moje pojazdy, i w garażu. Dlaczego: wyścigi, które wygra, zapisują się i zostają przy pojeździe także na serwerze, ale to, co policja wie o wyścigach ulicznych kradzionego auta, liczy się tylko offline: na serwerze poszukiwaniami zajmuje się wspólna policja.</li>
+<li><strong>Rankingi i Galeria Sław</strong>: gra się online. Wersja: 1.8.7. Profil minimalny: podstawowy. Gdzie się wchodzi: W menu głównym, Rankingi.</li>
+<li><strong>Wieża kontroli lotów, klawiszem H w helikopterze albo awionetce</strong>: gra się online. Wersja: 1.8.7. Profil minimalny: podstawowy. Gdzie się wchodzi: Za sterami helikoptera albo awionetki, klawisz H.</li>
+<li><strong>Autopilot GPS w łodziach i statkach powietrznych</strong>: gra się online. Wersja: 1.8.6, zmieniono w 1.8.7. Profil minimalny: podstawowy. Gdzie się wchodzi: Za sterem albo za sterami, klawisz Y.</li>
+<li><strong>Ustawienia serwera z gry, dla tego, kto go administruje</strong>: gra się online. Wersja: 1.8.7. Profil minimalny: podstawowy. Gdzie się wchodzi: W telefonie, Online, Ustawienia serwera.</li>
+<li><strong>Społeczność serwera: sojusze, prasa, fundusz wzajemny, opiekunowie, umowy i aukcje</strong>: gra się online. Wersja: 1.8.6. Profil minimalny: podstawowy. Gdzie się wchodzi: W telefonie, Online, Ulica.</li>
+<li><strong>Tryb budowniczego</strong>: tylko offline. Wersja: 1.8.4. Profil minimalny: żaden. Gdzie się wchodzi: W trybie budowy. Dlaczego: budowanie zmienia mapę wszystkim; na serwerze nie można budować.</li>
+<li><strong>Klimat i długość dnia</strong>: tylko offline. Wersja: 1.8.3. Profil minimalny: żaden. Gdzie się wchodzi: W Opcjach: pogoda i długość dnia. Dlaczego: czas i godzinę wyznacza wspólny zegar serwera.</li>
+<li><strong>Świat, który otwiera się powoli</strong>: tylko offline. Wersja: 1.8.5. Profil minimalny: żaden. Gdzie się wchodzi: Na początku rozgrywki. Dlaczego: na serwerze świat jest cały dla wszystkich.</li>
+<li><strong>Więzienie i zawód policjanta</strong>: tylko offline. Wersja: 1.8.1. Profil minimalny: żaden. Gdzie się wchodzi: Gdy trafiasz do więzienia. Dlaczego: zderzają się ze wspólną policją, którą prowadzi serwer.</li>
+<li><strong>Dzielnice twojej bandy postaci</strong>: tylko offline. Wersja: 1.7.1. Profil minimalny: żaden. Gdzie się wchodzi: W telefonie, Terytoria. Dlaczego: dzielnice należą do band graczy, a prowadzi je serwer.</li>
+<li><strong>Karetki</strong>: tylko offline. Wersja: 1.7.1. Profil minimalny: żaden. Gdzie się wchodzi: Gdy zostaniesz ranny[|a]. Dlaczego: to, co spotka kogoś, kto upadnie na serwerze, rozstrzyga serwer.</li>
+<li><strong>Pożyczki, podatki i kredyty hipoteczne</strong>: tylko offline. Wersja: 1.8.1. Profil minimalny: żaden. Gdzie się wchodzi: W banku. Dlaczego: pieniądze z banku prowadzi serwer, a bank nie udziela pożyczek.</li>
+<li><strong>Zatrzymać teraźniejszość, gdy podróżujesz do innej epoki</strong>: tylko offline. Wersja: 1.8.5. Profil minimalny: żaden. Gdzie się wchodzi: Gdy podróżujesz do innej epoki. Dlaczego: zegar serwera nie zatrzymuje się dla nikogo.</li>
+<li><strong>Jazda drogą między miejscowościami</strong>: tylko offline. Wersja: 1.8.6. Profil minimalny: żaden. Gdzie się wchodzi: Przy wyjeździe z miejscowości, za kierownicą. Dlaczego: na serwerze podróż między miejscowościami jest taka sama dla wszystkich, a twojej drogi nikt inny by nie widział: na drogę wyjeżdża się jak zawsze, bez prowadzenia kilometr po kilometrze.</li>
+<li><strong>Wysiadanie i zwiedzanie przy drodze</strong>: nie dotyczy online. Wersja: 1.8.7. Profil minimalny: żaden. Gdzie się wchodzi: Na drodze, klawisz F. Dlaczego: idzie w parze z jazdą drogą, w którą nie gra się online.</li>
+<li><strong>Szyby w podróży drogą</strong>: nie dotyczy online. Wersja: 1.8.7. Profil minimalny: żaden. Gdzie się wchodzi: Na drodze, Shift+P. Dlaczego: idą w parze z jazdą drogą, w którą nie gra się online. W mieście Shift+P owszem podnosi i opuszcza szyby.</li>
+<li><strong>Naczepy i zlecenia przewozu ładunków</strong>: tylko offline. Wersja: 1.8.6. Profil minimalny: żaden. Gdzie się wchodzi: W centralach ładunków. Dlaczego: zlecenia wozi się drogą między miejscowościami, której na serwerze się nie prowadzi.</li>
+<li><strong>Park ramp La Colina</strong>: tylko offline. Wersja: 1.8.6. Profil minimalny: żaden. Gdzie się wchodzi: Na szczycie La Colina. Dlaczego: to teren tylko dla ciebie, bez ruchu ulicznego i bez policji, z płatnymi skokami; na serwerze ulica i policja są wspólne.</li>
+<li><strong>Sny podczas snu</strong>: tylko offline. Wersja: 1.8.6. Profil minimalny: żaden. Gdzie się wchodzi: Gdy śpisz kilka godzin. Dlaczego: na serwerze świat nie staje, gdy śpisz: sny, w które się gra, są do gry offline.</li>
+<li><strong>Prawdziwa pogoda i godzina z komputera</strong>: tylko offline. Wersja: 1.8.6. Profil minimalny: żaden. Gdzie się wchodzi: W Opcjach: długość dnia. Dlaczego: godzinę wyznacza wspólny zegar serwera.</li>
+<li><strong>Skoki przygotowane z twoją bandą</strong>: tylko offline. Wersja: 1.7.1. Profil minimalny: żaden. Gdzie się wchodzi: W telefonie, Skoki. Dlaczego: na serwerze twoi ludzie to pozostali gracze, a łupem i policją zajmuje się serwer. Tam, jeśli prowadzący je włączy, gra się w duże skoki z twoją grupą albo twoją bandą graczy, od drzwi lokalu z kasą albo banku; i w zwykły napad też.</li>
+</ul>
+<!-- PARIDAD:FIN -->
+<h3>Urząd burmistrza online</h3>
+<p>Od wersji 1.8.7 w urząd burmistrza można grać na twoim serwerze, ale jest domyślnie wyłączony (<code>alcaldia = no</code>), bo miasto jest wszystkich. Po włączeniu wybierasz sposób: wybory między graczami albo mianowanie przez administratora; kadencję; godziny wyborów i dni, które musi mieć konto, żeby głosować i kandydować. W pieniądzach i projektach ustawiasz budżet początkowy, wpływ z każdego dnia, maksimum skarbca, minimalny i maksymalny podatek (to, co ratusz zatrzymuje z pensji wypłacanych przez serwer, więc pieniądze nie powstają z niczego), limit każdego wydatku, limit dzienny i liczbę inwestycji naraz.</p>
+<ul>
+<li>Inwestycje są w pliku alcaldia.json w folderze danych serwera: za pierwszym razem zapisuje się go z domyślnymi, żebyś je zmienił, a polecenie <code>alcaldia recargar</code> wczytuje go ponownie. Każda ma identyfikator, nazwę, koszt, godziny, prawdopodobieństwo powodzenia, to, co wraca przy niepowodzeniu, dni działania, miejscowość i efekt: tańsze albo droższe opłaty w jej miejscowości albo pensje wyższe o pewien procent.</li>
+<li>Rządzący proponuje podatek i inwestycje; serwer sprawdza każdy wydatek z budżetem i limitami, pobiera go tylko raz, nawet jeśli przyjdzie powtórzony, i zapisuje w swojej księdze rachunkowej.</li>
+<li>Polecenie <code>alcaldia</code> (po angielsku <code>mayor</code>) mówi, jak wygląda sytuacja, a poza tym: <code>nombrar</code> i nazwa gracza, <code>cesar</code>, <code>elecciones</code>, <code>vetar</code> i numer inwestycji (trwającej: zwraca wydane pieniądze; zakończonej: odbiera jej efekt), <code>suspender</code>, <code>reanudar</code>, <code>ajustar</code> i kwota w euro, <code>registro</code> i liczba (księga rachunkowa), <code>proyectos</code> oraz <code>reiniciar confirmar</code>, które przywraca urząd do stanu początkowego, nie ruszając żadnej postaci, i zachowuje księgę.</li>
+<li>Wszystko zapisuje się w bazie danych i zostaje po ponownym uruchomieniu. Gdy urząd burmistrza jest wyłączony, ratusz, telefon i Dane i zasady mówią graczom, że na twoim serwerze działa on tylko offline.</li>
+</ul>
+<h3>Rynek domów, interesów, broni i pojazdów</h3>
+<p>Od wersji 1.8.7 gra ma aplikację rynku, w telefonie i na laptopie, z ceną każdego domu, interesu, broni i pojazdu na sprzedaż oraz z tym, ile przynosi każdy interes albo wynajęty dom. Na twoim serwerze, z <code>mercado_precios = si</code> (domyślnie wyłączone), ceny prowadzi serwer tym samym wzorem co gra: zmieniają się powoli z dniem, deszczem, wspólnymi świętami, wydarzeniami sezonowymi i popytem interesów. Gry tylko odczytują notowania; żadna nie może zmienić ceny. Przy kupnie domu albo interesu serwer honoruje cenę z notowania, które widział gracz, jeśli ma ono mniej niż <code>mercado_ventana</code> minut (domyślnie 10); jeśli nie, obecną, a gra podaje nową cenę przed pobraniem opłaty. Gdy rynek jest wyłączony, wszystko jest jak dawniej.</p>
+<h3>Zbrojownia, warsztat broni i duże skoki band</h3>
+<ul>
+<li>Z <code>taller_bandas</code> każda banda graczy ma zbrojownię i warsztat broni, które prowadzi serwer. Szef i prawa ręka kupują materiał z kasy bandy i zamawiają modele, ze zwykłym albo starannym wykończeniem; stół warsztatu pracuje <code>taller_horas_dia</code> godzin dziennie, z najwyżej <code>taller_cola_max</code> zamówieniami w kolejce, a zbrojownia mieści najwyżej <code>armero_max</code> sztuk broni. Wszyscy widzą to samo, wchodzi tylko broń, która wychodzi z warsztatu, a broń, którą ktoś ma, wraca do zbrojowni, jeśli ją odda, odejdzie z bandy, zostanie wyrzucony, padnie albo zostanie zatrzymany. Zapisuje się z serwerem i zostaje po ponownym uruchomieniu.</li>
+<li>Z <code>golpes_grandes</code> (i przestępstwami włączonymi w treściach online) grupa albo banda może zrobić duży skok spod drzwi lokalu z kasą albo w banku, każdy ze swoją rolą, w scenie prywatnej. Potrzeba <code>golpe_grupo_min</code> osób; serwer wycenia łup na podstawie kasy lokalu według danych (<code>golpe_botin_pct</code>), dzieli go po równo i nakłada poziom poszukiwania, o jedną gwiazdkę niższy, jeśli ktoś stoi na czatach. Płaci tylko wtedy, gdy dojdzie się do ucieczki i minie <code>golpe_segundos_min</code> sekund, a lokal i każdy uczestnik czekają <code>golpe_espera_minutos</code> minut przed następnym. Jeśli prowadzący wyjdzie albo serwer padnie, scena czeka <code>instancia_minutos</code> minut; jeśli nie wróci, zamyka się bez łupu i bez poszukiwania. Łup to źródło golpes, które płaci tylko serwer i które zostaje w audycie; polecenie <code>instancias</code> pokazuje trwające skoki i zbrojownie.</li>
+</ul>
 <h2 id="opciones">25. Wszystkie opcje konfiguracji</h2>
 <p>Każda opcja jest w osobnym wierszu <code>servidor.conf</code>, w postaci <code>nombre = valor</code>. Wiersze zaczynające się od krzyżyka to komentarze. W panelu są w Konfiguracji, Control+P, każda grupa na swojej karcie.</p>
 <p>Większość działa przy włączonym serwerze: z panelu po zatwierdzeniu; tekstowo po poleceniu <code>recargar</code>. Niektóre zasady, na przykład ruch uliczny, policję, przechodniów, walkę, treści dla dorosłych i ceny, gra każdego gracza dostaje przy wejściu: kto już jest w środku, odczuje je w pełni po ponownym wejściu. Te, które wymagają ponownego uruchomienia serwera, mówią o tym.</p>
@@ -1303,15 +1397,15 @@ a { color: #9fd0ff; }
 <li>Domyślnie: <code>3</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Mercado de casas, negocios, armas y vehículos: <code>mercado_precios</code></h4>
-<p>Con si, el servidor lleva los precios: cada casa, negocio, arma y vehículo en venta vale según su distrito, la demanda y la oferta, la lluvia, las fiestas, los sucesos de temporada y la demanda de los negocios, y cambia poco cada día. Los jugadores lo consultan en el Mercado del móvil y del portátil y pagan ese precio en la tienda; al comprar una casa o un negocio, el servidor comprueba que es el que le dijo. Hace falta la versión 1.8.7 del juego o una posterior. Con no, los precios son los de siempre.</p>
+<h4>Rynek domów, interesów, broni i pojazdów: <code>mercado_precios</code></h4>
+<p>Przy tak ceny prowadzi serwer: każdy dom, interes, broń i pojazd na sprzedaż jest wart tyle, ile wynika z dystryktu, popytu i podaży, deszczu, świąt, wydarzeń sezonowych i popytu na interesy, i co dzień zmienia się nieznacznie. Gracze sprawdzają to w Rynku w telefonie i laptopie i płacą tę cenę w sklepie; przy zakupie domu albo interesu serwer sprawdza, czy to ta, którą podał. Potrzebna jest gra w wersji 1.8.7 lub nowszej. Przy nie ceny są te co zawsze.</p>
 <ul>
 <li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>no</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Minutos que vale un precio del mercado: <code>mercado_ventana</code></h4>
-<p>Cada cuántos minutos de verdad saca el servidor precios nuevos, y cuánto tiempo después vale todavía uno anterior al comprar. Con el mercado apagado no cuenta.</p>
+<h4>Ile minut jest ważna cena z rynku: <code>mercado_ventana</code></h4>
+<p>Co ile prawdziwych minut serwer podaje nowe ceny i jak długo potem poprzednia jest jeszcze ważna przy zakupie. Przy wyłączonym rynku nie ma znaczenia.</p>
 <ul>
 <li>Liczba całkowita od 1 do 1440.</li>
 <li>Domyślnie: <code>10</code>.</li>
@@ -1821,66 +1915,66 @@ a { color: #9fd0ff; }
 <li>Domyślnie: <code>8</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h3>Taller, armero y golpes grandes de las bandas</h3>
-<p>El taller de armas y el armero que comparte cada banda de jugadores, y los golpes grandes preparados en grupo, que lleva el servidor.</p>
-<h4>Taller de armas y armero de las bandas: <code>taller_bandas</code></h4>
-<p>Con si, cada banda de jugadores tiene su armero y su taller de armas, que lleva el servidor: todos los de la banda ven lo mismo, en En línea, Tu banda. El jefe y la mano derecha compran el material con la caja, encargan modelos al banco y reparten las armas; cada uno puede llevar una, que vuelve al armero si la devuelve, deja la banda, cae o le detienen. Solo salen armas del taller: el juego de nadie puede meterlas. Con no, no hay ni taller ni armero, y quien lo busca oye por qué. Lo nota quien juega con la versión 1.8.7 o posterior.</p>
+<h3>Warsztat, zbrojownia i duże skoki band</h3>
+<p>Warsztat broni i zbrojownia wspólne dla każdej bandy graczy oraz duże skoki przygotowywane w grupie, prowadzone przez serwer.</p>
+<h4>Warsztat broni i zbrojownia band: <code>taller_bandas</code></h4>
+<p>Przy tak każda banda graczy ma swoją zbrojownię i swój warsztat broni, prowadzone przez serwer: wszyscy w bandzie widzą to samo, w Online, Twoja banda. Szef i prawa ręka kupują materiał z kasy, zamawiają modele na stole warsztatu i rozdzielają broń; każdy może mieć jedną sztukę, która wraca do zbrojowni, gdy ją odda, odejdzie z bandy, padnie albo zostanie zatrzymany. Broń pochodzi tylko z warsztatu: niczyja gra nie może jej dodać. Przy nie nie ma ani warsztatu, ani zbrojowni, a kto ich szuka, słyszy dlaczego. Odczuwa to ten, kto gra w wersji 1.8.7 lub nowszej.</p>
 <ul>
 <li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Horas de banco al día: <code>taller_horas_dia</code></h4>
-<p>Las horas que trabaja el banco del taller de cada banda en cada día del servidor, repartidas por horas. Cada modelo pide las suyas: una pistola, dos; un rifle, seis; con el acabado fino, la mitad más.</p>
+<h4>Godziny stołu warsztatowego dziennie: <code>taller_horas_dia</code></h4>
+<p>Ile godzin pracuje stół warsztatowy każdej bandy w każdym dniu serwera, rozłożone na godziny. Każdy model wymaga swoich: pistolet dwóch, karabin sześciu; przy starannym wykończeniu o połowę więcej.</p>
 <ul>
 <li>Liczba całkowita od 1 do 24.</li>
 <li>Domyślnie: <code>6</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Encargos en la cola del taller: <code>taller_cola_max</code></h4>
-<p>Cuántos encargos caben a la vez en la cola del banco de cada banda. Cada encargo es de un modelo, de una a diez armas.</p>
+<h4>Zamówienia w kolejce warsztatu: <code>taller_cola_max</code></h4>
+<p>Ile zamówień mieści się naraz w kolejce stołu warsztatowego każdej bandy. Każde zamówienie dotyczy jednego modelu, od jednej do dziesięciu sztuk broni.</p>
 <ul>
 <li>Liczba całkowita od 1 do 100.</li>
 <li>Domyślnie: <code>10</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Armas en el armero, como mucho: <code>armero_max</code></h4>
-<p>Las armas que puede guardar el armero de una banda. Con el armero lleno, el taller para lo que va al armero hasta que haya sitio.</p>
+<h4>Najwięcej broni w zbrojowni: <code>armero_max</code></h4>
+<p>Ile broni może przechowywać zbrojownia bandy. Gdy zbrojownia jest pełna, warsztat wstrzymuje to, co idzie do zbrojowni, aż zwolni się miejsce.</p>
 <ul>
 <li>Liczba całkowita od 1 do 10000.</li>
 <li>Domyślnie: <code>200</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Golpes grandes en grupo: <code>golpes_grandes</code></h4>
-<p>Con si, quien tiene los delitos encendidos en el contenido en línea puede preparar un golpe grande en la puerta de un local con caja, con los de su grupo o su banda que tenga al lado, cada uno con su papel. Va en una escena privada: el servidor valora el botín, lo reparte a partes iguales y pone la búsqueda. Si quien lo lleva se va o se cae el servidor, espera los minutos de las escenas privadas y, si no vuelve, se cierra sin botín ni búsqueda. Con no, quien lo busca oye por qué. Lo nota quien juega con la versión 1.8.7 o posterior.</p>
+<h4>Duże skoki grupowe: <code>golpes_grandes</code></h4>
+<p>Przy tak ten, kto ma włączone przestępstwa w treściach online, może przygotować duży skok przy drzwiach lokalu z kasą, z ludźmi ze swojej grupy albo bandy, którzy są obok, każdy ze swoją rolą. Odbywa się w scenie prywatnej: serwer wycenia łup, dzieli go po równo i ustala poszukiwania. Jeśli prowadzący odejdzie albo serwer padnie, czeka tyle minut co sceny prywatne i jeśli prowadzący nie wróci, skok zamyka się bez łupu i bez poszukiwań. Przy nie kto go szuka, słyszy dlaczego. Odczuwa to ten, kto gra w wersji 1.8.7 lub nowszej.</p>
 <ul>
 <li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Gente para un golpe grande, como poco: <code>golpe_grupo_min</code></h4>
-<p>Cuántas personas hacen falta como poco, contando a quien lo prepara. Como mucho, las que caben en una escena privada.</p>
+<h4>Ludzie do dużego skoku, co najmniej: <code>golpe_grupo_min</code></h4>
+<p>Ile osób potrzeba co najmniej, licząc tego, kto przygotowuje. Najwyżej tyle, ile mieści się w scenie prywatnej.</p>
 <ul>
 <li>Liczba całkowita od 1 do 16.</li>
 <li>Domyślnie: <code>2</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Botín de un golpe grande, por ciento: <code>golpe_botin_pct</code></h4>
-<p>El botín sale de la caja de ese tipo de local en los datos del juego, al azar entre lo poco y lo mucho que tiene, por este tanto por ciento. Con 150, la mitad más que un atraco de los de siempre.</p>
+<h4>Łup z dużego skoku, w procentach: <code>golpe_botin_pct</code></h4>
+<p>Łup pochodzi z kasy danego typu lokalu w danych gry, losowo między tym, ile ma najmniej, a ile najwięcej, pomnożony przez ten procent. Przy 150 o połowę więcej niż zwykły napad.</p>
 <ul>
 <li>Liczba całkowita od 10 do 1000.</li>
 <li>Domyślnie: <code>150</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Minutos de espera entre golpes grandes: <code>golpe_espera_minutos</code></h4>
-<p>Minutos de reloj que el local queda en alerta, y que cada uno tiene que esperar para otro golpe grande, desde que empieza uno, salga bien o mal.</p>
+<h4>Minuty przerwy między dużymi skokami: <code>golpe_espera_minutos</code></h4>
+<p>Minuty zegarowe, przez które lokal jest w pogotowiu i które każdy musi odczekać przed kolejnym dużym skokiem, licząc od rozpoczęcia skoku, udanego czy nie.</p>
 <ul>
 <li>Liczba całkowita od 0 do 10080.</li>
 <li>Domyślnie: <code>60</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Segundos que dura un golpe grande, como poco: <code>golpe_segundos_min</code></h4>
-<p>Un golpe que se da por acabado antes de estos segundos, o sin llegar a la huida, no se paga y queda en el registro.</p>
+<h4>Najkrótszy czas dużego skoku, w sekundach: <code>golpe_segundos_min</code></h4>
+<p>Skok uznany za zakończony przed upływem tych sekund albo bez dojścia do ucieczki nie jest wypłacany i trafia do rejestru.</p>
 <ul>
 <li>Liczba całkowita od 0 do 3600.</li>
 <li>Domyślnie: <code>45</code>.</li>
@@ -1981,189 +2075,111 @@ a { color: #9fd0ff; }
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h3>La alcaldía en línea</h3>
-<p>Si hay alcaldía en el servidor, cómo se llega a ella, cuánto dura el mandato y quién puede votar y presentarse.</p>
-<h4>Alcaldía en línea: <code>alcaldia</code></h4>
-<p>Con si, el servidor tiene alcaldía: un jugador gobierna la ciudad con las reglas de esta sección, propone el impuesto y los proyectos de alcaldia.json (en la carpeta de datos, que se escribe con los de serie la primera vez) y el servidor comprueba cada gasto con el presupuesto y lo apunta en su libro. Nadie crea dinero ni toca el mundo: los proyectos que salen bien abaratan tarifas o suben las nóminas de todos unos días. Quien administra lo lleva con la orden alcaldia (vetar, suspender, nombrar, reiniciar, registro). Hace falta la versión 1.8.7 del juego o una posterior. Con no, que es lo de serie, la alcaldía solo se juega sin conexión, y el juego lo explica en el ayuntamiento y en el móvil; lo guardado se conserva.</p>
+<h3>Urząd burmistrza online</h3>
+<p>Jeśli na serwerze jest urząd burmistrza: jak się do niego dochodzi, ile trwa kadencja i kto może głosować i kandydować.</p>
+<h4>Urząd burmistrza online: <code>alcaldia</code></h4>
+<p>Przy tak serwer ma urząd burmistrza: jeden gracz rządzi miastem według zasad z tej sekcji, proponuje podatek i projekty z alcaldia.json (w folderze danych, zapisywany za pierwszym razem domyślnymi) a serwer sprawdza każdy wydatek z budżetem i zapisuje go w swojej księdze. Nikt nie tworzy pieniędzy ani nie zmienia świata: udane projekty obniżają opłaty albo podnoszą wszystkim pensje na kilka dni. Administrator zarządza tym poleceniem alcaldia (vetar, suspender, nombrar, reiniciar, registro). Potrzebna jest gra w wersji 1.8.7 lub nowszej. Przy nie, domyślnie, w urząd burmistrza gra się tylko offline, a gra wyjaśnia to w ratuszu i w telefonie; zapisane dane zostają.</p>
 <ul>
 <li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>no</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Cómo se llega a la alcaldía: <code>alcaldia_metodo</code></h4>
-<p>Con elecciones, cuando no gobierna nadie se convocan solas: quien puede se presenta en el ayuntamiento, se vota durante las horas de abajo y gana quien más votos saca (si empatan, quien se presentó antes). Con nombramiento, solo quien administra pone a alguien, con la orden alcaldia nombrar; también puede convocar elecciones cuando quiera.</p>
+<h4>Jak zostaje się burmistrzem: <code>alcaldia_metodo</code></h4>
+<p>Przy opcji wybory, gdy nikt nie rządzi, zwołują się same: kto może, kandyduje w ratuszu, głosuje się przez godziny podane niżej i wygrywa ten, kto zbierze najwięcej głosów (przy remisie ten, kto zgłosił się wcześniej). Przy opcji nominacja tylko administrator kogoś wyznacza, poleceniem alcaldia nombrar; może też zwołać wybory, kiedy zechce.</p>
 <ul>
 <li>Wartości:<ul>
-<li><code>elecciones</code>: elecciones entre quienes se presentan.</li>
-<li><code>nombramiento</code>: lo nombra quien administra.</li>
+<li><code>elecciones</code>: wybory spośród kandydatów.</li>
+<li><code>nombramiento</code>: mianuje administrator.</li>
 </ul></li>
 <li>Domyślnie: <code>elecciones</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Días que dura un mandato: <code>alcaldia_mandato_dias</code></h4>
-<p>Días de reloj desde que alguien gana o es nombrado. Al acabar, la alcaldía queda libre.</p>
+<h4>Ile dni trwa kadencja: <code>alcaldia_mandato_dias</code></h4>
+<p>Dni zegarowe od chwili, gdy ktoś wygra albo zostanie mianowany. Po ich upływie urząd burmistrza jest wolny.</p>
 <ul>
 <li>Liczba całkowita od 1 do 365.</li>
 <li>Domyślnie: <code>14</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Horas que duran unas elecciones: <code>alcaldia_eleccion_horas</code></h4>
-<p>Horas de reloj para presentarse y votar. Al cerrarse se hace el recuento.</p>
+<h4>Ile godzin trwają wybory: <code>alcaldia_eleccion_horas</code></h4>
+<p>Godziny zegarowe na kandydowanie i głosowanie. Po zamknięciu liczy się głosy.</p>
 <ul>
 <li>Liczba całkowita od 1 do 720.</li>
 <li>Domyślnie: <code>48</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Días de cuenta para votar y presentarse: <code>alcaldia_antiguedad_dias</code></h4>
-<p>Cuántos días tiene que tener la cuenta de un jugador en este servidor para votar o presentarse. Con 0, puede cualquiera.</p>
+<h4>Dni konta, żeby głosować i kandydować: <code>alcaldia_antiguedad_dias</code></h4>
+<p>Ile dni musi mieć konto gracza na tym serwerze, żeby głosować albo kandydować. Przy 0 może każdy.</p>
 <ul>
 <li>Liczba całkowita od 0 do 365.</li>
 <li>Domyślnie: <code>0</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Repetir mandato: <code>alcaldia_reeleccion</code></h4>
-<p>Con si, que es lo de serie, quien gobierna puede presentarse otra vez. Con no, no.</p>
+<h4>Powtórna kadencja: <code>alcaldia_reeleccion</code></h4>
+<p>Przy tak, domyślnie, rządzący może kandydować ponownie. Przy nie nie może.</p>
 <ul>
 <li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h3>La alcaldía en línea: dinero y proyectos</h3>
-<p>El presupuesto de la ciudad, el impuesto de las nóminas y los topes de lo que puede gastar quien gobierna.</p>
-<h4>Presupuesto inicial: <code>alcaldia_presupuesto_inicial</code></h4>
-<p>Los euros que tiene la ciudad al encender la alcaldía o al reiniciarla. No son de nadie: solo se gastan en proyectos.</p>
+<h3>Urząd burmistrza online: pieniądze i projekty</h3>
+<p>Budżet miasta, podatek od pensji i limity tego, ile może wydać rządzący.</p>
+<h4>Budżet początkowy: <code>alcaldia_presupuesto_inicial</code></h4>
+<p>Euro, które miasto ma przy włączeniu albo zresetowaniu urzędu burmistrza. Nie należą do nikogo: wydaje się je tylko na projekty.</p>
 <ul>
 <li>Liczba całkowita od 0 do 100000000.</li>
 <li>Domyślnie: <code>50000</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Ingreso de cada día: <code>alcaldia_ingreso_dia</code></h4>
-<p>Los euros que recibe la ciudad cada día de reloj, además del impuesto. Con el servidor parado se recuperan tres días como mucho.</p>
+<h4>Dzienny wpływ: <code>alcaldia_ingreso_dia</code></h4>
+<p>Euro, które miasto dostaje każdego dnia zegarowego, oprócz podatku. Przy zatrzymanym serwerze nadrabia się najwyżej trzy dni.</p>
 <ul>
 <li>Liczba całkowita od 0 do 10000000.</li>
 <li>Domyślnie: <code>10000</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Presupuesto máximo: <code>alcaldia_presupuesto_max</code></h4>
-<p>Lo más que puede tener la ciudad en sus arcas. Lo que pase de aquí no entra.</p>
+<h4>Budżet maksymalny: <code>alcaldia_presupuesto_max</code></h4>
+<p>Najwięcej, ile miasto może mieć w kasie. To, co ponad, nie wpływa.</p>
 <ul>
 <li>Liczba całkowita od 0 do 1000000000.</li>
 <li>Domyślnie: <code>500000</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Impuesto mínimo: <code>alcaldia_impuesto_min</code></h4>
-<p>El tanto por ciento más bajo que puede poner quien gobierna. Es lo que el ayuntamiento retiene de las nóminas que paga el servidor; al empezar, el impuesto está aquí.</p>
+<h4>Podatek minimalny: <code>alcaldia_impuesto_min</code></h4>
+<p>Najniższy procent, jaki może ustawić rządzący. To, co ratusz potrąca z pensji wypłacanych przez serwer; na początku podatek ma tę wartość.</p>
 <ul>
 <li>Liczba całkowita od 0 do 50.</li>
 <li>Domyślnie: <code>0</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Impuesto máximo: <code>alcaldia_impuesto_max</code></h4>
-<p>El tanto por ciento más alto que puede poner quien gobierna. Si es menor que el mínimo, vale el mínimo.</p>
+<h4>Podatek maksymalny: <code>alcaldia_impuesto_max</code></h4>
+<p>Najwyższy procent, jaki może ustawić rządzący. Jeśli jest niższy niż minimum, obowiązuje minimum.</p>
 <ul>
 <li>Liczba całkowita od 0 do 50.</li>
 <li>Domyślnie: <code>15</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Tope de cada gasto: <code>alcaldia_gasto_max</code></h4>
-<p>Lo más que puede costar un proyecto. Uno más caro no se puede empezar.</p>
+<h4>Limit pojedynczego wydatku: <code>alcaldia_gasto_max</code></h4>
+<p>Najwięcej, ile może kosztować projekt. Droższego nie można rozpocząć.</p>
 <ul>
 <li>Liczba całkowita od 0 do 100000000.</li>
 <li>Domyślnie: <code>60000</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Tope de gasto de cada día: <code>alcaldia_gasto_dia</code></h4>
-<p>Lo más que puede gastar quien gobierna en un día de reloj, sumando todos los proyectos.</p>
+<h4>Dzienny limit wydatków: <code>alcaldia_gasto_dia</code></h4>
+<p>Najwięcej, ile rządzący może wydać w jednym dniu zegarowym, sumując wszystkie projekty.</p>
 <ul>
 <li>Liczba całkowita od 0 do 100000000.</li>
 <li>Domyślnie: <code>80000</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h4>Proyectos en obras a la vez: <code>alcaldia_obras_a_la_vez</code></h4>
-<p>Cuántos proyectos puede haber en obras al mismo tiempo.</p>
+<h4>Projekty w budowie naraz: <code>alcaldia_obras_a_la_vez</code></h4>
+<p>Ile projektów może być w budowie jednocześnie.</p>
 <ul>
 <li>Liczba całkowita od 1 do 10.</li>
 <li>Domyślnie: <code>2</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
-<h3 id="paridad">Lo que se juega en línea, sistema a sistema</h3>
-<p>Cada sistema del juego con su estado en un servidor: se juega en línea, en una escena privada, en parte, solo sin conexión o no aplica. El perfil es el más sencillo de los de perfil_contenido en que se juega; con a_medida, lo que enciendas. Los jugadores ven esta lista en el móvil, En línea, Datos y reglas de este servidor, y en la lista de servidores, al preguntar qué se juega en uno sin entrar. Donde algo no se juega, el juego dice por qué.</p>
-<table>
-<tr><th>Sistema</th><th>Stan</th><th>Wersja</th><th>Perfil mínimo</th><th>Dónde se entra</th><th>Por qué</th></tr>
-<tr><td>Codzienne zdrowie, choroby i leki</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el centro de salud, la farmacia y el dentista</td><td></td></tr>
-<tr><td>Żywy telefon: kontakty i aplikacje</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>rol completo</td><td>En el móvil: Notificaciones, el buzón de voz y los ajustes del móvil</td><td></td></tr>
-<tr><td>Prawa jazdy i egzaminy na nie</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En la autoescuela y en el club de tiro</td><td></td></tr>
-<tr><td>Trzynaście zawodów do gry</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En cada sitio de trabajo; los turbios, desde el móvil</td><td></td></tr>
-<tr><td>Sport i zawody na siłowni</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el gimnasio, las playas y la cuadra</td><td></td></tr>
-<tr><td>Cele życiowe</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, Tus metas de vida</td><td></td></tr>
-<tr><td>Wynajem mieszkań</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En los aeropuertos, las estaciones, la plaza Mayor, la Playa Dorada y los embarcaderos</td><td></td></tr>
-<tr><td>Rodzina bohatera</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>rol completo</td><td>En el móvil, Tu familia, y en los pueblos donde viven</td><td></td></tr>
-<tr><td>Życie toczy się dalej: stres, dziennik, upodobania, urodziny i starzenie się</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>Por todo el juego; el diario, en el móvil</td><td></td></tr>
-<tr><td>Historia bohatera i jego relacje</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, tu historia y tus relaciones</td><td></td></tr>
-<tr><td>Nocne życie miasta dla dorosłych</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En tus locales, de noche, con el contenido para adultos</td><td></td></tr>
-<tr><td>Niania i żłobek</td><td>se juega en línea</td><td>1.8.5</td><td>rol completo</td><td>En el móvil y en tu casa</td><td></td></tr>
-<tr><td>Ubrania dzieci</td><td>se juega en línea</td><td>1.8.5</td><td>rol completo</td><td>En las tiendas de ropa</td><td></td></tr>
-<tr><td>Wygląd: fryzjer, tatuaże i ciało</td><td>se juega en línea</td><td>1.8.2</td><td>podstawowy</td><td>En la peluquería, el tatuador y el gimnasio</td><td></td></tr>
-<tr><td>Żeby odebrał cię partner lub partnerka, samochód partnera i spotkanie na żywo</td><td>se juega en línea</td><td>1.8.1</td><td>rol completo</td><td>En el móvil, Vida social</td><td></td></tr>
-<tr><td>Nastrój, stres i reputacja</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>Por todo el juego</td><td></td></tr>
-<tr><td>Oceny z kursów i uniwersytet</td><td>se juega en línea</td><td>1.8.4</td><td>rol completo</td><td>En la universidad y en la escuela de adultos</td><td></td></tr>
-<tr><td>Teatr, koncerty i pogrzeby</td><td>se juega en línea</td><td>1.8.3</td><td>podstawowy</td><td>En el teatro, la sala de conciertos y el cementerio</td><td></td></tr>
-<tr><td>Prawdziwi klienci i płeć</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En tus negocios con mostrador, y su parte en el móvil</td><td></td></tr>
-<tr><td>Szesnaście nowych interesów</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En cada negocio en venta</td><td></td></tr>
-<tr><td>Żywe interesy: opinie, kontrole i wojna cenowa</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En tus negocios y en el móvil</td><td></td></tr>
-<tr><td>Prawdziwe wędkarstwo i targ rybny</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el muelle, en tu barco y en la lonja</td><td></td></tr>
-<tr><td>Życie miasta i gospodarka dzielnic</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>Por la ciudad; las compras por internet, en el móvil</td><td></td></tr>
-<tr><td>Trzynaście ciemnych interesów</td><td>en línea, en una escena privada</td><td>1.8.6</td><td>rol completo</td><td>En el móvil y en cada sitio</td><td></td></tr>
-<tr><td>Włamania do domów</td><td>en línea, en una escena privada</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, Robar en una casa</td><td></td></tr>
-<tr><td>Półświatek</td><td>en línea, en una escena privada</td><td>1.8.6, cambió en la 1.8.7</td><td>rol completo</td><td>En el móvil, Bajos fondos</td><td></td></tr>
-<tr><td>Osiem Historii miasta</td><td>en línea, en una escena privada</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, Misiones disponibles</td><td></td></tr>
-<tr><td>Siedem misji Urny</td><td>en línea, en una escena privada</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, Misiones disponibles</td><td></td></tr>
-<tr><td>Przygotowane skoki, szwindle i zlecenia</td><td>en línea, en una escena privada</td><td>1.8.3</td><td>rol completo</td><td>En los sitios de la calle y en el móvil</td><td></td></tr>
-<tr><td>Jubiler i jego obrabowanie</td><td>en línea, en una escena privada</td><td>1.8.4</td><td>rol completo</td><td>En la joyería</td><td></td></tr>
-<tr><td>Kradzież pojazdów i ubezpieczenia</td><td>se juega en línea</td><td>1.8.4, cambió en la 1.8.7</td><td>rol completo</td><td>En la calle, junto a un coche aparcado; la alarma, en el taller</td><td></td></tr>
-<tr><td>Święta i kalendarz</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>Por el calendario del servidor, que es el de todos</td><td></td></tr>
-<tr><td>Zasady świata i jego zdarzenia</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>Por todo el juego</td><td></td></tr>
-<tr><td>Gazeta, audycja radiowa z dyskusją i kronika</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>En el quiosco y en el móvil</td><td></td></tr>
-<tr><td>Grupy miasta, sekrety możnych i głosowanie</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>En el ayuntamiento y en los colegios electorales</td><td></td></tr>
-<tr><td>Plotki, spiski, paser i inwigilacja</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>Por la calle y en la comisaría</td><td></td></tr>
-<tr><td>Badanie miejsca zbrodni</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>En tu oficio de detective</td><td></td></tr>
-<tr><td>Turnieje i pamięć rywali</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>En los bares y en el club social</td><td></td></tr>
-<tr><td>Ratusz i wybory na burmistrza</td><td>solo sin conexión</td><td>1.8.4</td><td>żaden</td><td>En el ayuntamiento</td><td>en este servidor la alcaldía solo se juega sin conexión: la ciudad de todos la lleva quien administra el servidor, y no ha encendido la alcaldía en línea. Presentarte, gobernar y las obras se juegan en tu partida, sin conexión.</td></tr>
-<tr><td>Twoja banda: siedziby, ludzie, zadania, romans i kierowca</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>rol completo</td><td>En el móvil, Tu banda y Lo que te piden los tuyos</td><td></td></tr>
-<tr><td>Interesy prowadzone przez twoją bandę</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, Sisas en tus negocios, y en cada negocio</td><td></td></tr>
-<tr><td>Jednostka policji do walki z gangami</td><td>se juega en línea</td><td>1.8.4</td><td>rol completo</td><td>En el móvil, Territorios</td><td></td></tr>
-<tr><td>Rany, amunicja, tłumienie, rykoszety i wiatr</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>realismo sin combate entre jugadores</td><td>En cualquier pelea</td><td></td></tr>
-<tr><td>Pojazdy w szczegółach: biegi, ładunek, nawierzchnia, awarie i paliwo</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>Al volante, y en el móvil, Tu vehículo ahora</td><td></td></tr>
-<tr><td>Niszczenie pojazdów i reakcja ludzi</td><td>se juega en línea</td><td>1.8.4, cambió en la 1.8.7</td><td>realismo sin combate entre jugadores</td><td>En la calle, contra los coches aparcados y los que pasan</td><td></td></tr>
-<tr><td>Wojny gangów na ulicy, karetki, patrole i poddawanie się</td><td>se juega en línea</td><td>1.7.1, cambió en la 1.8.7</td><td>realismo sin combate entre jugadores</td><td>En la calle, contra las bandas</td><td></td></tr>
-<tr><td>Podróże do innych epok i New Calder, 1929</td><td>en línea, en una escena privada</td><td>1.8.3</td><td>rol completo</td><td>En el baúl del desván y en la estación de 1929</td><td></td></tr>
-<tr><td>Gry ekstremalne, śmierć ostateczna i długość dnia</td><td>solo sin conexión</td><td>1.8.3</td><td>żaden</td><td>Al empezar una partida</td><td>na serwerze postać zapisuje serwer, a zegar jest ten sam dla wszystkich.</td></tr>
-<tr><td>Las tragaperras, los caballos y la bolsa</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>rol completo</td><td>En los bares, el casino, el hipódromo y la bolsa</td><td></td></tr>
-<tr><td>Telefon do kierowników z komórki</td><td>se juega en línea</td><td>1.8.7</td><td>rol completo</td><td>En el móvil, Llamar a tus encargados</td><td></td></tr>
-<tr><td>Lo que se sabe de ti en la calle y en la policía</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>En los sitios de la calle</td><td></td></tr>
-<tr><td>El palmarés de cada vehículo</td><td>en línea, en parte</td><td>1.8.7</td><td>podstawowy</td><td>En el móvil, Mis vehículos, y en el garaje</td><td>las carreras que gana se apuntan y se guardan con el vehículo también en un servidor, pero lo que la policía sabe de los piques de un coche robado solo cuenta sin conexión: en un servidor la búsqueda la lleva la policía común.</td></tr>
-<tr><td>Las clasificaciones y el Salón de la Fama</td><td>se juega en línea</td><td>1.8.7</td><td>podstawowy</td><td>En el menú principal, Clasificaciones</td><td></td></tr>
-<tr><td>La torre de control, con la H en un helicóptero o una avioneta</td><td>se juega en línea</td><td>1.8.7</td><td>podstawowy</td><td>Al mando de un helicóptero o una avioneta, la H</td><td></td></tr>
-<tr><td>El piloto del GPS en barcos y aeronaves</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>podstawowy</td><td>Al timón o a los mandos, la Y</td><td></td></tr>
-<tr><td>Los ajustes del servidor desde el juego, para quien lo administra</td><td>se juega en línea</td><td>1.8.7</td><td>podstawowy</td><td>En el móvil, En línea, Ajustes del servidor</td><td></td></tr>
-<tr><td>La comunidad de un servidor: alianzas, prensa, fondo mutuo, padrinos, contratos y subastas</td><td>se juega en línea</td><td>1.8.6</td><td>podstawowy</td><td>En el móvil, En línea, La calle</td><td></td></tr>
-<tr><td>Tryb budowniczego</td><td>solo sin conexión</td><td>1.8.4</td><td>żaden</td><td>En el modo de construcción</td><td>budowanie zmienia mapę wszystkim; na serwerze nie można budować.</td></tr>
-<tr><td>Klimat i długość dnia</td><td>solo sin conexión</td><td>1.8.3</td><td>żaden</td><td>En Opciones, el tiempo y la duración del día</td><td>czas i godzinę wyznacza wspólny zegar serwera.</td></tr>
-<tr><td>Świat, który otwiera się powoli</td><td>solo sin conexión</td><td>1.8.5</td><td>żaden</td><td>Al empezar una partida</td><td>na serwerze świat jest cały dla wszystkich.</td></tr>
-<tr><td>Więzienie i zawód policjanta</td><td>solo sin conexión</td><td>1.8.1</td><td>żaden</td><td>Al ir a la cárcel</td><td>zderzają się ze wspólną policją, którą prowadzi serwer.</td></tr>
-<tr><td>Dzielnice twojej bandy postaci</td><td>solo sin conexión</td><td>1.7.1</td><td>żaden</td><td>En el móvil, Territorios</td><td>dzielnice należą do band graczy, a prowadzi je serwer.</td></tr>
-<tr><td>Karetki</td><td>solo sin conexión</td><td>1.7.1</td><td>żaden</td><td>Al caer herido</td><td>to, co spotka kogoś, kto upadnie na serwerze, rozstrzyga serwer.</td></tr>
-<tr><td>Pożyczki, podatki i kredyty hipoteczne</td><td>solo sin conexión</td><td>1.8.1</td><td>żaden</td><td>En el banco</td><td>pieniądze z banku prowadzi serwer, a bank nie udziela pożyczek.</td></tr>
-<tr><td>Zatrzymać teraźniejszość, gdy podróżujesz do innej epoki</td><td>solo sin conexión</td><td>1.8.5</td><td>żaden</td><td>Al viajar a otra época</td><td>zegar serwera nie zatrzymuje się dla nikogo.</td></tr>
-<tr><td>Conducir la carretera entre localidades</td><td>solo sin conexión</td><td>1.8.6</td><td>żaden</td><td>En una salida de la localidad, al volante</td><td>en un servidor el viaje entre localidades es el mismo para todos y la carretera de cada uno no la vería nadie más: se toma la carretera como siempre, sin conducirla kilómetro a kilómetro.</td></tr>
-<tr><td>Wysiadanie i zwiedzanie przy drodze</td><td>no aplica en línea</td><td>1.8.7</td><td>żaden</td><td>En la carretera, la F</td><td>va con conducir la carretera, que no se juega en línea.</td></tr>
-<tr><td>Szyby w podróży drogą</td><td>no aplica en línea</td><td>1.8.7</td><td>żaden</td><td>En la carretera, Mayúsculas P</td><td>van con conducir la carretera, que no se juega en línea. En la ciudad, Mayúsculas P sí sube y baja las ventanillas.</td></tr>
-<tr><td>Los tráileres y los encargos de carga</td><td>solo sin conexión</td><td>1.8.6</td><td>żaden</td><td>En las centrales de cargas</td><td>los encargos se llevan por la carretera entre localidades, que en un servidor no se conduce.</td></tr>
-<tr><td>El parque de rampas La Colina</td><td>solo sin conexión</td><td>1.8.6</td><td>żaden</td><td>En lo alto de La Colina</td><td>es un recinto para ti solo, sin tráfico ni policía, con sus saltos pagados; en un servidor la calle y la policía son de todos.</td></tr>
-<tr><td>Sny podczas snu</td><td>solo sin conexión</td><td>1.8.6</td><td>żaden</td><td>Al dormir unas horas</td><td>en un servidor el mundo no se para mientras duermes: los sueños que se juegan son para jugar sin conexión.</td></tr>
-<tr><td>El tiempo real y la hora del ordenador</td><td>solo sin conexión</td><td>1.8.6</td><td>żaden</td><td>En Opciones, la duración del día</td><td>la hora la manda el reloj común del servidor.</td></tr>
-<tr><td>Los golpes preparados con tu banda</td><td>solo sin conexión</td><td>1.7.1</td><td>żaden</td><td>En el móvil, Golpes</td><td>en un servidor tu gente son los demás jugadores, y el botín y la policía los lleva el servidor. Allí, si quien lo lleva los enciende, se juegan los golpes grandes con tu grupo o tu banda de jugadores, desde la puerta de un local con caja o el banco; y el atraco de siempre también.</td></tr>
-</table>
 <!-- OPCIONES:FIN -->
 </body>
 </html>

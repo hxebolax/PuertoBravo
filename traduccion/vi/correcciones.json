@@ -26861,5 +26861,6 @@
   "Con si, quien firma un contrato fijo en la oficina de empleo cobra su nómina al acabar cada periodo. La paga el servidor: él cuenta los turnos y pone la cifra, que sale de los datos del juego y no gasta la ganancia por hora. Con no, en este servidor no hay contratos fijos. Hace falta que el mundo del servidor sea el de la versión 1.7.1 o posterior.": "Khi bật: người ký hợp đồng dài hạn tại trung tâm việc làm sẽ nhận lương khi hết kỳ. Máy chủ trực tiếp chi trả: máy chủ đếm số ca làm và định ra mức tiền theo dữ liệu game, không tính vào hạn mức kiếm tiền mỗi giờ. Khi tắt: không có hợp đồng dài hạn trên máy chủ này. Yêu cầu dữ liệu thế giới của máy chủ từ bản 1.7.1 trở lên.",
   "Solo para pruebas. De serie, no: si alguien entra con su personaje desde otro sitio, la sesión anterior se cierra.": "Chỉ dùng để thử nghiệm. Mặc định là tắt: nếu ai đó đăng nhập nhân vật từ nơi khác, phiên đăng nhập trước sẽ bị ngắt.",
   "Valores: si o no.": "Các giá trị: si (bật) hoặc no (tắt).",
-  "tiene que ser si o no": "phải là si (bật) hoặc no (tắt)"
+  "tiene que ser si o no": "phải là si (bật) hoặc no (tắt)",
+  "Marcarlo en el GPS": "Đánh dấu trên GPS"
 }

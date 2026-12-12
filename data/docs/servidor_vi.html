@@ -409,7 +409,7 @@ a { color: #9fd0ff; }
 <li><code>instances (instancias)</code>: các cảnh riêng tư đang diễn ra và những cảnh có thể khôi phục.</li>
 <li><code>settings (ajustes)</code>: các tùy chọn của máy chủ mà không cần sửa tệp: không kèm gì, các mục; ajustes và một mục, các tùy chọn của mục đó kèm giá trị; ajustes và một tùy chọn, phần trợ giúp và giá trị của nó; ajustes, tùy chọn và giá trị thì thay đổi nó, áp dụng nếu được mà không cần khởi động lại và lưu vào servidor.conf. Để đặt một văn bản trống, gõ hai dấu nháy liền nhau.</li>
 <li><code>leaderboard (clasificacion)</code>: bảng xếp hạng: có đang bật không, các bảng, mùa và bao nhiêu người xuất hiện; clasificacion ver và một bảng cho biết những người đứng đầu; clasificacion ocultar, descalificar hoặc rehabilitar, một cái tên và, nếu muốn, một bảng phía sau; clasificacion borrar và một bảng thì đưa bảng đó về không (phải lặp lại với confirmar ở cuối); clasificacion temporada cerrar khép lại mùa và lưu ảnh chụp của mùa.</li>
-<li><code>mayor (alcaldia)</code>: la alcaldía en línea, si está encendida: sola, cómo está; alcaldia nombrar y un nombre lo nombra alcalde o alcaldesa; alcaldia cesar; alcaldia elecciones las convoca; alcaldia vetar y el número de un proyecto lo para y devuelve lo gastado, o le quita su efecto si ya acabó; alcaldia suspender y alcaldia reanudar; alcaldia ajustar y unos euros (con un menos delante, quita) cambia el presupuesto; alcaldia registro y un número dice las últimas cuentas; alcaldia proyectos y alcaldia recargar, la lista de alcaldia.json; alcaldia reiniciar confirmar la deja como nueva, sin tocar a ningún personaje.</li>
+<li><code>mayor (alcaldia)</code>: chức thị trưởng trực tuyến, nếu đang bật: gõ một mình, cho biết tình trạng; alcaldia nombrar và một cái tên thì bổ nhiệm người đó làm thị trưởng; alcaldia cesar; alcaldia elecciones thì tổ chức bầu cử; alcaldia vetar và số của một dự án thì dừng dự án và hoàn lại số đã chi, hoặc hủy hiệu lực của nó nếu đã kết thúc; alcaldia suspender và alcaldia reanudar; alcaldia ajustar và một số euro (có dấu trừ phía trước thì bớt đi) thì thay đổi ngân sách; alcaldia registro và một con số thì đọc các khoản gần nhất; alcaldia proyectos và alcaldia recargar, danh sách trong alcaldia.json; alcaldia reiniciar confirmar đưa nó về như mới, không động đến nhân vật nào.</li>
 </ul>
 <!-- ORDENES:FIN -->
 <p>Tên người chơi được gõ nguyên văn như vốn có, bao gồm cả khoảng trắng. Ví dụ: <code>expulsar Ana la Rápida</code> hoặc <code>decir Ana la Rápida: vặn nhỏ nhạc xuống</code>.</p>
@@ -774,6 +774,100 @@ a { color: #9fd0ff; }
 <li>Không làm thay đổi dấu vân tay của thế giới: những thứ mới là riêng tư. Các mức trần của từng nguồn đến cùng thế giới của bản 1.8.6, do người chơi đầu tiên vào bằng phiên bản đó mang tới; trong lúc chờ, máy chủ dùng các mức mặc định của mình.</li>
 </ul>
 
+<h3>Những gì chơi được trực tuyến, từng hệ thống</h3>
+<p>Từ bản 1.8.7, bảng dưới đây được lấy từ chính danh sách mà trò chơi dùng. Với từng hệ thống, bảng cho biết nó chơi được trực tuyến, trong cảnh riêng tư, một phần, cố ý chỉ có khi ngoại tuyến hay không có ý nghĩa khi trực tuyến; cấu hình đơn giản nhất có thể chơi nó, nơi vào và, nếu không đầy đủ, vì sao. Người chơi xem được bảng này trên điện thoại, trong Trực tuyến, Thông tin và luật lệ của máy chủ này, Toàn bộ danh sách, từng hệ thống, và khi tra cứu máy chủ của bạn từ danh sách mà không cần vào.</p>
+<!-- PARIDAD:INICIO -->
+<ul id="paridad">
+<li><strong>Sức khỏe hằng ngày, bệnh tật và thuốc men</strong>: chơi được trực tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ở trạm y tế, nhà thuốc và nha sĩ.</li>
+<li><strong>Điện thoại sống động: danh bạ và ứng dụng</strong>: chơi được trực tuyến. Phiên bản: 1.8.6, thay đổi ở bản 1.8.7. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Trên điện thoại: Thông báo, hộp thư thoại và cài đặt điện thoại.</li>
+<li><strong>Các bằng lái và kỳ thi của chúng</strong>: chơi được trực tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ở trường dạy lái xe và câu lạc bộ bắn súng.</li>
+<li><strong>Mười ba nghề có thể chơi</strong>: chơi được trực tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ở mỗi nơi làm việc; việc mờ ám thì từ điện thoại.</li>
+<li><strong>Thể thao và các giải đấu của phòng tập</strong>: chơi được trực tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ở phòng tập, các bãi biển và chuồng ngựa.</li>
+<li><strong>Các mục tiêu cuộc đời</strong>: chơi được trực tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Trên điện thoại, Mục tiêu sống của bạn.</li>
+<li><strong>Việc thuê nhà</strong>: chơi được trực tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ở các sân bay, nhà ga, Quảng Trường Lớn, Bãi biển Playa Dorada và các bến tàu.</li>
+<li><strong>Gia đình của nhân vật chính</strong>: chơi được trực tuyến. Phiên bản: 1.8.6, thay đổi ở bản 1.8.7. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Trên điện thoại, Gia đình của bạn, và ở các thị trấn nơi họ sống.</li>
+<li><strong>Cuộc sống cứ thế trôi: căng thẳng, nhật ký, sở thích, sinh nhật và tuổi già</strong>: chơi được trực tuyến. Phiên bản: 1.8.3. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Khắp trò chơi; nhật ký thì trên điện thoại.</li>
+<li><strong>Câu chuyện của nhân vật chính và các mối quan hệ</strong>: chơi được trực tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Trên điện thoại, câu chuyện của bạn và các mối quan hệ của bạn.</li>
+<li><strong>Đêm dành cho người lớn của thành phố</strong>: chơi được trực tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ở các cơ sở của bạn, vào ban đêm, với nội dung người lớn.</li>
+<li><strong>Người trông trẻ và nhà trẻ</strong>: chơi được trực tuyến. Phiên bản: 1.8.5. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Trên điện thoại và ở nhà bạn.</li>
+<li><strong>Quần áo của các con</strong>: chơi được trực tuyến. Phiên bản: 1.8.5. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ở các cửa hàng quần áo.</li>
+<li><strong>Diện mạo: tiệm cắt tóc, hình xăm và cơ thể</strong>: chơi được trực tuyến. Phiên bản: 1.8.2. Hồ sơ tối thiểu: cơ bản. Vào từ đâu: Ở tiệm làm tóc, tiệm xăm và phòng tập.</li>
+<li><strong>Để người yêu đón bạn, xe của người yêu và hẹn gặp trực tiếp</strong>: chơi được trực tuyến. Phiên bản: 1.8.1. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Trên điện thoại, Đời sống xã hội.</li>
+<li><strong>Tâm trạng, căng thẳng và danh tiếng</strong>: chơi được trực tuyến. Phiên bản: 1.8.3. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Khắp trò chơi.</li>
+<li><strong>Điểm các khóa học và đại học</strong>: chơi được trực tuyến. Phiên bản: 1.8.4. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ở trường đại học và trường bổ túc cho người lớn.</li>
+<li><strong>Nhà hát, các buổi hòa nhạc và đám tang</strong>: chơi được trực tuyến. Phiên bản: 1.8.3. Hồ sơ tối thiểu: cơ bản. Vào từ đâu: Ở nhà hát, phòng hòa nhạc và nghĩa trang.</li>
+<li><strong>Khách hàng thật và giới tính</strong>: chơi được trực tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ở các cơ sở có quầy của bạn, và phần của nó trên điện thoại.</li>
+<li><strong>Mười sáu cơ sở kinh doanh mới</strong>: chơi được trực tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ở mỗi cơ sở kinh doanh đang rao bán.</li>
+<li><strong>Cơ sở kinh doanh sống động: đánh giá, thanh tra và chiến tranh giá cả</strong>: chơi được trực tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ở các cơ sở của bạn và trên điện thoại.</li>
+<li><strong>Câu cá thật và chợ cá</strong>: chơi được trực tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ở bến cảng, trên thuyền của bạn và ở chợ cá.</li>
+<li><strong>Đời sống thành phố và kinh tế các khu phố</strong>: chơi được trực tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Khắp thành phố; mua sắm qua mạng thì trên điện thoại.</li>
+<li><strong>Mười ba công việc mờ ám</strong>: trực tuyến, trong một cảnh riêng tư. Phiên bản: 1.8.6. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Trên điện thoại và ở từng nơi.</li>
+<li><strong>Trộm nhà</strong>: trực tuyến, trong một cảnh riêng tư. Phiên bản: 1.8.6. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Trên điện thoại, Trộm một ngôi nhà.</li>
+<li><strong>Dưới đáy xã hội</strong>: trực tuyến, trong một cảnh riêng tư. Phiên bản: 1.8.6, thay đổi ở bản 1.8.7. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Trên điện thoại, Thế giới ngầm.</li>
+<li><strong>Tám Câu chuyện của thành phố</strong>: trực tuyến, trong một cảnh riêng tư. Phiên bản: 1.8.6. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Trên điện thoại, Nhiệm vụ hiện có.</li>
+<li><strong>Bảy nhiệm vụ của Chiếc thùng phiếu</strong>: trực tuyến, trong một cảnh riêng tư. Phiên bản: 1.8.6. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Trên điện thoại, Nhiệm vụ hiện có.</li>
+<li><strong>Các phi vụ được chuẩn bị, các vụ làm ăn mờ ám và các đơn hàng</strong>: trực tuyến, trong một cảnh riêng tư. Phiên bản: 1.8.3. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ở những nơi trên đường phố và trên điện thoại.</li>
+<li><strong>Tiệm kim hoàn và vụ cướp tiệm</strong>: trực tuyến, trong một cảnh riêng tư. Phiên bản: 1.8.4. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ở tiệm kim hoàn.</li>
+<li><strong>Trộm phương tiện và bảo hiểm</strong>: chơi được trực tuyến. Phiên bản: 1.8.4, thay đổi ở bản 1.8.7. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Trên đường phố, cạnh một chiếc xe đang đỗ; báo động thì ở xưởng sửa xe.</li>
+<li><strong>Các lễ hội và lịch</strong>: chơi được trực tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Theo lịch của máy chủ, là lịch chung của mọi người.</li>
+<li><strong>Luật lệ của thế giới và các sự kiện của nó</strong>: chơi được trực tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Khắp trò chơi.</li>
+<li><strong>Tờ báo, buổi tọa đàm trên đài và bài phóng sự</strong>: chơi được trực tuyến. Phiên bản: 1.8.3. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ở sạp báo và trên điện thoại.</li>
+<li><strong>Các nhóm của thành phố, bí mật của kẻ quyền thế và bỏ phiếu</strong>: chơi được trực tuyến. Phiên bản: 1.8.3. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ở tòa thị chính và ở các điểm bỏ phiếu.</li>
+<li><strong>Tin đồn, âm mưu, tay buôn đồ gian và giám sát</strong>: chơi được trực tuyến. Phiên bản: 1.8.3. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Trên đường phố và ở đồn cảnh sát.</li>
+<li><strong>Điều tra hiện trường một vụ án</strong>: chơi được trực tuyến. Phiên bản: 1.8.3. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Trong nghề thám tử của bạn.</li>
+<li><strong>Các giải đấu và trí nhớ về đối thủ</strong>: chơi được trực tuyến. Phiên bản: 1.8.3. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ở các quán bar và câu lạc bộ xã hội.</li>
+<li><strong>Tòa thị chính và cuộc bầu cử thị trưởng</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.4. Hồ sơ tối thiểu: không có. Vào từ đâu: Ở tòa thị chính. Lý do: trên máy chủ này chức thị trưởng chỉ chơi ngoại tuyến: thành phố chung do quản trị viên máy chủ điều hành, và họ chưa bật chức thị trưởng trực tuyến. Ra tranh cử, điều hành và các công trình được chơi trong ván của bạn, ngoại tuyến.</li>
+<li><strong>Băng của bạn: trụ sở, thành viên, nhiệm vụ, chuyện tình cảm và tài xế</strong>: chơi được trực tuyến. Phiên bản: 1.8.6, thay đổi ở bản 1.8.7. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Trên điện thoại, Băng nhóm của bạn và Người của bạn nhờ gì.</li>
+<li><strong>Các cơ sở kinh doanh do băng của bạn quản lý</strong>: chơi được trực tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Trên điện thoại, Ăn bớt ở cơ sở của bạn, và ở từng cơ sở.</li>
+<li><strong>Đơn vị cảnh sát chống các băng đảng</strong>: chơi được trực tuyến. Phiên bản: 1.8.4. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Trên điện thoại, Các địa bàn.</li>
+<li><strong>Vết thương, đạn dược, giảm thanh, đạn nảy và gió</strong>: chơi được trực tuyến. Phiên bản: 1.8.6, thay đổi ở bản 1.8.7. Hồ sơ tối thiểu: chân thực không có chiến đấu giữa người chơi. Vào từ đâu: Trong bất kỳ cuộc ẩu đả nào.</li>
+<li><strong>Phương tiện chuyên sâu: số xe, tải trọng, mặt đường, hỏng hóc và nhiên liệu</strong>: chơi được trực tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Khi lái xe, và trên điện thoại, Xe của bạn lúc này.</li>
+<li><strong>Phá hoại phương tiện và phản ứng của mọi người</strong>: chơi được trực tuyến. Phiên bản: 1.8.4, thay đổi ở bản 1.8.7. Hồ sơ tối thiểu: chân thực không có chiến đấu giữa người chơi. Vào từ đâu: Trên đường phố, nhắm vào những xe đang đỗ và xe chạy ngang qua.</li>
+<li><strong>Các cuộc chiến băng đảng trên phố, xe cứu thương, xe tuần tra và đầu hàng</strong>: chơi được trực tuyến. Phiên bản: 1.7.1, thay đổi ở bản 1.8.7. Hồ sơ tối thiểu: chân thực không có chiến đấu giữa người chơi. Vào từ đâu: Trên đường phố, đối đầu với các băng nhóm.</li>
+<li><strong>Các chuyến du hành đến các thời đại khác và New Calder, 1929</strong>: trực tuyến, trong một cảnh riêng tư. Phiên bản: 1.8.3. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Trong chiếc rương trên gác xép và ở nhà ga năm 1929.</li>
+<li><strong>Chế độ chơi khắc nghiệt, cái chết vĩnh viễn và độ dài của ngày</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.3. Hồ sơ tối thiểu: không có. Vào từ đâu: Khi bắt đầu một ván chơi. Lý do: trên máy chủ, nhân vật do máy chủ lưu giữ và đồng hồ giống nhau cho tất cả mọi người.</li>
+<li><strong>Máy đánh bạc, đua ngựa và sàn chứng khoán</strong>: chơi được trực tuyến. Phiên bản: 1.8.6, thay đổi ở bản 1.8.7. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ở các quán bar, sòng bạc, trường đua ngựa và sàn chứng khoán.</li>
+<li><strong>Gọi cho các người quản lý từ điện thoại</strong>: chơi được trực tuyến. Phiên bản: 1.8.7. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Trên điện thoại, Gọi cho các người quản lý.</li>
+<li><strong>Những gì đường phố và cảnh sát biết về bạn</strong>: chơi được trực tuyến. Phiên bản: 1.8.3. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ở những nơi trên đường phố.</li>
+<li><strong>Thành tích đua của từng phương tiện</strong>: trực tuyến, một phần. Phiên bản: 1.8.7. Hồ sơ tối thiểu: cơ bản. Vào từ đâu: Trên điện thoại, Phương tiện của tôi, và ở gara. Lý do: các cuộc đua mà xe thắng được ghi lại và lưu cùng xe, kể cả trên máy chủ, nhưng những gì cảnh sát biết về các cuộc đua đường phố của một chiếc xe ăn cắp chỉ tính khi chơi ngoại tuyến: trên máy chủ, việc truy nã do cảnh sát chung đảm nhận.</li>
+<li><strong>Bảng xếp hạng và Đại sảnh Danh vọng</strong>: chơi được trực tuyến. Phiên bản: 1.8.7. Hồ sơ tối thiểu: cơ bản. Vào từ đâu: Trong menu chính, Bảng xếp hạng.</li>
+<li><strong>Đài kiểm soát không lưu, với phím H trên trực thăng hoặc máy bay hạng nhẹ</strong>: chơi được trực tuyến. Phiên bản: 1.8.7. Hồ sơ tối thiểu: cơ bản. Vào từ đâu: Khi điều khiển trực thăng hoặc máy bay hạng nhẹ, phím H.</li>
+<li><strong>Lái tự động GPS trên tàu thuyền và máy bay</strong>: chơi được trực tuyến. Phiên bản: 1.8.6, thay đổi ở bản 1.8.7. Hồ sơ tối thiểu: cơ bản. Vào từ đâu: Khi cầm lái hoặc điều khiển, phím Y.</li>
+<li><strong>Cài đặt máy chủ ngay trong trò chơi, dành cho quản trị viên</strong>: chơi được trực tuyến. Phiên bản: 1.8.7. Hồ sơ tối thiểu: cơ bản. Vào từ đâu: Trên điện thoại, Trực tuyến, Cài đặt máy chủ.</li>
+<li><strong>Cộng đồng của một máy chủ: liên minh, báo chí, quỹ tương trợ, người đỡ đầu, hợp đồng và đấu giá</strong>: chơi được trực tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: cơ bản. Vào từ đâu: Trên điện thoại, Trực tuyến, Đường phố.</li>
+<li><strong>Chế độ xây dựng</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.4. Hồ sơ tối thiểu: không có. Vào từ đâu: Trong chế độ xây dựng. Lý do: việc xây dựng làm thay đổi bản đồ của mọi người; trên máy chủ thì không thể.</li>
+<li><strong>Thời tiết và độ dài của ngày</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.3. Hồ sơ tối thiểu: không có. Vào từ đâu: Trong Tùy chọn, thời tiết và độ dài của ngày. Lý do: thời gian và giờ giấc do đồng hồ chung của máy chủ quyết định.</li>
+<li><strong>Thế giới dần dần mở ra</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.5. Hồ sơ tối thiểu: không có. Vào từ đâu: Khi bắt đầu một ván chơi. Lý do: trên máy chủ, thế giới nguyên vẹn dành cho tất cả mọi người.</li>
+<li><strong>Nhà tù và nghề cảnh sát</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.1. Hồ sơ tối thiểu: không có. Vào từ đâu: Khi vào tù. Lý do: va chạm với cảnh sát chung do máy chủ điều hành.</li>
+<li><strong>Các khu phố của băng nhân vật của bạn</strong>: chỉ ngoại tuyến. Phiên bản: 1.7.1. Hồ sơ tối thiểu: không có. Vào từ đâu: Trên điện thoại, Các địa bàn. Lý do: các khu phố thuộc về băng của người chơi, và do máy chủ điều hành.</li>
+<li><strong>Xe cứu thương</strong>: chỉ ngoại tuyến. Phiên bản: 1.7.1. Hồ sơ tối thiểu: không có. Vào từ đâu: Khi bị thương ngã xuống. Lý do: ai gục ngã trên máy chủ thì do máy chủ giải quyết.</li>
+<li><strong>Các khoản vay, thuế và thế chấp</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.1. Hồ sơ tối thiểu: không có. Vào từ đâu: Ở ngân hàng. Lý do: tiền ngân hàng do máy chủ quản lý, và ngân hàng không cho vay.</li>
+<li><strong>Dừng hiện tại trong khi bạn du hành đến thời đại khác</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.5. Hồ sơ tối thiểu: không có. Vào từ đâu: Khi du hành sang thời đại khác. Lý do: đồng hồ của máy chủ không dừng lại vì bất kỳ ai.</li>
+<li><strong>Lái xe trên đường giữa các địa phương</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: không có. Vào từ đâu: Ở một lối ra khỏi địa phương, khi cầm lái. Lý do: trên máy chủ, chuyến đi giữa các địa phương là như nhau cho mọi người và con đường của mỗi người thì không ai khác thấy: bạn vẫn đi đường như mọi khi, nhưng không lái từng cây số một.</li>
+<li><strong>Xuống xe khám phá trên đường đi</strong>: không áp dụng trực tuyến. Phiên bản: 1.8.7. Hồ sơ tối thiểu: không có. Vào từ đâu: Trên đường lộ, phím F. Lý do: đi kèm với việc lái xe trên đường lộ, vốn không chơi trực tuyến.</li>
+<li><strong>Kính cửa sổ trên đường đi</strong>: không áp dụng trực tuyến. Phiên bản: 1.8.7. Hồ sơ tối thiểu: không có. Vào từ đâu: Trên đường lộ, Shift P. Lý do: đi kèm với việc lái xe trên đường lộ, vốn không chơi trực tuyến. Trong thành phố, Shift P vẫn nâng hạ cửa kính.</li>
+<li><strong>Xe đầu kéo và các đơn chở hàng</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: không có. Vào từ đâu: Ở các trung tâm hàng hóa. Lý do: các đơn hàng được chở theo đường giữa các địa phương, mà trên máy chủ thì không lái được.</li>
+<li><strong>Công viên đường dốc Đồi La Colina</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: không có. Vào từ đâu: Trên đỉnh Đồi La Colina. Lý do: đây là một khu vực chỉ dành riêng cho bạn, không có xe cộ hay cảnh sát, với những cú nhảy được trả tiền; trên máy chủ, đường phố và cảnh sát là của mọi người.</li>
+<li><strong>Giấc mơ khi ngủ</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: không có. Vào từ đâu: Khi ngủ vài tiếng. Lý do: trên máy chủ, thế giới không dừng lại khi bạn ngủ: những giấc mơ có thể chơi là để chơi ngoại tuyến.</li>
+<li><strong>Thời tiết thật và giờ của máy tính</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.6. Hồ sơ tối thiểu: không có. Vào từ đâu: Trong Tùy chọn, độ dài của ngày. Lý do: giờ giấc do đồng hồ chung của máy chủ quyết định.</li>
+<li><strong>Các phi vụ chuẩn bị cùng băng của bạn</strong>: chỉ ngoại tuyến. Phiên bản: 1.7.1. Hồ sơ tối thiểu: không có. Vào từ đâu: Trên điện thoại, Phi vụ. Lý do: trên máy chủ, người của bạn là những người chơi khác, còn chiến lợi phẩm và cảnh sát do máy chủ quản lý. Ở đó, nếu quản trị viên bật lên, bạn có thể chơi các phi vụ lớn với nhóm hoặc băng người chơi của bạn, từ cửa một cơ sở có két tiền hoặc ngân hàng; và vụ cướp quen thuộc cũng vậy.</li>
+</ul>
+<!-- PARIDAD:FIN -->
+<h3>Chức thị trưởng trực tuyến</h3>
+<p>Từ bản 1.8.7, chức thị trưởng có thể chơi trên máy chủ của bạn, nhưng mặc định bị tắt (<code>alcaldia = no</code>), vì thành phố là của mọi người. Khi bật, bạn chọn cách thức: bầu cử giữa người chơi hoặc do quản trị viên bổ nhiệm; nhiệm kỳ; số giờ của cuộc bầu cử và số ngày tuổi tài khoản cần có để bỏ phiếu và ra ứng cử. Trong phần tiền và dự án, bạn đặt ngân sách ban đầu, khoản thu mỗi ngày, mức tối đa của ngân khố, mức thuế tối thiểu và tối đa (phần tòa thị chính giữ lại từ tiền lương máy chủ trả, nên không tạo ra tiền mới), giới hạn mỗi khoản chi, giới hạn mỗi ngày và số công trình cùng lúc.</p>
+<ul>
+<li>Các công trình nằm trong tệp alcaldia.json ở thư mục dữ liệu của máy chủ: lần đầu tệp được ghi với các công trình mặc định để bạn sửa, và lệnh <code>alcaldia recargar</code> đọc lại tệp. Mỗi công trình có mã định danh, tên, chi phí, số giờ, xác suất thành công, phần được trả lại nếu thất bại, số ngày có hiệu lực, thị trấn và hiệu ứng: phí rẻ hơn hoặc đắt hơn ở thị trấn đó, hoặc tăng lương thêm một tỷ lệ phần trăm.</li>
+<li>Người cầm quyền đề xuất thuế và công trình; máy chủ kiểm tra từng khoản chi so với ngân sách và các giới hạn, chỉ thu một lần dù yêu cầu đến lặp lại, và ghi vào sổ sách của nó.</li>
+<li>Lệnh <code>alcaldia</code> (tiếng Anh là <code>mayor</code>) cho biết tình hình, và thêm: <code>nombrar</code> kèm một tên, <code>cesar</code>, <code>elecciones</code>, <code>vetar</code> kèm số của một công trình (đang thi công thì trả lại số tiền đã chi; đã xong thì bỏ hiệu ứng của nó), <code>suspender</code>, <code>reanudar</code>, <code>ajustar</code> kèm một số euro, <code>registro</code> kèm một con số (sổ sách), <code>proyectos</code> và <code>reiniciar confirmar</code>, lệnh này đưa chức thị trưởng về như mới mà không đụng đến nhân vật nào và vẫn giữ sổ sách.</li>
+<li>Mọi thứ được lưu trong cơ sở dữ liệu và vẫn còn sau khi khởi động lại. Khi chức thị trưởng bị tắt, tòa thị chính, điện thoại và Thông tin và luật lệ cho người chơi biết rằng trên máy chủ của bạn nó chỉ chơi khi ngoại tuyến.</li>
+</ul>
+<h3>Thị trường nhà, cơ sở kinh doanh, vũ khí và phương tiện</h3>
+<p>Từ bản 1.8.7, trò chơi có một ứng dụng thị trường, trên điện thoại và máy tính xách tay, với giá của từng căn nhà, cơ sở kinh doanh, vũ khí và phương tiện đang bán, và số tiền mỗi cơ sở kinh doanh hoặc căn nhà cho thuê mang lại. Trên máy chủ của bạn, với <code>mercado_precios = si</code> (mặc định tắt), giá do máy chủ quản lý theo cùng công thức với trò chơi: thay đổi dần theo ngày, mưa, các lễ hội chung, các sự kiện theo mùa và nhu cầu của các cơ sở kinh doanh. Trò chơi chỉ đọc bảng giá; không ai có thể đổi giá. Khi mua nhà hoặc cơ sở kinh doanh, máy chủ giữ giá theo bảng giá mà người chơi đã thấy nếu nó chưa quá <code>mercado_ventana</code> phút (mặc định 10); nếu không, dùng giá hiện tại, và trò chơi báo giá mới trước khi thu tiền. Khi thị trường tắt, mọi thứ như trước.</p>
+<h3>Kho vũ khí, xưởng vũ khí và các phi vụ lớn của các băng</h3>
+<ul>
+<li>Với <code>taller_bandas</code>, mỗi băng người chơi có một kho vũ khí và một xưởng vũ khí do máy chủ quản lý. Đại ca và cánh tay phải mua vật liệu bằng quỹ của băng và đặt làm các mẫu, với hoàn thiện thường hoặc tinh xảo; bàn làm việc của xưởng làm <code>taller_horas_dia</code> giờ mỗi ngày, với tối đa <code>taller_cola_max</code> đơn trong hàng đợi, và kho chứa tối đa <code>armero_max</code> vũ khí. Mọi người thấy giống nhau, chỉ vũ khí làm ra từ xưởng mới vào kho, và vũ khí ai đó đang giữ sẽ về lại kho nếu họ trả lại, rời băng, bị đuổi, gục ngã hoặc bị bắt. Được lưu cùng máy chủ và vẫn còn sau khi khởi động lại.</li>
+<li>Với <code>golpes_grandes</code> (và tội phạm được bật trong nội dung trực tuyến), một nhóm hoặc một băng có thể làm một phi vụ lớn từ cửa một cơ sở có két tiền hoặc ngân hàng, mỗi người một vai trò, trong cảnh riêng tư. Cần <code>golpe_grupo_min</code> người; máy chủ định giá chiến lợi phẩm dựa trên két tiền của cơ sở theo dữ liệu (<code>golpe_botin_pct</code>), chia đều và đặt mức truy nã, giảm một sao nếu có người canh gác. Chỉ trả tiền nếu đến được giai đoạn tẩu thoát và đã qua <code>golpe_segundos_min</code> giây, và cơ sở cũng như từng người phải chờ <code>golpe_espera_minutos</code> phút trước phi vụ tiếp theo. Nếu người cầm đầu rời đi hoặc máy chủ sập, cảnh chờ <code>instancia_minutos</code> phút; nếu họ không quay lại, cảnh đóng lại, không có chiến lợi phẩm và không bị truy nã. Chiến lợi phẩm là nguồn golpes, chỉ máy chủ trả và được ghi lại trong nhật ký kiểm tra; lệnh <code>instancias</code> hiện các phi vụ đang diễn ra và các kho vũ khí.</li>
+</ul>
 <h2 id="opciones">25. Tất cả các tùy chọn cấu hình</h2>
 <p>Mỗi tùy chọn nằm trên một dòng của tệp <code>servidor.conf</code>, theo định dạng <code>nombre = valor</code> (tên = giá trị). Các dòng bắt đầu bằng dấu thăng (#) là dòng chú thích. Trong bảng điều khiển các tùy chọn nằm ở phần Cài đặt (Control+P), mỗi nhóm nằm trong một thẻ riêng.</p>
 <p>Hầu hết các tùy chọn đều có hiệu lực ngay khi máy chủ đang chạy: từ bảng điều khiển khi bạn nhấn Đồng ý; ở chế độ dòng lệnh dùng lệnh <code>reload</code>. Một số luật chơi như giao thông, cảnh sát, người đi bộ, chiến đấu, nội dung người lớn và giá cả sẽ gửi tới trò chơi của từng người khi họ tham gia: ai đang trực tuyến sẽ nhận thấy trọn vẹn khi họ tham gia lại. Những tùy chọn nào cần khởi động lại máy chủ đều có ghi chú rõ ràng.</p>
@@ -1303,15 +1397,15 @@ a { color: #9fd0ff; }
 <li>Mặc định: <code>3</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Mercado de casas, negocios, armas y vehículos: <code>mercado_precios</code></h4>
-<p>Con si, el servidor lleva los precios: cada casa, negocio, arma y vehículo en venta vale según su distrito, la demanda y la oferta, la lluvia, las fiestas, los sucesos de temporada y la demanda de los negocios, y cambia poco cada día. Los jugadores lo consultan en el Mercado del móvil y del portátil y pagan ese precio en la tienda; al comprar una casa o un negocio, el servidor comprueba que es el que le dijo. Hace falta la versión 1.8.7 del juego o una posterior. Con no, los precios son los de siempre.</p>
+<h4>Thị trường nhà, cơ sở kinh doanh, vũ khí và phương tiện: <code>mercado_precios</code></h4>
+<p>Khi bật (si), máy chủ quản lý giá cả: mỗi căn nhà, cơ sở kinh doanh, vũ khí và phương tiện đang bán có giá tùy theo quận, cung và cầu, mưa, lễ hội, các sự kiện theo mùa và nhu cầu của các cơ sở kinh doanh, và thay đổi chút ít mỗi ngày. Người chơi tra cứu trong mục Thị trường trên điện thoại và máy tính xách tay và trả đúng giá đó tại cửa hàng; khi mua nhà hoặc cơ sở kinh doanh, máy chủ kiểm tra đó đúng là giá nó đã báo. Cần phiên bản 1.8.7 của trò chơi trở lên. Khi tắt (no), giá như mọi khi.</p>
 <ul>
 <li>Các giá trị: si (bật) hoặc no (tắt).</li>
 <li>Mặc định: <code>no</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Minutos que vale un precio del mercado: <code>mercado_ventana</code></h4>
-<p>Cada cuántos minutos de verdad saca el servidor precios nuevos, y cuánto tiempo después vale todavía uno anterior al comprar. Con el mercado apagado no cuenta.</p>
+<h4>Số phút một mức giá thị trường còn hiệu lực: <code>mercado_ventana</code></h4>
+<p>Cứ bao nhiêu phút thực máy chủ đưa ra giá mới, và sau đó bao lâu một mức giá cũ vẫn còn hiệu lực khi mua. Khi tắt thị trường thì không tính.</p>
 <ul>
 <li>Một số nguyên từ 1 đến 1440.</li>
 <li>Mặc định: <code>10</code>.</li>
@@ -1821,66 +1915,66 @@ a { color: #9fd0ff; }
 <li>Mặc định: <code>8</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h3>Taller, armero y golpes grandes de las bandas</h3>
-<p>El taller de armas y el armero que comparte cada banda de jugadores, y los golpes grandes preparados en grupo, que lleva el servidor.</p>
-<h4>Taller de armas y armero de las bandas: <code>taller_bandas</code></h4>
-<p>Con si, cada banda de jugadores tiene su armero y su taller de armas, que lleva el servidor: todos los de la banda ven lo mismo, en En línea, Tu banda. El jefe y la mano derecha compran el material con la caja, encargan modelos al banco y reparten las armas; cada uno puede llevar una, que vuelve al armero si la devuelve, deja la banda, cae o le detienen. Solo salen armas del taller: el juego de nadie puede meterlas. Con no, no hay ni taller ni armero, y quien lo busca oye por qué. Lo nota quien juega con la versión 1.8.7 o posterior.</p>
+<h3>Xưởng, kho vũ khí và các phi vụ lớn của các băng</h3>
+<p>Xưởng vũ khí và kho vũ khí dùng chung của mỗi băng nhóm người chơi, và các phi vụ lớn chuẩn bị theo nhóm, do máy chủ quản lý.</p>
+<h4>Xưởng vũ khí và kho vũ khí của các băng: <code>taller_bandas</code></h4>
+<p>Khi bật (si), mỗi băng nhóm người chơi có kho vũ khí và xưởng vũ khí riêng, do máy chủ quản lý: mọi thành viên trong băng đều thấy giống nhau, trong Trực tuyến, Băng nhóm của bạn. Đại ca và phó tướng mua vật liệu bằng tiền trong két của băng, đặt các mẫu cho bàn thợ làm và phân phát vũ khí; mỗi người có thể mang một khẩu, khẩu này trở về kho vũ khí nếu người đó trả lại, rời băng, gục ngã hoặc bị bắt. Vũ khí chỉ đến từ xưởng: trò chơi của không ai có thể đưa vũ khí vào. Khi tắt (no), không có xưởng lẫn kho vũ khí, và ai tìm đến sẽ được nghe lý do. Chỉ người chơi dùng phiên bản 1.8.7 trở lên mới thấy được điều này.</p>
 <ul>
 <li>Các giá trị: si (bật) hoặc no (tắt).</li>
 <li>Mặc định: <code>si</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Horas de banco al día: <code>taller_horas_dia</code></h4>
-<p>Las horas que trabaja el banco del taller de cada banda en cada día del servidor, repartidas por horas. Cada modelo pide las suyas: una pistola, dos; un rifle, seis; con el acabado fino, la mitad más.</p>
+<h4>Số giờ bàn thợ mỗi ngày: <code>taller_horas_dia</code></h4>
+<p>Số giờ bàn thợ trong xưởng của mỗi băng làm việc trong mỗi ngày của máy chủ, chia theo giờ. Mỗi mẫu cần số giờ riêng: súng ngắn, hai giờ; súng trường, sáu giờ; với hoàn thiện tinh xảo, thêm một nửa.</p>
 <ul>
 <li>Một số nguyên từ 1 đến 24.</li>
 <li>Mặc định: <code>6</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Encargos en la cola del taller: <code>taller_cola_max</code></h4>
-<p>Cuántos encargos caben a la vez en la cola del banco de cada banda. Cada encargo es de un modelo, de una a diez armas.</p>
+<h4>Đơn đặt hàng trong hàng chờ của xưởng: <code>taller_cola_max</code></h4>
+<p>Số đơn đặt hàng tối đa cùng lúc trong hàng chờ bàn thợ của mỗi băng. Mỗi đơn là một mẫu, từ một đến mười khẩu.</p>
 <ul>
 <li>Một số nguyên từ 1 đến 100.</li>
 <li>Mặc định: <code>10</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Armas en el armero, como mucho: <code>armero_max</code></h4>
-<p>Las armas que puede guardar el armero de una banda. Con el armero lleno, el taller para lo que va al armero hasta que haya sitio.</p>
+<h4>Số vũ khí tối đa trong kho vũ khí: <code>armero_max</code></h4>
+<p>Số vũ khí kho vũ khí của một băng có thể cất giữ. Khi kho đầy, xưởng tạm dừng những gì làm cho kho vũ khí đến khi có chỗ.</p>
 <ul>
 <li>Một số nguyên từ 1 đến 10000.</li>
 <li>Mặc định: <code>200</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Golpes grandes en grupo: <code>golpes_grandes</code></h4>
-<p>Con si, quien tiene los delitos encendidos en el contenido en línea puede preparar un golpe grande en la puerta de un local con caja, con los de su grupo o su banda que tenga al lado, cada uno con su papel. Va en una escena privada: el servidor valora el botín, lo reparte a partes iguales y pone la búsqueda. Si quien lo lleva se va o se cae el servidor, espera los minutos de las escenas privadas y, si no vuelve, se cierra sin botín ni búsqueda. Con no, quien lo busca oye por qué. Lo nota quien juega con la versión 1.8.7 o posterior.</p>
+<h4>Phi vụ lớn theo nhóm: <code>golpes_grandes</code></h4>
+<p>Khi bật (si), người bật tội ác trong nội dung trực tuyến có thể chuẩn bị một phi vụ lớn ở cửa một cơ sở có két tiền, cùng những người trong nhóm hoặc băng của mình đang đứng cạnh, mỗi người một vai trò. Phi vụ diễn ra trong một cảnh riêng tư: máy chủ ước tính chiến lợi phẩm, chia đều và đặt mức truy nã. Nếu người dẫn đầu rời đi hoặc máy chủ bị sập, máy chủ chờ số phút của cảnh riêng tư và, nếu người đó không quay lại, phi vụ kết thúc mà không có chiến lợi phẩm lẫn truy nã. Khi tắt (no), ai tìm đến sẽ được nghe lý do. Chỉ người chơi dùng phiên bản 1.8.7 trở lên mới thấy được điều này.</p>
 <ul>
 <li>Các giá trị: si (bật) hoặc no (tắt).</li>
 <li>Mặc định: <code>si</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Gente para un golpe grande, como poco: <code>golpe_grupo_min</code></h4>
-<p>Cuántas personas hacen falta como poco, contando a quien lo prepara. Como mucho, las que caben en una escena privada.</p>
+<h4>Số người tối thiểu cho một phi vụ lớn: <code>golpe_grupo_min</code></h4>
+<p>Số người tối thiểu cần có, tính cả người chuẩn bị. Tối đa là số người vừa trong một cảnh riêng tư.</p>
 <ul>
 <li>Một số nguyên từ 1 đến 16.</li>
 <li>Mặc định: <code>2</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Botín de un golpe grande, por ciento: <code>golpe_botin_pct</code></h4>
-<p>El botín sale de la caja de ese tipo de local en los datos del juego, al azar entre lo poco y lo mucho que tiene, por este tanto por ciento. Con 150, la mitad más que un atraco de los de siempre.</p>
+<h4>Chiến lợi phẩm của một phi vụ lớn, phần trăm: <code>golpe_botin_pct</code></h4>
+<p>Chiến lợi phẩm lấy từ két tiền của loại cơ sở đó trong dữ liệu trò chơi, ngẫu nhiên giữa mức ít và mức nhiều nó có, nhân với tỷ lệ phần trăm này. Với 150, nhiều hơn một nửa so với một vụ cướp thông thường.</p>
 <ul>
 <li>Một số nguyên từ 10 đến 1000.</li>
 <li>Mặc định: <code>150</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Minutos de espera entre golpes grandes: <code>golpe_espera_minutos</code></h4>
-<p>Minutos de reloj que el local queda en alerta, y que cada uno tiene que esperar para otro golpe grande, desde que empieza uno, salga bien o mal.</p>
+<h4>Số phút chờ giữa các phi vụ lớn: <code>golpe_espera_minutos</code></h4>
+<p>Số phút thực cơ sở ở trạng thái cảnh giác, và mỗi người phải chờ trước phi vụ lớn tiếp theo, kể từ khi một phi vụ bắt đầu, dù thành công hay thất bại.</p>
 <ul>
 <li>Một số nguyên từ 0 đến 10080.</li>
 <li>Mặc định: <code>60</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Segundos que dura un golpe grande, como poco: <code>golpe_segundos_min</code></h4>
-<p>Un golpe que se da por acabado antes de estos segundos, o sin llegar a la huida, no se paga y queda en el registro.</p>
+<h4>Số giây tối thiểu của một phi vụ lớn: <code>golpe_segundos_min</code></h4>
+<p>Một phi vụ bị coi là kết thúc trước số giây này, hoặc chưa đến giai đoạn tẩu thoát, sẽ không được trả tiền và được ghi vào nhật ký.</p>
 <ul>
 <li>Một số nguyên từ 0 đến 3600.</li>
 <li>Mặc định: <code>45</code>.</li>
@@ -1981,189 +2075,111 @@ a { color: #9fd0ff; }
 <li>Mặc định: <code>si</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h3>La alcaldía en línea</h3>
-<p>Si hay alcaldía en el servidor, cómo se llega a ella, cuánto dura el mandato y quién puede votar y presentarse.</p>
-<h4>Alcaldía en línea: <code>alcaldia</code></h4>
-<p>Con si, el servidor tiene alcaldía: un jugador gobierna la ciudad con las reglas de esta sección, propone el impuesto y los proyectos de alcaldia.json (en la carpeta de datos, que se escribe con los de serie la primera vez) y el servidor comprueba cada gasto con el presupuesto y lo apunta en su libro. Nadie crea dinero ni toca el mundo: los proyectos que salen bien abaratan tarifas o suben las nóminas de todos unos días. Quien administra lo lleva con la orden alcaldia (vetar, suspender, nombrar, reiniciar, registro). Hace falta la versión 1.8.7 del juego o una posterior. Con no, que es lo de serie, la alcaldía solo se juega sin conexión, y el juego lo explica en el ayuntamiento y en el móvil; lo guardado se conserva.</p>
+<h3>Chức thị trưởng trực tuyến</h3>
+<p>Nếu máy chủ có chức thị trưởng, cách lên chức, nhiệm kỳ kéo dài bao lâu và ai được bỏ phiếu và ra tranh cử.</p>
+<h4>Chức thị trưởng trực tuyến: <code>alcaldia</code></h4>
+<p>Khi bật (si), máy chủ có chức thị trưởng: một người chơi điều hành thành phố theo các quy tắc của mục này, đề xuất thuế và các dự án trong alcaldia.json (trong thư mục dữ liệu, được tạo với các dự án mặc định ở lần đầu tiên) và máy chủ kiểm tra từng khoản chi với ngân sách và ghi vào sổ sách. Không ai tạo ra tiền hay can thiệp vào thế giới: các dự án thành công sẽ giảm giá dịch vụ hoặc tăng lương cho mọi người trong vài ngày. Quản trị viên điều hành bằng lệnh alcaldia (vetar, suspender, nombrar, reiniciar, registro). Cần phiên bản 1.8.7 của trò chơi trở lên. Khi tắt (no), là mặc định, chức thị trưởng chỉ chơi được khi ngoại tuyến, và trò chơi giải thích điều đó tại tòa thị chính và trên điện thoại; dữ liệu đã lưu được giữ nguyên.</p>
 <ul>
 <li>Các giá trị: si (bật) hoặc no (tắt).</li>
 <li>Mặc định: <code>no</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Cómo se llega a la alcaldía: <code>alcaldia_metodo</code></h4>
-<p>Con elecciones, cuando no gobierna nadie se convocan solas: quien puede se presenta en el ayuntamiento, se vota durante las horas de abajo y gana quien más votos saca (si empatan, quien se presentó antes). Con nombramiento, solo quien administra pone a alguien, con la orden alcaldia nombrar; también puede convocar elecciones cuando quiera.</p>
+<h4>Cách lên chức thị trưởng: <code>alcaldia_metodo</code></h4>
+<p>Với bầu cử (elecciones), khi không ai nắm quyền thì bầu cử tự được tổ chức: ai đủ điều kiện thì ra tranh cử tại tòa thị chính, bỏ phiếu trong số giờ ở bên dưới và người được nhiều phiếu nhất sẽ thắng (nếu hòa, người ra tranh cử trước thắng). Với bổ nhiệm (nombramiento), chỉ quản trị viên chỉ định người nắm quyền, bằng lệnh alcaldia nombrar; quản trị viên cũng có thể tổ chức bầu cử bất cứ lúc nào.</p>
 <ul>
 <li>Các giá trị:<ul>
-<li><code>elecciones</code>: elecciones entre quienes se presentan.</li>
-<li><code>nombramiento</code>: lo nombra quien administra.</li>
+<li><code>elecciones</code>: bầu cử giữa những người ra tranh cử.</li>
+<li><code>nombramiento</code>: quản trị viên bổ nhiệm.</li>
 </ul></li>
 <li>Mặc định: <code>elecciones</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Días que dura un mandato: <code>alcaldia_mandato_dias</code></h4>
-<p>Días de reloj desde que alguien gana o es nombrado. Al acabar, la alcaldía queda libre.</p>
+<h4>Số ngày của một nhiệm kỳ: <code>alcaldia_mandato_dias</code></h4>
+<p>Số ngày thực kể từ khi ai đó thắng cử hoặc được bổ nhiệm. Khi hết, chức thị trưởng bỏ trống.</p>
 <ul>
 <li>Một số nguyên từ 1 đến 365.</li>
 <li>Mặc định: <code>14</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Horas que duran unas elecciones: <code>alcaldia_eleccion_horas</code></h4>
-<p>Horas de reloj para presentarse y votar. Al cerrarse se hace el recuento.</p>
+<h4>Số giờ một cuộc bầu cử kéo dài: <code>alcaldia_eleccion_horas</code></h4>
+<p>Số giờ thực để ra tranh cử và bỏ phiếu. Khi kết thúc thì kiểm phiếu.</p>
 <ul>
 <li>Một số nguyên từ 1 đến 720.</li>
 <li>Mặc định: <code>48</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Días de cuenta para votar y presentarse: <code>alcaldia_antiguedad_dias</code></h4>
-<p>Cuántos días tiene que tener la cuenta de un jugador en este servidor para votar o presentarse. Con 0, puede cualquiera.</p>
+<h4>Số ngày của tài khoản để bỏ phiếu và ra tranh cử: <code>alcaldia_antiguedad_dias</code></h4>
+<p>Tài khoản của người chơi trên máy chủ này phải được bao nhiêu ngày để bỏ phiếu hoặc ra tranh cử. Với 0, ai cũng được.</p>
 <ul>
 <li>Một số nguyên từ 0 đến 365.</li>
 <li>Mặc định: <code>0</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Repetir mandato: <code>alcaldia_reeleccion</code></h4>
-<p>Con si, que es lo de serie, quien gobierna puede presentarse otra vez. Con no, no.</p>
+<h4>Tái nhiệm: <code>alcaldia_reeleccion</code></h4>
+<p>Khi bật (si), là mặc định, người đang nắm quyền có thể ra tranh cử lần nữa. Khi tắt (no), thì không.</p>
 <ul>
 <li>Các giá trị: si (bật) hoặc no (tắt).</li>
 <li>Mặc định: <code>si</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h3>La alcaldía en línea: dinero y proyectos</h3>
-<p>El presupuesto de la ciudad, el impuesto de las nóminas y los topes de lo que puede gastar quien gobierna.</p>
-<h4>Presupuesto inicial: <code>alcaldia_presupuesto_inicial</code></h4>
-<p>Los euros que tiene la ciudad al encender la alcaldía o al reiniciarla. No son de nadie: solo se gastan en proyectos.</p>
+<h3>Chức thị trưởng trực tuyến: tiền và dự án</h3>
+<p>Ngân sách của thành phố, thuế trên tiền lương và các mức trần chi tiêu của người nắm quyền.</p>
+<h4>Ngân sách ban đầu: <code>alcaldia_presupuesto_inicial</code></h4>
+<p>Số euro thành phố có khi bật hoặc khởi động lại chức thị trưởng. Không thuộc về ai: chỉ được chi cho các dự án.</p>
 <ul>
 <li>Một số nguyên từ 0 đến 100000000.</li>
 <li>Mặc định: <code>50000</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Ingreso de cada día: <code>alcaldia_ingreso_dia</code></h4>
-<p>Los euros que recibe la ciudad cada día de reloj, además del impuesto. Con el servidor parado se recuperan tres días como mucho.</p>
+<h4>Thu nhập mỗi ngày: <code>alcaldia_ingreso_dia</code></h4>
+<p>Số euro thành phố nhận mỗi ngày thực, ngoài tiền thuế. Khi máy chủ dừng, chỉ bù lại tối đa ba ngày.</p>
 <ul>
 <li>Một số nguyên từ 0 đến 10000000.</li>
 <li>Mặc định: <code>10000</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Presupuesto máximo: <code>alcaldia_presupuesto_max</code></h4>
-<p>Lo más que puede tener la ciudad en sus arcas. Lo que pase de aquí no entra.</p>
+<h4>Ngân sách tối đa: <code>alcaldia_presupuesto_max</code></h4>
+<p>Số tiền tối đa thành phố có thể có trong ngân quỹ. Phần vượt quá sẽ không được nhận vào.</p>
 <ul>
 <li>Một số nguyên từ 0 đến 1000000000.</li>
 <li>Mặc định: <code>500000</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Impuesto mínimo: <code>alcaldia_impuesto_min</code></h4>
-<p>El tanto por ciento más bajo que puede poner quien gobierna. Es lo que el ayuntamiento retiene de las nóminas que paga el servidor; al empezar, el impuesto está aquí.</p>
+<h4>Thuế tối thiểu: <code>alcaldia_impuesto_min</code></h4>
+<p>Tỷ lệ phần trăm thấp nhất mà người nắm quyền có thể đặt. Đây là phần tòa thị chính khấu trừ từ tiền lương máy chủ trả; lúc bắt đầu, thuế ở mức này.</p>
 <ul>
 <li>Một số nguyên từ 0 đến 50.</li>
 <li>Mặc định: <code>0</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Impuesto máximo: <code>alcaldia_impuesto_max</code></h4>
-<p>El tanto por ciento más alto que puede poner quien gobierna. Si es menor que el mínimo, vale el mínimo.</p>
+<h4>Thuế tối đa: <code>alcaldia_impuesto_max</code></h4>
+<p>Tỷ lệ phần trăm cao nhất mà người nắm quyền có thể đặt. Nếu thấp hơn mức tối thiểu, lấy mức tối thiểu.</p>
 <ul>
 <li>Một số nguyên từ 0 đến 50.</li>
 <li>Mặc định: <code>15</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Tope de cada gasto: <code>alcaldia_gasto_max</code></h4>
-<p>Lo más que puede costar un proyecto. Uno más caro no se puede empezar.</p>
+<h4>Mức trần mỗi khoản chi: <code>alcaldia_gasto_max</code></h4>
+<p>Chi phí tối đa của một dự án. Dự án đắt hơn không thể khởi công.</p>
 <ul>
 <li>Một số nguyên từ 0 đến 100000000.</li>
 <li>Mặc định: <code>60000</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Tope de gasto de cada día: <code>alcaldia_gasto_dia</code></h4>
-<p>Lo más que puede gastar quien gobierna en un día de reloj, sumando todos los proyectos.</p>
+<h4>Mức trần chi tiêu mỗi ngày: <code>alcaldia_gasto_dia</code></h4>
+<p>Số tiền tối đa người nắm quyền có thể chi trong một ngày thực, cộng tất cả các dự án.</p>
 <ul>
 <li>Một số nguyên từ 0 đến 100000000.</li>
 <li>Mặc định: <code>80000</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h4>Proyectos en obras a la vez: <code>alcaldia_obras_a_la_vez</code></h4>
-<p>Cuántos proyectos puede haber en obras al mismo tiempo.</p>
+<h4>Số dự án thi công cùng lúc: <code>alcaldia_obras_a_la_vez</code></h4>
+<p>Số dự án có thể thi công cùng một lúc.</p>
 <ul>
 <li>Một số nguyên từ 1 đến 10.</li>
 <li>Mặc định: <code>2</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
-<h3 id="paridad">Lo que se juega en línea, sistema a sistema</h3>
-<p>Cada sistema del juego con su estado en un servidor: se juega en línea, en una escena privada, en parte, solo sin conexión o no aplica. El perfil es el más sencillo de los de perfil_contenido en que se juega; con a_medida, lo que enciendas. Los jugadores ven esta lista en el móvil, En línea, Datos y reglas de este servidor, y en la lista de servidores, al preguntar qué se juega en uno sin entrar. Donde algo no se juega, el juego dice por qué.</p>
-<table>
-<tr><th>Sistema</th><th>Trạng thái</th><th>Phiên bản</th><th>Perfil mínimo</th><th>Dónde se entra</th><th>Por qué</th></tr>
-<tr><td>Sức khỏe hằng ngày, bệnh tật và thuốc men</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el centro de salud, la farmacia y el dentista</td><td></td></tr>
-<tr><td>Điện thoại sống động: danh bạ và ứng dụng</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>rol completo</td><td>En el móvil: Notificaciones, el buzón de voz y los ajustes del móvil</td><td></td></tr>
-<tr><td>Các bằng lái và kỳ thi của chúng</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En la autoescuela y en el club de tiro</td><td></td></tr>
-<tr><td>Mười ba nghề có thể chơi</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En cada sitio de trabajo; los turbios, desde el móvil</td><td></td></tr>
-<tr><td>Thể thao và các giải đấu của phòng tập</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el gimnasio, las playas y la cuadra</td><td></td></tr>
-<tr><td>Các mục tiêu cuộc đời</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, Tus metas de vida</td><td></td></tr>
-<tr><td>Việc thuê nhà</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En los aeropuertos, las estaciones, la plaza Mayor, la Playa Dorada y los embarcaderos</td><td></td></tr>
-<tr><td>Gia đình của nhân vật chính</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>rol completo</td><td>En el móvil, Tu familia, y en los pueblos donde viven</td><td></td></tr>
-<tr><td>Cuộc sống cứ thế trôi: căng thẳng, nhật ký, sở thích, sinh nhật và tuổi già</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>Por todo el juego; el diario, en el móvil</td><td></td></tr>
-<tr><td>Câu chuyện của nhân vật chính và các mối quan hệ</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, tu historia y tus relaciones</td><td></td></tr>
-<tr><td>Đêm dành cho người lớn của thành phố</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En tus locales, de noche, con el contenido para adultos</td><td></td></tr>
-<tr><td>Người trông trẻ và nhà trẻ</td><td>se juega en línea</td><td>1.8.5</td><td>rol completo</td><td>En el móvil y en tu casa</td><td></td></tr>
-<tr><td>Quần áo của các con</td><td>se juega en línea</td><td>1.8.5</td><td>rol completo</td><td>En las tiendas de ropa</td><td></td></tr>
-<tr><td>Diện mạo: tiệm cắt tóc, hình xăm và cơ thể</td><td>se juega en línea</td><td>1.8.2</td><td>cơ bản</td><td>En la peluquería, el tatuador y el gimnasio</td><td></td></tr>
-<tr><td>Để người yêu đón bạn, xe của người yêu và hẹn gặp trực tiếp</td><td>se juega en línea</td><td>1.8.1</td><td>rol completo</td><td>En el móvil, Vida social</td><td></td></tr>
-<tr><td>Tâm trạng, căng thẳng và danh tiếng</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>Por todo el juego</td><td></td></tr>
-<tr><td>Điểm các khóa học và đại học</td><td>se juega en línea</td><td>1.8.4</td><td>rol completo</td><td>En la universidad y en la escuela de adultos</td><td></td></tr>
-<tr><td>Nhà hát, các buổi hòa nhạc và đám tang</td><td>se juega en línea</td><td>1.8.3</td><td>cơ bản</td><td>En el teatro, la sala de conciertos y el cementerio</td><td></td></tr>
-<tr><td>Khách hàng thật và giới tính</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En tus negocios con mostrador, y su parte en el móvil</td><td></td></tr>
-<tr><td>Mười sáu cơ sở kinh doanh mới</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En cada negocio en venta</td><td></td></tr>
-<tr><td>Cơ sở kinh doanh sống động: đánh giá, thanh tra và chiến tranh giá cả</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En tus negocios y en el móvil</td><td></td></tr>
-<tr><td>Câu cá thật và chợ cá</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el muelle, en tu barco y en la lonja</td><td></td></tr>
-<tr><td>Đời sống thành phố và kinh tế các khu phố</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>Por la ciudad; las compras por internet, en el móvil</td><td></td></tr>
-<tr><td>Mười ba công việc mờ ám</td><td>en línea, en una escena privada</td><td>1.8.6</td><td>rol completo</td><td>En el móvil y en cada sitio</td><td></td></tr>
-<tr><td>Trộm nhà</td><td>en línea, en una escena privada</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, Robar en una casa</td><td></td></tr>
-<tr><td>Dưới đáy xã hội</td><td>en línea, en una escena privada</td><td>1.8.6, cambió en la 1.8.7</td><td>rol completo</td><td>En el móvil, Bajos fondos</td><td></td></tr>
-<tr><td>Tám Câu chuyện của thành phố</td><td>en línea, en una escena privada</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, Misiones disponibles</td><td></td></tr>
-<tr><td>Bảy nhiệm vụ của Chiếc thùng phiếu</td><td>en línea, en una escena privada</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, Misiones disponibles</td><td></td></tr>
-<tr><td>Các phi vụ được chuẩn bị, các vụ làm ăn mờ ám và các đơn hàng</td><td>en línea, en una escena privada</td><td>1.8.3</td><td>rol completo</td><td>En los sitios de la calle y en el móvil</td><td></td></tr>
-<tr><td>Tiệm kim hoàn và vụ cướp tiệm</td><td>en línea, en una escena privada</td><td>1.8.4</td><td>rol completo</td><td>En la joyería</td><td></td></tr>
-<tr><td>Trộm phương tiện và bảo hiểm</td><td>se juega en línea</td><td>1.8.4, cambió en la 1.8.7</td><td>rol completo</td><td>En la calle, junto a un coche aparcado; la alarma, en el taller</td><td></td></tr>
-<tr><td>Các lễ hội và lịch</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>Por el calendario del servidor, que es el de todos</td><td></td></tr>
-<tr><td>Luật lệ của thế giới và các sự kiện của nó</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>Por todo el juego</td><td></td></tr>
-<tr><td>Tờ báo, buổi tọa đàm trên đài và bài phóng sự</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>En el quiosco y en el móvil</td><td></td></tr>
-<tr><td>Các nhóm của thành phố, bí mật của kẻ quyền thế và bỏ phiếu</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>En el ayuntamiento y en los colegios electorales</td><td></td></tr>
-<tr><td>Tin đồn, âm mưu, tay buôn đồ gian và giám sát</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>Por la calle y en la comisaría</td><td></td></tr>
-<tr><td>Điều tra hiện trường một vụ án</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>En tu oficio de detective</td><td></td></tr>
-<tr><td>Các giải đấu và trí nhớ về đối thủ</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>En los bares y en el club social</td><td></td></tr>
-<tr><td>Tòa thị chính và cuộc bầu cử thị trưởng</td><td>solo sin conexión</td><td>1.8.4</td><td>không có</td><td>En el ayuntamiento</td><td>en este servidor la alcaldía solo se juega sin conexión: la ciudad de todos la lleva quien administra el servidor, y no ha encendido la alcaldía en línea. Presentarte, gobernar y las obras se juegan en tu partida, sin conexión.</td></tr>
-<tr><td>Băng của bạn: trụ sở, thành viên, nhiệm vụ, chuyện tình cảm và tài xế</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>rol completo</td><td>En el móvil, Tu banda y Lo que te piden los tuyos</td><td></td></tr>
-<tr><td>Các cơ sở kinh doanh do băng của bạn quản lý</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>En el móvil, Sisas en tus negocios, y en cada negocio</td><td></td></tr>
-<tr><td>Đơn vị cảnh sát chống các băng đảng</td><td>se juega en línea</td><td>1.8.4</td><td>rol completo</td><td>En el móvil, Territorios</td><td></td></tr>
-<tr><td>Vết thương, đạn dược, giảm thanh, đạn nảy và gió</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>realismo sin combate entre jugadores</td><td>En cualquier pelea</td><td></td></tr>
-<tr><td>Phương tiện chuyên sâu: số xe, tải trọng, mặt đường, hỏng hóc và nhiên liệu</td><td>se juega en línea</td><td>1.8.6</td><td>rol completo</td><td>Al volante, y en el móvil, Tu vehículo ahora</td><td></td></tr>
-<tr><td>Phá hoại phương tiện và phản ứng của mọi người</td><td>se juega en línea</td><td>1.8.4, cambió en la 1.8.7</td><td>realismo sin combate entre jugadores</td><td>En la calle, contra los coches aparcados y los que pasan</td><td></td></tr>
-<tr><td>Các cuộc chiến băng đảng trên phố, xe cứu thương, xe tuần tra và đầu hàng</td><td>se juega en línea</td><td>1.7.1, cambió en la 1.8.7</td><td>realismo sin combate entre jugadores</td><td>En la calle, contra las bandas</td><td></td></tr>
-<tr><td>Các chuyến du hành đến các thời đại khác và New Calder, 1929</td><td>en línea, en una escena privada</td><td>1.8.3</td><td>rol completo</td><td>En el baúl del desván y en la estación de 1929</td><td></td></tr>
-<tr><td>Chế độ chơi khắc nghiệt, cái chết vĩnh viễn và độ dài của ngày</td><td>solo sin conexión</td><td>1.8.3</td><td>không có</td><td>Al empezar una partida</td><td>trên máy chủ, nhân vật do máy chủ lưu giữ và đồng hồ giống nhau cho tất cả mọi người.</td></tr>
-<tr><td>Las tragaperras, los caballos y la bolsa</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>rol completo</td><td>En los bares, el casino, el hipódromo y la bolsa</td><td></td></tr>
-<tr><td>Gọi cho các người quản lý từ điện thoại</td><td>se juega en línea</td><td>1.8.7</td><td>rol completo</td><td>En el móvil, Llamar a tus encargados</td><td></td></tr>
-<tr><td>Lo que se sabe de ti en la calle y en la policía</td><td>se juega en línea</td><td>1.8.3</td><td>rol completo</td><td>En los sitios de la calle</td><td></td></tr>
-<tr><td>El palmarés de cada vehículo</td><td>en línea, en parte</td><td>1.8.7</td><td>cơ bản</td><td>En el móvil, Mis vehículos, y en el garaje</td><td>las carreras que gana se apuntan y se guardan con el vehículo también en un servidor, pero lo que la policía sabe de los piques de un coche robado solo cuenta sin conexión: en un servidor la búsqueda la lleva la policía común.</td></tr>
-<tr><td>Las clasificaciones y el Salón de la Fama</td><td>se juega en línea</td><td>1.8.7</td><td>cơ bản</td><td>En el menú principal, Clasificaciones</td><td></td></tr>
-<tr><td>La torre de control, con la H en un helicóptero o una avioneta</td><td>se juega en línea</td><td>1.8.7</td><td>cơ bản</td><td>Al mando de un helicóptero o una avioneta, la H</td><td></td></tr>
-<tr><td>El piloto del GPS en barcos y aeronaves</td><td>se juega en línea</td><td>1.8.6, cambió en la 1.8.7</td><td>cơ bản</td><td>Al timón o a los mandos, la Y</td><td></td></tr>
-<tr><td>Los ajustes del servidor desde el juego, para quien lo administra</td><td>se juega en línea</td><td>1.8.7</td><td>cơ bản</td><td>En el móvil, En línea, Ajustes del servidor</td><td></td></tr>
-<tr><td>La comunidad de un servidor: alianzas, prensa, fondo mutuo, padrinos, contratos y subastas</td><td>se juega en línea</td><td>1.8.6</td><td>cơ bản</td><td>En el móvil, En línea, La calle</td><td></td></tr>
-<tr><td>Chế độ xây dựng</td><td>solo sin conexión</td><td>1.8.4</td><td>không có</td><td>En el modo de construcción</td><td>việc xây dựng làm thay đổi bản đồ của mọi người; trên máy chủ thì không thể.</td></tr>
-<tr><td>Thời tiết và độ dài của ngày</td><td>solo sin conexión</td><td>1.8.3</td><td>không có</td><td>En Opciones, el tiempo y la duración del día</td><td>thời gian và giờ giấc do đồng hồ chung của máy chủ quyết định.</td></tr>
-<tr><td>Thế giới dần dần mở ra</td><td>solo sin conexión</td><td>1.8.5</td><td>không có</td><td>Al empezar una partida</td><td>trên máy chủ, thế giới nguyên vẹn dành cho tất cả mọi người.</td></tr>
-<tr><td>Nhà tù và nghề cảnh sát</td><td>solo sin conexión</td><td>1.8.1</td><td>không có</td><td>Al ir a la cárcel</td><td>va chạm với cảnh sát chung do máy chủ điều hành.</td></tr>
-<tr><td>Các khu phố của băng nhân vật của bạn</td><td>solo sin conexión</td><td>1.7.1</td><td>không có</td><td>En el móvil, Territorios</td><td>các khu phố thuộc về băng của người chơi, và do máy chủ điều hành.</td></tr>
-<tr><td>Xe cứu thương</td><td>solo sin conexión</td><td>1.7.1</td><td>không có</td><td>Al caer herido</td><td>ai gục ngã trên máy chủ thì do máy chủ giải quyết.</td></tr>
-<tr><td>Các khoản vay, thuế và thế chấp</td><td>solo sin conexión</td><td>1.8.1</td><td>không có</td><td>En el banco</td><td>tiền ngân hàng do máy chủ quản lý, và ngân hàng không cho vay.</td></tr>
-<tr><td>Dừng hiện tại trong khi bạn du hành đến thời đại khác</td><td>solo sin conexión</td><td>1.8.5</td><td>không có</td><td>Al viajar a otra época</td><td>đồng hồ của máy chủ không dừng lại vì bất kỳ ai.</td></tr>
-<tr><td>Conducir la carretera entre localidades</td><td>solo sin conexión</td><td>1.8.6</td><td>không có</td><td>En una salida de la localidad, al volante</td><td>en un servidor el viaje entre localidades es el mismo para todos y la carretera de cada uno no la vería nadie más: se toma la carretera como siempre, sin conducirla kilómetro a kilómetro.</td></tr>
-<tr><td>Xuống xe khám phá trên đường đi</td><td>no aplica en línea</td><td>1.8.7</td><td>không có</td><td>En la carretera, la F</td><td>va con conducir la carretera, que no se juega en línea.</td></tr>
-<tr><td>Kính cửa sổ trên đường đi</td><td>no aplica en línea</td><td>1.8.7</td><td>không có</td><td>En la carretera, Mayúsculas P</td><td>van con conducir la carretera, que no se juega en línea. En la ciudad, Mayúsculas P sí sube y baja las ventanillas.</td></tr>
-<tr><td>Los tráileres y los encargos de carga</td><td>solo sin conexión</td><td>1.8.6</td><td>không có</td><td>En las centrales de cargas</td><td>los encargos se llevan por la carretera entre localidades, que en un servidor no se conduce.</td></tr>
-<tr><td>El parque de rampas La Colina</td><td>solo sin conexión</td><td>1.8.6</td><td>không có</td><td>En lo alto de La Colina</td><td>es un recinto para ti solo, sin tráfico ni policía, con sus saltos pagados; en un servidor la calle y la policía son de todos.</td></tr>
-<tr><td>Giấc mơ khi ngủ</td><td>solo sin conexión</td><td>1.8.6</td><td>không có</td><td>Al dormir unas horas</td><td>en un servidor el mundo no se para mientras duermes: los sueños que se juegan son para jugar sin conexión.</td></tr>
-<tr><td>El tiempo real y la hora del ordenador</td><td>solo sin conexión</td><td>1.8.6</td><td>không có</td><td>En Opciones, la duración del día</td><td>la hora la manda el reloj común del servidor.</td></tr>
-<tr><td>Los golpes preparados con tu banda</td><td>solo sin conexión</td><td>1.7.1</td><td>không có</td><td>En el móvil, Golpes</td><td>en un servidor tu gente son los demás jugadores, y el botín y la policía los lleva el servidor. Allí, si quien lo lleva los enciende, se juegan los golpes grandes con tu grupo o tu banda de jugadores, desde la puerta de un local con caja o el banco; y el atraco de siempre también.</td></tr>
-</table>
 <!-- OPCIONES:FIN -->
 </body>
 </html>

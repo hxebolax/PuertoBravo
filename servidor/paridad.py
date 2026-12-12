@@ -46,7 +46,8 @@ def nombre_perfil(perfil):
 
 
 def html_paridad(nivel=3, datos=None):
-    """El apartado de la guía: una explicación y la tabla. Cadena vacía si no hay lista."""
+    """La lista de la guía, sistema a sistema: una línea por sistema, sin tablas, para que se lea bien con un lector de
+    pantalla. El título y la explicación los pone la guía, alrededor de sus marcas. Cadena vacía si no hay lista."""
     if datos is None:
         ruta = ruta_lista()
         if ruta is None:
@@ -54,22 +55,18 @@ def html_paridad(nivel=3, datos=None):
         with open(ruta, encoding="utf-8") as f:
             datos = json.load(f)
     e = html.escape
-    out = ["<h%d id=\"paridad\">%s</h%d>" % (nivel, e(tr("Lo que se juega en línea, sistema a sistema")), nivel),
-           "<p>%s</p>" % e(tr("Cada sistema del juego con su estado en un servidor: se juega en línea, en una escena privada, en parte, solo sin conexión o no "
-                              "aplica. El perfil es el más sencillo de los de perfil_contenido en que se juega; con a_medida, lo que enciendas. Los jugadores ven "
-                              "esta lista en el móvil, En línea, Datos y reglas de este servidor, y en la lista de servidores, al preguntar qué se juega en uno "
-                              "sin entrar. Donde algo no se juega, el juego dice por qué.")),
-           "<table>",
-           "<tr><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr>" % tuple(e(x) for x in (
-               tr("Sistema"), tr("Estado"), tr("Versión"), tr("Perfil mínimo"), tr("Dónde se entra"), tr("Por qué"))),
-           ]
+    out = ['<ul id="paridad">']
     for f in fichas(datos):
         est = f.get("estado") if f.get("estado") in ESTADOS else "online"
         version = str(f.get("version", ""))
         if f.get("version_cambio"):
             version = tr("%s, cambió en la %s") % (version, f["version_cambio"])
         motivo = f.get("motivo", "") if est in ("partial", "offline_by_design", "not_applicable") else ""
-        out.append("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % tuple(e(str(x)) for x in (
-            tr(f.get("nombre", f.get("id", ""))), nombre_estado(est), version, nombre_perfil(f.get("perfil_min", "")), tr(f.get("entrada", "")), tr(motivo))))
-    out.append("</table>")
+        partes = [nombre_estado(est)]
+        for etiqueta, valor in ((tr("Versión"), version), (tr("Perfil mínimo"), nombre_perfil(f.get("perfil_min", ""))),
+                                (tr("Dónde se entra"), tr(f.get("entrada", ""))), (tr("Por qué"), tr(motivo))):
+            if valor:
+                partes.append("%s: %s" % (etiqueta, valor))
+        out.append("<li><strong>%s</strong>: %s.</li>" % (e(tr(f.get("nombre", f.get("id", "")))), e(". ".join(p.rstrip(".") for p in partes))))
+    out.append("</ul>")
     return "\n".join(out)
