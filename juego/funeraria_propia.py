@@ -258,7 +258,8 @@ class FunerariaPropia(Subsistema):
         if float(self.j.funeraria.investigacion or 0) > 0:
             ops.append(Opcion(tr("Pagar para que callen: {euros}").format(euros=euros(AJ.entero("callar_precio"))), self.callar, callado=True,
                               ayuda=tr("Sobres para quien habla demasiado. Lo que sabe la policía baja.")))
-        ops.append(Opcion(lambda: tr("Lo que sabe la policía: {e}").format(e=self.investigacion_txt()), lambda: app.decir(self.investigacion_txt(), True)))
+        ops.append(Opcion(lambda: tr("Lo que sabe la policía: {e}").format(e=self.investigacion_txt()), lambda: app.decir(self.investigacion_txt(), True),
+                          ayuda=tr("Cuánto sospecha la policía de tu funeraria. Cuanto más sabe, más fácil es que investigue, te multe o la precinte.")))
         m = Menu(app, tr("Lo que no sale en los libros"), ops)
         app.abrir(m)
         return m

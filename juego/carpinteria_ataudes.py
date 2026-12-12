@@ -197,7 +197,8 @@ class Carpinteria(Subsistema):
                                   lambda: app.decir(tr("Con {n} ataúdes bien hechos para la funeraria puedes montar tu propio taller.").format(n=AJ.entero("taller_buenos")), True),
                                   ayuda=tr("Haz bien los encargos de la funeraria.")))
             out.append(Opcion(lambda: tr("Cómo vas: {h} piezas hechas, {b} bien").format(h=st["hechos"], b=st["buenos"]),
-                              lambda: app.decir(tr("Has hecho {h} piezas, {b} bien hechas, y vendido {v}.").format(h=st["hechos"], b=st["buenos"], v=st["vendidos"]), True)))
+                              lambda: app.decir(tr("Has hecho {h} piezas, {b} bien hechas, y vendido {v}.").format(h=st["hechos"], b=st["buenos"], v=st["vendidos"]), True),
+                              ayuda=tr("Las piezas que llevas hechas en el taller, cuántas salieron bien y cuántas has vendido.")))
             return out
         m = Menu(app, tr("El taller de ataúdes"), ops, intro=AJ.frase("frases_entrar"))
         app.abrir(m)
@@ -321,7 +322,7 @@ class Carpinteria(Subsistema):
         def ops():
             return [Opcion(tr("La estantería de las herramientas"), self.estante, callado=True, ayuda=tr("Al moverte suena cada herramienta. Intro la coge.")),
                     Opcion(tr("Hacer el siguiente paso"), self.menu_pasos, callado=True, ayuda=tr("Eliges el paso que toca. Hace falta llevar en la mano su herramienta.")),
-                    Opcion(tr("Cómo voy"), lambda: app.decir(self.estado_txt(), True)),
+                    Opcion(tr("Cómo voy"), lambda: app.decir(self.estado_txt(), True), ayuda=tr("La pieza, la madera, los pasos hechos y el que toca, y el tiempo que queda.")),
                     Opcion(tr("Dejar la pieza a medias"), self.dejar, ayuda=tr("La dejas en el caballete y no cobras. Puedes seguir luego, desde el menú del taller."))]
         m = Menu(app, self.estado_txt, ops)
         self._m_obra = m
@@ -363,7 +364,7 @@ class Carpinteria(Subsistema):
                 app.cerrar(m)
                 self.hacer_paso(x["id"])
             return f
-        m = Menu(app, tr("¿Qué haces ahora?"), [Opcion(str(x.get("nombre", x["id"])), hacer(x), callado=True) for x in self.candidatos()])
+        m = Menu(app, tr("¿Qué haces ahora?"), [Opcion(str(x.get("nombre", x["id"])), hacer(x), callado=True, ayuda=tr("Un paso de la pieza. Si no es el que toca o no llevas su herramienta, pierdes tiempo y la pieza sale peor.")) for x in self.candidatos()])
         app.abrir(m)
         return m
 

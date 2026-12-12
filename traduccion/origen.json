@@ -31524,6 +31524,9 @@
 "Cuánto se va el motor hacia el borde": [
 "editor/esquema_accesibilidad.py"
 ],
+"Cuánto sospecha la policía de tu funeraria. Cuanto más sabe, más fácil es que investigue, te multe o la precinte.": [
+"juego/funeraria_propia.py"
+],
 "Cuánto sube cada pique ante el receptador, por ciento": [
 "editor/esquema.py"
 ],
@@ -77483,6 +77486,9 @@
 "La pieza que quiere el Tasador": [
 "editor/esquema_museos.py"
 ],
+"La pieza, la madera, los pasos hechos y el que toca, y el tiempo que queda.": [
+"juego/carpinteria_ataudes.py"
+],
 "La pintura": [
 "data/datos/talleres.json"
 ],
@@ -80577,6 +80583,9 @@
 "Las piezas encajan: las horas que no cuadran, el olor a otro perfume, los mensajes del móvil. {n} lo ha descubierto.": [
 "juego/pareja_se_entera.py",
 "data/datos/vida_cotidiana.json"
+],
+"Las piezas que llevas hechas en el taller, cuántas salieron bien y cuántas has vendido.": [
+"juego/carpinteria_ataudes.py"
 ],
 "Las piezas salen de tu estantería; se pagan al pedirlas.": [
 "editor/esquema_talleres.py"
@@ -152048,6 +152057,9 @@
 ],
 "Un paso bien hecho": [
 "editor/esquema_talleres.py"
+],
+"Un paso de la pieza. Si no es el que toca o no llevas su herramienta, pierdes tiempo y la pieza sale peor.": [
+"juego/carpinteria_ataudes.py"
 ],
 "Un paso de la reparación de tu coche": [
 "editor/esquema_talleres.py"
