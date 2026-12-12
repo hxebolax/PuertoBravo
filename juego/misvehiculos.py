@@ -19,7 +19,7 @@ import math
 import random
 
 from . import mundo as M
-from . import registro
+from . import astillero, registro, vehiculo_ajustado
 from .menus import EntradaTexto, Menu, Opcion
 
 AJUSTES = {"tope_calle": 6, "chofer_espera_min": 25, "chofer_espera_max": 75, "chofer_busqueda_max": 2,
@@ -186,7 +186,7 @@ class MisVehiculos:
         viejo = viejos[0][1]
         if isinstance(viejo, dict):
             self.mis_lejos.remove(viejo)
-            ficha = {k: viejo[k] for k in ("modelo", "salud", "nombre", "mejoras", "litros", "km", "pinchada", "pinchos", "revision", "palmares") if k in viejo}
+            ficha = {k: viejo[k] for k in ("modelo", "salud", "nombre", "mejoras", "litros", "km", "pinchada", "pinchos", "revision", "palmares", "ajuste") if k in viejo}
             nombre = viejo.get("nombre") or _modelo_nombre(self, viejo["modelo"])
         else:
             ficha, nombre = self._ficha_garaje(viejo), viejo.nombre
@@ -356,6 +356,7 @@ class MisVehiculos:
         from . import sistemas
         v = self.crear_vehiculo(d["modelo"], float(d.get("x", self.j.x)) if x is None else x, float(d.get("y", self.j.y)) if y is None else y,
                                 M.dir_de_rumbo(d.get("rumbo", 0)), None, d.get("nombre"))
+        vehiculo_ajustado.de_dict(v, d)                          # lo cambiado con el truco Ajustar tu vehículo, antes que el blindaje
         sistemas.poner(v, d.get("mejoras"))
         v.salud = min(v.salud_max, float(d.get("salud", v.salud_max)))
         v.rumbo = float(d.get("rumbo", 0))
@@ -369,6 +370,15 @@ class MisVehiculos:
             v.salud = 0
             v.ardiendo = 4.5
             v.fuego = self.son("fuego", bucle=True, xy=(v.x, v.y), ref=8, maxd=90)
+        return v
+
+    def veh_guardado_de_dict(self, d):
+        """El vehículo en el que ibas al guardar la partida. Si era tu barco, con sus mejoras del astillero, como al zarpar."""
+        v = self._veh_de_dict(dict(d, modelo=d.get("modelo")), self.j.x, self.j.y)
+        if v.modelo.get("barco") and self.j.barco_actual:
+            astillero.al_zarpar(self, v, self.j.barco_actual, v.salud)
+            if "litros" in d:                                    # el gasóleo que le quedaba al guardar, no el de cuando zarpaste
+                v.litros = float(d["litros"])
         return v
 
     def mis_a_dict(self, d, ultimo=None):
@@ -494,7 +504,6 @@ class MisVehiculos:
         if emb is None:
             return ""
         salud = v.salud if v is not None and not v.muerto else b.get("salud", 100)
-        from . import astillero
         j.barcos.append(dict(astillero.guardar(b, v if v is not None and not v.muerto else None, emb.id), salud=salud))      # con sus mejoras (1.8.3)
         if v is not None and v is not j.veh:
             self.quitar_vehiculo(v)
@@ -510,7 +519,6 @@ class MisVehiculos:
             emb = next((l for l in self.mapas[mapa].lugares.values() if l.tipo == "embarcadero"), None) or \
                 next((l for m in self.mapas.values() for l in m.lugares.values() if l.tipo == "embarcadero"), None)
             if emb is not None:
-                from . import astillero
                 j.barcos.append(astillero.guardar(j.barco_actual, u, emb.id))      # con sus mejoras y su gasóleo (1.8.3)
                 self.decir(tr('Tu barco, {nombre}, queda amarrado en {nombre_lugar}.').format(nombre=(u.nombre), nombre_lugar=(self.nombre_lugar(emb))))
             j.barco_actual = None
@@ -744,7 +752,7 @@ class MisVehiculos:
             return False
         if es_ficha:
             self.mis_lejos.remove(cosa)
-            g.append({k: cosa[k] for k in ("modelo", "salud", "nombre", "mejoras", "litros", "km", "pinchada", "pinchos", "revision", "palmares") if k in cosa})
+            g.append({k: cosa[k] for k in ("modelo", "salud", "nombre", "mejoras", "litros", "km", "pinchada", "pinchos", "revision", "palmares", "ajuste") if k in cosa})
             nombre = cosa.get("nombre") or _modelo_nombre(self, cosa["modelo"])
         else:
             g.append(self._ficha_garaje(cosa))

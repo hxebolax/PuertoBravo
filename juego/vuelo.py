@@ -802,7 +802,7 @@ class Vuelo:
         if es_ficha:
             if cosa in self.mis_lejos:
                 self.mis_lejos.remove(cosa)
-            d = {k: cosa[k] for k in ("modelo", "salud", "nombre", "mejoras", "queroseno", "km", "pinchada", "revision") if k in cosa}
+            d = {k: cosa[k] for k in ("modelo", "salud", "nombre", "mejoras", "queroseno", "km", "pinchada", "revision", "palmares", "ajuste") if k in cosa}
             d.setdefault("queroseno", 100.0)
             h["naves"].append(d)
             nombre = cosa.get("nombre") or self.modelos[cosa["modelo"]]["nombre"]

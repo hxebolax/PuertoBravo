@@ -22,6 +22,7 @@ import random
 import pygame
 
 from . import mundo as M
+from . import robo_vehiculos, sistemas
 from .ajustes import Ajustes
 
 AJ = Ajustes("tuneo", {
@@ -57,7 +58,6 @@ def _mejoras(v):
 
 def ident_efecto(cual):
     """El identificador de la primera mejora con ese efecto, o None."""
-    from . import sistemas
     return next((k for k, m in sistemas.MEJORAS.items() if m["efecto"] == cual), None)
 
 
@@ -69,7 +69,6 @@ def claxon_elegido(v):
 
 
 def cargas_totales(v):
-    from . import sistemas
     return sistemas.nivel_efecto(v, "nitro") * AJ.entero("nitro_cargas")
 
 
@@ -78,13 +77,11 @@ def cargas(v):
 
 
 def tiene(v, efecto):
-    from . import sistemas
     return sistemas.nivel_efecto(v, efecto) > 0
 
 
 def resumen_mejora(v, k, n):
     """Cómo se dice una mejora en el resumen del vehículo."""
-    from . import sistemas
     m = sistemas.MEJORAS[k]
     if m["efecto"] == "claxon":
         c = claxon_elegido(v)
@@ -95,9 +92,28 @@ def resumen_mejora(v, k, n):
 
 
 # ====================================================================== el taller
+def ofrecidas(p, modelo):
+    """Las mejoras que el taller monta en un vehículo de ese modelo: a lo que vuela, solo las que valen para aeronaves; la
+    seguridad contra el robo, solo con los robos de vehículos. Los barcos no pasan por el taller: tienen el astillero."""
+    if modelo.get("barco"):
+        return []
+    robos = robo_vehiculos.activo(p)
+    return [k for k, m in sistemas.MEJORAS.items()
+            if (m.get("aeronaves") or not modelo.get("vuela")) and (robos or m["efecto"] not in robo_vehiculos.SEGURIDAD)]
+
+
+def al_maximo(p, modelo, mejoras):
+    """Las mejoras de un vehículo de ese modelo con todas las del taller en su nivel más alto. El claxon se queda el que
+    lleva, que se elige de oído, y el nitro sale recargado."""
+    nuevas = {k: n for k, n in dict(mejoras or {}).items() if k != "nitro_usado"}
+    for k in ofrecidas(p, modelo):
+        if sistemas.MEJORAS[k]["efecto"] != "claxon":
+            nuevas[k] = sistemas.niveles(k)
+    return nuevas
+
+
 def opciones_taller(p, v, k, Opcion, comprar, texto):
     """Las opciones del taller para el claxon y el nitro."""
-    from . import sistemas
     app = p.app
     m = sistemas.MEJORAS[k]
     if m["efecto"] == "claxon":
@@ -129,7 +145,6 @@ def menu_claxon(p, v, k):
     """Los claxones, para oírlos y montar uno."""
     from .menus import Menu
     from .menus import Opcion
-    from . import sistemas
     app = p.app
 
     def oir(c):
@@ -213,12 +228,10 @@ class Tuneo:
         self.decir(AJ.frase("frases_nitro", cargas=cargas(v)), True)
 
     def factor_nitro(self, v):
-        from . import sistemas
         return 1.0 + sistemas.efecto(v, "nitro") if self._nitro_t > 0 and v is self.j.veh else 1.0
 
     def tuneo_paso(self, v, dt, teclas):
         """Cada fotograma al volante, antes del tope de velocidad: el nitro empuja, el turbo sopla, el escape ruge y el detector pita."""
-        from . import sistemas
         if self._nitro_t > 0:
             self._nitro_t -= dt
             v.vel += AJ("nitro_acel") * dt
@@ -257,7 +270,6 @@ class Tuneo:
             self._nitro_t = 0.0
 
     def _detector(self, v, dt):
-        from . import sistemas
         self._t_detector -= dt
         if self._t_detector > 0:
             return
@@ -299,7 +311,6 @@ class Tuneo:
     def oculto_esconde(self):
         """¿Esconde el compartimento oculto lo que llevas ante un cacheo? Solo yendo en tu vehículo con compartimento, o a
         su lado. Se decide una vez por cacheo: lo mismo vale luego al detenerte. El contrabando puede preguntarlo igual."""
-        from . import sistemas
         if self._oculto is not None and self.t - self._oculto[0] < AJ("oculto_recuerda"):
             return self._oculto[1]
         v = self.j.veh or self.tu_vehiculo(15)

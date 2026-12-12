@@ -15,7 +15,7 @@ from . import contenido
 from .i18n import tr
 import random
 
-from . import palmares, ventanillas
+from . import palmares, vehiculo_ajustado, ventanillas
 
 AJUSTES = {
     "sed_horas": 9, "higiene_horas": 30,
@@ -165,6 +165,7 @@ class Realismo:
         if getattr(v, "alquilado", False):
             d["alquilado"] = True
         palmares.a_dict(v, d)                                    # las carreras que ha ganado (issue 158)
+        vehiculo_ajustado.a_dict(v, d)                           # lo cambiado con el truco Ajustar tu vehículo
         return d
 
     def averias_de_dict(self, v, d):
