@@ -119,7 +119,8 @@ TECLAS = {
         (tr("Mayúsculas W"), tr("estado del vehículo: cómo está, sus mejoras, el combustible y las averías; volando, también la altura")),
         (tr("Mayúsculas P"), tr("subir o bajar las ventanillas. Subidas, la calle se oye amortiguada y, con las lunas tintadas, no se te ve la cara; bajadas, la J habla con quien está junto al coche")),
         (tr("Mayúsculas E"), tr("arrancar o apagar el motor. Se apaga con el vehículo parado: no gasta combustible, no anda y no se oye, para esperar en silencio u oír la radio aparcado. Otra vez lo arranca, si queda combustible; muy dañado, puede costar")),
-        ("H", tr("claxon")),
+        ("H", tr("claxon. En un helicóptero o una avioneta, la radio con la torre de control: permiso para despegar y para aterrizar, el parte del tiempo, "
+                 "declarar una emergencia y dónde estás. En Opciones, Movimiento y conducción, se puede volver a poner el claxon")),
         ("R", tr("cambia de emisora. Mayúsculas R apaga la radio")),
         (tr("Control"), tr("disparar desde el vehículo sin bajarte, con un arma de fuego en la mano: primero la Q fija a quien tengas cerca, y Control le dispara. La I cambia de arma. Con un arma automática, mantenla pulsada; o, con el disparo automático con una pulsación, una pulsación empieza la ráfaga y otra la para")),
         ("J", tr("empieza o termina un trabajo con el vehículo: taxi, ambulancia, autobús, coche patrulla o camión. Si eres agente de policía, en un coche patrulla empieza o termina el turno. En otro vehículo, con la ventanilla bajada y casi parado, habla con quien está junto al coche")),
@@ -133,7 +134,7 @@ TECLAS = {
               "Si estás demasiado lejos, se dice dónde está lo que buscas. El margen se cambia en Opciones, Movimiento y conducción")),
         (tr("Helicóptero"), tr("y avioneta: vuelan por encima de edificios y tráfico y se pilotan a mano, como un barco. Con el vuelo real, flecha arriba despega, la D sube, la A baja y una nota dice la altura; "
                         "para aterrizar, frena y pulsa F. Al llegar al borde de la localidad, o con Intro en un helipuerto o un aeropuerto, eliges destino y haces la travesía: allí, las flechas llevan el rumbo y la altitud, "
-                        "Tabulador es el piloto automático, Intro dice cómo va el vuelo, la N lo acelera y F1 lo explica. Con el vuelo real quitado en Opciones, se vuela siempre a la misma altura e Intro en un helipuerto te lleva de un salto")),
+                        "Tabulador es el piloto automático, Intro dice cómo va el vuelo, la N lo acelera y F1 lo explica. La H, en el aparato, habla con la torre de control. Con el vuelo real quitado en Opciones, se vuela siempre a la misma altura e Intro en un helipuerto te lleva de un salto")),
         (tr("En el mar"), tr("los barcos se llevan siempre a mano: izquierda y derecha giran el timón y se anuncia el rumbo. Intro junto a un muelle sirve para atracar")),
     ],
 }

@@ -381,6 +381,7 @@ POR_DEFECTO = {
     "vuelo_real": True,            # helicópteros y avionetas con altura, y travesías de verdad entre localidades; con no, como antes: un salto desde el helipuerto
     "vuelo_asistido": True,        # en una travesía, al acercarte al campo el aparato baja y se encara solo
     "vuelo_combustible": True,     # con el vuelo real, las aeronaves gastan combustible y hay que repostar
+    "torre_h": "torre",            # la H en una aeronave: torre (la radio con la torre de control, torre.py) | claxon
     "reconquista": "normal",       # sin conexión, las bandas vencidas intentan recuperar tus barrios: apagado | tranquilo | normal | duro
     "consecuencias": "suave",      # vida, reputación y consecuencias: apagado | suave | normal | exigente
     "impuestos_facturas": True,    # facturas de tus casas e impuestos de tus propiedades y negocios, cada cierto tiempo y con aviso
@@ -741,6 +742,7 @@ OPCIONES = {
     "narrador_sucesos": ["como_hoy", "tranquilo", "escalada", "loco"],
     "calma_peligro": ["corta", "larga", "no"],
     "tiempo_variado": ["como_hoy", "variado", "muy_variado"],
+    "torre_h": ["torre", "claxon"],
     "proteccion_consecuencias": ["normales", "suaves", "duras", "ninguna"],
     "prestamo_riesgo": ["normal", "bajo", "alto"],
     "tareas_grupo_orden": ["rango", "nombre", "lealtad", "tarea"],
