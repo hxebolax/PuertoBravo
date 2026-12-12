@@ -796,6 +796,7 @@ ESQUEMAS = {
         c("espera_puerta", tr("Minutos del juego que espera el repartidor si no estás"), "entero", minimo=1, maximo=240, defecto=20),
         c("busqueda_max", tr("Nivel de búsqueda con el que todavía te traen el pedido"), "entero", minimo=0, maximo=5, defecto=1),
         c("radio_casa", tr("Metros a los que cuenta que estás en casa"), "entero", minimo=5, maximo=100, defecto=28),
+        c("margen_reloj", tr("Tanto por ciento de margen si el reloj se para o va hacia atrás"), "entero", tr("El pedido cuenta también el tiempo que pasa jugando: llega como mucho este tanto por ciento más tarde de lo que le tocaba, aunque cambies la hora con un truco o el servidor la corrija."), minimo=0, maximo=300, defecto=25),
         c("locales", tr("Nombres de los sitios que reparten"), "textos", tr("Uno por línea. Cada pedido sale de uno, al azar."), grupo=tr("Frases")),
         c("frases_pedido", tr("Lo que te dicen al pedir"), "textos", tr("Una por línea. {local} es el sitio, {cosas} lo que pides, {minutos} lo que tardará y {casa} tu casa."), grupo=tr("Frases")),
         c("frases_llega", tr("Lo que dice el repartidor al llegar"), "textos", tr("Una por línea, con {nombre} y {local}."), grupo=tr("Frases")),

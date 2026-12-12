@@ -544,6 +544,7 @@
      "espera_puerta": 20,
      "busqueda_max": 1,
      "radio_casa": 28,
+     "margen_reloj": 25,
      "locales": ["Casa Paca", "El Fogón de Lola", "Bocatería La Esquina", "Asador El Puerto", "La Cazuela", "Pollos Remigio", "Wok del Muelle"],
      "frases_pedido": ["{local}, dígame. Apuntado: {cosas}. En unos {minutos} minutos lo tiene en {casa}.", "{local}. Marchando: {cosas}. Tardamos unos {minutos} minutos, que hoy hay faena.", "Ha llamado a {local}. Tomo nota: {cosas}. Sale para {casa} en cuanto esté; calcule {minutos} minutos."],
      "frases_llega": ["{nombre}, de {local}: su pedido. Que aproveche.", "Buenas, traigo lo de {local}. Aquí tiene. Hasta otra.", "{nombre}, de {local}. Todavía quema, tenga cuidado. Buen provecho.", "Pedido de {local}. Perdone la espera, que estaba el tráfico imposible."],
