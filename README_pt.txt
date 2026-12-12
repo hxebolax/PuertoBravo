@@ -12,10 +12,11 @@ O MANUAL
   Está na pasta data\docs e também abre no menu principal do jogo:
     manual_pt.html O manual completo, navegável por títulos.
     teclas_pt.html Cada tecla e cada botão do controle.
-    novedades_pt.html O que muda em cada versão.
     cambiar_sonidos_pt.html Como alterar os sons e a música.
     editor_mods_pt.html O manual do editor de mods.
     servidor_pt.html Como configurar seu servidor.
+    novedades_en.html O que muda em cada versão (em inglês).
+  As novidades não estão traduzidas para o português: o jogo as mostra em inglês.
   Cada guia também está em espanhol: os que terminam em _es.
 
 A LÍNGUA

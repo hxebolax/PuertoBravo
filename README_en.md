@@ -27,7 +27,7 @@ Today the game has 843 sounds. Besides the standard ones, it comes with four pac
 
 That is why I am open to any collaboration with sound packs, whether full packs or just a few sounds. If you would like to help:
 
-- The guide `data\docs\cambiar_sonidos_en.html` (also in Spanish, `cambiar_sonidos_es.html`) explains what each sound is, what hearing it means, how long the original lasts and how to put a pack together. The section [Sound and music packs](#4-sound-and-music-packs) sums it up.
+- The guide `data\docs\cambiar_sonidos_en.html` (and in each language, `cambiar_sonidos_<code>.html`) explains what each sound is, what hearing it means, how long the original lasts and how to put a pack together. The section [Sound and music packs](#4-sound-and-music-packs) sums it up.
 - The recordings must be shareable with the game: your own, or under a free license (CC0 or similar), stating where each one comes from.
 - To send it to me, open a [GitHub issue](https://github.com/hxebolax/PuertoBravo/issues) with a download link to the pack (or the ZIP attached, if it fits), or write to me on Mastodon at [@HXeBoLaX](https://comunidad.nvda.es/@HXeBoLaX). If you know Git, a pull request with the pack in its own folder under `data\sonidos` is welcome too.
 
@@ -495,7 +495,7 @@ The protection uses a key that is inside the program itself. It prevents casual 
 
 The game updates by reading a `version.json` file signed with Ed25519. The source (the server, GitHub, both or a custom address) only decides where it is downloaded from: what gets installed must be signed with the publisher's private key, whose public key is in `juego/actualizador.py`.
 
-1. Raise `VERSION` in `juego/__init__.py` and add the release notes at the top of `data/docs/novedades_es.html` and `data/docs/novedades_en.html`.
+1. Raise `VERSION` in `juego/__init__.py` and add the release notes at the top of `data/docs/novedades_es.html`, `data/docs/novedades_en.html` and `data/docs/novedades_zh.html`.
 2. Run `compilar.bat`.
 3. Test the update before publishing it: `.venv\Scripts\python.exe herramientas\publicar.py prueba` uploads it to the server's `pruebas` subfolder, without touching the published version; `herramientas\apuntar_a_pruebas.py "folder of a copy"` makes that copy of the game update from there (with `normal` at the end, it points it back), and `herramientas\probar_actualizacion.py` runs the whole test, end to end, on a duplicate of a copy.
 4. Run `publicar.bat`. It creates in `dist\publicar` the file `PuertoBravo_v<version>.zip` and its signed `version.json`, and copies both to the folder written in `publicar_destino.txt`, which is the server's web folder.
@@ -589,7 +589,7 @@ The voices that come with the game are generated with Phonon 40m, a voice model 
 ---
 ## 4. Sound and music packs
 
-The complete guide, with the description and duration of each of the 843 sounds, is `data\docs\cambiar_sonidos_en.html` (in Spanish, `cambiar_sonidos_es.html`). In short:
+The complete guide, with the description and duration of each of the 843 sounds, is `data\docs\cambiar_sonidos_en.html` (in each language, `cambiar_sonidos_<code>.html`). In short:
 
 ### Sounds
 

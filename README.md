@@ -27,7 +27,7 @@ Hoy el juego tiene 843 sonidos. Además de los de serie vienen cuatro packs (Rea
 
 Por eso estoy abierto a cualquier colaboración con packs de sonidos, completos o de unos pocos sonidos. Si te animas:
 
-- La guía `data\docs\cambiar_sonidos_es.html` (también en inglés, `cambiar_sonidos_en.html`) dice qué es cada sonido, qué significa oírlo, cuánto dura el original y cómo se arma un pack. El apartado [Packs de sonidos y de música](#4-packs-de-sonidos-y-de-música) lo resume.
+- La guía `data\docs\cambiar_sonidos_es.html` (y en cada idioma, `cambiar_sonidos_<código>.html`) dice qué es cada sonido, qué significa oírlo, cuánto dura el original y cómo se arma un pack. El apartado [Packs de sonidos y de música](#4-packs-de-sonidos-y-de-música) lo resume.
 - Las grabaciones tienen que poder repartirse con el juego: propias o con una licencia libre (CC0 o parecida), indicando de dónde sale cada una.
 - Para hacérmelo llegar, abre una [incidencia en GitHub](https://github.com/hxebolax/PuertoBravo/issues) con un enlace de descarga al pack (o el ZIP adjunto, si cabe), o escríbeme por Mastodon a [@HXeBoLaX](https://comunidad.nvda.es/@HXeBoLaX). Si sabes usar Git, también vale una petición de cambios (pull request) con el pack en su carpeta de `data\sonidos`.
 
@@ -483,7 +483,7 @@ La protección usa una clave que va dentro del propio programa. Evita la edició
 
 El juego se actualiza leyendo un archivo `version.json` firmado con Ed25519. La fuente (el servidor, GitHub, ambos o una dirección personalizada) solo decide de dónde se descarga: lo que se instala tiene que estar firmado con la clave privada de quien publica, cuya clave pública va en `juego/actualizador.py`.
 
-1. Sube `VERSION` en `juego/__init__.py` y añade las novedades al principio de `data/docs/novedades_es.html` y de `data/docs/novedades_en.html`.
+1. Sube `VERSION` en `juego/__init__.py` y añade las novedades al principio de `data/docs/novedades_es.html`, `data/docs/novedades_en.html` y `data/docs/novedades_zh.html`.
 2. Ejecuta `compilar.bat`.
 3. Prueba la actualización antes de publicarla: `.venv\Scripts\python.exe herramientas\publicar.py prueba` la sube a la subcarpeta `pruebas` del servidor, sin tocar la versión publicada; `herramientas\apuntar_a_pruebas.py "carpeta de una copia"` hace que esa copia del juego se actualice desde allí (con `normal` al final, la devuelve), y `herramientas\probar_actualizacion.py` hace la prueba entera, de principio a fin, sobre un duplicado de una copia.
 4. Ejecuta `publicar.bat`. Crea en `dist\publicar` el archivo `PuertoBravo_v<versión>.zip` y su `version.json` firmado, y los copia a la carpeta escrita en `publicar_destino.txt`, que es la carpeta web del servidor.
@@ -577,7 +577,7 @@ Las voces que trae el juego están generadas con Phonon 40m, un modelo de voz de
 
 ## 4. Packs de sonidos y de música
 
-La guía completa, con la descripción y la duración de cada uno de los 843 sonidos, es `data\docs\cambiar_sonidos_es.html` (en inglés, `cambiar_sonidos_en.html`). Resumen:
+La guía completa, con la descripción y la duración de cada uno de los 843 sonidos, es `data\docs\cambiar_sonidos_es.html` (en cada idioma, `cambiar_sonidos_<código>.html`). Resumen:
 
 ### Sonidos
 

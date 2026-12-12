@@ -14,7 +14,9 @@ PODRĘCZNIK
     teclas_pl.html            Wszystkie klawisze i wszystkie przyciski pada.
     cambiar_sonidos_pl.html   Jak zmienić dźwięki i muzykę.
     editor_mods_pl.html       Podręcznik edytora modów.
-  Nowości każdej wersji są po hiszpańsku i po angielsku: novedades_en.html.
+    servidor_pl.html          Jak założyć i prowadzić własny serwer.
+  Nowości każdej wersji nie są przetłumaczone na polski: gra pokazuje je po angielsku
+  (novedades_en.html).
   Każdy przewodnik jest też po hiszpańsku: te kończące się na _es.
 
 JĘZYK

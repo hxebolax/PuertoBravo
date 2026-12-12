@@ -808,9 +808,9 @@ a { color: #9fd0ff; }
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Adult content: <code>adultos</code></h4>
-<p>With no, whoever comes in plays without adult content even if they have it turned on in their game.</p>
+<p>When off, whoever comes in plays without adult content even if they have it turned on in their game.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>no</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
@@ -893,9 +893,9 @@ a { color: #9fd0ff; }
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Log the address of whoever connects: <code>registro_ip</code></h4>
-<p>With si, the log records the network address of each connection and the panel shows it. By default, no: the server keeps no personal data.</p>
+<p>When on, the log records the network address of each connection and the panel shows it. By default, off: the server keeps no personal data.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>no</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
@@ -927,9 +927,9 @@ a { color: #9fd0ff; }
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>The first account is an admin: <code>primer_admin</code></h4>
-<p>With si, the first account created on the server is an admin: normally that is you.</p>
+<p>When on, the first account created on the server is an admin: normally that is you.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
@@ -948,7 +948,7 @@ a { color: #9fd0ff; }
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Which cheats can be used: <code>permitir_trucos</code></h4>
-<p>The game&#x27;s cheats, for whoever has them allowed in their options. With no, the default, none: the Cheats section of the phone says there are none here. With si, only those that give no advantage over others and don&#x27;t create money: healing, getting rid of hunger and sleepiness, repairing and filling their vehicle, infinite fuel, going to a place instantly, entering places without getting out, the GPS autopilots for boats and planes and choosing what Q locks onto. With personaje, also those that only affect their own character: infinite ammo and filling ammo, taking no damage, the unlimited backpack, the vehicle that doesn&#x27;t break and setting the time just for them. Those that create money or items out of thin air, harm other players or change everyone&#x27;s world are never allowed. Money is still the server&#x27;s business.</p>
+<p>The game&#x27;s cheats, for whoever has them allowed in their options. When off (no, the default), none: the Cheats section of the phone says there are none here. With only the harmless ones (si), only those that give no advantage over others and don&#x27;t create money: healing, getting rid of hunger and sleepiness, repairing and filling their vehicle, infinite fuel, going to a place instantly, entering places without getting out, the GPS autopilots for boats and planes and choosing what Q locks onto. With the character ones too (personaje), also those that only affect their own character: infinite ammo and filling ammo, taking no damage, the unlimited backpack, the vehicle that doesn&#x27;t break and setting the time just for them. Those that create money or items out of thin air, harm other players or change everyone&#x27;s world are never allowed. Money is still the server&#x27;s business.</p>
 <ul>
 <li>Values:<ul>
 <li><code>no</code>: no cheats.</li>
@@ -959,18 +959,18 @@ a { color: #9fd0ff; }
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Allow two sessions with the same identity: <code>varias_sesiones</code></h4>
-<p>For testing only. By default, no: if someone comes in with their character from somewhere else, the previous session is closed.</p>
+<p>For testing only. By default, off: if someone comes in with their character from somewhere else, the previous session is closed.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>no</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h3>Game versions</h3>
 <p>Which versions of the game can play together on this server.</p>
 <h4>Check the game data of whoever comes in: <code>comprobar_datos</code></h4>
-<p>With si, the server checks whether the world the incoming player&#x27;s game brings is its own, that of another real version, or one changed with mods, and acts according to the following options. With no, it checks nothing: anyone comes in with whatever they bring, and the server does not catch up with the world of new versions.</p>
+<p>When on, the server checks whether the world the incoming player&#x27;s game brings is its own, that of another real version, or one changed with mods, and acts according to the following options. When off, it checks nothing: anyone comes in with whatever they bring, and the server does not catch up with the world of new versions.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
@@ -1043,32 +1043,32 @@ a { color: #9fd0ff; }
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Save the log to a file: <code>registro_archivo</code></h4>
-<p>With si, what the server says is also written to registro.txt, inside the data folder.</p>
+<p>When on, what the server says is also written to registro.txt, inside the data folder.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>no</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h3>Player-versus-player combat</h3>
 <p>The rules for fights, robberies and bounties.</p>
 <h4>Player-versus-player combat: <code>pvp</code></h4>
-<p>With no, players cannot hurt, mug or rob each other, nor take the vehicles they leave parked.</p>
+<p>When off, players cannot hurt, mug or rob each other, nor take the vehicles they leave parked.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Safe zones: <code>zonas_seguras</code></h4>
-<p>With si, nobody can hurt anybody in hospitals, police stations, houses and inside venues.</p>
+<p>When on, nobody can hurt anybody in hospitals, police stations, houses and inside venues.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Allow passive mode: <code>modo_pasivo</code></h4>
-<p>With si, each player can switch to passive mode: they neither hurt other players nor get hurt.</p>
+<p>When on, each player can switch to passive mode: they neither hurt other players nor get hurt.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
@@ -1124,9 +1124,9 @@ a { color: #9fd0ff; }
 <h3>Living world</h3>
 <p>Traffic, people on the street, the police and the characters the server runs.</p>
 <h4>Shared traffic: <code>trafico</code></h4>
-<p>With si, the cars on the road are run by the server and are the same for everyone. With no, each player sees their own traffic.</p>
+<p>When on, the cars on the road are run by the server and are the same for everyone. When off, each player sees their own traffic.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
@@ -1152,16 +1152,16 @@ a { color: #9fd0ff; }
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Shared police: <code>policia</code></h4>
-<p>With si, the wanted level, the chase and the arrest are run by the server, and everyone nearby sees and hears them. With no, each player&#x27;s game runs them.</p>
+<p>When on, the wanted level, the chase and the arrest are run by the server, and everyone nearby sees and hears them. When off, each player&#x27;s game runs them.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Shared street people: <code>peatones</code></h4>
-<p>With si, pedestrians are run by the server and are the same for everyone.</p>
+<p>When on, pedestrians are run by the server and are the same for everyone.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
@@ -1196,9 +1196,9 @@ a { color: #9fd0ff; }
 <h3>Economy and vehicles</h3>
 <p>The money the server recognises and the vehicles left on the street.</p>
 <h4>The server keeps track of money: <code>economia</code></h4>
-<p>With si, the server keeps track of each player&#x27;s money and does not accept what it cannot justify.</p>
+<p>When on, the server keeps track of each player&#x27;s money and does not accept what it cannot justify.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
@@ -1356,9 +1356,9 @@ a { color: #9fd0ff; }
 <h3>Role-play and living together</h3>
 <p>The chat channels to play your character and what you hear from the other players.</p>
 <h4>Role-play channels: <code>rol</code></h4>
-<p>With si, players have a channel to talk in character, heard only by those nearby, another to talk out of character, heard by the whole server, a command to describe what their character does and a profile line others can read. With no, only the usual chat remains.</p>
+<p>When on, players have a channel to talk in character, heard only by those nearby, another to talk out of character, heard by the whole server, a command to describe what their character does and a profile line others can read. When off, only the usual chat remains.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
@@ -1370,18 +1370,18 @@ a { color: #9fd0ff; }
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Other players&#x27; car radio: <code>radio_coches</code></h4>
-<p>With si, whoever is near another player&#x27;s vehicle hears, faintly, the game radio station they have on. Only which game station it is gets shared: no music or anything personal ever travels. With no, nobody&#x27;s radio is heard.</p>
+<p>When on, whoever is near another player&#x27;s vehicle hears, faintly, the game radio station they have on. Only which game station it is gets shared: no music or anything personal ever travels. When off, nobody&#x27;s radio is heard.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h3>Honest life</h3>
 <p>Permanent contracts with their paycheck, how shops treat each player based on their standing, and mechanics between players.</p>
 <h4>Paychecks for permanent contracts: <code>nominas</code></h4>
-<p>With si, whoever signs a permanent contract at the job center gets their paycheck at the end of each period. The server pays it: it counts the shifts and sets the amount, which comes from the game data and does not use up the hourly earnings. With no, there are no permanent contracts on this server. The server&#x27;s world must be from version 1.7.1 or later.</p>
+<p>When on, whoever signs a permanent contract at the job center gets their paycheck at the end of each period. The server pays it: it counts the shifts and sets the amount, which comes from the game data and does not use up the hourly earnings. When off, there are no permanent contracts on this server. The server&#x27;s world must be from version 1.7.1 or later.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
@@ -1400,16 +1400,16 @@ a { color: #9fd0ff; }
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Standing discounts in shops: <code>trato_prestigio</code></h4>
-<p>With si, shops give a small discount to those with a good name among the neighbors, and charge extra to those with a very bad one, as when playing offline on the soft level. Only players with version 1.7.1 or later notice it. With no, everyone pays the same.</p>
+<p>When on, shops give a small discount to those with a good name among the neighbors, and charge extra to those with a very bad one, as when playing offline on the soft level. Only players with version 1.7.1 or later notice it. When off, everyone pays the same.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Mechanics between players: <code>mecanicos_jugadores</code></h4>
-<p>With yes, whoever works as a mechanic at a repair shop can repair another player’s car that arrives at that repair shop, answer the breakdown calls others make from their phone (fixing the car on the road or towing it to a repair shop) and join another mechanic on a big repair. The server sets the price, charges the customer, pays the mechanics based on what each one has done and leaves the car fixed; it checks that everyone is at the same repair shop and that the work is done. If nobody is working as a mechanic, repair shops repair as usual. It requires version 1.8.1 of the game or later. With no, everything stays as before.</p>
+<p>When on, whoever works as a mechanic at a repair shop can repair another player’s car that arrives at that repair shop, answer the breakdown calls others make from their phone (fixing the car on the road or towing it to a repair shop) and join another mechanic on a big repair. The server sets the price, charges the customer, pays the mechanics based on what each one has done and leaves the car fixed; it checks that everyone is at the same repair shop and that the work is done. If nobody is working as a mechanic, repair shops repair as usual. It requires version 1.8.1 of the game or later. When off, everything stays as before.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
@@ -1437,9 +1437,9 @@ a { color: #9fd0ff; }
 <h3>The city</h3>
 <p>The Atlético Bravo league with its bets, and staying safe during step-by-step scenes.</p>
 <h4>Atlético Bravo league and its bets: <code>liga_futbol</code></h4>
-<p>With si, the Atlético Bravo season is run by the server and is the same for everyone: the same matches, the same results and the same table. Results aren&#x27;t known until each match starts. Bets can be placed at the stadium and at betting shops: the server charges the bet, records it and pays out whatever wins when the match ends, without using up the hourly earnings. It needs version 1.8.1 of the game or later. With no, the stadium ticket is free and there is no betting.</p>
+<p>When on, the Atlético Bravo season is run by the server and is the same for everyone: the same matches, the same results and the same table. Results aren&#x27;t known until each match starts. Bets can be placed at the stadium and at betting shops: the server charges the bet, records it and pays out whatever wins when the match ends, without using up the hourly earnings. It needs version 1.8.1 of the game or later. When off, the stadium ticket is free and there is no betting.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
@@ -1458,39 +1458,39 @@ a { color: #9fd0ff; }
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Safe during scenes: <code>escenas_a_salvo</code></h4>
-<p>With si, whoever is in the middle of a step-by-step scene inside a building (a class, an exam, a museum shift, a match from the stands, a mass) can&#x27;t be hurt or robbed, nor hurt anyone, until they leave it. Coming from a fight doesn&#x27;t let anyone escape by entering a scene. With no, they can be attacked like anyone else. Players on version 1.8.1 or later notice it.</p>
+<p>When on, whoever is in the middle of a step-by-step scene inside a building (a class, an exam, a museum shift, a match from the stands, a mass) can&#x27;t be hurt or robbed, nor hurt anyone, until they leave it. Coming from a fight doesn&#x27;t let anyone escape by entering a scene. When off, they can be attacked like anyone else. Players on version 1.8.1 or later notice it.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h3>Street, market and season</h3>
 <p>The notes and echoes players leave, the job exchange, the economic bulletin and the seasonal events.</p>
 <h4>Player notes: <code>notas_jugadores</code></h4>
-<p>With si, each player can leave spoken notes where they are, made with phrases from a list (Careful: police, Good hideout), with no free text. Whoever passes nearby hears them and can rate them; the ones that fare badly disappear, and all of them expire. They are viewed and deleted from the panel and with the notas command. It needs game version 1.8.3 or later. With no, none are left or heard.</p>
+<p>When on, each player can leave spoken notes where they are, made with phrases from a list (Careful: police, Good hideout), with no free text. Whoever passes nearby hears them and can rate them; the ones that fare badly disappear, and all of them expire. They are viewed and deleted from the panel and with the notas command. It needs game version 1.8.3 or later. When off, none are left or heard.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Echoes of those who fall: <code>ecos_caidas</code></h4>
-<p>With si, where a player falls an echo remains for a few minutes: whoever passes nearby hears a sound and can listen to what happened to them. With no, nothing remains.</p>
+<p>When on, where a player falls an echo remains for a few minutes: whoever passes nearby hears a sound and can listen to what happened to them. When off, nothing remains.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Job exchange between players: <code>lonja</code></h4>
-<p>With si, a player can request items or product at a price from the phone. The server charges the total right away and holds it on deposit; another player fulfills it even if they aren&#x27;t there at the same time, and the server makes the exchange at once. Whatever is not fulfilled in time, or is canceled, goes back to whoever requested it. With no, there is no job exchange; the jobs that already exist stay saved and return when they expire.</p>
+<p>When on, a player can request items or product at a price from the phone. The server charges the total right away and holds it on deposit; another player fulfills it even if they aren&#x27;t there at the same time, and the server makes the exchange at once. Whatever is not fulfilled in time, or is canceled, goes back to whoever requested it. When off, there is no job exchange; the jobs that already exist stay saved and return when they expire.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Player community: <code>comunidad_jugadores</code></h4>
-<p>With yes, from the Online menu players can found alliances, publish headlines in the player press, contribute to a mutual fund that helps whoever falls, ask for or offer to be a mentor, make contracts with deposit and auction items from the job exchange. Version 1.8.6 of the game or later is needed. With no, none of this.</p>
+<p>When on, from the Online menu players can found alliances, publish headlines in the player press, contribute to a mutual fund that helps whoever falls, ask for or offer to be a mentor, make contracts with deposit and auction items from the job exchange. Version 1.8.6 of the game or later is needed. When off, none of this.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
@@ -1509,16 +1509,16 @@ a { color: #9fd0ff; }
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Economic bulletin: <code>boletin_economico</code></h4>
-<p>With si, black market prices (stolen cars at the scrapyard and stolen items at pawn shops) depend on what all the players sell, within the limits of the game data, and every in-game Monday the radio reads a bulletin on how they have changed. They are adjusted and read with the mercado command. With no, prices are the usual ones.</p>
+<p>When on, black market prices (stolen cars at the scrapyard and stolen items at pawn shops) depend on what all the players sell, within the limits of the game data, and every in-game Monday the radio reads a bulletin on how they have changed. They are adjusted and read with the mercado command. When off, prices are the usual ones.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Seasonal events: <code>sucesos_temporada</code></h4>
-<p>With yes, the administrator can launch an event from the list in the game data, a Port Guard siege, a shipment to intercept, a party with a bonus on deliveries, now or at a set time, from the panel or with the temporada command. A pirate radio announces it, it has a real effect and how it ends is announced. With no, none is launched and the one in progress ends.</p>
+<p>When on, the administrator can launch an event from the list in the game data, a Port Guard siege, a shipment to intercept, a party with a bonus on deliveries, now or at a set time, from the panel or with the temporada command. A pirate radio announces it, it has a real effect and how it ends is announced. When off, none is launched and the one in progress ends.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
@@ -1765,9 +1765,9 @@ a { color: #9fd0ff; }
 <h3>Online content: combat</h3>
 <p>With wounds turned on in the online content, vehicle damage and fights with the street gangs, which the server referees.</p>
 <h4>Vehicle damage: <code>destrozos_en_linea</code></h4>
-<p>With si, anyone with wounds turned on (private or shared) can hit and smash the cars in the shared traffic, with their glass, their alarm, their smoke and their consequences. The server validates each hit: they have to be close and not exceed the damage in the next option. With shared wounds, besides, the driver&#x27;s reaction comes from the server&#x27;s dice and anyone nearby hears the hits. With no, smashing vehicles is only played offline. Players on version 1.8.7 or later notice it.</p>
+<p>When on, anyone with wounds turned on (private or shared) can hit and smash the cars in the shared traffic, with their glass, their alarm, their smoke and their consequences. The server validates each hit: they have to be close and not exceed the damage in the next option. With shared wounds, besides, the driver&#x27;s reaction comes from the server&#x27;s dice and anyone nearby hears the hits. When off, smashing vehicles is only played offline. Players on version 1.8.7 or later notice it.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
@@ -1779,9 +1779,9 @@ a { color: #9fd0ff; }
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Fights with the street gangs: <code>guerras_en_linea</code></h4>
-<p>With si, anyone with wounds turned on can pick a fight with a street gang (on the phone, in Territories): they come for them in waves, with no neighborhood at stake. Their game starts it and the server records it, and it&#x27;s the server that accepts the victory and pays the prize from the data. With shared wounds, anyone nearby hears it start and end. With no, only offline. Players on version 1.8.7 or later notice it.</p>
+<p>When on, anyone with wounds turned on can pick a fight with a street gang (on the phone, in Territories): they come for them in waves, with no neighborhood at stake. Their game starts it and the server records it, and it&#x27;s the server that accepts the victory and pays the prize from the data. With shared wounds, anyone nearby hears it start and end. When off, only offline. Players on version 1.8.7 or later notice it.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
@@ -1809,16 +1809,16 @@ a { color: #9fd0ff; }
 <h3>Standings and Hall of Fame</h3>
 <p>Whether the server has standings, the seasons and each city&#x27;s Hall of Fame.</p>
 <h4>Server standings: <code>clasificaciones</code></h4>
-<p>With si, the server keeps standings of its players: it calculates them with what it stores and checks (the missions it has paid, the neighborhoods that exist in its world, the money it recognizes, the houses it saw paid for, the vehicles&#x27; race records, the group missions and the kills between players), never with what the game says. Only those who allow it appear, with their name or as anonymous; anything with cheats or a modified game appears separately, without scoring. They can be viewed from the game&#x27;s main menu, without joining, from the phone and in each city&#x27;s Hall of Fame. They&#x27;re honor only: they give no money or advantages. Version 1.8.7 of the game or later is needed. With no, the default, there are no standings; what&#x27;s stored is kept.</p>
+<p>When on, the server keeps standings of its players: it calculates them with what it stores and checks (the missions it has paid, the neighborhoods that exist in its world, the money it recognizes, the houses it saw paid for, the vehicles&#x27; race records, the group missions and the kills between players), never with what the game says. Only those who allow it appear, with their name or as anonymous; anything with cheats or a modified game appears separately, without scoring. They can be viewed from the game&#x27;s main menu, without joining, from the phone and in each city&#x27;s Hall of Fame. They&#x27;re honor only: they give no money or advantages. Version 1.8.7 of the game or later is needed. When off, the default, there are no standings; what&#x27;s stored is kept.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>no</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Seasons: <code>clasif_temporadas</code></h4>
-<p>With si, besides the all-time standings there are seasons: each one lasts the days of the option below and, when it ends, its snapshot with the leaders of each table is saved and another begins. It&#x27;s also closed with the command clasificacion temporada cerrar. With no, only the all-time ones.</p>
+<p>When on, besides the all-time standings there are seasons: each one lasts the days of the option below and, when it ends, its snapshot with the leaders of each table is saved and another begins. It&#x27;s also closed with the command clasificacion temporada cerrar. When off, only the all-time ones.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>no</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
@@ -1830,23 +1830,23 @@ a { color: #9fd0ff; }
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Puerto Bravo Hall of Fame: <code>clasif_salon_puerto_bravo</code></h4>
-<p>With si, in the Plaza Mayor of Puerto Bravo, next to the Dolphin Fountain, players see this server&#x27;s Hall of Fame. With no, there isn&#x27;t one there.</p>
+<p>When on, in the Plaza Mayor of Puerto Bravo, next to the Dolphin Fountain, players see this server&#x27;s Hall of Fame. When off, there isn&#x27;t one there.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>San Lucero Hall of Fame: <code>clasif_salon_san_lucero</code></h4>
-<p>With si, there&#x27;s a Hall of Fame in the square of the Lion Fountain in San Lucero. With no, there isn&#x27;t one there.</p>
+<p>When on, there&#x27;s a Hall of Fame in the square of the Lion Fountain in San Lucero. When off, there isn&#x27;t one there.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Monteferro Hall of Fame: <code>clasif_salon_monteferro</code></h4>
-<p>With si, there&#x27;s a Hall of Fame on the esplanade of the Monteferro Mining Company Offices. With no, there isn&#x27;t one there.</p>
+<p>When on, there&#x27;s a Hall of Fame on the esplanade of the Monteferro Mining Company Offices. When off, there isn&#x27;t one there.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
@@ -1855,49 +1855,49 @@ a { color: #9fd0ff; }
 <h4>Table: story: <code>clasif_historia</code></h4>
 <p>The story missions the server has paid each player. Ties go to whoever reached the figure first.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Table: exploration: <code>clasif_exploracion</code></h4>
 <p>The different neighborhoods and towns each character has visited, among those in the server&#x27;s world. It can be viewed by city. Ties go to whoever reached the figure first.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Table: fortune: <code>clasif_fortuna</code></h4>
 <p>The money the server recognizes for each player, in their pocket and in the bank. Only with the server economy turned on. Ties go to whoever reached the figure first.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Table: properties: <code>clasif_propiedades</code></h4>
 <p>Each player&#x27;s houses and businesses that the server saw paid for. It can be viewed by city. Ties go to whoever reached the figure first.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Table: races won: <code>clasif_carreras</code></h4>
 <p>The races and street races won by each player&#x27;s vehicles parked on the server (their race record). Ties go to whoever has won more different races, then whoever got there first.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Table: group missions: <code>clasif_grupo</code></h4>
 <p>The group missions the server has handed out: it counts whoever helps and collects their share, and once for whoever leads the group. Ties go to whoever reached the figure first.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Table: duels between players: <code>clasif_duelos</code></h4>
 <p>The players each one has knocked down in fights refereed by the server. Ties go to whoever has gone down fewer times.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>

@@ -810,7 +810,7 @@ a { color: #9fd0ff; }
 <h4>Treści dla dorosłych: <code>adultos</code></h4>
 <p>Przy nie osoba, która wchodzi, gra bez treści dla dorosłych, nawet jeśli ma je włączone w swojej grze.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>no</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -895,7 +895,7 @@ a { color: #9fd0ff; }
 <h4>Zapisuj adres osoby, która się łączy: <code>registro_ip</code></h4>
 <p>Przy tak dziennik zapisuje adres sieciowy każdego połączenia, a panel go pokazuje. Domyślnie nie: serwer nie przechowuje żadnych danych osobowych.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>no</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -929,7 +929,7 @@ a { color: #9fd0ff; }
 <h4>Pierwsze konto jest kontem administratora: <code>primer_admin</code></h4>
 <p>Przy tak pierwsze konto utworzone na serwerze jest kontem administratora: zwykle to ty.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -948,7 +948,7 @@ a { color: #9fd0ff; }
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h4>Jakich kodów można używać: <code>permitir_trucos</code></h4>
-<p>Kody gry dla tych, którzy mają je włączone w opcjach. Przy no, domyślnie, żadne: sekcja Kody w telefonie mówi, że tu ich nie ma. Przy si tylko te, które nie dają przewagi nad innymi ani nie tworzą pieniędzy: leczenie, pozbycie się głodu i senności, naprawa i tankowanie swojego pojazdu, nieskończone paliwo, natychmiastowe przejście w dane miejsce, wchodzenie do miejsc bez wysiadania, autopiloty GPS dla łodzi i samolotów oraz wybór tego, co namierza Q. Przy personaje także te, które dotyczą tylko własnej postaci: nieskończona amunicja i uzupełnienie amunicji, brak obrażeń, plecak bez limitu, pojazd, który się nie psuje, i ustawienie godziny tylko dla siebie. Nigdy nie działają kody, które tworzą pieniądze lub przedmioty z niczego, szkodzą innym graczom albo zmieniają wspólny świat. Pieniądze to nadal sprawa serwera.</p>
+<p>Kody gry dla tych, którzy mają je włączone w opcjach. Przy wyłączonych (no, domyślnie) żadne: sekcja Kody w telefonie mówi, że tu ich nie ma. Przy samych nieszkodliwych (si) tylko te, które nie dają przewagi nad innymi ani nie tworzą pieniędzy: leczenie, pozbycie się głodu i senności, naprawa i tankowanie swojego pojazdu, nieskończone paliwo, natychmiastowe przejście w dane miejsce, wchodzenie do miejsc bez wysiadania, autopiloty GPS dla łodzi i samolotów oraz wybór tego, co namierza Q. Przy kodach dla postaci (personaje) także te, które dotyczą tylko własnej postaci: nieskończona amunicja i uzupełnienie amunicji, brak obrażeń, plecak bez limitu, pojazd, który się nie psuje, i ustawienie godziny tylko dla siebie. Nigdy nie działają kody, które tworzą pieniądze lub przedmioty z niczego, szkodzą innym graczom albo zmieniają wspólny świat. Pieniądze to nadal sprawa serwera.</p>
 <ul>
 <li>Wartości:<ul>
 <li><code>no</code>: żadnych kodów.</li>
@@ -961,7 +961,7 @@ a { color: #9fd0ff; }
 <h4>Pozwól na dwie sesje z tą samą tożsamością: <code>varias_sesiones</code></h4>
 <p>Tylko do testów. Domyślnie nie: jeśli ktoś wejdzie swoją postacią z innego miejsca, poprzednia sesja się zamyka.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>no</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -970,7 +970,7 @@ a { color: #9fd0ff; }
 <h4>Sprawdzaj dane gry osoby, która wchodzi: <code>comprobar_datos</code></h4>
 <p>Przy tak serwer sprawdza, czy świat, który przynosi gra wchodzącej osoby, jest jego własnym, prawdziwym światem innej wersji czy zmienionym modami, i działa według kolejnych opcji. Przy nie nic nie sprawdza: wchodzi każdy z tym, co przyniesie, a serwer nie aktualizuje się do świata nowych wersji.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -1045,7 +1045,7 @@ a { color: #9fd0ff; }
 <h4>Zapisuj dziennik do pliku: <code>registro_archivo</code></h4>
 <p>Przy tak to, co mówi serwer, zapisuje się też w registro.txt, w folderze danych.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>no</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -1054,21 +1054,21 @@ a { color: #9fd0ff; }
 <h4>Walka między graczami: <code>pvp</code></h4>
 <p>Przy nie gracze nie mogą się nawzajem ranić, napadać ani okradać, także z pojazdów, które zostawiają zaparkowane.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h4>Strefy bezpieczne: <code>zonas_seguras</code></h4>
 <p>Przy tak w szpitalach, na komisariatach, w domach i wewnątrz lokali nikt nie może nikogo zranić.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h4>Pozwól na tryb pasywny: <code>modo_pasivo</code></h4>
 <p>Przy tak każdy gracz może włączyć tryb pasywny: nie rani innych graczy, a oni nie ranią jego.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -1126,7 +1126,7 @@ a { color: #9fd0ff; }
 <h4>Wspólny ruch uliczny: <code>trafico</code></h4>
 <p>Przy tak jeżdżące samochody prowadzi serwer i są takie same dla wszystkich. Przy nie każdy gracz widzi własny ruch uliczny.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -1154,14 +1154,14 @@ a { color: #9fd0ff; }
 <h4>Wspólna policja: <code>policia</code></h4>
 <p>Przy tak poszukiwania, pościg i zatrzymanie prowadzi serwer, a widzi je i słyszy każdy w pobliżu. Przy nie prowadzi je gra każdego gracza.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h4>Zwykli ludzie na ulicy: <code>peatones</code></h4>
 <p>Przy tak przechodniów prowadzi serwer i są tacy sami dla wszystkich.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -1198,7 +1198,7 @@ a { color: #9fd0ff; }
 <h4>Serwer liczy pieniądze: <code>economia</code></h4>
 <p>Przy tak serwer liczy pieniądze każdego gracza i nie uznaje tego, czego nie da się uzasadnić.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -1358,7 +1358,7 @@ a { color: #9fd0ff; }
 <h4>Kanały odgrywania ról: <code>rol</code></h4>
 <p>Przy tak gracze mają kanał do mówienia w roli, słyszany tylko przez osoby w pobliżu, drugi do mówienia poza rolą, słyszany przez cały serwer, polecenie do opisywania, co robi ich postać, i zdanie na karcie postaci, które inni mogą przeczytać. Przy nie zostaje tylko zwykły czat.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -1372,7 +1372,7 @@ a { color: #9fd0ff; }
 <h4>Radio w samochodach innych graczy: <code>radio_coches</code></h4>
 <p>Przy tak osoba w pobliżu pojazdu innego gracza słyszy cicho stację radiową z gry, którą ten ma włączoną. Przesyła się tylko, która to stacja z gry: nigdy nie wędruje muzyka ani nic osobistego. Przy nie niczyjego radia nie słychać.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -1381,7 +1381,7 @@ a { color: #9fd0ff; }
 <h4>Pensje ze stałych umów: <code>nominas</code></h4>
 <p>Przy tak osoba, która podpisze stałą umowę w urzędzie pracy, dostaje pensję na koniec każdego okresu. Płaci serwer: liczy zmiany i ustala kwotę, która wynika z danych gry i nie zużywa zarobku na godzinę. Przy nie na tym serwerze nie ma stałych umów. Świat serwera musi być z wersji 1.7.1 lub nowszej.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -1402,14 +1402,14 @@ a { color: #9fd0ff; }
 <h4>Obniżki w sklepach za prestiż: <code>trato_prestigio</code></h4>
 <p>Przy tak temu, kto ma dobrą opinię wśród sąsiadów, sklepy trochę obniżają ceny, a temu, kto ma bardzo złą, je podnoszą, jak przy grze bez połączenia na łagodnym poziomie. Odczuje to tylko ten, kto gra w wersji 1.7.1 lub nowszej. Przy nie wszyscy płacą tyle samo.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h4>Mechanicy między graczami: <code>mecanicos_jugadores</code></h4>
 <p>Przy tak osoba, która pracuje jako mechanik w warsztacie, może naprawić samochód innego gracza, który przyjeżdża do tego warsztatu, obsługiwać zgłoszenia awarii wysyłane przez innych z telefonu (naprawić samochód na drodze albo odholować go do warsztatu) i dołączyć do innego mechanika przy dużej naprawie. Serwer ustala cenę, pobiera ją od klienta, płaci mechanikom według tego, co zrobił każdy, i zostawia samochód naprawiony; sprawdza, czy wszyscy są w tym samym warsztacie i czy praca została wykonana. Jeśli nie ma żadnego mechanika, warsztaty naprawiają jak zawsze. Potrzebna jest wersja gry 1.8.1 lub nowsza. Przy nie wszystko działa jak dotąd.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -1437,9 +1437,9 @@ a { color: #9fd0ff; }
 <h3>Miasto</h3>
 <p>Liga Atlético Bravo z zakładami oraz bezpieczeństwo w scenach rozgrywanych krok po kroku.</p>
 <h4>Liga Atlético Bravo i zakłady: <code>liga_futbol</code></h4>
-<p>Przy si sezon Atlético Bravo prowadzi serwer i jest taki sam dla wszystkich: te same mecze, te same wyniki i ta sama tabela. Wyników nie zna nikt, dopóki mecz się nie zacznie. Obstawiać można na stadionie i w zakładach bukmacherskich: serwer pobiera stawkę, zapisuje ją i po meczu wypłaca wygraną, nie zużywając limitu zarobków na godzinę. Potrzebna jest wersja gry 1.8.1 lub nowsza. Przy no wstęp na stadion jest darmowy i nie ma zakładów.</p>
+<p>Przy tak sezon Atlético Bravo prowadzi serwer i jest taki sam dla wszystkich: te same mecze, te same wyniki i ta sama tabela. Wyników nie zna nikt, dopóki mecz się nie zacznie. Obstawiać można na stadionie i w zakładach bukmacherskich: serwer pobiera stawkę, zapisuje ją i po meczu wypłaca wygraną, nie zużywając limitu zarobków na godzinę. Potrzebna jest wersja gry 1.8.1 lub nowsza. Przy no wstęp na stadion jest darmowy i nie ma zakładów.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -1458,9 +1458,9 @@ a { color: #9fd0ff; }
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h4>Bezpieczeństwo w scenach: <code>escenas_a_salvo</code></h4>
-<p>Przy si ten, kto jest w środku sceny rozgrywanej krok po kroku w budynku (zajęcia, egzamin, zmiana w muzeum, mecz z trybun, msza), nie może zostać zraniony ani obrabowany ani nikogo zranić, dopóki z niej nie wyjdzie. Kto przychodzi z bójki, nie ucieknie, wchodząc w scenę. Przy no można go zaatakować jak każdego. Zauważają to gracze z wersją 1.8.1 lub nowszą.</p>
+<p>Przy tak ten, kto jest w środku sceny rozgrywanej krok po kroku w budynku (zajęcia, egzamin, zmiana w muzeum, mecz z trybun, msza), nie może zostać zraniony ani obrabowany ani nikogo zranić, dopóki z niej nie wyjdzie. Kto przychodzi z bójki, nie ucieknie, wchodząc w scenę. Przy no można go zaatakować jak każdego. Zauważają to gracze z wersją 1.8.1 lub nowszą.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -1469,28 +1469,28 @@ a { color: #9fd0ff; }
 <h4>Notatki graczy: <code>notas_jugadores</code></h4>
 <p>Przy tak każdy gracz może zostawiać mówione notatki tam, gdzie jest, złożone ze zdań z listy (Uwaga: policja, Dobra kryjówka), bez dowolnego tekstu. Kto przechodzi blisko, je słyszy i może je ocenić; te, które wypadną źle, znikają, a wszystkie wygasają. Widać je i usuwa się je z panelu oraz poleceniem notas. Potrzebna jest wersja gry 1.8.3 lub nowsza. Przy nie nie można ich zostawiać ani słyszeć.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h4>Echa tych, którzy padają: <code>ecos_caidas</code></h4>
 <p>Przy tak w miejscu, gdzie gracz pada, przez kilka minut zostaje echo: kto przechodzi blisko, słyszy dźwięk i może posłuchać, co się stało. Przy nie nic nie zostaje.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h4>Targ zleceń między graczami: <code>lonja</code></h4>
 <p>Przy tak gracz może zamówić przedmioty lub towary za określoną cenę z telefonu. Serwer pobiera całość od razu i trzyma w depozycie; inny gracz to realizuje, nawet jeśli nie są w grze w tym samym czasie, a serwer robi wymianę za jednym razem. To, co nie zostanie zrealizowane na czas albo zostanie anulowane, wraca do tego, kto zamówił. Przy nie nie ma targu zleceń; istniejące zlecenia pozostają zachowane i wracają, gdy wygasną.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h4>Społeczność graczy: <code>comunidad_jugadores</code></h4>
 <p>Przy tak, z menu Online gracze mogą zakładać sojusze, publikować nagłówki w prasie graczy, wpłacać do funduszu wzajemnego, który pomaga temu, kto wpadnie, prosić o opiekuna lub zgłaszać się na opiekuna, zawierać kontrakty z depozytem i wystawiać na aukcję przedmioty z targu zleceń. Potrzebna jest wersja gry 1.8.6 lub nowsza. Przy nie nic z tego.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -1511,14 +1511,14 @@ a { color: #9fd0ff; }
 <h4>Biuletyn gospodarczy: <code>boletin_economico</code></h4>
 <p>Przy tak ceny czarnego rynku (skradzione samochody ze złomowiska i skradzione przedmioty z lombardów) zależą od tego, co sprzedają wszyscy gracze, w granicach danych gry, a w każdy poniedziałek w grze radio czyta biuletyn o tym, jak się zmieniły. Ustawia się je i czyta poleceniem mercado. Przy nie ceny są jak zawsze.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h4>Wydarzenia sezonowe: <code>sucesos_temporada</code></h4>
 <p>Przy tak, administrator może uruchomić wydarzenie z listy w danych gry (obławę Straży Portowej, ładunek do przechwycenia, imprezę z premią za dostawy), od razu albo o określonej godzinie, z panelu albo poleceniem temporada. Ogłasza je pirackie radio, ma prawdziwy skutek i ogłaszane jest, jak się kończy. Przy nie żadne nie zostaje uruchomione, a trwające się kończy.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -1767,7 +1767,7 @@ a { color: #9fd0ff; }
 <h4>Zniszczenia pojazdów: <code>destrozos_en_linea</code></h4>
 <p>Przy tak ten, kto ma włączone rany (prywatnie albo we wspólnym), może uderzać i niszczyć samochody ze wspólnego ruchu, z ich szybami, alarmem, dymem i konsekwencjami. Serwer zatwierdza każde uderzenie: trzeba być blisko i nie przekroczyć obrażeń z następnej opcji. Przy ranach we wspólnym dodatkowo reakcja osoby za kierownicą wynika z rzutu kością serwera, a ci, którzy są blisko, słyszą uderzenia. Przy nie niszczenie pojazdów jest tylko offline. Odczuwa to ten, kto gra w wersji 1.8.7 lub nowszej.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -1781,7 +1781,7 @@ a { color: #9fd0ff; }
 <h4>Bójki z ulicznymi gangami: <code>guerras_en_linea</code></h4>
 <p>Przy tak ten, kto ma włączone rany, może szukać bójki z ulicznym gangiem (w telefonie, w Terytoria): przychodzą po niego falami, bez dzielnicy do zdobycia. Zaczyna ją jego gra, a serwer ją zapisuje, i to serwer uznaje zwycięstwo i wypłaca nagrodę z danych. Przy ranach we wspólnym ci, którzy są blisko, słyszą jej początek i koniec. Przy nie tylko offline. Odczuwa to ten, kto gra w wersji 1.8.7 lub nowszej.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -1811,14 +1811,14 @@ a { color: #9fd0ff; }
 <h4>Rankingi serwera: <code>clasificaciones</code></h4>
 <p>Przy tak serwer prowadzi rankingi swoich graczy: liczy je na podstawie tego, co sam przechowuje i sprawdza (misje, za które zapłacił, dzielnice istniejące w jego świecie, pieniądze, które uznaje, domy, za które widział, że płacono, dorobek pojazdów, misje grupowe i graczy powalonych przez graczy), nigdy na podstawie tego, co mówi gra. Pojawia się tylko ten, kto się zgodzi, pod swoją nazwą albo jako anonim; to, co ma kody albo działa na zmodyfikowanej grze, trafia na bok i nie jest punktowane. Można je oglądać z menu głównego gry bez wchodzenia na serwer, z telefonu i w Galerii Sław w każdym mieście. To tylko honor: nie dają pieniędzy ani korzyści. Potrzebna jest gra w wersji 1.8.7 lub nowszej. Przy nie, czyli domyślnie, nie ma rankingów; to, co zapisane, zostaje zachowane.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>no</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h4>Sezony: <code>clasif_temporadas</code></h4>
 <p>Przy tak oprócz rankingu ogólnego są sezony: każdy trwa tyle dni, ile podaje opcja poniżej, a na koniec zapisuje się jego zdjęcie z czołówką każdej tabeli i zaczyna się kolejny. Zamyka się go też poleceniem clasificacion temporada cerrar. Przy nie jest tylko ranking ogólny.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>no</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -1832,21 +1832,21 @@ a { color: #9fd0ff; }
 <h4>Galeria Sław w Puerto Bravo: <code>clasif_salon_puerto_bravo</code></h4>
 <p>Przy tak na Plaza Mayor w Puerto Bravo, przy Fontannie Delfinów, gracze widzą Galerię Sław tego serwera. Przy nie nie ma jej tam.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h4>Galeria Sław w San Lucero: <code>clasif_salon_san_lucero</code></h4>
 <p>Przy tak na placu przy Fontannie Lwów w San Lucero jest Galeria Sław. Przy nie nie ma jej tam.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h4>Galeria Sław w Monteferro: <code>clasif_salon_monteferro</code></h4>
 <p>Przy tak na placu przed Biurami Kompanii Górniczej w Monteferro jest Galeria Sław. Przy nie nie ma jej tam.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
@@ -1855,49 +1855,49 @@ a { color: #9fd0ff; }
 <h4>Tabela: historia: <code>clasif_historia</code></h4>
 <p>Misje fabularne, za które serwer zapłacił każdemu. Przy remisie wyżej jest ten, kto pierwszy osiągnął ten wynik.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h4>Tabela: eksploracja: <code>clasif_exploracion</code></h4>
 <p>Różne dzielnice i miejscowości odwiedzone przez każdą postać spośród tych, które ma świat serwera. Można je oglądać według miasta. Przy remisie wyżej jest ten, kto pierwszy osiągnął ten wynik.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h4>Tabela: fortuna: <code>clasif_fortuna</code></h4>
 <p>Pieniądze, które serwer uznaje każdemu, przy sobie i w banku. Tylko przy włączonej ekonomii serwera. Przy remisie wyżej jest ten, kto pierwszy osiągnął ten wynik.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h4>Tabela: nieruchomości: <code>clasif_propiedades</code></h4>
 <p>Domy i firmy każdego gracza, za które serwer widział, że płacono. Można je oglądać według miasta. Przy remisie wyżej jest ten, kto pierwszy osiągnął ten wynik.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h4>Tabela: wygrane wyścigi: <code>clasif_carreras</code></h4>
 <p>Wyścigi i pojedynki uliczne wygrane przez pojazdy każdego gracza zaparkowane na serwerze (ich dorobek). Przy remisie wyżej jest ten, kto wygrał więcej różnych wyścigów, a potem ten, kto był pierwszy.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h4>Tabela: misje grupowe: <code>clasif_grupo</code></h4>
 <p>Misje grupowe rozdzielone przez serwer: liczy tego, kto pomaga i dostaje swoją część, i raz tego, kto prowadzi grupę. Przy remisie wyżej jest ten, kto pierwszy osiągnął ten wynik.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h4>Tabela: pojedynki między graczami: <code>clasif_duelos</code></h4>
 <p>Gracze powaleni przez każdego w bójkach sędziowanych przez serwer. Przy remisie wyżej jest ten, kto padł mniej razy.</p>
 <ul>
-<li>Wartości: si albo no.</li>
+<li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>

@@ -15,6 +15,7 @@ THE MANUAL
     novedades_en.html         What changes in each version.
     cambiar_sonidos_en.html   How to change the sounds and the music.
     editor_mods_en.html       The mod editor's manual.
+    servidor_en.html          How to set up and run your own server.
   Each guide is also in Spanish: the ones ending in _es.
 
 THE LANGUAGE

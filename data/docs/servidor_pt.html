@@ -807,9 +807,9 @@ a { color: #9fd0ff; }
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Conteúdo adulto: <code>adultos</code></h4>
-<p>Sem não, quem entra joga sem conteúdo adulto mesmo que esteja com ele ativado no jogo.</p>
+<p>Se desativado, quem entra joga sem conteúdo adulto mesmo que esteja com ele ativado no jogo.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>no</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
@@ -892,9 +892,9 @@ a { color: #9fd0ff; }
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Registre o endereço de quem se conecta: <code>registro_ip</code></h4>
-<p>Com si, o log registra o endereço de rede de cada conexão e o painel mostra isso. Por padrão, não: o servidor não mantém dados pessoais.</p>
+<p>Se ativado, o log registra o endereço de rede de cada conexão e o painel mostra isso. Por padrão, desativado: o servidor não mantém dados pessoais.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>no</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
@@ -926,9 +926,9 @@ a { color: #9fd0ff; }
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>A primeira conta é um administrador: <code>primer_admin</code></h4>
-<p>Com si, a primeira conta criada no servidor é um administrador: normalmente é você.</p>
+<p>Se ativado, a primeira conta criada no servidor é um administrador: normalmente é você.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
@@ -947,7 +947,7 @@ a { color: #9fd0ff; }
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Que truques podem ser usados: <code>permitir_trucos</code></h4>
-<p>Os truques do jogo, para quem os tiver permitidos nas suas opções. Com no, o padrão, nenhum: a seção Truques do celular diz que aqui não há. Com si, só os que não dão vantagem sobre os outros nem criam dinheiro: curar-se, tirar a fome e o sono, consertar e encher o veículo, o combustível infinito, ir na hora a um lugar, entrar nos lugares sem descer, os pilotos do GPS para barcos e aviões e escolher o que a Q fixa. Com personaje, também os que só afetam o próprio personagem: munição infinita e encher a munição, não receber dano, a mochila sem limite, o veículo que não quebra e pôr a hora só para ele. Nunca valem os que criam dinheiro ou objetos do nada, os que causam dano a outros jogadores nem os que mudam o mundo de todos. O dinheiro continua sendo coisa do servidor.</p>
+<p>Os truques do jogo, para quem os tiver permitidos nas suas opções. Desativados (no, o padrão), nenhum: a seção Truques do celular diz que aqui não há. Só com os inofensivos (si), só os que não dão vantagem sobre os outros nem criam dinheiro: curar-se, tirar a fome e o sono, consertar e encher o veículo, o combustível infinito, ir na hora a um lugar, entrar nos lugares sem descer, os pilotos do GPS para barcos e aviões e escolher o que a Q fixa. Também com os do personagem (personaje), também os que só afetam o próprio personagem: munição infinita e encher a munição, não receber dano, a mochila sem limite, o veículo que não quebra e pôr a hora só para ele. Nunca valem os que criam dinheiro ou objetos do nada, os que causam dano a outros jogadores nem os que mudam o mundo de todos. O dinheiro continua sendo coisa do servidor.</p>
 <ul>
 <li>Valores:<ul>
 <li><code>no</code>: nenhum truque.</li>
@@ -958,18 +958,18 @@ a { color: #9fd0ff; }
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Permitir duas sessões com a mesma identidade: <code>varias_sesiones</code></h4>
-<p>Apenas para teste. Por padrão, não: se alguém entrar com seu personagem de outro lugar, a sessão anterior será encerrada.</p>
+<p>Apenas para teste. Por padrão, desativado: se alguém entrar com seu personagem de outro lugar, a sessão anterior será encerrada.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>no</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h3>Versões do jogo</h3>
 <p>Quais versões do jogo podem ser jogadas juntas neste servidor.</p>
 <h4>Verifique os dados do jogo de quem entra: <code>comprobar_datos</code></h4>
-<p>Com si, o servidor verifica se o mundo que o jogo do jogador que chega traz é o seu, de outra versão real ou alterado com mods, e age de acordo com as seguintes opções. Sem não, não verifica nada: qualquer um entra com o que traz, e o servidor não acompanha o mundo das novas versões.</p>
+<p>Se ativado, o servidor verifica se o mundo que o jogo do jogador que chega traz é o seu, de outra versão real ou alterado com mods, e age de acordo com as seguintes opções. Se desativado, não verifica nada: qualquer um entra com o que traz, e o servidor não acompanha o mundo das novas versões.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
@@ -1042,32 +1042,32 @@ a { color: #9fd0ff; }
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Salve o registro em um arquivo: <code>registro_archivo</code></h4>
-<p>Com si, o que o servidor diz também é gravado em registro.txt, dentro da pasta de dados.</p>
+<p>Se ativado, o que o servidor diz também é gravado em registro.txt, dentro da pasta de dados.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>no</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h3>Combate jogador contra jogador</h3>
 <p>As regras para brigas, roubos e recompensas.</p>
 <h4>Combate jogador contra jogador: <code>pvp</code></h4>
-<p>Com não, os jogadores não podem ferir, assaltar nem roubar uns aos outros, nem os veículos que deixam estacionados.</p>
+<p>Se desativado, os jogadores não podem ferir, assaltar nem roubar uns aos outros, nem os veículos que deixam estacionados.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Zonas seguras: <code>zonas_seguras</code></h4>
-<p>Com o si, ninguém pode machucar ninguém em hospitais, delegacias, residências e locais internos.</p>
+<p>Se ativado, ninguém pode machucar ninguém em hospitais, delegacias, residências e locais internos.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Permitir modo passivo: <code>modo_pasivo</code></h4>
-<p>Com si, cada jogador pode mudar para o modo passivo: eles não machucam outros jogadores nem se machucam.</p>
+<p>Se ativado, cada jogador pode mudar para o modo passivo: eles não machucam outros jogadores nem se machucam.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
@@ -1123,9 +1123,9 @@ a { color: #9fd0ff; }
 <h3>Mundo vivo</h3>
 <p>Trânsito, pessoas na rua, a polícia e os personagens que o servidor comanda.</p>
 <h4>Tráfego compartilhado: <code>trafico</code></h4>
-<p>Com si, os carros na estrada são administrados pelo servidor e são iguais para todos. Sem, cada jogador vê seu próprio tráfego.</p>
+<p>Se ativado, os carros na estrada são administrados pelo servidor e são iguais para todos. Se desativado, cada jogador vê seu próprio tráfego.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
@@ -1151,16 +1151,16 @@ a { color: #9fd0ff; }
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Polícia compartilhada: <code>policia</code></h4>
-<p>Com si, o nível de procurado, a perseguição e a prisão são executadas pelo servidor, e todos os que estão por perto os veem e ouvem. Sem não, o jogo de cada jogador os comanda.</p>
+<p>Se ativado, o nível de procurado, a perseguição e a prisão são executadas pelo servidor, e todos os que estão por perto os veem e ouvem. Se desativado, o jogo de cada jogador os comanda.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Pessoas de rua compartilhadas: <code>peatones</code></h4>
-<p>Com si, os pedestres são controlados pelo servidor e são iguais para todos.</p>
+<p>Se ativado, os pedestres são controlados pelo servidor e são iguais para todos.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
@@ -1195,9 +1195,9 @@ a { color: #9fd0ff; }
 <h3>Economia e veículos</h3>
 <p>O dinheiro que o servidor reconhece e os veículos deixados na rua.</p>
 <h4>O servidor controla o dinheiro: <code>economia</code></h4>
-<p>Com si, o servidor acompanha o dinheiro de cada jogador e não aceita o que não pode justificar.</p>
+<p>Se ativado, o servidor acompanha o dinheiro de cada jogador e não aceita o que não pode justificar.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
@@ -1355,9 +1355,9 @@ a { color: #9fd0ff; }
 <h3>Interpretação de personagem e convivência</h3>
 <p>Os canais de bate-papo para interpretar seu personagem e o que você ouve dos outros jogadores.</p>
 <h4>Canais de interpretação de personagem: <code>rol</code></h4>
-<p>Com si, os jogadores têm um canal para falar no personagem, ouvido apenas por quem está próximo, outro para falar fora do personagem, ouvido por todo o servidor, um comando para descrever o que seu personagem faz e uma linha de perfil que outros podem ler. Sem não, resta apenas o chat habitual.</p>
+<p>Se ativado, os jogadores têm um canal para falar no personagem, ouvido apenas por quem está próximo, outro para falar fora do personagem, ouvido por todo o servidor, um comando para descrever o que seu personagem faz e uma linha de perfil que outros podem ler. Se desativado, resta apenas o chat habitual.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
@@ -1369,18 +1369,18 @@ a { color: #9fd0ff; }
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Rádio do carro de outros jogadores: <code>radio_coches</code></h4>
-<p>Com si, quem está perto do veículo de outro jogador ouve, fracamente, a estação de rádio do jogo em que está ligado. Apenas a estação de jogo é compartilhada: nenhuma música ou qualquer coisa pessoal viaja. Sem não, o rádio de ninguém é ouvido.</p>
+<p>Se ativado, quem está perto do veículo de outro jogador ouve, fracamente, a estação de rádio do jogo em que está ligado. Apenas a estação de jogo é compartilhada: nenhuma música ou qualquer coisa pessoal viaja. Se desativado, o rádio de ninguém é ouvido.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h3>Vida honesta</h3>
 <p>Os contratos fixos com seu salário, o tratamento das lojas conforme o prestígio de cada jogador e os mecânicos entre jogadores.</p>
 <h4>Contracheques para contratos permanentes: <code>nominas</code></h4>
-<p>Com o si, quem assina contrato permanente no centro de emprego recebe o contracheque ao final de cada período. O servidor paga: conta o turnos e define o valor, que vem dos dados do jogo e não esgota o ganho por hora. Sem, não há contratos permanentes neste servidor. O mundo do servidor deve ser da versão 1.7.1 ou posterior.</p>
+<p>Se ativado, quem assina contrato permanente no centro de emprego recebe o contracheque ao final de cada período. O servidor paga: conta o turnos e define o valor, que vem dos dados do jogo e não esgota o ganho por hora. Se desativado, não há contratos permanentes neste servidor. O mundo do servidor deve ser da versão 1.7.1 ou posterior.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
@@ -1399,16 +1399,16 @@ a { color: #9fd0ff; }
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Descontos permanentes em lojas: <code>trato_prestigio</code></h4>
-<p>Com o si, as lojas dão um pequeno desconto para quem tem bom nome entre os vizinhos e cobram mais para quem tem um péssimo nome, como quando se joga offline no nível soft. Somente jogadores com a versão 1.7.1 ou posterior percebem isso. Sem não, todos pagam o mesmo.</p>
+<p>Se ativado, as lojas dão um pequeno desconto para quem tem bom nome entre os vizinhos e cobram mais para quem tem um péssimo nome, como quando se joga offline no nível soft. Somente jogadores com a versão 1.7.1 ou posterior percebem isso. Se desativado, todos pagam o mesmo.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Mecânicos entre jogadores: <code>mecanicos_jugadores</code></h4>
-<p>Com sim, quem trabalha de mecânico numa oficina pode consertar o carro de outro jogador que chega a essa oficina, atender os chamados de defeito que os outros pedem pelo celular (consertar na estrada ou rebocar até uma oficina) e se juntar a outro mecânico num conserto grande. O servidor define o preço, cobra do cliente, paga os mecânicos conforme o que cada um fez e deixa o carro consertado; ele verifica se todos estão na mesma oficina e se o trabalho foi feito. Se não houver ninguém de mecânico, as oficinas consertam como sempre. É preciso a versão 1.8.1 do jogo ou posterior. Com não, tudo continua como antes.</p>
+<p>Se ativado, quem trabalha de mecânico numa oficina pode consertar o carro de outro jogador que chega a essa oficina, atender os chamados de defeito que os outros pedem pelo celular (consertar na estrada ou rebocar até uma oficina) e se juntar a outro mecânico num conserto grande. O servidor define o preço, cobra do cliente, paga os mecânicos conforme o que cada um fez e deixa o carro consertado; ele verifica se todos estão na mesma oficina e se o trabalho foi feito. Se não houver ninguém de mecânico, as oficinas consertam como sempre. É preciso a versão 1.8.1 do jogo ou posterior. Se desativado, tudo continua como antes.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
@@ -1436,9 +1436,9 @@ a { color: #9fd0ff; }
 <h3>A cidade</h3>
 <p>A liga do Atlético Bravo com as suas apostas, e ficar a salvo nas cenas por partes.</p>
 <h4>Liga do Atlético Bravo e as suas apostas: <code>liga_futbol</code></h4>
-<p>Com si, a temporada do Atlético Bravo é levada pelo servidor e é a mesma para todos: os mesmos jogos, os mesmos resultados e a mesma classificação. Os resultados não se sabem até cada jogo começar. Pode-se apostar no estádio e nas casas de apostas: o servidor cobra a aposta, anota e paga o que sair quando o jogo acaba, sem gastar o ganho por hora. É preciso a versão 1.8.1 do jogo ou posterior. Com no, a entrada do estádio é grátis e não se aposta.</p>
+<p>Se ativado, a temporada do Atlético Bravo é levada pelo servidor e é a mesma para todos: os mesmos jogos, os mesmos resultados e a mesma classificação. Os resultados não se sabem até cada jogo começar. Pode-se apostar no estádio e nas casas de apostas: o servidor cobra a aposta, anota e paga o que sair quando o jogo acaba, sem gastar o ganho por hora. É preciso a versão 1.8.1 do jogo ou posterior. Se desativado, a entrada do estádio é grátis e não se aposta.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
@@ -1457,39 +1457,39 @@ a { color: #9fd0ff; }
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>A salvo nas cenas: <code>escenas_a_salvo</code></h4>
-<p>Com si, quem está no meio de uma cena por partes dentro de um edifício (uma aula, uma prova, um turno do museu, um jogo na arquibancada, uma missa) não pode ser ferido nem assaltado, nem ferir ninguém, até sair dela. Quem vem de uma briga não escapa entrando numa cena. Com no, pode ser atacado como qualquer um. Quem joga com a versão 1.8.1 ou posterior percebe isso.</p>
+<p>Se ativado, quem está no meio de uma cena por partes dentro de um edifício (uma aula, uma prova, um turno do museu, um jogo na arquibancada, uma missa) não pode ser ferido nem assaltado, nem ferir ninguém, até sair dela. Quem vem de uma briga não escapa entrando numa cena. Se desativado, pode ser atacado como qualquer um. Quem joga com a versão 1.8.1 ou posterior percebe isso.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h3>Rua, mercado e temporada</h3>
 <p>As notas e os ecos que os jogadores deixam, a lonja de encomendas, o boletim econômico e os eventos de temporada.</p>
 <h4>Notas dos jogadores: <code>notas_jugadores</code></h4>
-<p>Com sim, cada jogador pode deixar notas faladas onde está, feitas com frases de uma lista (Cuidado: polícia, Bom esconderijo), sem texto livre. Quem passa perto as ouve e pode avaliá-las; as que saem mal paradas desaparecem, e todas vencem. Veem-se e apagam-se pelo painel e com a ordem notas. É preciso a versão 1.8.3 do jogo ou posterior. Com não, não se deixam nem se ouvem.</p>
+<p>Se ativado, cada jogador pode deixar notas faladas onde está, feitas com frases de uma lista (Cuidado: polícia, Bom esconderijo), sem texto livre. Quem passa perto as ouve e pode avaliá-las; as que saem mal paradas desaparecem, e todas vencem. Veem-se e apagam-se pelo painel e com a ordem notas. É preciso a versão 1.8.3 do jogo ou posterior. Se desativado, não se deixam nem se ouvem.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Ecos dos que caem: <code>ecos_caidas</code></h4>
-<p>Com sim, onde um jogador cai fica por alguns minutos um eco: quem passa perto ouve um som e pode escutar o que aconteceu com ele. Com não, não fica nada.</p>
+<p>Se ativado, onde um jogador cai fica por alguns minutos um eco: quem passa perto ouve um som e pode escutar o que aconteceu com ele. Se desativado, não fica nada.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Lonja de encomendas entre jogadores: <code>lonja</code></h4>
-<p>Com sim, um jogador pode pedir objetos ou mercadorias a um preço pelo celular. O servidor cobra o total na hora e o guarda em depósito; outro jogador cumpre mesmo que não estejam ao mesmo tempo, e o servidor faz a troca de uma vez. O que não for cumprido a tempo, ou for anulado, volta a quem pediu. Com não, não há lonja; as encomendas que já existem continuam guardadas e voltam quando vencem.</p>
+<p>Se ativado, um jogador pode pedir objetos ou mercadorias a um preço pelo celular. O servidor cobra o total na hora e o guarda em depósito; outro jogador cumpre mesmo que não estejam ao mesmo tempo, e o servidor faz a troca de uma vez. O que não for cumprido a tempo, ou for anulado, volta a quem pediu. Se desativado, não há lonja; as encomendas que já existem continuam guardadas e voltam quando vencem.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Comunidade de jogadores: <code>comunidad_jugadores</code></h4>
-<p>Com sim, pelo menu Online os jogadores podem fundar alianças, publicar manchetes na imprensa dos jogadores, contribuir para um fundo mútuo que ajuda quem cai, pedir ou oferecer-se como padrinho, fazer contratos com depósito e leiloar artigos da lonja. É preciso a versão 1.8.6 do jogo ou uma posterior. Com não, nada disso.</p>
+<p>Se ativado, pelo menu Online os jogadores podem fundar alianças, publicar manchetes na imprensa dos jogadores, contribuir para um fundo mútuo que ajuda quem cai, pedir ou oferecer-se como padrinho, fazer contratos com depósito e leiloar artigos da lonja. É preciso a versão 1.8.6 do jogo ou uma posterior. Se desativado, nada disso.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
@@ -1508,16 +1508,16 @@ a { color: #9fd0ff; }
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Boletim econômico: <code>boletin_economico</code></h4>
-<p>Com sim, os preços do mercado negro (os carros roubados do ferro-velho e os objetos roubados das lojas de penhores) dependem do que todos os jogadores vendem, entre os limites dos dados do jogo, e toda segunda-feira do jogo o rádio lê um boletim com como mudaram. Ajustam-se e se lê com a ordem mercado. Com não, os preços são os de sempre.</p>
+<p>Se ativado, os preços do mercado negro (os carros roubados do ferro-velho e os objetos roubados das lojas de penhores) dependem do que todos os jogadores vendem, entre os limites dos dados do jogo, e toda segunda-feira do jogo o rádio lê um boletim com como mudaram. Ajustam-se e se lê com a ordem mercado. Se desativado, os preços são os de sempre.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Eventos de temporada: <code>sucesos_temporada</code></h4>
-<p>Com sim, quem administra pode lançar um evento da lista dos dados do jogo (um cerco da Guarda Portuária, uma carga para interceptar, uma festa com bônus nas entregas), na hora ou num horário, pelo painel ou com o comando temporada. Uma rádio pirata o anuncia, tem efeito de verdade e se anuncia como termina. Com não, nenhum é lançado e o que estiver em andamento termina.</p>
+<p>Se ativado, quem administra pode lançar um evento da lista dos dados do jogo (um cerco da Guarda Portuária, uma carga para interceptar, uma festa com bônus nas entregas), na hora ou num horário, pelo painel ou com o comando temporada. Uma rádio pirata o anuncia, tem efeito de verdade e se anuncia como termina. Se desativado, nenhum é lançado e o que estiver em andamento termina.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
@@ -1764,9 +1764,9 @@ a { color: #9fd0ff; }
 <h3>Conteúdo online: combate</h3>
 <p>Com os ferimentos ligados no conteúdo online, os estragos em veículos e as brigas com as gangues da rua, arbitrados pelo servidor.</p>
 <h4>Estragos em veículos: <code>destrozos_en_linea</code></h4>
-<p>Com si, quem tem os ferimentos ligados (em privado ou em comum) pode bater e destruir os carros do trânsito comum, com seus vidros, seu alarme, sua fumaça e suas consequências. O servidor valida cada golpe: tem que estar perto e não passar do dano da opção seguinte. Com os ferimentos em comum, além disso, a reação de quem dirige sai do dado do servidor e quem está perto ouve os golpes. Com no, destruir veículos só se joga offline. Percebe isso quem joga com a versão 1.8.7 ou posterior.</p>
+<p>Se ativado, quem tem os ferimentos ligados (em privado ou em comum) pode bater e destruir os carros do trânsito comum, com seus vidros, seu alarme, sua fumaça e suas consequências. O servidor valida cada golpe: tem que estar perto e não passar do dano da opção seguinte. Com os ferimentos em comum, além disso, a reação de quem dirige sai do dado do servidor e quem está perto ouve os golpes. Se desativado, destruir veículos só se joga offline. Percebe isso quem joga com a versão 1.8.7 ou posterior.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
@@ -1778,9 +1778,9 @@ a { color: #9fd0ff; }
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Brigas com as gangues da rua: <code>guerras_en_linea</code></h4>
-<p>Com si, quem tem os ferimentos ligados pode procurar briga com uma gangue da rua (no celular, em Territórios): eles vêm atrás dele em levas, sem bairro em jogo. Quem começa é o jogo dele e o servidor a registra, e é o servidor quem considera válida a vitória e paga o prêmio dos dados. Com os ferimentos em comum, quem está perto a ouve começar e acabar. Com no, só offline. Percebe isso quem joga com a versão 1.8.7 ou posterior.</p>
+<p>Se ativado, quem tem os ferimentos ligados pode procurar briga com uma gangue da rua (no celular, em Territórios): eles vêm atrás dele em levas, sem bairro em jogo. Quem começa é o jogo dele e o servidor a registra, e é o servidor quem considera válida a vitória e paga o prêmio dos dados. Com os ferimentos em comum, quem está perto a ouve começar e acabar. Se desativado, só offline. Percebe isso quem joga com a versão 1.8.7 ou posterior.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
@@ -1808,16 +1808,16 @@ a { color: #9fd0ff; }
 <h3>Classificações e Hall da Fama</h3>
 <p>Se há classificações no servidor, as temporadas e o Hall da Fama de cada cidade.</p>
 <h4>Classificações do servidor: <code>clasificaciones</code></h4>
-<p>Com si, o servidor mantém classificações dos seus jogadores: ele as calcula com o que guarda e verifica (as missões que pagou, os bairros que existem no seu mundo, o dinheiro que reconhece, as casas que viu pagar, o histórico dos veículos, as missões em grupo e as baixas entre jogadores), nunca com o que o jogo diz. Só aparece quem autoriza, com seu nome ou como anônimo; o que tem trapaças ou usa um jogo modificado aparece à parte, sem pontuar. Podem ser vistas no menu principal do jogo, sem entrar, no celular e no Hall da Fama de cada cidade. São só honra: não dão dinheiro nem vantagens. É preciso a versão 1.8.7 do jogo ou posterior. Com no, que é o padrão, não há classificações; o que foi guardado se conserva.</p>
+<p>Se ativado, o servidor mantém classificações dos seus jogadores: ele as calcula com o que guarda e verifica (as missões que pagou, os bairros que existem no seu mundo, o dinheiro que reconhece, as casas que viu pagar, o histórico dos veículos, as missões em grupo e as baixas entre jogadores), nunca com o que o jogo diz. Só aparece quem autoriza, com seu nome ou como anônimo; o que tem trapaças ou usa um jogo modificado aparece à parte, sem pontuar. Podem ser vistas no menu principal do jogo, sem entrar, no celular e no Hall da Fama de cada cidade. São só honra: não dão dinheiro nem vantagens. É preciso a versão 1.8.7 do jogo ou posterior. Se desativado, que é o padrão, não há classificações; o que foi guardado se conserva.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>no</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Temporadas: <code>clasif_temporadas</code></h4>
-<p>Com si, além da classificação geral há temporadas: cada uma dura os dias da opção abaixo e, ao terminar, salva-se sua foto com os primeiros de cada tabela e começa outra. Também se fecha com o comando clasificacion temporada cerrar. Com no, só a geral.</p>
+<p>Se ativado, além da classificação geral há temporadas: cada uma dura os dias da opção abaixo e, ao terminar, salva-se sua foto com os primeiros de cada tabela e começa outra. Também se fecha com o comando clasificacion temporada cerrar. Se desativado, só a geral.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>no</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
@@ -1829,23 +1829,23 @@ a { color: #9fd0ff; }
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Hall da Fama de Puerto Bravo: <code>clasif_salon_puerto_bravo</code></h4>
-<p>Com si, na Plaza Mayor de Puerto Bravo, junto à Fonte dos Golfinhos, os jogadores veem o Hall da Fama deste servidor. Com no, lá não há.</p>
+<p>Se ativado, na Plaza Mayor de Puerto Bravo, junto à Fonte dos Golfinhos, os jogadores veem o Hall da Fama deste servidor. Se desativado, lá não há.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Hall da Fama de San Lucero: <code>clasif_salon_san_lucero</code></h4>
-<p>Com si, na praça da Fonte dos Leões de San Lucero há Hall da Fama. Com no, lá não há.</p>
+<p>Se ativado, na praça da Fonte dos Leões de San Lucero há Hall da Fama. Se desativado, lá não há.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Hall da Fama de Monteferro: <code>clasif_salon_monteferro</code></h4>
-<p>Com si, na esplanada dos Escritórios da Compañía Minera de Monteferro há Hall da Fama. Com no, lá não há.</p>
+<p>Se ativado, na esplanada dos Escritórios da Compañía Minera de Monteferro há Hall da Fama. Se desativado, lá não há.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
@@ -1854,49 +1854,49 @@ a { color: #9fd0ff; }
 <h4>Tabela: história: <code>clasif_historia</code></h4>
 <p>As missões da história que o servidor pagou a cada um. Desempata quem chegou antes ao número.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Tabela: exploração: <code>clasif_exploracion</code></h4>
 <p>Os bairros e localidades diferentes que cada personagem visitou, dos que o mundo do servidor tem. Dá para ver por cidade. Desempata quem chegou antes ao número.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Tabela: fortuna: <code>clasif_fortuna</code></h4>
 <p>O dinheiro que o servidor reconhece a cada um, no bolso e no banco. Só com a economia do servidor ligada. Desempata quem chegou antes ao número.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Tabela: propriedades: <code>clasif_propiedades</code></h4>
 <p>As casas e os negócios de cada um que o servidor viu pagar. Dá para ver por cidade. Desempata quem chegou antes ao número.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Tabela: corridas vencidas: <code>clasif_carreras</code></h4>
 <p>As corridas e os rachas que os veículos de cada um estacionados no servidor venceram (o histórico deles). Desempata quem venceu mais corridas diferentes, e depois quem chegou antes.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Tabela: missões em grupo: <code>clasif_grupo</code></h4>
 <p>As missões em grupo que o servidor distribuiu: conta quem ajuda e recebe sua parte, e uma vez quem conduz o grupo. Desempata quem chegou antes ao número.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Tabela: duelos entre jogadores: <code>clasif_duelos</code></h4>
 <p>Os jogadores que cada um derrubou em brigas arbitradas pelo servidor. Desempata quem caiu menos vezes.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
