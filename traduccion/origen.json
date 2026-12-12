@@ -26666,6 +26666,9 @@
 "Con no, que es lo de serie, no hay trucos y el juego es como siempre. Con sí, aparece en el móvil, la M, la sección Trucos: interruptores que se quedan puestos en la partida, como la munición infinita o que la policía no te busque, y acciones al momento, como dar dinero, curarte, reparar el vehículo o ir al destino del GPS. Cada truco explica con F1 lo que hace. La partida en la que uses uno queda marcada con trucos y ya no gana logros; se avisa antes. Ni permitirlos ni usarlos guarda la partida: la marca llega a tu partida guardada cuando la guardas, también con el guardado automático o el rápido; si sales sin guardar, tu ranura queda como estaba, sin la marca. En un servidor en línea solo valen si su dueño los permite, y nunca los que dan dinero ni ventaja.": [
 "juego/menus_trucos.py"
 ],
+"Con no, que es lo de serie, tus opciones valen para todas tus partidas. Con sí, cada partida tiene sus propias opciones de juego: la dificultad, la vida realista, la policía, el combustible, los trucos y Permitir trucos, y las demás que cambian cómo se juega. Una partida nueva empieza con las generales; al cargar una partida guardada se ponen las suyas; y lo que cambies mientras la juegas vale solo para ella y se guarda con ella al guardarla. Así puedes tener una partida seria y otra con trucos sin que se mezclen. Lo que cambies en el menú principal, sin partida, son las generales. Las de sonido, voz, teclas, mando, idioma, accesibilidad, la pantalla, el contenido para adultos y jugar en línea son siempre de todas. Una partida guardada sin sus opciones carga con las generales. En un servidor en línea no cuenta: manda el servidor. Si la apagas jugando, la partida vuelve a las generales. Con esta opción puesta, el título de Opciones dice si cambias las de esta partida o las generales, y F1 en cada opción dice de cuáles es.": [
+"juego/opciones_propias.py"
+],
 "Con no, que es lo de siempre, los barrios se conquistan y se defienden desde el móvil, en Territorios. Con sí, cada barrio de las ciudades es de una banda y los suyos andan por sus calles. Un barrio se conquista yendo allí: al tumbar a dos de los suyos, o plantándoles cara desde el móvil cuando ya estás dentro, la banda viene a por ti en tres oleadas. Tu propia banda acude a ayudarte. No hay que salir del barrio hasta acabar. Y cuando ataquen un barrio tuyo, lo defiendes entrando en él. En un servidor en línea no cuenta: allí los barrios son de las bandas de los jugadores.": [
 "juego/menus_opciones.py"
 ],
@@ -29786,6 +29789,13 @@
 "editor/ventana.py",
 "editor/ventana.py",
 "editor/ventana.py"
+],
+"Copiar en esta partida las opciones de otra partida guardada": [
+"juego/opciones_propias.py",
+"juego/opciones_propias.py"
+],
+"Copiar en esta partida las opciones de otra. Elige la partida": [
+"juego/opciones_propias.py"
 ],
 "Copiar mi identidad para guardarla": [
 "juego/menus_enlinea.py"
@@ -50239,6 +50249,9 @@
 "Eliges una opción de un menú.": [
 "juego/catalogo_sonidos.py"
 ],
+"Eliges una ranura y la partida que juegas toma las opciones de juego que se guardaron con aquella. Sirve, por ejemplo, para empezar una partida nueva como otra que ya tienes.": [
+"juego/opciones_propias.py"
+],
 "Eliges uno de los vehículos que guardas en tus garajes, de cualquier localidad, y tu mecánico te lo deja en la calle, a tu lado.": [
 "juego/menus_extra.py"
 ],
@@ -56808,6 +56821,15 @@
 "Es una niña": [
 "juego/familia.py"
 ],
+"Es una opción de cada partida: aquí cambias la general, la que toma cada partida nueva.": [
+"juego/opciones_propias.py"
+],
+"Es una opción de cada partida: la cambias solo en la que juegas, y se guarda con ella.": [
+"juego/opciones_propias.py"
+],
+"Es una opción general: vale igual en todas tus partidas.": [
+"juego/opciones_propias.py"
+],
 "Es una pena. Ten cuidado por las noches, ¿eh?": [
 "juego/respuestas_datos1.py"
 ],
@@ -58739,6 +58761,9 @@
 ],
 "Esta partida es de una versión más nueva del juego, formato {v}. Actualiza el juego para cargarla.": [
 "juego/partida.py"
+],
+"Esta partida no tenía sus propias opciones de juego: empieza con las generales y desde ahora guarda las suyas.": [
+"juego/opciones_propias.py"
 ],
 "Esta partida queda marcada con trucos: desde ahora no gana logros.": [
 "juego/trucos.py",
@@ -66949,6 +66974,10 @@
 "Hacer explotar el vehículo fijado": [
 "data/datos/trucos.json"
 ],
+"Hacer generales las opciones de esta partida": [
+"juego/opciones_propias.py",
+"juego/opciones_propias.py"
+],
 "Hacer la compra es mi deporte. Cargo como una mula.": [
 "juego/respuestas_datos2.py"
 ],
@@ -68692,6 +68721,9 @@
 "Hecho por {AUTOR}": [
 "juego/menus_juego.py"
 ],
+"Hecho, en esta partida: {texto}.": [
+"juego/opciones_propias.py"
+],
 "Hecho, y a tiempo.": [
 "juego/trabajos_mundo.py",
 "data/datos/trabajos_mundo.json"
@@ -68701,7 +68733,8 @@
 "data/datos/talleres.json"
 ],
 "Hecho.": [
-"juego/negocios_mas.py"
+"juego/negocios_mas.py",
+"juego/opciones_propias.py"
 ],
 "Hecho. En la cuenta hay {banco} euros y llevas encima {dinero}.": [
 "juego/menus_lugares.py"
@@ -68736,6 +68769,12 @@
 ],
 "Hecho: has zarpado, has llevado el timón y has atracado. Eso es todo lo que hace falta para moverse por mar.": [
 "data/datos/misiones.json"
+],
+"Hecho: las opciones de juego de esta partida son ahora las generales. No había ninguna distinta.": [
+"juego/opciones_propias.py"
+],
+"Hecho: las opciones de juego de esta partida son ahora las generales; han cambiado {n}.": [
+"juego/opciones_propias.py"
 ],
 "Hecho: refuerzo de nivel {refuerzo} de {entero}. Puertas, vigías y gente del barrio pagada para avisar. Defensa: {int} de 100.": [
 "juego/reconquista.py"
@@ -73850,6 +73889,12 @@
 "Jueces": [
 "editor/esquema_justicia.py"
 ],
+"Juegas con las opciones propias de esta partida: 1 es distinta de las generales.": [
+"juego/opciones_propias.py"
+],
+"Juegas con las opciones propias de esta partida: {n} son distintas de las generales.": [
+"juego/opciones_propias.py"
+],
 "Juegas con: {v}": [
 "juego/ocio_mesa.py"
 ],
@@ -78804,6 +78849,9 @@
 "La partida está llena.": [
 "juego/red.py"
 ],
+"La partida que juegas toma las opciones de juego con las que se guardó esta. Las de esta ranura no se tocan.": [
+"juego/opciones_propias.py"
+],
 "La partida que tienes abierta a tus amigos se cierra, y se lo he dicho: ábrela otra vez cuando vuelvas. ": [
 "juego/menus_actualizar.py"
 ],
@@ -82049,6 +82097,9 @@
 ],
 "Las olas son altas como edificios.": [
 "data/datos/suenos_noche.json"
+],
+"Las opciones de juego de la partida que juegas pasan a ser las generales: las que toma cada partida nueva y las que valen sin partida. Las otras partidas guardadas conservan las suyas.": [
+"juego/opciones_propias.py"
 ],
 "Las opciones de juego ya son las de esta partida, o no hay ninguna partida cargada de una ranura con sus opciones guardadas.": [
 "juego/opciones_dep.py"
@@ -104473,6 +104524,9 @@
 "No cambia nada. El asistente no vuelve a salir solo: lo tienes en Opciones, al principio.": [
 "juego/asistente.py"
 ],
+"No cambia nada: esta partida ya tiene esas opciones de juego.": [
+"juego/opciones_propias.py"
+],
 "No cambia nada: los marcados siguen marcados.": [
 "juego/tareas_grupo.py"
 ],
@@ -105478,6 +105532,9 @@
 ],
 "No hay obra en marcha.": [
 "juego/constructor.py"
+],
+"No hay otra partida guardada con sus opciones de juego. Las partidas guardan las suyas al guardarlas.": [
+"juego/opciones_propias.py"
 ],
 "No hay pecios": [
 "juego/menus_lugar.py"
@@ -109690,7 +109747,7 @@
 "juego/asistente.py",
 "juego/menus_juego.py",
 "juego/menus_juego.py",
-"juego/menus_opciones.py",
+"juego/opciones_propias.py",
 "juego/registro.py",
 "editor/esquema_accesibilidad.py",
 "editor/esquema_alcaldia.py",
@@ -109700,14 +109757,26 @@
 "Opciones con {texto}: {n}": [
 "juego/opciones_dep.py"
 ],
+"Opciones de esta partida: las de juego que cambies valen solo para ella y se guardan con ella; las de sonido, voz, teclas y las demás generales, para todas": [
+"juego/opciones_propias.py"
+],
 "Opciones de juego que apartan una partida": [
 "editor/esquema_clasificaciones.py"
 ],
 "Opciones entre las que elige": [
 "editor/esquema.py"
 ],
+"Opciones generales: en un servidor en línea no hay opciones propias de cada partida": [
+"juego/opciones_propias.py"
+],
+"Opciones generales: las de juego que cambies aquí son las que toma cada partida nueva": [
+"juego/opciones_propias.py"
+],
 "Opciones importadas: {p} cambiadas.": [
 "juego/asistente.py"
+],
+"Opciones propias de cada partida": [
+"juego/opciones_propias.py"
 ],
 "Opciones restablecidas como vienen de serie. Se conservan tu idioma, tus servidores y tu nombre en la red. Algún cambio, como el motor de sonido, se nota al volver a abrir el juego.": [
 "juego/menus_opciones.py"
@@ -116531,6 +116600,9 @@
 ],
 "Pone en el juego el pack que estás escuchando aquí, igual que en Opciones, Sonido y música, Pack de sonidos. Se puede cambiar cuando quieras.": [
 "juego/menus_ajustes.py"
+],
+"Pone en la partida que juegas las opciones de juego generales, y dice cuáles cambia. Se guardan con ella al guardarla.": [
+"juego/opciones_propias.py"
 ],
 "Pone las opciones de juego que tenía la partida que juegas cuando la guardaste, y dice cuáles cambia. Solo se ve con una partida cargada cuyas opciones de juego son distintas de las de ahora.": [
 "juego/menus_opciones.py"
@@ -164771,6 +164843,12 @@
 ],
 "Volver a la hora del servidor": [
 "juego/menus_trucos.py"
+],
+"Volver a las opciones generales en esta partida": [
+"juego/opciones_propias.py"
+],
+"Volver a las opciones generales en esta partida: {n} distintas": [
+"juego/opciones_propias.py"
 ],
 "Volver a ponerlo todo en los dos aparatos": [
 "juego/portatil.py"
