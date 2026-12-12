@@ -730,10 +730,10 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         self.saltadas = list(d.get("saltadas", []))
         self.id_partida = d.get("id_partida") or None        # quién es esta partida: así su guardado no pisa el de otra
         self.correr_fijo = bool(d.get("correr_fijo", False))     # si ibas corriendo con Mayúsculas, sigues corriendo
-        fecha = d.get("momento")
-        # si hace días que no juegas, al volver se te recuerda por dónde ibas
-        self.resumen_pendiente = isinstance(fecha, (int, float)) and time.time() - fecha > 2 * 86400
-        self.sis.mundo_abierto.al_cargar(fecha if isinstance(fecha, (int, float)) else None)      # tus negocios, mientras no estabas (mundo_abierto.py)
+        fecha = d.get("momento") if isinstance(d.get("momento"), (int, float)) else None      # cuándo se guardó, en segundos del ordenador
+        self.resumen_pendiente = fecha is not None and time.time() - fecha > 2 * 86400      # si hace días que no juegas, se te recuerda por dónde ibas
+        self.sis.mundo_abierto.al_cargar(fecha)                  # tus negocios, mientras no estabas (mundo_abierto.py)
+        self.sis.tiempo_real.al_cargar(fecha)                    # el reloj con la hora del ordenador, al abrirla (tiempo_real.py)
         self.mundo = self.mapas.get(self.j.mapa) or self.app.mundo
         self.j.mapa = self.mundo.id
         __import__("juego.gente", fromlist=["x"]).EPOCA[0] = __import__("juego.epocas", fromlist=["x"]).actual(self)      # las bandas de la época donde estás (epocas.py, 1.8.4)

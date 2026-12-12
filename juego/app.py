@@ -304,6 +304,7 @@ class App:
         enlace, self.enlace = getattr(self, "enlace", None), None
         if enlace is not None:                               # la partida es de un servidor en línea
             self.partida.sv_entrar(enlace)
+        self.partida.sis.tiempo_real.al_abrir()             # con el tiempo real, la hora del ordenador antes de decirla (tiempo_real.py)
         if guardado and avisar:
             self.son("guardado")
             p = self.partida

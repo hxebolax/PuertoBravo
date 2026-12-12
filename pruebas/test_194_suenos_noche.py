@@ -332,7 +332,9 @@ def test_el_tiempo_real(robot):
     p.j.stats["tiempo"] = 999
     p.reloj, dia = 16 * 60.0, p.dia
     assert abs(tr_.poner_hora(ahora) - 90) < 0.01 and abs(p.reloj - (17 * 60 + 30)) < 0.01 and p.dia == dia
-    p.reloj = 18 * 60.0                                            # nunca hacia atrás: hasta la misma hora del día siguiente
+    p.reloj = 18 * 60.0                                            # nunca hacia atrás, ni un día entero de más: se queda
+    assert abs(tr_.poner_hora(ahora) + 30) < 0.01 and p.dia == dia and p.reloj == 18 * 60.0
+    tr_.momento = ahora - 23.5 * 3600                              # guardada hace casi un día: hasta la misma hora del día siguiente
     tr_.poner_hora(ahora)
     assert p.dia == dia + 1 and abs(p.reloj - (17 * 60 + 30)) < 0.01
     p.cfg["reloj_sistema"] = False
