@@ -57,6 +57,12 @@ AJ = Ajustes("clientela", {
     "frases_reparto_llega": [tr("Llega la furgoneta de {empresa}: descargan las cajas y los estantes de {local} quedan llenos.")],
     "frases_reparto_lejos": [tr("{empresa} ha dejado el género en {local}: los estantes vuelven a estar llenos.")],
     "frases_repone_solo": [tr("En {local} se acababa {seccion}: tu encargado ha pedido más con el dinero de la caja, {euros}.")],
+    "frases_repone_solo_tuyo": [tr("En {local} se acababa {seccion}: en la caja no había bastante y tu encargado ha pedido más con tu dinero, {euros}.")],
+    "frases_genero_sin_dinero": [tr("«Jefe, se nos ha acabado {seccion}. Iba a pedir más, pero cuesta {euros} y no llega ni con la caja ni con tu dinero. ¿Lo pido cuando lo haya?»")],
+    "frases_aviso_sin_dinero": [tr("No llega para pedirlo: cuesta {euros}, y en la caja de {local} hay {caja}, encima llevas {dinero} y en el banco tienes {banco}. "
+                                   "El aviso sigue en el móvil hasta que caduque.")],
+    "frases_aviso_en_camino": [tr("Ya viene de camino género de {seccion} para {local}: no hace falta pedir más.")],
+    "frases_aviso_lleno": [tr("En {local} ya hay {seccion} de sobra: no hace falta pedir más.")],
     "frases_llama": [tr("Te llama {quien}, de {local}:")],
     "frases_decide": [tr("En el móvil, Avisos de tus negocios, para decidir.")],
     "frases_genero": [tr("«Jefe, se nos ha acabado {seccion} y la gente se va sin ello. ¿Pido más?»")],
@@ -311,16 +317,39 @@ class Clientela(Subsistema):
         p = self.p
         repone = _cfg(p, "clientela_repone", "pregunta")
         _, _, _, plantilla = self._empresa(l)
-        if not plantilla or repone == "nadie":
+        if not plantilla or repone == "nadie" or self._viene(l, s["id"]):
             return
         if repone == "solo":
             coste = self._coste_seccion(l, s)
-            if p.j.dinero >= coste:
-                p.j.dinero -= coste
+            de = self._pagar_genero(l, coste)
+            if de:
                 self._pedir(l, {s["id"]: dependiente.AJ.entero("genero_tope")}, urgente=False, callado=True)
-                p.decir(AJ.frase("frases_repone_solo", local=l.nombre, seccion=s["nombre"].lower(), euros=euros(coste)))
+                p.decir(AJ.frase("frases_repone_solo" if de == "caja" else "frases_repone_solo_tuyo", local=l.nombre, seccion=s["nombre"].lower(), euros=euros(coste)))
                 return
+            self._llamada(l, "genero", seccion=s["nombre"].lower(), sid=s["id"],
+                          texto=AJ.frase("frases_genero_sin_dinero", seccion=s["nombre"].lower(), euros=euros(coste)))
+            return
         self._llamada(l, "genero", seccion=s["nombre"].lower(), sid=s["id"])
+
+    def _viene(self, l, sid):
+        """¿Hay ya un reparto de camino con género de esa sección?"""
+        return any(sid in (r.get("llenar") or {}) or sid in (r.get("sumar") or {}) for r in self.en_camino(l))
+
+    def _pagar_genero(self, l, coste):
+        """Paga un pedido de género sin estar allí: primero con la caja del local y, si no llega, con tu dinero (lo que
+        llevas encima y, si no, el banco). Devuelve de dónde ha salido, «caja» o «tuyo», o "" si no llega por ningún lado."""
+        j = self.p.j
+        caja = int(j.cajas.get(l.id, 0) or 0)
+        if caja >= coste:
+            j.cajas[l.id] = caja - coste
+            return "caja"
+        if j.dinero >= coste:
+            j.dinero -= coste
+            return "tuyo"
+        if j.banco >= coste:
+            j.banco -= coste
+            return "tuyo"
+        return ""
 
     def _coste_seccion(self, l, s):
         e = locales.estado(self.p, l) or {}
@@ -450,7 +479,7 @@ class Clientela(Subsistema):
         cab = AJ.frase("frases_llama", quien=quien, local=l.nombre)
         if tipo in ("record", "pedido", "famoso", "enfermo"):
             return p.decir(cab + " " + self._noticia(l, tipo))
-        texto = AJ.frase("frases_" + tipo, local=l.nombre, **kw)
+        texto = kw.pop("texto", None) or AJ.frase("frases_" + tipo, local=l.nombre, **kw)
         st.avisos.append({"local": l.id, "tipo": tipo, "hasta": _minuto(p) + AJ.entero("plazo_horas") * 60, "texto": texto, **kw})
         p.decir(cab + " " + texto + " " + AJ.frase("frases_decide"))
 
@@ -493,7 +522,8 @@ class Clientela(Subsistema):
         if t == "genero":
             sec = {"id": a.get("sid"), "nombre": a.get("seccion", "")}
             coste = self._coste_seccion(l, sec) if l else 0
-            return [(tr("Sí, pide más: {euros}").format(euros=euros(coste)), tr("Lo paga la caja de tu dinero y lo trae el repartidor."),
+            return [(tr("Sí, pide más: {euros}").format(euros=euros(coste)),
+                     tr("Se paga con la caja del local y, si no llega, con tu dinero, el que llevas encima o el del banco. Si no llega por ningún lado, te dice cuánto hay."),
                      lambda: self._pedir_desde_aviso(a, l, coste, {sec["id"]: dependiente.AJ.entero("genero_tope")})),
                     (tr("No, de momento no"), tr("Seguirá sin haber, y los clientes que lo pidan se irán."), lambda: tr("Lo dejas como está.")), ir]
         if t == "banda":
@@ -543,9 +573,21 @@ class Clientela(Subsistema):
         return tr("Vas para allá.")
 
     def _pedir_desde_aviso(self, a, l, coste, llenar):
+        """Sí, pide más: se paga como lo pagaría tu encargado. Si no se puede, dice por qué; sin dinero, el aviso se queda."""
+        p = self.p
+        if l is None:
+            return self._cerrar(a, tr("Ese negocio ya no es tuyo: no hay nada que pedir."))
+        sid, seccion = a.get("sid"), a.get("seccion", "")
+        if self._viene(l, sid):
+            return self._cerrar(a, AJ.frase("frases_aviso_en_camino", seccion=seccion, local=l.nombre))
+        if coste <= 0:
+            return self._cerrar(a, AJ.frase("frases_aviso_lleno", seccion=seccion, local=l.nombre))
+        if not self._pagar_genero(l, coste):
+            p.app.son("error")
+            return AJ.frase("frases_aviso_sin_dinero", euros=euros(coste), local=l.nombre, caja=euros(int(p.j.cajas.get(l.id, 0) or 0)),
+                            dinero=euros(p.j.dinero), banco=euros(p.j.banco))
         self._quitar(a)
-        if l is None or not self.p.pagar_sin_fiar(coste):
-            return tr("No lo pides.")
+        p.son("caja", cat="interfaz", vol=0.6)
         if self.con_repartidor():
             self._pedir(l, llenar, callado=True)
             return tr("Pides más. Lo trae el repartidor en unas horas.")
@@ -768,6 +810,7 @@ def opciones(lista_p, depende=None):
         lista_p("clientela_repone", tr("Cuando se acaba el género"),
                 {"pregunta": tr("te llaman para preguntarte"), "solo": tr("tu encargado repone solo"), "nadie": tr("nadie repone")},
                 tr("Con te llaman para preguntarte, que es lo de serie, quien lleva el negocio te llama cuando se acaba algo y tú decides si se pide. Con tu encargado repone "
-                   "solo, lo pide sin preguntar con tu dinero, si te llega. Con nadie repone, lo encargas tú cuando vas. Sin encargado ni empleados, nadie llama."),
+                   "solo, lo pide sin preguntar con la caja del local o, si no llega, con tu dinero; solo te llama si no llega por ningún lado. "
+                   "Con nadie repone, lo encargas tú cuando vas. Sin encargado ni empleados, nadie llama."),
                 depende=depende),
     ]

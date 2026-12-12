@@ -1362,6 +1362,21 @@
       "frases_repone_solo": [
         "En {local} se acababa {seccion}: tu encargado ha pedido más con el dinero de la caja, {euros}."
       ],
+      "frases_repone_solo_tuyo": [
+        "En {local} se acababa {seccion}: en la caja no había bastante y tu encargado ha pedido más con tu dinero, {euros}."
+      ],
+      "frases_genero_sin_dinero": [
+        "«Jefe, se nos ha acabado {seccion}. Iba a pedir más, pero cuesta {euros} y no llega ni con la caja ni con tu dinero. ¿Lo pido cuando lo haya?»"
+      ],
+      "frases_aviso_sin_dinero": [
+        "No llega para pedirlo: cuesta {euros}, y en la caja de {local} hay {caja}, encima llevas {dinero} y en el banco tienes {banco}. El aviso sigue en el móvil hasta que caduque."
+      ],
+      "frases_aviso_en_camino": [
+        "Ya viene de camino género de {seccion} para {local}: no hace falta pedir más."
+      ],
+      "frases_aviso_lleno": [
+        "En {local} ya hay {seccion} de sobra: no hace falta pedir más."
+      ],
       "frases_llama": [
         "Te llama {quien}, de {local}:"
       ],

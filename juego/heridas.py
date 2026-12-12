@@ -9,7 +9,7 @@
 - Munición especial, en la armería: perforante (más daño a los vehículos), expansiva (más daño a la gente, menos
   alcance) y subsónica (más callada). Se elige para cada arma en el inventario.
 - Armas largas a la vista: escopetas, fusiles y ametralladoras no se esconden a pie. Si pasas cerca de la policía con una,
-  te dan el alto.
+  te dan el alto. A quien es agente, sus compañeros no se lo dan, y la dotación del turno no cuenta.
 - Balas que rebotan: un tiro fallado puede dar a quien está cerca del blanco.
 - Fuego de supresión: tus tiros, aunque fallen, hacen que quien está cerca agache la cabeza y apunte peor un momento.
 - El francotirador y el viento: con el rifle y el fusil, a mucha distancia, el viento desvía la bala; con levante, más.
@@ -262,12 +262,20 @@ class Heridas(Subsistema):
 
     # ------------------------------------------------------------------ armas largas a la vista
     def arma_larga(self):
+        """¿Llevas encima un arma larga tuya? La dotación del turno de policía es del cuerpo y no cuenta."""
         j = self.j
-        return any(k in ARMAS_LARGAS for k in (j.armas or {}))
+        pol = j.policia if isinstance(j.policia, dict) else {}
+        dotacion = set(pol.get("dotacion") or ())
+        return any(k in ARMAS_LARGAS and k not in dotacion for k in (j.armas or {}))
+
+    def companero(self):
+        """De agente, de servicio o no, tus compañeros te conocen y no te dan el alto por lo que llevas."""
+        p = self.p
+        return bool(p.de_servicio() or p.es_agente())
 
     def _alto(self, azar=_AZAR):
         p, j = self.p, self.j
-        if not self.si("armas_a_la_vista") or j.veh is not None or j.estrellas > 0 or not self.arma_larga():
+        if not self.si("armas_a_la_vista") or j.veh is not None or j.estrellas > 0 or self.companero() or not self.arma_larga():
             return
         x, y = p.pos()
         poli = [e for e in p.personas if getattr(e, "tipo", "") == "policia" and not e.muerto and e.dist(x, y) < AJ("alto_metros")]
@@ -342,7 +350,7 @@ def opciones(si_no, lista_p):
             si_no("municion_especial", tr("Munición especial"),
                   tr("Con sí, que es lo de serie, en la armería se vende munición perforante, expansiva y subsónica, y en el inventario eliges cuál usa cada arma. Con no, no se vende.")),
             si_no("armas_a_la_vista", tr("Las armas largas no se esconden"),
-                  tr("Con sí, que es lo de serie, si llevas una escopeta, un fusil o una ametralladora y pasas a pie cerca de la policía, te pueden dar el alto. Con no, nadie las ve.")),
+                  tr("Con sí, que es lo de serie, si llevas una escopeta, un fusil o una ametralladora y pasas a pie cerca de la policía, te pueden dar el alto. Si eres agente, tus compañeros no te lo dan. Con no, nadie las ve.")),
             si_no("rebotes", tr("Balas que rebotan"),
                   tr("Con sí, que es lo de serie, un tiro tuyo que falla puede rebotar y dar a quien está cerca del blanco. Con no, se pierde.")),
             si_no("supresion", tr("Fuego de supresión"),
