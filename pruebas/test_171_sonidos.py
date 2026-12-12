@@ -645,7 +645,10 @@ def test_ningun_sonido_queda_fuera_de_los_volumenes_de_opciones(app, robot):
     for f in os.listdir(carpeta):
         if f.endswith(".py"):
             with open(os.path.join(carpeta, f), encoding="utf-8") as fh:
-                usadas |= set(re.findall(r'\bcat="([^"]*)"', fh.read()))
+                for linea in fh:               # «cat» de un sonido; no la categoría de un mercado o de una lista (dict(...), def ...)
+                    if "dict(" in linea or "def " in linea:
+                        continue
+                    usadas |= set(re.findall(r'\bcat="([^"]*)"', linea))
     assert usadas and usadas <= clases, usadas - clases
     # y Opciones, Sonido y música, tiene un control para cada una
     cambiar_opciones(robot, ("vol_maestro", "vol_efectos", "vol_ambiente", "vol_musica", "vol_interfaz", "vol_senales"))
