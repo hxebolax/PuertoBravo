@@ -1,6 +1,7 @@
-"""La policía de una localidad puede salir en moto o en cuatrimoto, de dos en dos (petición de Lishi): un campo más en el
-perfil de la policía del mapa, «vehiculo», y la patrulla que sale a la calle en lo que diga su localidad. Sin el campo, o
-con «serie», todo como siempre: el coche patrulla del tipo de agente de los datos."""
+"""La policía de una localidad puede salir en moto o en cuatrimoto (petición de Lishi): un campo más en el
+perfil de la policía del mapa, «vehiculo», y la patrulla que sale a la calle en lo que diga su localidad: el coche con
+cuatro agentes, el cuatrimoto con cuatro y la moto con dos. Sin el campo, o con «serie», todo como siempre: el coche
+patrulla del tipo de agente de los datos."""
 import pytest
 
 from juego import gente as G
@@ -34,18 +35,21 @@ def test_el_perfil_lee_el_vehiculo_y_lo_que_no_conoce_es_lo_de_serie():
 
 
 def test_sin_perfil_la_patrulla_sigue_saliendo_en_el_coche():
-    assert G.agentes_nivel(1)["vehiculo"] == "patrulla"
+    e = G.agentes_nivel(1)
+    assert e["vehiculo"] == "patrulla"
+    assert e["ocupantes"] == 4                                  # los de serie: cuatro, como el juego
     assert G.agentes_nivel(1, perfil=PM.perfil(True))["vehiculo"] == "patrulla"
     assert G.agentes_nivel(1, perfil=PM.perfil({"vehiculo": "serie"}))["vehiculo"] == "patrulla"
+    assert G.agentes_nivel(1, perfil=PM.perfil({"vehiculo": "patrulla"}))["ocupantes"] == 4
 
 
-def test_en_moto_y_en_cuatrimoto_van_de_dos():
+def test_en_moto_van_dos_y_en_el_cuatrimoto_cuatro():
     moto = G.agentes_nivel(1, perfil=PM.perfil({"vehiculo": "moto"}))
     assert moto["vehiculo"] == "moto"
     assert moto["ocupantes"] == 2
     quad = G.agentes_nivel(3, perfil=PM.perfil({"vehiculo": "cuatrimoto"}))
     assert quad["vehiculo"] == "quad"
-    assert quad["ocupantes"] == 2
+    assert quad["ocupantes"] == 4
 
 
 def test_la_patrulla_que_sale_a_la_calle_sale_en_lo_que_diga_su_localidad(robot, monkeypatch):
