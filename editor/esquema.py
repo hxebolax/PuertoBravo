@@ -442,6 +442,10 @@ ESQUEMAS = {
         c("nivel_max", tr("Nivel de búsqueda más alto que alcanza"), "entero", tr("De 1 a 5. Un pueblo con un cuartelillo puede quedarse en el 2: por mucho que hagas, "
           "aquí la búsqueda no pasa de ese nivel."), minimo=1, maximo=5),
         c("retraso", tr("Segundos de más que tarda en llegar la primera patrulla"), "entero", tr("Para un sitio apartado: da tiempo a irse antes de que llegue nadie."), minimo=0, maximo=600),
+        c("vehiculo", tr("Con qué sale la patrulla"), "opcion", tr("Sin valor, con el vehículo de la policía de serie, el coche patrulla. "
+          "En moto o en cuatrimoto salen de dos en dos: uno conduce y el otro mira la calle."),
+          ops=[("serie", tr("Lo de serie: el coche patrulla")), ("patrulla", tr("El coche patrulla")), ("moto", tr("En moto")),
+               ("cuatrimoto", tr("En cuatrimoto"))]),
         c("controles", tr("Tiene controles de carretera y bandas de pinchos"), "si_no", tr("Vacío o sí, los tiene. También los controles en las salidas de la localidad."), defecto=True),
         c("helicoptero", tr("Tiene helicóptero"), "si_no", defecto=True),
         c("perros", tr("Tiene perros policía"), "si_no", defecto=True),
