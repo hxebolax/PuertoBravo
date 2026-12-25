@@ -12,7 +12,7 @@ En los datos de un mapa, «policia» puede ser lo de siempre, true o false, o un
 - nivel_max: el nivel de búsqueda más alto que alcanza aquí la policía, de 1 a 5.
 - retraso: segundos de más que tarda en llegar la primera patrulla.
 - vehiculo: con qué sale la patrulla: «serie» (lo de siempre: el vehículo del tipo de agente de los datos, el coche
-  patrulla), «patrulla», «moto» o «cuatrimoto». En moto y en cuatrimoto salen de dos en dos.
+  patrulla), «patrulla», «moto» o «cuatrimoto». En la moto van dos agentes y en el cuatrimoto, cuatro.
 - controles, helicoptero, perros, lanchas y especiales: si esta policía tiene controles de carretera y pinchos, el
   helicóptero, perros policía, lanchas y unidades especiales.
 - jurisdiccion: cómo se llama esta policía; sin nombre, «la policía de» y el nombre de la localidad.
