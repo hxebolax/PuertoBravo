@@ -11,6 +11,8 @@ En los datos de un mapa, «policia» puede ser lo de siempre, true o false, o un
 - densidad: cuántas patrullas, por uno: 1 es lo de serie, 0,5 la mitad (siempre al menos una).
 - nivel_max: el nivel de búsqueda más alto que alcanza aquí la policía, de 1 a 5.
 - retraso: segundos de más que tarda en llegar la primera patrulla.
+- vehiculo: con qué sale la patrulla: «serie» (lo de siempre: el vehículo del tipo de agente de los datos, el coche
+  patrulla), «patrulla», «moto» o «cuatrimoto». En la moto van dos agentes y en el cuatrimoto, cuatro.
 - controles, helicoptero, perros, lanchas y especiales: si esta policía tiene controles de carretera y pinchos, el
   helicóptero, perros policía, lanchas y unidades especiales.
 - jurisdiccion: cómo se llama esta policía; sin nombre, «la policía de» y el nombre de la localidad.
@@ -26,9 +28,12 @@ from .i18n import tr
 
 PERSECUCIONES = ("sigue", "control", "frontera")
 MEDIOS = ("controles", "helicoptero", "perros", "lanchas", "especiales")
+# Con qué sale la patrulla a la calle. «serie» deja el vehículo que diga el tipo de agente de los datos, que es el coche
+# patrulla de siempre; así, una localidad que no dice nada se juega igual que antes.
+VEHICULOS = ("serie", "patrulla", "moto", "cuatrimoto")
 # lo de serie: true. La clave «declarado» dice si el mapa trae un perfil y no un sí o un no.
-SERIE = {"activa": True, "densidad": 1.0, "nivel_max": 5, "retraso": 0.0, "controles": True, "helicoptero": True, "perros": True,
-         "lanchas": True, "especiales": True, "jurisdiccion": "", "persecucion": "", "declarado": False}
+SERIE = {"activa": True, "densidad": 1.0, "nivel_max": 5, "retraso": 0.0, "vehiculo": "serie", "controles": True, "helicoptero": True,
+         "perros": True, "lanchas": True, "especiales": True, "jurisdiccion": "", "persecucion": "", "declarado": False}
 # Los locales cuyo atraco pone un nivel de búsqueda de 3 o más: los que avisa el comprobador si su mapa no tiene policía.
 NIVEL_AVISO = 3
 
@@ -55,6 +60,8 @@ def perfil(valor):
         for k in MEDIOS:
             if k in valor:
                 p[k] = bool(valor[k])
+        v = str(valor.get("vehiculo") or "").strip().lower()
+        p["vehiculo"] = v if v in VEHICULOS else "serie"
         p["jurisdiccion"] = str(valor.get("jurisdiccion") or "").strip()
         p["persecucion"] = valor.get("persecucion") if valor.get("persecucion") in PERSECUCIONES else ""
     else:

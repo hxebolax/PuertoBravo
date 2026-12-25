@@ -943,7 +943,7 @@ class Combate:
         pos = self._punto_llegada(x, y)
         if pos is None:
             return
-        e = G.agentes_nivel(self.j.estrellas)
+        e = G.agentes_nivel(self.j.estrellas, perfil=self.mundo.perfil_policia)      # en lo que salga la policía de esta localidad
         v = Vehiculo(self.modelos.get(e["vehiculo"]) or self.modelos["patrulla"], pos[0], pos[1], pos[2], "policia")
         v.agentes = e
         v.ocupado = True
