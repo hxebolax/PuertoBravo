@@ -364,9 +364,16 @@ def vestir(p, e, rng=random):
 
 
 # ------------------------------------------------------ policía por nivel de búsqueda
-def agentes_nivel(nivel, rng=random):
+# Con qué sale la patrulla cuando lo dice la policía de la localidad (policia_mapa.VEHICULOS): el modelo del juego, y cuántos
+# van. «serie» no está: entonces manda el vehículo del tipo de agente de los datos.
+VEHICULOS_DE_LA_LOCALIDAD = {"patrulla": ("patrulla", None), "moto": ("moto", 2), "cuatrimoto": ("quad", 2)}
+
+
+def agentes_nivel(nivel, rng=random, perfil=None):
     """El tipo de agente que sale en una patrulla con ese nivel de búsqueda: uno al azar de los que diga la tabla de los datos.
-    Devuelve su ficha, como enemigo(). Sin tabla, lo de siempre: pistola, y subfusil desde el nivel 4."""
+    Devuelve su ficha, como enemigo(). Sin tabla, lo de siempre: pistola, y subfusil desde el nivel 4.
+    Con `perfil` (el de la policía de la localidad, policia_mapa.py), la patrulla sale en lo que diga esa localidad: en el
+    coche patrulla, en moto o en cuatrimoto; en moto y en cuatrimoto van de dos en dos."""
     n = POLICIA.get(max(1, min(5, int(nivel or 1)))) or {}
     tipos = [t for t in (n.get("tipos") or []) if t in TIPOS]
     if tipos:
@@ -374,6 +381,11 @@ def agentes_nivel(nivel, rng=random):
     else:
         e = enemigo({"tipo": tr("Policía"), "arma": "subfusil" if nivel >= 4 else "pistola", "salud": 80, "ocupantes": 2}, rng)
     e["vehiculo"] = e["vehiculo"] or "patrulla"
+    modelo, ocupantes = VEHICULOS_DE_LA_LOCALIDAD.get(str((perfil or {}).get("vehiculo") or "serie"), (None, None))
+    if modelo is not None:
+        e["vehiculo"] = modelo
+        if ocupantes:
+            e["ocupantes"] = ocupantes
     return e
 
 
