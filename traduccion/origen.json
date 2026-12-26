@@ -31573,6 +31573,9 @@
 "Con antecedentes graves, el banco no te da crédito.": [
 "juego/cruces.py"
 ],
+"Con antecedentes, en vez de recompensa cuenta como un servicio a la comunidad: acorta el más grave. Los vecinos te aprecian algo más. Se cuenta una vez.": [
+"juego/charla_pasajeros.py"
+],
 "Con auto, el servidor crea su propio certificado la primera vez que arranca y cifra; no hay que instalar nada.": [
 "servidor/opciones.py"
 ],
@@ -39854,6 +39857,10 @@
 ],
 "Cuentas": [
 "panel_servidor/ventana.py"
+],
+"Cuentas a la policía lo que oíste: {resumen}. Toman nota y, como tienes antecedentes, en vez de recompensa te lo apuntan como servicio a la comunidad. {resto}": [
+"juego/charla_pasajeros.py",
+"data/datos/vida_honrada.json"
 ],
 "Cuentas a la policía lo que oíste: {resumen}. Toman nota, te dan las gracias y {euros} de recompensa.": [
 "juego/charla_pasajeros.py",
@@ -113632,6 +113639,9 @@
 "editor/esquema_vida_cotidiana.py"
 ],
 "Lo cuentas a la policía": [
+"editor/esquema_vida_honrada.py"
+],
+"Lo cuentas a la policía, con antecedentes": [
 "editor/esquema_vida_honrada.py"
 ],
 "Lo cuentas con cariño y sin papeles. Aplauden.": [

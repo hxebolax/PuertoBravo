@@ -174,6 +174,7 @@
    "frases_casino_gana": ["Juegas siguiendo lo que oíste: {resumen}. ¡Sale! Ganas {euros}."],
    "frases_casino_pierde": ["Juegas siguiendo lo que oíste, pero hoy no sale. Pierdes {euros}. Quizá ya lo habían arreglado."],
    "frases_policia": ["Cuentas a la policía lo que oíste: {resumen}. Toman nota, te dan las gracias y {euros} de recompensa."],
+   "frases_policia_antecedentes": ["Cuentas a la policía lo que oíste: {resumen}. Toman nota y, como tienes antecedentes, en vez de recompensa te lo apuntan como servicio a la comunidad. {resto}"],
    "frases_reparto": ["Al entregar, quien abre la puerta habla por teléfono sin cortarse: «{linea}»"]
   }
  ],
