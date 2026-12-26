@@ -240,3 +240,52 @@ def test_los_menus_del_movil_se_recorren_con_su_ayuda(robot):
     menu = robot.app.pila[-1]
     assert any(o.texto.startswith("Ocupación") for o in menu.opciones) and all(o.ayuda for o in menu.opciones)
     _abrir(robot, "Reponer lo que falta")
+
+
+# ====================================================================== las piezas de la estantería de un taller tuyo
+def _taller_con_politica(robot):
+    from pruebas.test_180_locales import _empezar
+    p = _empezar(robot)
+    l = p.lug("taller_poligono")                                   # Neumáticos Hierro, comprado
+    p.j.propiedades.append(l.id)
+    p.hon_emp(l)["emp"] = 1                                       # alguien que atienda
+    p.j.almacenes.caja = 5000
+    tope = A.tope_seccion()
+    assert G.guardar_politica(p, [l.id], {**G.politica_serie(), "activa": True, "minimo": 2, "objetivo": tope, "tope_diario": 100000, "reserva": 0}) == 1
+    return p, l
+
+
+def test_la_politica_de_un_taller_tuyo_rellena_tambien_la_estanteria_de_piezas(robot):
+    """Antes la política reponía las secciones del mostrador (frenos, motor, ruedas), pero las reparaciones gastan las piezas
+    de la estantería, que solo se pedían a mano: el encargado hacía pedidos y la estantería se vaciaba igual."""
+    from juego import talleres as T
+    p, l = _taller_con_politica(robot)
+    e = p.tal_mio(l)
+    e["piezas"]["pastillas"] = 0
+    e["piezas"]["aceite"] = T.AJ.entero("piezas_reponer")
+    e["piezas"]["bujias"] = T.AJ.entero("piezas_reponer") + 1           # por encima del mínimo: no se pide
+    caja = p.j.almacenes.caja + A.caja_local(p, l.id)
+    p.sis.almacenes.revisar(l, L.estado_comprado(p, l), A.minuto(p))
+    tope = T.AJ.entero("piezas_tope")
+    assert e["piezas"]["pastillas"] == tope and e["piezas"]["aceite"] == tope and e["piezas"]["bujias"] == T.AJ.entero("piezas_reponer") + 1
+    pagado = caja - p.j.almacenes.caja - A.caja_local(p, l.id)
+    assert pagado >= tope * T.pieza("pastillas")["coste"]               # sale de la caja del taller y de la común, no de tu dinero
+
+
+def test_sin_dinero_en_las_cajas_las_piezas_quedan_como_incidencia(robot):
+    p, l = _taller_con_politica(robot)
+    p.j.almacenes.caja = 0
+    p.j.cajas[l.id] = 0
+    p.tal_mio(l)["piezas"]["pastillas"] = 0
+    dinero = p.j.dinero
+    p.sis.almacenes.revisar(l, L.estado_comprado(p, l), A.minuto(p))
+    assert p.tal_mio(l)["piezas"]["pastillas"] == 0 and p.j.dinero == dinero
+    assert p.j.almacenes.incidencias.get(l.id) == "piezas_caja" and "piezas del taller" in G.motivo_txt("piezas_caja")
+
+
+def test_sin_politica_la_estanteria_sigue_siendo_cosa_tuya(robot):
+    p, l = _taller_con_politica(robot)
+    G.guardar_politica(p, [l.id], {**G.politica_serie(), "activa": False})
+    p.tal_mio(l)["piezas"]["pastillas"] = 0
+    p.sis.almacenes.revisar(l, L.estado_comprado(p, l), A.minuto(p))
+    assert p.tal_mio(l)["piezas"]["pastillas"] == 0

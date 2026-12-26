@@ -60,6 +60,8 @@ _NUMEROS = {
     "en_persona_pct": (tr("Extra por llevar tu taller en persona, por ciento de lo que da al día"), _G_PROPIO, "", 0, 1000),
     "precios_bajos": (tr("Rebaja de los precios bajos, por ciento"), _G_PROPIO, "", 0, 100), "precios_altos": (tr("Subida de los precios altos, por ciento"), _G_PROPIO, "", 0, 300),
     "piezas_tope": (tr("Piezas de cada clase que caben en la estantería"), _G_PROPIO, "", 1, 100),
+    "piezas_reponer": (tr("Con la política de reposición activa, se piden las piezas que bajen de esto"), _G_PROPIO,
+                       tr("El encargado las rellena hasta las que caben, con la caja del taller y el tope diario del género."), 0, 100),
     "pieza_coste": (tr("Lo que se encarece una pieza pedida con urgencia, por ciento"), _G_PROPIO, "", 0, 300),
     "fama_inicial": (tr("Fama con la que empieza tu taller, de 0 a 100"), _G_PROPIO, "", 0, 100),
     "fama_contento": (tr("Fama que gana con un cliente contento"), _G_PROPIO, "", 0, 100), "fama_enfado": (tr("Fama que pierde con uno enfadado"), _G_PROPIO, "", 0, 100),
@@ -124,7 +126,7 @@ _FRASES = {
     "frases_auxilio_entregado": (tr("Lo dejas en un taller"), "{coche} y {taller}"), "frases_auxilio_tuyo": (tr("Lo dejas en tu taller"), "{coche}"),
     "conductores": (tr("Quién conduce un coche averiado"), ""), "sitios": (tr("Los sitios de las herramientas, para recogerlas"), ""),
 }
-_ENTEROS = ("coches_min", "coches_max", "turno_horas", "sueldo_turno", "prima_bien", "prima_contento", "propina_max", "diagnosticos_max", "piezas_tope",
+_ENTEROS = ("coches_min", "coches_max", "turno_horas", "sueldo_turno", "prima_bien", "prima_contento", "propina_max", "diagnosticos_max", "piezas_tope", "piezas_reponer",
             "mecanicos_max", "noche_desde", "noche_hasta", "repintar_precio", "repintar_sin_cabina", "exportar_precio", "redada_multa", "precinto_dias",
             "paga_auxilio", "prima_auxilio", "paga_remolque", "remolque_tuyo", "mecanico_sueldo", "mecanico_rinde")
 

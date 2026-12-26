@@ -33197,6 +33197,12 @@
 "Con la policía, la recompensa": [
 "editor/esquema_vida_honrada.py"
 ],
+"Con la política de reposición activa, se piden las piezas que bajen de esto": [
+"editor/esquema_talleres.py"
+],
+"Con la política de reposición de este taller activa, el encargado la rellena solo, con la caja del taller.": [
+"juego/menus_taller.py"
+],
 "Con la política municipal en solo noticias, no puedes intervenir.": [
 "juego/politica.py"
 ],
@@ -58299,6 +58305,9 @@
 ],
 "El encargado ha limpiado {local} al cierre por {euros}, de la caja del local y la caja común.": [
 "juego/negocios_vivos.py"
+],
+"El encargado las rellena hasta las que caben, con la caja del taller y el tope diario del género.": [
+"editor/esquema_talleres.py"
 ],
 "El encargado le pide que no vuelva a esa zona. Te vas a casa tranquil[o|a] y sin sustos.": [
 "data/datos/evolucion.json"
@@ -237653,6 +237662,12 @@
 "piezas de recambio": [
 "data/datos/golpes_oficios.json",
 "data/datos/golpes_oficios.json"
+],
+"piezas del taller aplazadas: no alcanzan la caja del local y la caja común": [
+"juego/gestion_locales.py"
+],
+"piezas del taller aplazadas: se alcanzó el tope diario": [
+"juego/gestion_locales.py"
 ],
 "piloto del GPS": [
 "juego/mando.py"

@@ -45,7 +45,7 @@ AJ = Ajustes("talleres", {
     "practica_buena": 2, "practica_mala": 0.5, "pista_mecanica": 60, "pista_aprendiz": 40, "pista_oficial": 75, "prestigio_mayor": 1, "prestigio_engano": 3,
     "pandillero_paga": 45, "pandillero_dano": 8, "desguace_pct": 60, "descuento_pct": 10, "prisa_promesa": 30,
     # tu taller
-    "piezas_pct": 35, "en_persona_pct": 130, "precios_bajos": 15, "precios_altos": 20, "piezas_tope": 6, "pieza_coste": 30,
+    "piezas_pct": 35, "en_persona_pct": 130, "precios_bajos": 15, "precios_altos": 20, "piezas_tope": 6, "piezas_reponer": 2, "pieza_coste": 30,
     "fama_inicial": 50, "fama_contento": 2, "fama_enfado": 3, "fama_mal": 2, "fama_baja": 1, "coches_fama": 70,
     "mecanico_sueldo": 70, "mecanico_rinde": 140, "mecanicos_max": 4, "mecanico_pct": 60,
     "mejora_piezas_pct": 55, "propio_piezas_pct": 40,
@@ -125,7 +125,7 @@ AJ = Ajustes("talleres", {
 }, cero=("prima_bien", "prima_contento", "propina_max", "min_motor", "min_carretera", "min_diagnosis", "min_vista", "min_mal_diagnostico", "min_mal_paso",
          "min_herramienta", "min_explicar", "min_tarea", "min_pedir_pieza", "prob_tarea", "nota_mal_diagnostico", "nota_mal_paso", "nota_mala_herramienta",
          "nota_tarea", "practica_buena", "practica_mala", "prestigio_mayor", "prestigio_engano", "pandillero_dano", "descuento_pct", "piezas_pct",
-         "en_persona_pct", "precios_bajos", "precios_altos", "pieza_coste", "fama_contento", "fama_enfado", "fama_mal", "fama_baja", "mecanico_sueldo",
+         "en_persona_pct", "precios_bajos", "precios_altos", "pieza_coste", "piezas_reponer", "fama_contento", "fama_enfado", "fama_mal", "fama_baja", "mecanico_sueldo",
          "grua_averia_pct", "prima_auxilio", "remolque_tuyo", "restaurar_piezas_pct", "calor_repintar", "calor_sin_cabina", "calor_despiece",
          "calor_exportar", "exportar_quita", "exportar_precio", "calor_baja", "redada_calor", "redada_multa", "redada_prestigio", "noche_hasta",
          "propio_piezas_pct", "mejora_piezas_pct", "pandillero_paga"))
