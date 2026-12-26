@@ -383,6 +383,25 @@ def test_al_repartir_se_oye_un_golpe_y_se_cuenta_en_la_comisaria(robot, datos_de
     assert p.j.dinero == dinero + 300 and p.j.ciudadania > prestigio and "recompensa" in robot.dicho()
 
 
+def test_con_antecedentes_lo_que_cuentas_en_la_comisaria_es_un_servicio_a_la_comunidad(robot, datos_de_serie):
+    """Sin antecedentes, la recompensa de siempre (la prueba de arriba). Con ellos, en vez del dinero, acorta el más grave
+    como un servicio a la comunidad, sin gastar horas y aunque ese día ya hayas hecho uno."""
+    from juego import honrado as H
+    p = _p(robot)
+    p.hon_antecedente(3, "un atraco")
+    a = p.hon_antecedentes()[0]
+    p.hon()["servicio_dia"] = p.dia                                # hoy ya has limpiado parques
+    p.sis.charla_pasajeros.dar_pista("policia_almacen")
+    fin, dinero, prestigio, reloj = a["c"], p.j.dinero, p.j.ciudadania, p.reloj
+    _entrar(robot, p, "comisaria")
+    op = next(o for o in robot.app.pila[-1].opciones if str(o.texto).startswith("Contar a la policía lo que oíste"))
+    assert "servicio a la comunidad" in op.ayuda
+    elegir(robot, "Contar a la policía lo que oíste")
+    assert a["c"] == fin - H.AJ.entero("servicio_quita") and p.j.dinero == dinero and p.j.ciudadania > prestigio
+    assert "servicio a la comunidad" in robot.dicho() and "le quedan" in robot.dicho() and not p.sis.charla_pasajeros.tiene("policia_almacen")
+    assert p.reloj - reloj < 60                                    # sin las cuatro horas del parque
+
+
 def test_con_la_charla_apagada_se_viaja_en_silencio(robot):
     p = _p(robot, charla_pasajeros="no")
     al_juego(robot)

@@ -89,6 +89,7 @@ _NUM_CHARLA = {
 _FRASES_CHARLA = {
     "frases_pista": (tr("Te quedas con un dato"), "{resumen}"), "frases_casino_gana": (tr("En el casino, sale"), "{resumen}, {euros}"),
     "frases_casino_pierde": (tr("En el casino, no sale"), "{euros}"), "frases_policia": (tr("Lo cuentas a la policía"), "{resumen}, {euros}"),
+    "frases_policia_antecedentes": (tr("Lo cuentas a la policía, con antecedentes"), "{resumen}, {resto}"),
     "frases_reparto": (tr("Lo que se oye al entregar"), "{linea}"),
 }
 

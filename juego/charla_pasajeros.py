@@ -6,7 +6,9 @@ a veces habla por teléfono. Algunas conversaciones traen un dato (pistas_pasaje
 no debe, un golpe que se prepara, cómo se deciden los concursos. Los datos quedan en el móvil unos días y sirven:
 
 - los del casino, en el casino: juegas siguiendo el dato, con más posibilidades de ganar (o no: quizá ya lo arreglaron);
-- los de la policía, en una comisaría: lo cuentas, cobras una recompensa y los vecinos te aprecian algo más;
+- los de la policía, en una comisaría: lo cuentas, cobras una recompensa y los vecinos te aprecian algo más; con
+  antecedentes, en vez de la recompensa cuenta como un servicio a la comunidad (honrado.py, servicio_quita), aparte del
+  de cada día;
 - los de los concursos, en las licitaciones de tu empresa (licitaciones.py): denuncias la trampa de un rival o afinas tu
   oferta. También el pescadero de la lonja te pasa alguno (puesto_mercado.py).
 
@@ -14,7 +16,7 @@ El estado, en j.charla_pasajeros (estado_vida_honrada.py). Los números y las fr
 data/datos/vida_honrada.json (ajuste_charla_pasajeros, charlas_pasajeros y pistas_pasajeros) y en el editor."""
 import random
 
-from . import vida_honrada as VH
+from . import honrado, vida_honrada as VH
 from .ajustes import Ajustes
 from .formato import euros
 from .i18n import tr
@@ -29,6 +31,7 @@ AJ = Ajustes("ajuste_charla_pasajeros", {
     "frases_casino_gana": [tr("Juegas siguiendo lo que oíste: {resumen}. ¡Sale! Ganas {euros}.")],
     "frases_casino_pierde": [tr("Juegas siguiendo lo que oíste, pero hoy no sale. Pierdes {euros}. Quizá ya lo habían arreglado.")],
     "frases_policia": [tr("Cuentas a la policía lo que oíste: {resumen}. Toman nota, te dan las gracias y {euros} de recompensa.")],
+    "frases_policia_antecedentes": [tr("Cuentas a la policía lo que oíste: {resumen}. Toman nota y, como tienes antecedentes, en vez de recompensa te lo apuntan como servicio a la comunidad. {resto}")],
     "frases_reparto": [tr("Al entregar, quien abre la puerta habla por teléfono sin cortarse: «{linea}»")],
 }, cero=("charla_pct", "pista_pct", "reparto_pct", "policia_prestigio", "primera_seg"))
 
@@ -190,10 +193,19 @@ class CharlaPasajeros(Subsistema):
         f = VH.ficha("pistas", ident)
         if f is None or not self.gastar(ident):
             return None
-        valor = int(VH.num(f, "valor"))
-        p.dar_dinero(valor)
         p.cambiar_ciudadania(AJ("policia_prestigio"))
-        texto = AJ.frase("frases_policia", resumen=f.get("resumen", ""), euros=euros(valor))
+        v = p.hon_antecedentes()
+        if v:                                                    # con antecedentes, en vez del dinero, un servicio a la comunidad
+            a = v[0]
+            a["c"] = max(p.dia, a["c"] - honrado.AJ.entero("servicio_quita"))
+            p.j.stats["servicios_comunidad"] = p.j.stats.get("servicios_comunidad", 0) + 1
+            resto = a["c"] - p.dia
+            texto = AJ.frase("frases_policia_antecedentes", resumen=f.get("resumen", ""),
+                             resto=tr('A tu antecedente más grave le quedan {resto} días.').format(resto=resto) if resto > 0 else tr("Con esto, tu antecedente más grave queda cancelado."))
+        else:
+            valor = int(VH.num(f, "valor"))
+            p.dar_dinero(valor)
+            texto = AJ.frase("frases_policia", resumen=f.get("resumen", ""), euros=euros(valor))
         p.app.decir(texto, True)
         return texto
 
@@ -211,7 +223,8 @@ class CharlaPasajeros(Subsistema):
                     for f in self.pistas("casino")]
         if l.tipo == "comisaria":
             return [Opcion(tr("Contar a la policía lo que oíste: {r}").format(r=f.get("resumen", "")), (lambda i=f["id"]: self.contar_policia(i)), callado=True,
-                           ayuda=tr("Te dan una recompensa y los vecinos te aprecian algo más. Se cuenta una vez."))
+                           ayuda=tr("Te dan una recompensa y los vecinos te aprecian algo más. Se cuenta una vez.") if not self.p.hon_antecedentes() else
+                           tr("Con antecedentes, en vez de recompensa cuenta como un servicio a la comunidad: acorta el más grave. Los vecinos te aprecian algo más. Se cuenta una vez."))
                     for f in self.pistas("policia")]
         return []
 
