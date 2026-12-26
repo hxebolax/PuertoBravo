@@ -107489,6 +107489,9 @@
 "data/datos/vida_protagonista.json",
 "data/datos/vida_protagonista.json"
 ],
+"Lava el vehículo que llevas": [
+"editor/esquema_evolucion.py"
+],
 "Lava tu dinero negro a lo grande o te presta para un golpe. Cada trato es un favor que te cobrará con algo que no quieres hacer, y no es de fiar.": [
 "juego/tratos_hampa.py"
 ],
@@ -141347,6 +141350,9 @@
 ],
 "O de la campana, en un tranvía.": [
 "editor/esquema_tren.py"
+],
+"O el tuyo que tengas al lado. Sin ninguno, no se cobra.": [
+"editor/esquema_evolucion.py"
 ],
 "O en la fiesta de esta iglesia": [
 "editor/esquema_mundo_cuenta.py"

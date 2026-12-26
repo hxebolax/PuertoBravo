@@ -2475,6 +2475,7 @@
           "animo": 2,
           "prestigio": 0.2,
           "sonido": "lavado_coches",
+          "lava": true,
           "texto": "Agua a presión, los cepillos que giran, cera y secado: tu vehículo sale reluciente."
         }
       ],

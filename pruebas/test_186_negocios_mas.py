@@ -193,3 +193,47 @@ def test_las_mesas_de_poquer_del_gran_casino_se_abren(robot):
     assert m is not None and m is robot.app.pila[-1]
     assert any("ciegas" in (o.texto if isinstance(o.texto, str) else o.texto()) for o in m.opciones)
     robot.app.cerrar(m)
+
+
+# ====================================================================== el Lavadero Burbujas lava de verdad
+def _lavar(p, l, dueno):
+    s = next(x for x in NM.tipo_de(l)["servicios"] if x.get("lava"))
+    return p.sis.negocios_mas._servicio(l, s, dueno)()
+
+
+def _coche_sucio(p, l, subido=True):
+    x, y, d = p.mundo.plaza_junto_a(l)
+    v = p.crear_vehiculo("sedan", x, y, d, "aparcado")
+    p.hacer_mio(v, callar=True)
+    v.suciedad = 85.0
+    p.j.x, p.j.y = x, y
+    if subido:
+        p._subir(v, False, callar=True)
+    return v
+
+
+def test_el_lavadero_lava_de_verdad_el_vehiculo_que_llevas(robot):
+    """Antes cobraba, sonaba y decía «sale reluciente», pero el vehículo seguía igual de sucio."""
+    p = _empezar(robot)
+    l = p.lug("pb_lavado")
+    v = _coche_sucio(p, l)
+    dinero = p.j.dinero
+    _lavar(p, l, dueno=False)
+    assert v.suciedad == 0.0 and p.j.dinero == dinero - 8 and "reluciente" in robot.dicho()
+
+
+def test_a_pie_lava_el_tuyo_de_al_lado_y_si_el_lavadero_es_tuyo_gratis(robot):
+    p, l = _mio(robot, "pb_lavado")
+    v = _coche_sucio(p, l, subido=False)
+    dinero = p.j.dinero
+    _lavar(p, l, dueno=True)
+    assert v.suciedad == 0.0 and p.j.dinero == dinero
+
+
+def test_sin_vehiculo_no_se_cobra_el_lavado(robot):
+    p = _empezar(robot)
+    l = p.lug("pb_lavado")
+    p.j.x, p.j.y = l.x, l.y
+    dinero = p.j.dinero
+    _lavar(p, l, dueno=False)
+    assert p.j.dinero == dinero and "No tienes ningún vehículo aquí" in robot.dicho()

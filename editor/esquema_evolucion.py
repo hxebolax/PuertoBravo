@@ -911,6 +911,7 @@ ESQUEMAS["servicio_negocio_mas"] = {"titulo": tr("Servicio de un negocio nuevo")
     c("quita_busqueda", tr("Quita la búsqueda de la policía"), "si_no", defecto=False), c("quita_antecedente", tr("Quita el antecedente más leve"), "si_no", defecto=False),
     c("soplo_pct", tr("Probabilidad de un soplo de bolsa"), "decimal", _PCT, minimo=0, maximo=100, defecto=0),
     c("crea", tr("Te da un vehículo de trabajo"), "texto", tr("El modelo: taxi, grua, heladero... Vacío: ninguno.")),
+    c("lava", tr("Lava el vehículo que llevas"), "si_no", tr("O el tuyo que tengas al lado. Sin ninguno, no se cobra."), defecto=False),
     c("menu", tr("Abre el menú de otro sitio"), "opcion", ops=[("", tr("ninguno")), ("desguace", tr("el desguace"))], defecto=""),
     c("sonido", tr("Sonido"), "texto", _SON)]}
 ESQUEMAS["programa_negocio_mas"] = {"titulo": tr("Forma de llevar un negocio nuevo"), "resumen": lambda d: d.get("nombre", d.get("id", "?")), "campos": [
