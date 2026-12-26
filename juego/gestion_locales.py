@@ -14,13 +14,18 @@ caja común de los negocios, que llenas y vacías tú desde el banco o el efecti
 encima. Un local sin política activa sigue con lo de siempre: la opción «Cuando se acaba el género», las llamadas de la
 plantilla y el pedido por teléfono al encargado (llamar_encargado.py), que pagas tú o la caja del local.
 
+En un taller tuyo (talleres.py), el encargado rellena además la estantería de piezas con la que se reparan los coches:
+las secciones del mostrador (frenos, motor, ruedas) son género para vender, pero las reparaciones gastan las piezas de la
+estantería, que antes solo se pedían a mano. Cada hora, la pieza que baje de piezas_reponer se pide hasta piezas_tope, con
+el mismo dinero y el mismo tope diario que el género.
+
 Aquí también la limpieza automática (el encargado limpia al cierre si la limpieza baja del umbral que pongas, con el mismo
 dinero y el mismo tope; negocios_vivos.py la llama) y, a medianoche, la caja de un negocio que ya no es tuyo vuelve a ti.
 
 Subsistema p.sis.almacenes; lo que guarda, en j.almacenes (estado_almacenes.py). Los números, en almacenes.json. Con la
 opción «Gestión de stock y almacenes» en no, o en un servidor, nada de esto: todo como antes.
 """
-from . import almacenes_locales as alm, locales
+from . import almacenes_locales as alm, locales, talleres as T
 from .formato import euros
 from .i18n import tr
 from .logistica_locales import Politica, dividir_ingreso, faltan_para_pedir
@@ -37,6 +42,8 @@ def _motivos():
             "limpieza_caja": tr("limpieza aplazada: no alcanzan la caja del local y la caja común"),
             "limpieza_encargado": tr("limpieza aplazada: no hay quien la haga"),
             "limpieza_coste": tr("limpieza aplazada: precio no válido"),
+            "piezas_tope": tr("piezas del taller aplazadas: se alcanzó el tope diario"),
+            "piezas_caja": tr("piezas del taller aplazadas: no alcanzan la caja del local y la caja común"),
             "almacen": tr("el almacén de la localidad no tiene ese género: llénalo"),
             "almacen_parcial": tr("se envió solo lo que tenía el almacén: llénalo"),
             "excepcion_almacen": tr("con almacén en la localidad, el género sale de allí: no hay pedidos excepcionales al proveedor"),
@@ -211,6 +218,32 @@ def revisar(p, local, estado, ahora):
         problema = pedir(p, local, estado, s["id"], ahora, oferta)
         if problema:
             st.incidencias[local.id] = problema
+    problema = reponer_piezas(p, local)
+    if problema:
+        st.incidencias[local.id] = problema
+
+
+def reponer_piezas(p, local):
+    """En un taller tuyo: las piezas de la estantería que bajen de piezas_reponer, hasta piezas_tope, pagadas como el
+    género (caja del local, luego la común, con el tope diario). Devuelve el motivo si no se pudo, o ""."""
+    if not T.es_mio(p, local):
+        return ""
+    e = p.tal_mio(local)
+    tope, minimo = T.AJ.entero("piezas_tope"), T.AJ.entero("piezas_reponer")
+    faltan = {x["id"]: tope - int(e["piezas"].get(x["id"], 0)) for x in T.PIEZAS if x["coste"] > 0 and int(e["piezas"].get(x["id"], 0)) <= minimo}
+    faltan = {k: n for k, n in faltan.items() if n > 0}
+    if not faltan:
+        return ""
+    coste = sum(n * T.pieza(k)["coste"] for k, n in faltan.items())
+    motivo = alm.puede_pagar(p, local.id, coste, p.dia)
+    if motivo:
+        return "piezas_" + motivo if "piezas_" + motivo in _motivos() else motivo
+    alm.cobrar(p, local.id, coste, p.dia)
+    for k in faltan:
+        e["piezas"][k] = tope
+    if getattr(p, "_local", None) is local:
+        p.son("carga_cajas", cat="ambiente", vol=0.4)
+    return ""
 
 
 # ---------------------------------------------------------------------- la caja común
