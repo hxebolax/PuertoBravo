@@ -15,7 +15,8 @@ trae lo suyo, descrito en los datos (evolucion.json, sección tipos_negocio_mas)
   Sin esos campos, como las de serie, da lo que dice cada noche.
 - servicios: lo que se compra como cliente (lavar el coche, ver una película, cenar, una ronda de golf, un vuelo por la
   costa, un helado, papeles nuevos...), gratis si el negocio es tuyo; algunos abren el menú de otro sitio del juego (el
-  desguace, el taxi) o te dan un vehículo de trabajo.
+  desguace, el taxi) o te dan un vehículo de trabajo, y el de «lava» deja limpio el vehículo que llevas o el tuyo de al
+  lado (vehiculos_mas.py), como el túnel de una gasolinera.
 - juegos: las mesas y las máquinas del sitio (tragaperras.py, la ruleta, el blackjack, el póquer).
 - sucesos: lo que pasa algún día (la noche de estreno, un torneo, una crítica en El Muelle), con su premio o su golpe.
 - blanqueo: cuánto lava más este negocio cuando hace de tapadera (honrado.py).
@@ -51,7 +52,7 @@ def _t(**kw):
 
 TIPOS_SERIE = [
     _t(id="lavado", nombre=tr("Lavado de coches"), blanqueo=3, desc=tr("Túneles de lavado, mangueras a presión y aspiradoras. Da poco, pero lava muy bien el dinero sucio cuando hace de tapadera."),
-       servicios=[_t(id="lavar", nombre=tr("Lavar tu vehículo"), precio=8, animo=2, prestigio=0.2, sonido="lavado_coches",
+       servicios=[_t(id="lavar", nombre=tr("Lavar tu vehículo"), precio=8, animo=2, prestigio=0.2, sonido="lavado_coches", lava=True,
                      texto=tr("Agua a presión, los cepillos que giran, cera y secado: tu vehículo sale reluciente."))],
        programas=[_t(id="normal", nombre=tr("lavado normal"), desc=tr("Lo de siempre.")),
                   _t(id="mano", nombre=tr("a mano, con cera"), ingreso_pct=15, prestigio_dia=0.1, desc=tr("Da más y gusta a la clientela fina.")),
@@ -322,9 +323,15 @@ class NegociosMas(Subsistema):
         def f():
             if s.get("menu") == "desguace":
                 return menus_lugar._desguace(p, l)
+            v = p.sis.vehiculos_mas.a_mano() if s.get("lava") else None      # lava de verdad el que llevas o el tuyo de al lado
+            if s.get("lava") and v is None:
+                p.app.son("error")
+                return app.decir(tr("No tienes ningún vehículo aquí."), True)
             precio = 0 if dueno else int(_n(s, "precio"))
             if precio and not p.pagar(precio):
                 return None
+            if v is not None:
+                v.suciedad = 0.0
             if s.get("sonido"):
                 p.son(s["sonido"], cat="interfaz", vol=0.7)
             if s.get("crea"):
